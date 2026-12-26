@@ -175,8 +175,14 @@ function distinction(p){
 // steps with plain text, so there are no popup controls in an exported answer.
 function solution(p,reader=true){
  const content=loc((reader&&p.worked)||p.parts[1]);
- const body=content.replace(/(^|<br><br>|<\/div>)\s*<strong>(.*?)<\/strong>/g,
+ let body=content.replace(/(^|<br><br>|<\/div>)\s*<strong>(.*?)<\/strong>/g,
   (_,before,s)=>(before==='</div>'?before:'')+'<h3 class="stepTitle">'+s+'</h3>');
+ // Drill cross-references stay plain in exported solutions.
+ if(reader&&p.tab==='sprint')body=body.replace(/\b[SP]\d{2}\b/g,ref=>{
+  const dest=ref[0]==='S'?P['g-'+p.topic]:P['p'+Number(ref.slice(1))];
+  if(!dest||dest===p||code(dest)!==ref)return ref;
+  return link(dest.id,dest.tab==='guide'?ref+' · '+title(dest):ref);
+ });
  return '<div class="derivation">'+math(body)+'</div>';
 }
 function tryApplication(p){

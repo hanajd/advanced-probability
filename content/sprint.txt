@@ -187,17 +187,104 @@ Joint normality lets us infer independence from zero covariance. Thus $\E[D\mid 
 \]
 Check the last sign by taking expectations. Since $\E S^2=2$, we recover $\E[XY]=0$, as required by independence of $X,Y$.
 
-\textbf{(b) Compare the risk of any predictor with the risk of the conditional mean.} Put $M=\E[X\mid\C]=S/2$. The prediction error $X-M=D/2$ has conditional mean zero. For $Z\in L^2(\C)$, the product $(X-M)(M-Z)$ is integrable by Cauchy–Schwarz. Condition on $\C$ to pull out $M-Z$,
+\textbf{(b) Method 1. Split the error using the independent sum and difference.} Since $\C=\sigma(S)$, every $Z\in L^2(\C)$ is a square-integrable function of $S$, so it can use the sum but cannot observe $D$. For any such $Z$, write
+\[
+X-Z=\left(\frac S2-Z\right)+\frac D2.
+\]
+Squaring and taking expectations gives
 \[
 \begin{aligned}
-\E[(X-M)(M-Z)]
-&=\E[(M-Z)\E[X-M\mid\C]]=0,\\
 \E[(X-Z)^2]
-&=\E[(X-M)^2]+\E[(M-Z)^2]\\
-&=\tfrac12+\E[(S/2-Z)^2].
+&=\E[(S/2-Z)^2]\\
+&\quad+\E[D(S/2-Z)]+\tfrac14\E[D^2].
 \end{aligned}
 \]
-Here $\E[(X-M)^2]=\E[D^2]/4=1/2$. The minimum is $1/2$, attained only at $Z=S/2$ a.s. For a concrete check, substituting $Z=cS$ gives risk $1/2+2(c-1/2)^2$. Predicting with the full sum $S$ doubles the minimum risk.
+The product is integrable by Cauchy–Schwarz. From (a), $D$ is independent of $S$ and hence of $S/2-Z$. Since $\E D=0$ and $\E[D^2]=2$,
+\[
+\begin{aligned}
+\E[D(S/2-Z)]&=\E[D]\,\E[S/2-Z]=0,\\
+\E[(X-Z)^2]&=\tfrac12+\E[(S/2-Z)^2].
+\end{aligned}
+\]
+The last term is nonnegative and vanishes exactly when $Z=S/2$ a.s. This choice belongs to $L^2(\C)$, so the bound is attained.
+\[
+\boxed{Z^*=\tfrac S2,\qquad \min_{Z\in L^2(\C)}\E[(X-Z)^2]=\tfrac12.}
+\]
+For example, $Z=cS$ gives error $1/2+2(c-1/2)^2$. The argument above covers nonlinear functions of $S$ as well.
+
+\textbf{(b) Method 2. How does the minimization problem lead to conditional expectation?} Start with any $X\in L^2$. We first derive a condition that every minimizer must satisfy. We will then show that the candidate exists and attains the minimum.
+
+\textbf{1. Vary the predictor in any observable direction.} If $Z^*\in L^2(\C)$ minimizes the error, fix any $H\in L^2(\C)$. Because this is a vector space, $Z^*+tH$ is still admissible for every real $t$. Thus the following function is minimized at $t=0$.
+\[
+\begin{aligned}
+f(t)&=\E[(X-Z^*-tH)^2]\\
+&=\E[(X-Z^*)^2]\\
+&\quad-2t\,\E[(X-Z^*)H]+t^2\E[H^2].
+\end{aligned}
+\]
+Cauchy–Schwarz gives $\E|(X-Z^*)H|<\infty$. We can differentiate this ordinary quadratic directly.
+
+\textbf{2. The first-order condition gives the orthogonal projection.} Since $t$ can move in either direction,
+\[
+\begin{aligned}
+f'(t)&=-2\E[(X-Z^*)H]+2t\E[H^2],\\
+0=f'(0)&=-2\E[(X-Z^*)H].
+\end{aligned}
+\]
+With the inner product $\langle U,V\rangle=\E[UV]$, this says
+\[
+\langle X-Z^*,H\rangle=0
+\quad(\forall H\in L^2(\C)).
+\]
+The objective $\E[(X-Z)^2]=\|X-Z\|_2^2$ is squared distance. Since the residual $X-Z^*$ is perpendicular to the entire subspace $L^2(\C)$, $Z^*$ is the projection of $X$ onto that subspace. In this problem, testing only $H=S$ would check just one direction. See the right triangle in S05.
+
+\textbf{3. Use indicator functions to identify the candidate.} Take any $A\in\C$. We may choose $H=\ind_A$ because $\E[\ind_A^2]=P(A)\le1$. The first-order condition now reads
+\[
+\begin{aligned}
+0&=\E[(X-Z^*)\ind_A]\\
+&=\E[X\ind_A]-\E[Z^*\ind_A].
+\end{aligned}
+\]
+Because $\E[X\ind_A]=\int_A X\,dP$, this is equivalent to
+\[
+\int_A Z^*\,dP=\int_A X\,dP\qquad(\forall A\in\C).
+\]
+By admissibility $Z^*$ is $\C$-measurable and belongs to $L^2\subseteq L^1$. These are precisely the defining integrals for conditional expectation. Uniqueness forces
+\[
+Z^*=\E[X\mid\C]\quad\text{a.s.}
+\]
+
+\textbf{4. Verify existence and global optimality.} The first-order condition identified the only possible answer. Now take $M=\E[X\mid\C]$. It is $\C$-measurable. Conditional Jensen and the tower property give
+\[
+\E[M^2]\le\E[\E[X^2\mid\C]]=\E[X^2]<\infty.
+\]
+Thus $M$ is admissible. For any $Z\in L^2(\C)$, the factor $M-Z$ is observable and its product with $X-M$ is integrable by Cauchy–Schwarz. Since $\E[X-M\mid\C]=M-M=0$,
+\[
+\begin{aligned}
+&\E[(X-M)(M-Z)]\\
+&=\E\big[\E[(X-M)(M-Z)\mid\C]\big]\\
+&=\E\big[(M-Z)\E[X-M\mid\C]\big]=0.
+\end{aligned}
+\]
+Expand $X-Z=(X-M)+(M-Z)$. The cross term vanishes, giving the Pythagorean identity
+\[
+\begin{aligned}
+\E[(X-Z)^2]
+&=\E[(X-M)^2]+\E[(M-Z)^2]\\
+&\ge\E[(X-M)^2].
+\end{aligned}
+\]
+Equality holds exactly when $Z=M$ a.s., since a nonnegative square with expectation zero vanishes a.s. This proves the minimum is attained and unique up to a null set.
+
+\textbf{5. Substitute the moments from (a).} Here $M=\E[X\mid S]=S/2$. Using the conditional second moment, we get
+\[
+\begin{aligned}
+\E[(X-M)^2\mid S]
+&=\E[X^2\mid S]-M^2\\
+&=\frac{S^2+2}{4}-\frac{S^2}{4}=\frac12.
+\end{aligned}
+\]
+Taking expectations gives the same minimum error $\E[(X-M)^2]=1/2$ as in Method 1.
 
 \textbf{(c) What does zero conditional variance imply?} Now $M=\E[W\mid\C]$. Taking expectations of the second identity gives $\E M^2=\E W^2<\infty$, hence $MW\in L^1$ by Cauchy–Schwarz. Since $M$ is $\C$-measurable,
 \[
@@ -216,11 +303,11 @@ P(W\ne M)&=\lim_{k\to\infty}P(|W-M|\ge1/k)=0.
 \]
 For this one pair the error is exactly zero in mean square. For a sequence whose errors merely tend to zero in mean square, Markov only gives convergence in probability. See the independent events in P5(c).
 %%
-Write $X$ in terms of $S,D$. In the general proof add and subtract the conditional mean, then condition the cross term on $\C$.
+Write $X=(S+D)/2$ and ask which part an arbitrary $Z$ can predict. For a general method, vary an unknown minimizer along $Z^*+tH$ with $H\in L^2(\C)$. What must happen at $t=0$?
 %%
 Lecture 8 pp. 12–14 and HW9 link exchangeability, projection and zero conditional variance. The Gaussian quiz supplied a natural calculation. The new targets are the second moment and the prediction error.
 %%
-You can obtain all three conditional moments, prove orthogonality and distinguish zero error from a limit of errors.
+You can obtain all three conditional moments, derive the event tests from the first-order condition, prove optimality and distinguish zero error from a limit of errors.
 @@4|Which moment bounds survive conditioning?|conditional-moments|T4 T5 T15|Core|4|8.2
 Fix a sub-$\sigma$-field $\C$. For $1\le p<\infty$ prove that taking conditional expectations given $\C$ cannot increase $L^p$ distances. Deduce a bound on $\E\big[|X-\E[X\mid\C]|^p\mid\C\big]$. Can contraction hold for $0<p<1$, even for integrable variables? As a check, give the conditional version of Cauchy–Schwarz.
 %%
@@ -333,50 +420,124 @@ You can say where DCT is applied and which conclusions can be transferred back. 
 @@6|Censoring, a tail atom and prediction error|definition|A10.7 A10.12|Short|7|8.1 8.2
 Let $X\sim\operatorname{Exp}(1)$, $a>0$ and $W=\min(X,a)$. Find $\E[X\mid W]$ and the minimum squared prediction risk. Derive the first two residual moments using the tail integral.
 %%
-\textbf{Read the observation first.} Let $A=\{W=a\}=\{X\ge a\}$, so $P(A)=e^{-a}$. On $A^c=\{W<a\}$ we know $X=W$ exactly. On $A$ the only possible observation is $a$. Every event in $\sigma(W)$ either contains all of $A$ or misses it, so the prediction on $A$ is one constant, $\E[X\mid A]$.
-
-\textbf{Compute the excess on the tail event.} Put $R=X-a$ on $A$. For $t\ge0$, normalize by the probability of $A$,
+\textbf{1. Quiz question. What does the observation reveal?} Set $\C=\sigma(W)$ and $A=\{W=a\}=\{X\ge a\}$. Although $P(X=a)=0$, every value of $X$ above the threshold produces the same observation $a$. Thus $W$ has an atom of mass $P(A)=e^{-a}$.
 \[
-P(R>t\mid A)=\frac{P(X>a+t)}{P(X\ge a)}
-=\frac{e^{-(a+t)}}{e^{-a}}=e^{-t}.
+\begin{aligned}
+W<a&\ \Longrightarrow\ X=W,\\
+W=a&\ \Longleftrightarrow\ X\ge a.
+\end{aligned}
 \]
-Apply the nonnegative tail formulas under this conditional law. Integration by parts gives the second integral,
+Below the threshold we know $X$ exactly. On $A$, a function of $W$ can take just one value, say $c$. This suggests the candidate
+\[
+M_c=W\ind_{\{W<a\}}+c\ind_{\{W=a\}}.
+\]
+
+\textbf{2. Find the unknown constant from the definition.} Use $A\in\C$ as a test event for conditional expectation. On $A$ the candidate equals $c$, so
+\[
+\begin{aligned}
+cP(A)&=\int_A M_c\,dP=\int_A X\,dP\\
+&=\int_a^\infty x e^{-x}\,dx\\
+&=\big[-(x+1)e^{-x}\big]_a^\infty\\
+&=(a+1)e^{-a}.
+\end{aligned}
+\]
+Divide by $P(A)>0$ to turn the integral over the branch into its mean.
+\[
+c=\E[X\mid W=a]=\frac{(a+1)e^{-a}}{e^{-a}}=a+1.
+\]
+The prediction on this branch is $a+1$. The factor $e^{-a}$ tells us how often we use it.
+
+\textbf{3. Combine the branches and verify the answer.} On the tail event $W$ already contributes $a$, so add just one.
+\[
+\begin{aligned}
+M&=W\ind_{\{W<a\}}+(a+1)\ind_{\{W=a\}}\\
+&=W+\ind_{\{W=a\}}.
+\end{aligned}
+\]
+The candidate is bounded and $\C$-measurable. Why was the single test $A$ enough here? The error is zero on $A^c$. For any Borel set $B$, the event $\{W\in B\}$ contains all of $A$ if $a\in B$, and none of it otherwise. Thus
+\[
+\begin{aligned}
+\E[(X-M)\ind_{\{W\in B\}}]
+&=\ind_B(a)\,\E[(X-c)\ind_A]\\
+&=0
+\end{aligned}
+\]
+by Step 2. This checks every event in $\sigma(W)$. By uniqueness,
+\[
+\boxed{\E[X\mid W]=W+\ind_{\{W=a\}}.}
+\]
+
+\textbf{4. Extension. Use the tail integral to find both moments of the excess.} Set $R=X-W=(X-a)^+$. It vanishes below the threshold and equals $X-a$ on $A$. For $t\ge0$, the event $\{R>t\}=\{X>a+t\}$ lies inside $A$. Hence
+\[
+\begin{aligned}
+P(R>t\mid A)
+&=\frac{P(X>a+t)}{P(X\ge a)}\\
+&=\frac{e^{-(a+t)}}{e^{-a}}=e^{-t}.
+\end{aligned}
+\]
+This is the memoryless property. Under this conditional law, $R\ge0$ and the tail integral formula gives
+\[
+\E[R^k\mid A]=k\int_0^\infty t^{k-1}P(R>t\mid A)\,dt.
+\]
+Use $k=1,2$ and integrate by parts for the second moment.
 \[
 \begin{aligned}
 \E[R\mid A]&=\int_0^\infty e^{-t}\,dt=1,\\
-\E[R^2\mid A]&=2\int_0^\infty t e^{-t}\,dt
-=2[-(t+1)e^{-t}]_0^\infty=2.
+\E[R^2\mid A]&=2\int_0^\infty te^{-t}\,dt\\
+&=2\big[-(t+1)e^{-t}\big]_0^\infty=2.
 \end{aligned}
 \]
-\textbf{Assemble and check the predictor.} The tail mean is $a+1$. Multiply each branch by its indicator,
+This also recovers $c=a+\E[R\mid A]=a+1$. Since $R=0$ on $A^c$, the unconditional moments are $\E R=e^{-a}$ and $\E[R^2]=2e^{-a}$.
+
+\textbf{5. How much error remains after prediction?} Predicting with $W$ leaves the excess $R$. The conditional mean already adds one on the tail, so its prediction error is
 \[
-M=W\ind_{A^c}+(a+1)\ind_A=W+\ind_A.
+X-M=R-\ind_A=(R-1)\ind_A.
 \]
-This is a function of $W$. For any Borel $B$, the event $\{W\in B\}$ includes the tail exactly when $a\in B$, so
+On $A$ the two error moments are
 \[
 \begin{aligned}
-\E[X\ind_{\{W\in B\}}]
-&=\E[W\ind_{A^c}\ind_{\{W\in B\}}]+\ind_B(a)\E[X\ind_A]\\
-&=\E[W\ind_{A^c}\ind_{\{W\in B\}}]+\ind_B(a)(a+1)e^{-a}\\
-&=\E[M\ind_{\{W\in B\}}].
+\E[R-1\mid A]&=1-1=0,\\
+\E[(R-1)^2\mid A]
+&=\E[R^2\mid A]-2\E[R\mid A]+1\\
+&=2-2+1=1.
 \end{aligned}
 \]
-Thus $M=\E[X\mid W]$. The factor $e^{-a}$ weights a branch in an unconditional integral. The value of the predictor on that branch remains $a+1$.
-
-\textbf{Distinguish excess from prediction error.} The error $X-M$ vanishes on $A^c$ and equals $R-1$ on $A$. Its conditional moments on $A$ are $1-1=0$ and $2-2\cdot 1+1=1$. Thus
+On $A^c$ both are zero. Combining the branches gives
 \[
 \E[X-M\mid W]=0,\qquad \E[(X-M)^2\mid W]=\ind_A.
 \]
-The projection identity for any $Z\in L^2(\sigma(W))$ then yields
+By the tower property, the unconditional error moments weight each branch by its probability.
 \[
 \begin{aligned}
-\E[(X-Z)^2]&=\E[(X-M)^2]+\E[(M-Z)^2]\\
-&=e^{-a}+\E[(M-Z)^2]\ge e^{-a}.
+\E[X-M]&=0,\\
+\E[(X-M)^2]&=0\cdot P(A^c)+1\cdot P(A)\\
+&=e^{-a}.
 \end{aligned}
 \]
-The minimum is $e^{-a}$, achieved by using $Z=M$.
+
+\textbf{6. Why is this the minimum?} Use the orthogonal projection argument from P03(b). For any $Z\in L^2(\C)$, the cross term is integrable by Cauchy–Schwarz. Since $M-Z$ is $\C$-measurable,
+\[
+\begin{aligned}
+\E[(X-M)(M-Z)]
+&=\E\big[(M-Z)\E[X-M\mid W]\big]\\
+&=0.
+\end{aligned}
+\]
+Expand $X-Z=(X-M)+(M-Z)$ to obtain
+\[
+\begin{aligned}
+\E[(X-Z)^2]
+&=e^{-a}+\E[(M-Z)^2]\\
+&\ge e^{-a}.
+\end{aligned}
+\]
+Equality holds exactly when $Z=M$ a.s. Hence
+\[
+\boxed{Z^*=W+\ind_{\{W=a\}},\qquad \mathrm{MMSE}=e^{-a}.}
+\]
+Using $W$ itself would give $\E[R^2]=2e^{-a}$, twice the minimum.
 %%
-What can you reconstruct when $W<a$? What event remains when $W=a$? Normalize the tail by the probability of that event.
+On $\{W<a\}$ you can recover $X$ exactly. On $\{W=a\}$ leave the prediction as an unknown constant. Which event in $\sigma(W)$ determines it by the defining integral?
 %%
 The quiz asked for the conditional mean. HW8 Q1 supplies the tail identity, while HW9 and Lecture 8 p. 14 suggest the new error calculation.
 %%
