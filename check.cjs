@@ -116,9 +116,32 @@ for(const lang of [0,1]){
   assert(db.pages[id].worked[lang].includes('data-card="'+name+'"'),id+' solution missing '+name);
  }
 }
-assert(list.filter(p=>p.tab==='guide').every(p=>p.see.some(id=>/^a[1-7]$/.test(id))));
+const lectures=list.filter(p=>p.tab==='guide'&&!p.series&&!p.index);
+assert.equal(lectures.length,12);
+assert(lectures.every(p=>p.see.some(id=>/^a[1-7]$/.test(id))));
+const examples=list.filter(p=>p.tab==='examples'&&!p.index),sk=list.filter(p=>p.series==='SK');
+assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod']);
+assert.equal(examples.length,36);
+assert.deepEqual([...new Set(examples.map(p=>p.group))],Object.keys(db.exampleGroups));
+assert.deepEqual([...new Set(sk.map(p=>p.group))],Object.keys(db.skGroups));
+assert.deepEqual(sk.map(p=>p.id),Array.from({length:10},(_,i)=>'sk-'+String(i+1).padStart(2,'0')));
+const tokens=s=>s.match(/⟪\d+⟫/g)||[];
+for(const p of [...examples,...sk]){
+ assert.equal(p.parts.length,3,p.id);
+ assert(p.see.some(id=>db.pages[id].tab==='cards')&&p.see.some(id=>['bank','sprint','quick','homework'].includes(db.pages[id].tab)),p.id);
+ linked(p.worked,p.parts[1],p.id);
+ linked(p.repair||p.reminder,p.parts[2],p.id);
+ assert(p.parts[1].every(s=>s.includes('class="formula"')&&s.includes('<strong>')),p.id);
+ for(const [i,[en,zh]] of p.parts.entries()){
+  assert.deepEqual(tokens(en).sort(),tokens(zh).sort(),p.id+' inline math '+i);
+  assert(!/[\u4e00-\u9fff]/.test(en)&&/[\u4e00-\u9fff]/.test(zh),p.id+' translations '+i);
+ }
+}
+assert.deepEqual(tokens(db.skIntro[0]),tokens(db.skIntro[1]));
+for(const id of ['spike','independent','moving','sign','copy'])assert(db.pages['ex-'+id]);
+assert(db.pages['ex-signed'].parts[2].every(s=>expand(s).includes(uiTail)));
 assert(db.diagnostic.every(s=>['a1','a4','a5'].every(id=>s.includes('href="#'+id+'"'))));
-for(const p of list.filter(p=>['homework','sprint','quick'].includes(p.tab))){
+for(const p of list.filter(p=>p.series||['homework','sprint','quick','examples'].includes(p.tab)&&!p.index)){
  // R6 translates the prose between its two mathematical conditions.
  const displays=s=>[...s.matchAll(/⟪(\d+)⟫/g)].filter(m=>db.formulas[m[1]][1]).map(m=>{
   const tex=db.formulas[m[1]][0];
@@ -126,5 +149,5 @@ for(const p of list.filter(p=>['homework','sprint','quick'].includes(p.tab))){
  });
  for(const [i,[en,zh]] of p.parts.entries())assert.deepEqual(displays(en),displays(zh),p.id+' displays '+i);
 }
-assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:12,bank:156});
+assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:37});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);

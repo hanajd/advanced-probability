@@ -52,7 +52,9 @@ function match(p,q){
   for(const o of items){
    const text=[code(o),o.id,...o.name,...(o.parts?.[0]||o.lead||[]),...(o.tab==='sprint'?o.parts[2]:[]),o.topic||'',...(o.topic?DB.names[o.topic]:[]),...(o.see.filter(x=>P[x].tab==='cards').flatMap(x=>P[x].name))].join(' ');
    const known={modes:'as Lp L1 L2 几乎处处 依概率 依分布 依律 弱收敛 in probability in distribution',arrows:'L1 L2 Lp 反例 implication',as:'零积分性质 非负随机变量 几乎处处相等 zero expectation equality',tower:'提出因子 塔式性质 conditional mean',uc:'uniform continuity',ui:'UI uniform integrability 一致可积',ce:'conditional expectation 条件期望',generator:'pi lambda π λ 派兰姆达',weak:'Skorohod Skorokhod 弱收敛',event:'UAC 绝对连续',vitali:'L1 L2 Lp'};
-   searchIndex[o.id]=norm(plain(text)+' '+(known[o.id]||''));
+   const extra=o.tab==='examples'?[...codes.examples,...(DB.exampleGroups[o.group]||[]),...(o.parts||[]).flat().slice(2),...o.see.map(k=>code(P[k]))].join(' '):'';
+   const sk=o.series?['Skorokhod Skorohod 构造 副本 耦合',...DB.skGroups[o.group],...o.parts[1],...o.see.map(id=>code(P[id]))].join(' '):'';
+   searchIndex[o.id]=norm(plain([text,extra,sk,known[o.id]||''].join(' ')));
   }
  }
  return q.trim().split(/\s+/).every(x=>searchIndex[p.id].includes(norm(x)));
@@ -154,12 +156,14 @@ dialog.addEventListener('close',()=>{if(!dialog.open){dialogKind='';dialog.inner
 document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='query'){searchTerm=t.value;resultList()}
+ if(t.id==='exampleQuery'){exampleSearch=t.value;$('#exampleRows').innerHTML=exampleRows()}
  if(t.id==='paperFind'){paperQuery=t.value;drawPickList()}
  if(t.id==='howMany')paperCount=Math.min(156,Math.max(1,Math.floor(+t.value||1)));
  if(t.id==='nSpike')drawSpike();
 });
 document.addEventListener('change',async e=>{
  const t=e.target;
+ if(t.id==='exampleTopic'){exampleTopic=t.value;$('#exampleRows').innerHTML=exampleRows()}
  if(t.closest('#candidates')){toggle('paper',t.value);selectionChanged()}
  if(t.id==='paperScope'){scope=t.value;paperTopic='';paperQuery='';paper()}
  if(t.id==='paperTopic'){paperTopic=t.value;drawPickList()}
@@ -178,7 +182,7 @@ document.addEventListener('keydown',e=>{
  if(dialog.open||e.target.closest('input,select,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();searchTerm='';search()}
  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('.formula')){
-  const list=visible(),i=list.indexOf(record())+(e.key==='ArrowLeft'?-1:1);if(list[i]){e.preventDefault();location.hash=list[i].id}
+  const list=readingOrder(),i=list.indexOf(record())+(e.key==='ArrowLeft'?-1:1);if(list[i]){e.preventDefault();location.hash=list[i].id}
  }
 });
 let wait;

@@ -1,0 +1,7 @@
+\textbf{If the laws are given, construct copies.} For real variables put $Q_n(u)=\inf\{x:F_n(x)\ge u\}$. Use one $U\sim U(0,1)$ for all $n$, including the limit. || \textbf{题目给了分布，就动手构造。} 对实值变量，记 $Q_n(u)=\inf\{x:F_n(x)\ge u\}$。取 $U\sim U(0,1)$，所有下标 $n$ 以及极限都共用这一个输入。
+\[X_n^*=Q_n(U),\qquad X^*=Q(U).\]
+\[P(X_n^*\le x)=P(U\le F_n(x))=F_n(x).\]
+Prove the a.s. limit on these copies. This also proves weak convergence of the original laws. || 验证这些副本几乎处处收敛，就能反推原分布弱收敛。
+\textbf{If weak convergence is given, invoke the theorem.} For $X_n\dto X$, Skorokhod gives copies on one space with || \textbf{题目已给弱收敛，就直接用定理。} 若 $X_n\dto X$，由 Skorokhod 表示定理，可在同一空间上取副本满足
+\[X_n^*\overset d=X_n,\quad X^*\overset d=X,\quad X_n^*\asto X^*.\]
+Apply DCT, uniform integrability or a pathwise bound on the new space. To transfer the result, name the law it depends on. For example $E[g(X_n)]$ uses one marginal, whereas $E|X_n-X|$ uses a joint law. || 在新空间上用 DCT、一致可积或逐点估计。传回结论前先指出它依赖哪个分布。例如 $E[g(X_n)]$ 只依赖单个边缘分布，$E|X_n-X|$ 则依赖联合分布。

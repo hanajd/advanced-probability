@@ -111,10 +111,60 @@ for(const p of Object.values(pages)){
  if(p.correction)assert(p.printed&&p.tab==='homework',p.id);
 }
 for(const q of quizzes)q.prompt=q.q.map((s,i)=>prepare({id:'test-'+q.topic},s,i));
-const data={pages,plan,names,groups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:[0,1].map(i=>prepare({id:'diagnose'},theory(content('diagnostic.html')),i))};
+const exampleGroups={
+ limits:['Convergence and UI','收敛方式与一致可积'],
+ conditioning:['Conditional expectation','条件期望与极限'],
+ independence:['Independence and prediction','独立性与预测'],
+ weak:['Weak convergence and coupling','弱收敛与 Skorokhod 表示'],
+ moments:['Moments and integration','矩不等式与积分交换']
+};
+const data={pages,plan,names,groups,exampleGroups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:[0,1].map(i=>prepare({id:'diagnose'},theory(content('diagnostic.html')),i))};
+// The index is a route, not a study item. Keep the original exercises and cross-references intact.
+add('counterexamples','examples',{index:true,name:['Counterexamples','反例速查'],see:['arrows','ui','ce','weak','r6','p5','a3','q-A5.19','q-A6.27','q-A8.12','q-A9.17','q-A9.34']});
+// Each part pairs text on a line. Both versions use a single copy of every display.
+function workedParts(id,body){
+ return body.split(/^%%$/m).map(section=>{
+  const rows=section.trim().split('\n').map(row=>{
+   if(row.startsWith('\\[')&&row.endsWith('\\]'))return [row,row];
+   const fields=row.split(' || ');
+   assert(fields.length===2&&fields.every(s=>s.trim()),id+' translation: '+row);
+   return fields;
+  });
+  return [0,1].map(i=>rows.map(r=>fmt(r[i])).join('\n').replace(/(?<!<\/div>)\n(?!<div)/g,'<br><br>'));
+ });
+}
+for(const [[slug,group,level,en,cn,refs],body] of blocks('counterexamples')){
+ const id='ex-'+slug,see=refs.split(' '),parts=workedParts(id,body);
+ assert(exampleGroups[group]&&['Core','Standard','Extra'].includes(level),id);
+ assert.equal(parts.length,3,id);
+ add(id,'examples',{name:[en,cn],group,level,see,parts});
+ const p=pages[id];
+ p.worked=parts[1].map((s,i)=>prepare(p,s,i,true));
+ p.repair=parts[2].map((s,i)=>prepare(p,s,i,true));
+}
+data.skGroups={
+ construct:['Build the copies','从分布写出副本'],
+ proof:['Use almost sure convergence','用几乎处处收敛证明结论'],
+ joint:['Preserve the right joint law','处理独立性与条件期望']
+};
+const skTitle=['Skorokhod constructions and proofs','Skorokhod 构造与证明'];
+add('skorokhod','guide',{index:true,name:skTitle,see:['weak','quantile','mapping','ui','g-skorokhod','q-T11','p5','a7']});
+data.skIntro=workedParts('skorokhod',content('sk-intro.txt').trim())[0];
+for(const [[n,group,level,en,cn,refs],body] of blocks('skorokhod')){
+ const id='sk-'+n,parts=workedParts(id,body),see=refs.split(' ');
+ assert(data.skGroups[group]&&['Core','Standard'].includes(level),id);
+ assert.equal(parts.length,3,id);
+ add(id,'guide',{name:[en,cn],group,topic:'skorokhod',series:'SK',no:n,level,parts,see});
+ const p=pages[id];
+ p.prompt=parts[0].map((s,i)=>prepare(p,s,i));
+ p.heading=p.name.map((s,i)=>prepare(p,s,i));
+ p.worked=parts[1].map((s,i)=>prepare(p,s,i,true));
+ p.reminder=parts[2].map((s,i)=>prepare(p,s,i,true));
+}
+for(const p of Object.values(pages))for(const id of p.see)assert(pages[id],p.id+' → '+id);
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
-const app=['app','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
+const app=['app','examples','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
 new Function('DB',app);
 const html=read('src/frame.html').replace('/*STYLE*/',()=>fonts+'\n'+read('src/style.css')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
 assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');

@@ -1,0 +1,407 @@
+@@moving|limits|Core|Moving intervals (typewriter sequence)|移动区间（打字机序列）|arrows modes as g-modes r6 q-T14 q-T8 hw9-2 ex-independent
+If a uniformly bounded sequence converges in every finite $L^p$, must it converge almost surely? || 每个有限阶的 $L^p$ 都收敛，甚至变量一致有界，能推出几乎处处收敛吗？
+%%
+\textbf{Make each event small, yet cover every point repeatedly.} Take $U$ uniform on $(0,1]$. In row $m$ split the unit interval into $m$ equal cells. Read their indicators from left to right and then start the next row. || \textbf{让每一项覆盖得很少，每一行却扫过所有点。} 取 $U$ 在 $(0,1]$ 上均匀分布。第 $m$ 行把区间等分成 $m$ 格，按从左到右的顺序列出各格的示性函数，再进入下一行。
+\[n=\frac{m(m-1)}2+j,\qquad 1\le j\le m,\]
+\[X_n=I_{\{(j-1)/m<U\le j/m\}}.\]
+\textbf{Fix the index.} For $0<\varepsilon<1$ and any $0<p<\infty$, the probability and the moment both equal the length of one cell. As $n\to\infty$, the row $m$ also tends to infinity. || \textbf{先固定项号看概率。} 对 $0<\varepsilon<1$ 和任意 $0<p<\infty$，概率与矩都等于一格的长度。随 $n\to\infty$，行号 $m$ 也趋于无穷。
+\[P(|X_n|>\varepsilon)=E|X_n|^p=\frac1m\to0.\]
+\textbf{Fix the outcome instead.} Every $u$ hits exactly one cell per row. From row two on, each row also has a miss. Hence the path has infinitely many ones and zeros, even though $0\le X_n\le1$. || \textbf{再固定样本点看路径。} 每个 $u$ 每行恰好落入一格，从第二行起每行还至少错过一格。因此即使 $0\le X_n\le1$，每条路径也有无穷多个 1 和无穷多个 0。
+\[\liminf_n X_n=0,\qquad\limsup_n X_n=1.\]
+%%
+For whole-sequence a.s. convergence it suffices that $\sum_n E|X_n-X|^p<\infty$. Apply Markov at each threshold $1/k$, then Borel–Cantelli I and a countable intersection. In HW 9.2 a single squared error has expectation exactly zero, so that error vanishes a.s. immediately. || 若 $\sum_n E|X_n-X|^p<\infty$，对每个阈值 $1/k$ 用 Markov 和第一 Borel–Cantelli 引理，再取可数交，就能得到整列几乎处处收敛。HW 9.2 中单个平方误差的期望恰好等于零，直接由非负变量的零积分性质得到误差几乎处处为零。
+
+@@independent|limits|Core|Independent rare events|独立稀有事件|bc modes as p5 r6 a4 ex-moving ex-coupling
+If $E[Z_n^2]\to0$, must the deviations eventually stop on almost every path? || $E[Z_n^2]\to0$，能保证几乎每条路径最终都不再出现大偏差吗？
+%%
+\textbf{Choose independence in the construction.} Take independent $U_n\sim U(0,1)$ and set || \textbf{在构造时主动选择独立性。} 取相互独立的 $U_n\sim U(0,1)$，定义
+\[A_n=\{U_n\le1/n\},\qquad Z_n=I_{A_n}.\]
+Each $A_n$ uses only $U_n$, so these events are independent. Since $Z_n^2=Z_n$, || 每个 $A_n$ 只由对应的 $U_n$ 决定，故这些事件相互独立。又因为 $Z_n^2=Z_n$，
+\[E[Z_n^2]=P(A_n)=\frac1n\to0.\]
+For $0<\varepsilon<1$ the same probability is $P(|Z_n|>\varepsilon)$, so $Z_n\pto0$ as well. || 对 $0<\varepsilon<1$，这个概率也等于 $P(|Z_n|>\varepsilon)$，所以 $Z_n\pto0$ 也成立。
+\textbf{Count the hits along one path.} The harmonic series diverges. Borel–Cantelli II gives || \textbf{再看一条路径会命中多少次。} 调和级数发散，由第二 Borel–Cantelli 引理，
+\[\sum_n P(A_n)=\infty,\qquad P(A_n\ \mathrm{i.o.})=1.\]
+The complements are independent too, and $\sum_n(1-1/n)=\infty$. Thus zeros also occur infinitely often a.s. The sequence has no a.s. limit. || 补事件也相互独立，且 $\sum_n(1-1/n)=\infty$。同理，几乎必然也出现无穷多个 0，故路径没有极限。
+%%
+If $\sum_nP(A_n)<\infty$, Borel–Cantelli I gives eventual zeros without independence. For example, $Z_{2^k}\to0$ a.s. since $\sum_k2^{-k}<\infty$. || 若 $\sum_nP(A_n)<\infty$，第一 Borel–Cantelli 引理就能保证最终为零，无需独立。比如这里的子列 $Z_{2^k}\to0$ a.s.，因为 $\sum_k2^{-k}<\infty$。
+
+@@spike|limits|Core|A shrinking spike|收窄的尖峰|ui vitali tails g-vitali g-modes p5 r6 hw6-2 ex-fatou
+Do a.s. convergence and bounded $p$th moments imply $L^p$ convergence? || 几乎处处收敛，且 $p$ 阶绝对矩一致有界，能推出 $L^p$ 收敛吗？
+%%
+\textbf{Keep the moment constant.} Fix $p>0$ and use the same $U\sim U(0,1)$ at every index. Choose width $1/n$ and height $n^{1/p}$. || \textbf{让矩保持不变。} 固定 $p>0$，所有项共用一个 $U\sim U(0,1)$。宽度取 $1/n$，高度取 $n^{1/p}$。
+\[X_n=n^{1/p}I_{\{U\le1/n\}}.\]
+For every $U>0$, once $n>1/U$ the indicator stays zero. Hence $X_n\asto0$ and $X_n\pto0$. But || 对每个 $U>0$，当 $n>1/U$ 后，示性函数始终为零。因此 $X_n\asto0$，也有 $X_n\pto0$。然而
+\[E|X_n-0|^p=nP(U\le1/n)=1.\]
+\textbf{Check the tail.} Put $V_n=|X_n|^p$. At any cutoff $a>0$, choose an integer $n>a$. Then the entire spike survives, so || \textbf{用定义检查尾部。} 记 $V_n=|X_n|^p$。对任意截断水平 $a>0$，总能取整数 $n>a$，这时整个尖峰都落在尾部，故
+\[\sup_n E[V_n I_{\{V_n>a\}}]=1.\]
+For $p=1$ this gives a nonnegative sequence with bounded means that is not uniformly integrable. || 取 $p=1$，就得到一列均值有界却不一致可积的非负随机变量。
+%%
+Vitali gives $L^p$ convergence from convergence in probability and uniform integrability of $\{|X_n|^p\}$. A uniform bound on a higher moment $q>p$ suffices, since the tail above $a$ is bounded by $a^{1-q/p}\sup_n E|X_n|^q$. || 由 Vitali 定理，依概率收敛加上 $\{|X_n|^p\}$ 一致可积，才足以推出 $L^p$ 收敛。若某个更高阶矩 $q>p$ 一致有界也足够，因为在截断水平 $a$ 处，尾期望至多为 $a^{1-q/p}\sup_n E|X_n|^q$。
+
+@@orders|limits|Core|Change the spike height|调节尖峰高度|moment lp vitali a4 a6 g-modes q-T15 ex-spike
+For $0<p<q$, does convergence in $L^p$ imply convergence in $L^q$? || 当 $0<p<q$ 时，$L^p$ 收敛能推出 $L^q$ 收敛吗？
+%%
+\textbf{Hold the higher moment at one.} Let $U\sim U(0,1)$ and set $X_n=n^{1/q}I_{\{U\le1/n\}}$. For any $r>0$, multiply height to the power $r$ by width. || \textbf{让高阶矩恰好等于一。} 取 $U\sim U(0,1)$，令 $X_n=n^{1/q}I_{\{U\le1/n\}}$。任取 $r>0$，用高度的 $r$ 次幂乘以宽度。
+\[E|X_n|^r=n^{r/q}P(U\le1/n)=n^{r/q-1}.\]
+\textbf{Compare the exponents.} Since $p/q-1<0$, || \textbf{比较指数的符号。} 因为 $p/q-1<0$，
+\[E|X_n|^p\to0,\qquad E|X_n|^q=1.\]
+For $p=1,q=2$, the spike has height $\sqrt n$. Its mean tends to zero while the mean squared error stays at one. || 取 $p=1,q=2$，尖峰高度就是 $\sqrt n$。均值趋于零，均方误差一直为一。
+%%
+The reverse implication holds on a probability space. Apply Jensen to $|Z|^p$ with the convex power $q/p$ and set $Z=X_n-X$. || 在概率空间上，反向推论成立。对 $|Z|^p$ 用指数为 $q/p$ 的凸幂函数应用 Jensen 不等式，再令 $Z=X_n-X$。
+\[(E|Z|^p)^{1/p}\le(E|Z|^q)^{1/q}.\]
+
+@@sign|limits|Core|Alternating Gaussian signs|正态变量正负交替|weak modes arrows p5 r5 g-skorokhod q-T12 ex-copy
+Does convergence in law imply convergence in probability to the specified variable on the original space? || 依分布收敛，能推出在原空间上依概率收敛到指定的随机变量吗？
+%%
+\textbf{Keep every marginal distribution fixed.} Let $N\sim N(0,1)$, $X=N$ and $X_n=(-1)^nN$. Symmetry gives $X_n\sim N(0,1)$ for all $n$, so $X_n\dto X$. || \textbf{固定每一项的边缘分布。} 令 $N\sim N(0,1)$，$X=N$，$X_n=(-1)^nN$。由对称性，对任意 $n$ 有 $X_n\sim N(0,1)$，所以 $X_n\dto X$。
+\textbf{Now compare the pair.} Even terms equal $X$. Odd terms equal $-X$. For any $\varepsilon>0$, || \textbf{再看它和目标的配对。} 偶数项等于 $X$，奇数项等于 $-X$。任取 $\varepsilon>0$，
+\[P(|X_{2k+1}-X|>\varepsilon)=P(|N|>\varepsilon/2)>0.\]
+This lower bound for the error relative to $X$ is independent of $k$. Convergence in probability fails, ruling out both a.s. and $L^p$ convergence to $X$. || 这个正数与 $k$ 无关，故不依概率收敛到 $X$，也排除了向 $X$ 几乎处处收敛或 $L^p$ 收敛。
+%%
+For a constant limit $c$, $X_n\dto c$ implies $X_n\pto c$. For a random limit, Skorokhod gives a.s. convergence of copies. Here one can take $X_n^*=X^*=N$. This changes the joint laws of the odd pairs. || 若极限为常数 $c$，则 $X_n\dto c$ 能推出 $X_n\pto c$。随机极限情形下，Skorokhod 表示定理给出几乎处处收敛的副本。本例可取 $X_n^*=X^*=N$，此时奇数项与目标的联合分布已改变。
+
+@@copy|limits|Core|Repeating one independent copy|固定同一个独立副本|marginals weak vitali hw6-1 p5 r6 ex-sign
+If the laws agree and all absolute moments match, must the $L^1$ error vanish? || 同分布且所有绝对矩都相等，两者的 $L^1$ 误差就趋零吗？
+%%
+\textbf{Make the target independent of the whole sequence.} Take independent $X,Y\sim\operatorname{Bern}(p)$, $0<p<1$, and put $X_n=Y$ for every $n$. The sequence is constant across indices. It converges a.s. to $Y$ and in distribution to $X$. || \textbf{让目标独立于整列。} 取相互独立的 $X,Y\sim\operatorname{Bern}(p)$，$0<p<1$，对每个 $n$ 都令 $X_n=Y$。各项是同一个变量。这列几乎处处收敛到 $Y$，也依分布收敛到 $X$。
+\textbf{Calculate the mismatch.} Each variable is bounded by one, so the family is uniformly integrable. Nevertheless || \textbf{计算取值不同的概率。} 每一项都被 1 控制，因而一致可积。然而
+\[\begin{aligned}E|X_n-X|&=P(Y\ne X)\\&=p(1-p)+(1-p)p\\&=2p(1-p)>0.\end{aligned}\]
+Every positive power of the absolute error is also $I_{\{Y\ne X\}}$. For the fair signs in P05, $P(|Y-X|>1)=1/2$. An even shorter example takes a fair sign $X$ and $X_n=-X$, giving $|X_n-X|=2$ everywhere. || 误差绝对值的任意正次幂也等于 $I_{\{Y\ne X\}}$。P05 中换成两个独立的等概率正负号，得到 $P(|Y-X|>1)=1/2$。更短的构造是取等概率正负号 $X$，令 $X_n=-X$，则处处有 $|X_n-X|=2$。
+%%
+On a given space Vitali needs convergence in probability to the stated $X$, along with uniform integrability. To transfer an error back from copies, the joint law of each pair must be controlled. || 在指定空间上用 Vitali，需要依概率收敛到题目指定的 $X$，再加上一致可积。若要从副本传回误差，必须掌握每一对变量的联合分布。
+
+@@coupling|limits|Core|One uniform or a fresh draw?|共用一个均匀变量，还是每次重新抽样？|marginals bc ui hw6-2 a4 q-A8.2 ex-independent ex-spike
+Can the probabilities $P(X_n=n)=1/n$ and $P(X_n=0)=1-1/n$ decide a.s. convergence? || 只给 $P(X_n=n)=1/n$ 和 $P(X_n=0)=1-1/n$，能判断几乎处处收敛吗？
+%%
+\textbf{What the data fix.} For $n>\varepsilon>0$, $P(|X_n|>\varepsilon)=1/n\to0$ while $E|X_n|=1$. Thus convergence in probability holds and $L^1$ convergence to zero fails in both constructions. || \textbf{边缘分布能确定什么？} 当 $n>\varepsilon>0$ 时，$P(|X_n|>\varepsilon)=1/n\to0$，而 $E|X_n|=1$。以下两种构造都依概率趋于零，都不在 $L^1$ 中趋于零。
+\textbf{First construction.} Use a single $U\sim U(0,1)$ and put || \textbf{构造一。} 共用一个 $U\sim U(0,1)$，令
+\[A_n=\{U\le1/n\},\qquad X_n=nI_{A_n}.\]
+The events shrink. Every $U>0$ leaves them forever once $n>1/U$, so $X_n\asto0$. || 事件逐渐缩小。对每个 $U>0$，一旦 $n>1/U$ 就再也不会命中，故 $X_n\asto0$。
+\textbf{Second construction.} Choose independent $U_n\sim U(0,1)$ and put || \textbf{构造二。} 主动取相互独立的 $U_n\sim U(0,1)$，令
+\[B_n=\{U_n\le1/n\},\qquad Y_n=nI_{B_n}.\]
+The $B_n$ are independent and $\sum_n P(B_n)=\sum_n1/n=\infty$. Borel–Cantelli II gives infinitely many spikes a.s. The same argument for $B_n^c$ gives infinitely many zeros. The path has no limit. || 各 $B_n$ 独立，且 $\sum_n P(B_n)=\sum_n1/n=\infty$。第二 Borel–Cantelli 引理保证几乎必然有无穷多次尖峰。对 $B_n^c$ 同理得到无穷多个零，因此路径没有极限。
+%%
+HW 6.2 specifies only marginal laws. Independence is an extra choice in the second construction. A8.2(c) explicitly assumes it. With nested events the first argument applies instead. || HW 6.2 只给边缘分布。独立性是第二个构造自行选择的条件，A8.2(c) 则明确给了独立性。若事件递减且概率趋于零，可用第一种推理。
+
+@@subsequence|limits|Standard|Even and odd subsequences|奇偶子列|modes arrows bc g-modes q-T14
+Does one a.s. convergent subsequence imply convergence in probability of the full sequence? || 存在一个几乎处处收敛的子列，能推出整列依概率收敛吗？
+%%
+\textbf{Use constants.} On any probability space let $X_{2k}=0$ and $X_{2k-1}=1$ for $k\ge1$. The even subsequence converges to zero everywhere. || \textbf{只用常数。} 在任意概率空间上，令 $X_{2k}=0$、$X_{2k-1}=1$，其中 $k\ge1$。偶数项处处收敛到零。
+\textbf{Test the odd subsequence.} Every odd term misses zero by one. || \textbf{检查奇数项。} 每个奇数项与零都相差一。
+\[P(|X_{2k-1}-0|>1/2)=1.\]
+Even and odd subsequences have different limits in probability. A full sequence converging in probability would force both to have the same limit a.s. || 奇偶子列的依概率极限不同。若整列依概率收敛，则两条子列的依概率极限必须几乎处处相同。
+%%
+The correct criterion starts with \textbf{every} subsequence. Each must contain a further subsequence converging a.s. to the same $X$. Taking the odd subsequence defeats this requirement. || 正确的判据从\textbf{任意一个子列}出发，每个子列都要能再抽出几乎处处收敛到同一 $X$ 的子子列。这里取奇数项子列就能否定这个要求。
+
+@@definition|conditioning|Core|Matching only the overall mean|四点空间上，总均值对了，分组却错了|ce sigma generator g-definition a1 r1
+If $Z$ is $\C$-measurable and $E Z=E X$, is $Z=E[X\mid\C]$? || $Z$ 对 $\C$ 可测且 $E Z=E X$，就能认定 $Z=E[X\mid\C]$ 吗？
+%%
+\textbf{Give the observer two groups.} The four outcomes are equally likely. Let $X=(-2,0,2,8)$, $A=\{1,2\}$ and $\C=\sigma(A)$. The constant $Z=2$ is $\C$-measurable and has the correct mean. || \textbf{观测只能区分两组。} 四个样本点等概率，取 $X=(-2,0,2,8)$、$A=\{1,2\}$、$\C=\sigma(A)$。常数 $Z=2$ 对 $\C$ 可测，总均值也正确。
+\[E X=(-2+0+2+8)/4=2=E Z.\]
+\textbf{Test one observable event.} Restrict both integrals to the first group. || \textbf{挑一个能观测的事件检验。} 把积分限制到第一组，
+\[\begin{aligned}\int_A Z\,dP&=2\cdot\tfrac12=1,\\ \int_A X\,dP&=(-2+0)/4=-\tfrac12.\end{aligned}\]
+The candidate fails. Conversely $Z=X$ preserves every integral but distinguishes points within $A$, so it is not $\C$-measurable. || 两边不同，候选量被否定。反过来若取 $Z=X$，积分恒等式处处成立，但它能区分 $A$ 内的两个样本点，不是 $\C$ 可测的。
+%%
+Check measurability and the integral identity on every $B\in\C$. Here it suffices to check both cells. Dividing each cell integral by its probability gives || 需要同时检查可测性，以及每个 $B\in\C$ 上的积分恒等式。本例只需检查两个原子。分别把组内积分除以该组的概率，得到
+\[E[X\mid\C]=-I_A+5I_{A^c}.\]
+
+@@fatou|conditioning|Core|A rare exponential tail|指数尾部与严格的条件 Fatou 不等式|fatou dom ui tower a3 p2 r2 q-T7 ex-spike
+Can bounded first moments replace a common integrable bound in conditional DCT? || 条件 DCT 中，一阶绝对矩一致有界能代替共同可积控制吗？
+%%
+\textbf{Make the spike disappear on each path.} Let $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$ be independent. For $\C=\sigma(U)$ and $n\ge1$ put || \textbf{让尖峰在每条典型路径上消失。} 取独立的 $U\sim U(0,1)$ 与 $T\sim\operatorname{Exp}(1)$。令 $\C=\sigma(U)$，对 $n\ge1$ 定义
+\[W_n=nU I_{\{T>\log n\}}.\]
+Since $T<\infty$ a.s., for $n>e^T$ the indicator is zero. Thus $W_n\asto0$. || 因为 $T<\infty$ a.s.，一旦 $n>e^T$，示性函数就为零，故 $W_n\asto0$。
+\textbf{Compute before passing to the limit.} Pull out the known factor $nU$. Independence gives the ordinary exponential tail. || \textbf{先算每一项的条件期望。} 提出已知因子 $nU$，再由独立性把条件概率化成普通指数尾概率。
+\[\begin{aligned}E[W_n\mid\C]&=nU P(T>\log n)\\&=nU e^{-\log n}=U.\end{aligned}\]
+Taking expectations gives $E|W_n|=E U=1/2$. The conditional Fatou inequality is strict a.s. || 再取期望得 $E|W_n|=E U=1/2$。条件 Fatou 不等式在这里几乎处处严格成立。
+\[E[\liminf_n W_n\mid\C]=0<U=\liminf_n E[W_n\mid\C].\]
+%%
+A common integrable bound would imply $E W_n\to0$ by ordinary DCT, contradicting $1/2$. Conditional DCT needs such a bound together with a.s. convergence. With trivial $\C$, the simpler spike $nI_{\{U\le1/n\}}$ already has constant conditional mean one. || 若有共同可积控制变量，普通 DCT 就会给出 $E W_n\to0$，与 $1/2$ 矛盾。条件 DCT 要同时检查共同可积控制与几乎处处收敛。若 $\C$ 为平凡域，更简单的尖峰 $nI_{\{U\le1/n\}}$ 的条件均值就恒为一。
+
+@@conditional-l1|conditioning|Core|Conditioning on the full information|给定全部信息，移动区间仍然移动|conditional-ui dom jensen p2 g-limits q-T7 ex-moving
+Do boundedness and $X_n\to0$ in $L^1$ force $E[X_n\mid\C]\to0$ a.s.? || 一致有界且 $X_n\to0$ 在 $L^1$ 中成立，能推出 $E[X_n\mid\C]\to0$ 几乎处处成立吗？
+%%
+\textbf{Let the observation reveal every term.} Take $U$ uniform on $[0,1)$ and $\C=\sigma(U)$. For $k\ge0$ and $0\le j<2^k$ set || \textbf{让观测揭示每一项。} 取 $U$ 在 $[0,1)$ 上均匀分布，$\C=\sigma(U)$。对 $k\ge0$、$0\le j<2^k$ 令
+\[X_{2^k+j}=I_{\{j2^{-k}\le U<(j+1)2^{-k}\}}.\]
+We have $0\le X_n\le1$. In block $k$ each indicator has mean $2^{-k}$, so $E|X_n|\to0$. Each term is already $\C$-measurable, hence || 有 $0\le X_n\le1$，第 $k$ 组中每个示性函数的均值为 $2^{-k}$，故 $E|X_n|\to0$。每项本来就对 $\C$ 可测，从而
+\[E[X_n\mid\C]=X_n.\]
+\textbf{Track one outcome.} In every block $k\ge1$, exactly one interval contains $U$. Among the conditional means there is one 1 and at least one 0 per block, so there is no pathwise limit. || \textbf{固定一个样本点。} 每组 $k\ge1$ 中恰有一个区间包含 $U$。于是条件均值在每组里恰有一个 1，至少有一个 0，路径没有极限。
+%%
+The $L^1$ conclusion always holds for a fixed $\C$, by conditional Jensen and the tower property. In conditional DCT the a.s. convergence of the input still needs checking. || 固定 $\C$ 时，条件 Jensen 和塔式性质始终保证下面的 $L^1$ 结论。若要用条件 DCT，仍须检查原序列的几乎处处收敛。
+\[E|E[X_n-X\mid\C]|\le E|X_n-X|.\]
+
+@@reverse|conditioning|Standard|A decreasing tail of infinite mean|递减到零，期望仍为无穷|mct dom integral g-limits r2 q-T6
+Can one reverse monotone convergence for every nonnegative decreasing sequence? || 对非负递减序列，能无条件地把 MCT 的箭头反过来吗？
+%%
+\textbf{Put an infinite integral near zero.} Let $U\sim U(0,1)$ and take the trivial $\C=\{\varnothing,\Omega\}$. Use conditional expectations in the extended nonnegative sense. || \textbf{让零附近的积分发散。} 取 $U\sim U(0,1)$，令 $\C=\{\varnothing,\Omega\}$ 为平凡域。这里采用允许无穷值的非负条件期望。
+\[X_n=U^{-1}I_{\{U\le1/n\}}\downarrow0\quad\mathrm{a.s.}\]
+\textbf{Check the two orders.} For every $n$ the remaining interval still touches zero. || \textbf{比较两种取极限的顺序。} 无论 $n$ 多大，留下的区间都紧靠零。
+\[E[X_n\mid\C]=\int_0^{1/n}\frac{du}{u}=\infty,\]
+\[E[\lim_n X_n\mid\C]=0.\]
+%%
+If $X_1\in L^1$, apply conditional MCT to $X_1-X_n\uparrow X_1-X$. Then $E[X_1\mid\C]$ is finite a.s. and can be subtracted safely. In the example such a subtraction would involve $\infty-\infty$. || 若 $X_1\in L^1$，对 $X_1-X_n\uparrow X_1-X$ 应用条件 MCT。此时 $E[X_1\mid\C]$ 几乎处处有限，移项合法。反例中的移项会出现 $\infty-\infty$。
+
+@@observation|conditioning|Core|An observation that shrinks to zero|观测值趋零，信息却一直完整|ce sigma tower r5 g-properties
+If $Y_n\asto Y$, must $E[X\mid Y_n]\to E[X\mid Y]$? || 若 $Y_n\asto Y$，就有 $E[X\mid Y_n]\to E[X\mid Y]$ 吗？
+%%
+\textbf{Keep the sign visible.} Let $X$ take $\pm1$ with equal probabilities and put $Y_n=X/n$. Then $|Y_n|=1/n\to0$ uniformly. || \textbf{把正负号一直保留下来。} 令 $X$ 等概率取 $\pm1$，令 $Y_n=X/n$。则 $|Y_n|=1/n\to0$，甚至一致收敛。
+\textbf{List the information.} At every finite $n$, multiplication by $n$ recovers $X$. At the limit the observation is constant. || \textbf{写出两边有哪些信息。} 每个有限的 $n$ 下，只要乘回 $n$ 就能恢复 $X$。极限观测是常数。
+\[\begin{aligned}\sigma(Y_n)&=\sigma(X),& E[X\mid Y_n]&=X,\\ \sigma(0)&=\{\varnothing,\Omega\},& E[X\mid0]&=0.\end{aligned}\]
+The absolute difference is always one. || 两个条件期望之差的绝对值恒为一。
+%%
+Conditional DCT fixes $\C$ and varies the integrand. Here the conditioning fields change at the limit. First ask whether the observation still distinguishes the same outcomes. || 条件 DCT 固定 $\C$，让被积变量变化。这道题中，极限处改变的是条件信息。先检查观测还能否区分原来的样本点。
+
+@@tower|conditioning|Core|Two unrelated information sets|互不包含的两个信息集|tower sigma ce q-T9 r10 g-properties
+Can the tower property drop an inner conditioning field without checking inclusion? || 不检查两个 σ 域的包含关系，能直接用塔式性质去掉内层条件吗？
+%%
+\textbf{Observe different coins.} Let $U,V$ be independent fair Bernoulli variables. Take $X=U$, $\C=\sigma(V)$ and $\mathcal H=\sigma(U)$. Neither field contains the other. || \textbf{分别观察两枚硬币。} 令 $U,V$ 为独立的公平伯努利变量。取 $X=U$、$\C=\sigma(V)$、$\mathcal H=\sigma(U)$。两个域互不包含。
+\textbf{Compute from inside out.} Knowing $V$ leaves the mean of $U$ at $1/2$. Conditioning that constant again cannot recover $U$. || \textbf{从内向外计算。} 知道 $V$ 时，$U$ 的均值仍为 $1/2$。对这个常数再次取条件期望，无法恢复 $U$。
+\[\begin{aligned}E[X\mid\C]&=\tfrac12,\\ E[E[X\mid\C]\mid\mathcal H]&=\tfrac12,\\ E[X\mid\mathcal H]&=U.\end{aligned}\]
+The last two differ with probability one, since $U$ only takes 0 and 1. || $U$ 只取 0 和 1，最后两行以概率一不同。
+%%
+If $\mathcal H\subseteq\C$, both orders reduce to $E[X\mid\mathcal H]$. For nonnested fields, conditioning first on $\sigma(U,V)$ is a valid way to obtain either smaller conditional mean by the tower property. || 若 $\mathcal H\subseteq\C$，两种顺序都化为 $E[X\mid\mathcal H]$。当两域互不包含时，可以先给定 $\sigma(U,V)$，再对任一较小域使用塔式性质。
+
+@@larger|conditioning|Core|More than one variable is observed|信息集里还藏着另一个变量|tower sigma independence r10 g-properties
+If $X$ is independent of $Y$ and $Y$ is $\C$-measurable, must $E[X\mid\C]=E X$? || 已知 $X$ 与 $Y$ 独立、$Y$ 对 $\C$ 可测，能推出 $E[X\mid\C]=E X$ 吗？
+%%
+\textbf{Enlarge the observation.} Let $X,Y$ be independent fair Bernoulli variables and put $\C=\sigma(X,Y)$. We have $\sigma(Y)\subseteq\C$. || \textbf{扩大可观测的信息。} 令 $X,Y$ 为独立的公平伯努利变量，取 $\C=\sigma(X,Y)$。显然有 $\sigma(Y)\subseteq\C$。
+\textbf{Compare the two predictions.} Observing $Y$ gives no information about $X$, but observing $(X,Y)$ reveals $X$ exactly. || \textbf{分别计算两种预测。} 只看 $Y$ 无法了解 $X$，而看到 $(X,Y)$ 就完全知道了 $X$。
+\[E[X\mid Y]=E X=\tfrac12,\qquad E[X\mid\C]=X.\]
+For $A=\{X=1\}\in\C$, $E[X I_A]=1/2$ while $E[(1/2) I_A]=1/4$. The constant fails the defining event test. || 取 $A=\{X=1\}\in\C$，有 $E[X I_A]=1/2$，而 $E[(1/2) I_A]=1/4$。常数候选量通不过定义中的事件检验。
+%%
+Independence of $X$ from the entire field $\C$ suffices. It yields $E[X I_A]=E X\,P(A)$ for every $A\in\C$. || 一个充分条件是 $X$ 与整个 $\C$ 独立。这样对所有 $A\in\C$ 都有 $E[X I_A]=E X\,P(A)$。
+
+@@kernel|conditioning|Standard|One exceptional point per test|每个事件各自有一个例外点|kernel generator ce q-T3 g-laws
+Do valid versions for each event automatically form a conditional probability kernel? || 每个事件分别选出的条件概率版本，拼起来一定是概率核吗？
+%%
+\textbf{Change one point at a time.} Let $X\sim U(0,1)$ and $Y=0$. For every Borel set $B$ define, for $0<x<1$, || \textbf{为不同的事件改动不同的点。} 令 $X\sim U(0,1)$、$Y=0$。对每个 Borel 集 $B$ 和 $0<x<1$ 定义
+\[q_B(x)=I_B(0)+I_{\{B=\{x\}\}}.\]
+For fixed $B$ the second term is nonzero at most at one point. Thus $q_B(X)=I_B(0)=P(Y\in B\mid X)$ a.s. for that $B$. || 固定 $B$ 时，第二项至多在一个点非零。因此对这个 $B$，有 $q_B(X)=I_B(0)=P(Y\in B\mid X)$ a.s.。
+\textbf{Fix the point and vary the event.} At any $x$ choose the disjoint sets $\{0\}$ and $\{x\}$. || \textbf{反过来固定点，改变事件。} 对任意 $x$，取两个不交集合 $\{0\}$ 和 $\{x\}$。
+\[q_{\{0\}}(x)+q_{\{x\}}(x)=2,\quad q_{\{0,x\}}(x)=1.\]
+Finite additivity fails at every point. The union of the exceptional singletons is the entire interval. || 每个点都违反有限可加性。所有可能的例外单点并起来恰好是整个区间。
+%%
+A kernel requires the set function to be a probability measure for each fixed observation. Here the consistent choice is $K(x,B)=I_B(0)$. Countably many a.s. identities can share a full-measure set by countable intersection. || 概率核要求对每个固定的观测值，集合函数是一份概率测度。本例可统一选择 $K(x,B)=I_B(0)$。若只涉及可数多个几乎处处等式，可以取可数交得到共同的满测集。
+
+@@mean|independence|Core|The sign cancels, the size is known|均值相同，绝对值却完全已知|independence ce generator p1 r1 g-independence q-T2
+Does $E[X\mid Y,Z]=E[X\mid Z]$ prove conditional independence? || 只验证 $E[X\mid Y,Z]=E[X\mid Z]$，就能证明条件独立吗？
+%%
+\textbf{Hide the sign.} Let $Z$ be constant, $X$ uniform on $\{-2,-1,1,2\}$, and $Y=|X|$. For $y=1,2$ the two signs are equally likely given $Y=y$. || \textbf{只隐藏正负号。} 令 $Z$ 为常数，$X$ 在 $\{-2,-1,1,2\}$ 上等概率取值，$Y=|X|$。当 $y=1,2$ 时，给定 $Y=y$ 后两个符号仍等概率。
+\[E[X\mid Y=y]=\tfrac12(-y)+\tfrac12 y=0.\]
+Thus the proposed identity holds, with both sides equal to zero. || 因此题设的条件均值等式成立，两边都等于零。
+\textbf{Try a bounded indicator.} With $g(x)=I_{\{|x|=1\}}$, the observation $Y$ determines the answer exactly. || \textbf{换一个有界的示性函数检验。} 取 $g(x)=I_{\{|x|=1\}}$，观察 $Y$ 后就完全知道这个事件是否发生。
+\[\begin{aligned}E[g(X)\mid Y,Z]&=I_{\{Y=1\}},\\ E[g(X)\mid Z]&=P(|X|=1)=\tfrac12.\end{aligned}\]
+The two differ a.s. In P01, $X\sim N(0,1)$ and $Y=X^2$ work for the same reason. Symmetry gives $E[X\mid Y]=0$, but the event $\{|X|\le1\}=\{Y\le1\}$ is revealed. || 两边几乎处处不同。P01 的正态版本同理，若 $X\sim N(0,1)$、$Y=X^2$，由对称性得 $E[X\mid Y]=0$，而事件 $\{|X|\le1\}=\{Y\le1\}$ 已被完全揭示。
+%%
+Test every bounded Borel $g$. When $X$ is binary with values 0 and 1, the mean alone suffices because $g(X)=g(0)+(g(1)-g(0))X$. || 要对每个有界 Borel 函数 $g$ 检验等式。若 $X$ 只取 0 和 1，则只验均值就够，因为 $g(X)=g(0)+(g(1)-g(0))X$。
+
+@@latent|independence|Core|Two trials with one random success probability|共用一个随机成功率的两次试验|independence tower conditional-moment a2 r1
+If $X,Y$ are independent given $Z$, must they be independent without conditioning? || 给定 $Z$ 后 $X,Y$ 条件独立，去掉条件还独立吗？
+%%
+\textbf{Vary the environment.} Take a fair Bernoulli $Z$. Given $Z=z$ let $X,Y$ be independent Bernoulli trials with the same success probability $p_0=1/4$ or $p_1=3/4$. || \textbf{让环境影响成功率。} 取公平伯努利变量 $Z$。给定 $Z=z$，$X,Y$ 为相互独立的伯努利试验，共用成功率 $p_0=1/4$ 或 $p_1=3/4$。
+\[E[X\mid Z]=E[Y\mid Z]=p_Z=\tfrac14+\tfrac Z2.\]
+\textbf{Average the conditional product.} Conditional independence gives $E[XY\mid Z]=p_Z^2$. Then the tower property gives || \textbf{对条件乘积取平均。} 条件独立给出 $E[XY\mid Z]=p_Z^2$。再用塔式性质，
+\[\begin{aligned}E[XY]&=\tfrac12[(1/4)^2+(3/4)^2]=\tfrac5{16},\\ E[X]E[Y]&=(E p_Z)^2=\tfrac14.\end{aligned}\]
+Thus $\Cov(X,Y)=1/16>0$. A success of one trial makes the more favorable environment more likely. || 因此 $\Cov(X,Y)=1/16>0$。看到其中一次成功，会增加我们对高成功率环境的判断概率。
+%%
+Conditional independence factors the product inside each environment. For ordinary independence check the unconditional joint probabilities. For these binary variables the single test $P(X=1,Y=1)=P(X=1)P(Y=1)$ suffices. || 条件独立给出的乘积分解发生在每个环境内部。判断普通独立，要看无条件联合概率。这两个变量都只取 0 和 1，因此检验 $P(X=1,Y=1)=P(X=1)P(Y=1)$ 即可。
+
+@@sum|independence|Core|Revealing a sum creates dependence|知道和之后，两项相互制约|independence normal tower p3 q-T2 r7
+If $X,Y$ are independent, do they remain conditionally independent given their sum? || $X,Y$ 本来独立，给定它们的和以后仍然条件独立吗？
+%%
+\textbf{Try two fair coins first.} Let $X,Y$ be independent fair bits and $S=X+Y$. Given $S=1$, only $(1,0)$ and $(0,1)$ remain, with probabilities $1/2$ each. || \textbf{先用两枚公平硬币。} 令 $X,Y$ 为独立的公平伯努利变量，$S=X+Y$。给定 $S=1$，只剩 $(1,0)$、$(0,1)$ 两种情况，概率各为 $1/2$。
+\[\begin{aligned}P(X=1,Y=1\mid S=1)&=0,\\ P(X=1\mid S=1)P(Y=1\mid S=1)&=\tfrac14.\end{aligned}\]
+The factorization fails on an event of probability $1/2$. || 乘积分解在概率为 $1/2$ 的事件上失效。
+\textbf{Apply this idea to P03.} Now let $X,Y$ be independent standard normals. For $D=X-Y$ and $S=X+Y$, joint normality and $\Cov(S,D)=0$ give independence of $S,D$. Thus $E[D\mid S]=0$ and $E[D^2\mid S]=2$. || \textbf{换成小测 P03 的正态变量。} 现在令 $X,Y$ 为独立标准正态变量，$D=X-Y$，$S=X+Y$。由联合正态及 $\Cov(S,D)=0$ 得 $S,D$ 独立。故 $E[D\mid S]=0$，$E[D^2\mid S]=2$。
+\[\begin{aligned}E[X\mid S]=E[Y\mid S]&=S/2,\\ E[XY\mid S]&=E[(S^2-D^2)/4\mid S]\\&=(S^2-2)/4.\end{aligned}\]
+Subtract the product of the two conditional means. Conditional independence would give zero, whereas here || 从乘积的条件期望中减去两个条件均值的乘积。若条件独立，这个差应为零，但这里
+\[\begin{aligned}\Cov(X,Y\mid S)&=E[XY\mid S]-E[X\mid S]E[Y\mid S]\\&=\frac{S^2-2}{4}-\frac{S^2}{4}=-\frac12.\end{aligned}\]
+%%
+Independence is preserved if the extra observation is independent of the entire pair $(X,Y)$. For a general observation, check the conditional factorization directly. || 若新增观测与整个向量 $(X,Y)$ 独立，则原有独立性会保留。一般情况下应直接检验条件乘积分解。
+
+@@normal|independence|Core|Randomly flip a normal sign|给正态变量随机翻转符号|normal marginals independence p3 r7
+Do normal marginals and zero covariance guarantee independence? || 两个边缘都正态，协方差为零，就一定独立吗？
+%%
+\textbf{Keep the magnitude unchanged.} Take $X\sim N(0,1)$ and a fair sign $R$ independent of $X$, with $P(R=1)=P(R=-1)=1/2$. Define $Y=RX$. By symmetry $X$ and $-X$ have the same distribution, so $Y\sim N(0,1)$. || \textbf{保留绝对值。} 令 $X\sim N(0,1)$。另取与 $X$ 独立的随机符号 $R$，满足 $P(R=1)=P(R=-1)=1/2$。令 $Y=RX$。由对称性，$X$ 与 $-X$ 同分布，所以 $Y\sim N(0,1)$。
+\[\Cov(X,Y)=E[RX^2]=E[R]E[X^2]=0.\]
+\textbf{Look for a shared event.} Since $|Y|=|X|$, the events $A=\{|X|\le1\}$ and $B=\{|Y|\le1\}$ agree. For $q=P(A)\in(0,1)$, || \textbf{寻找一个共同事件。} 由于 $|Y|=|X|$，事件 $A=\{|X|\le1\}$ 与 $B=\{|Y|\le1\}$ 相同。记 $q=P(A)\in(0,1)$，则
+\[P(A\cap B)=q\ne q^2=P(A)P(B).\]
+The pair is not jointly normal. The sum is zero with probability $1/2$ and has a continuous component when $R=1$. || 这对变量不联合正态。它们的和以概率 $1/2$ 等于零，在 $R=1$ 时又含有连续部分。
+%%
+For a jointly Gaussian pair, zero covariance gives independence. In P03 every linear combination of $S,D$ is a linear combination of independent normals, establishing exactly that hypothesis. || 对联合正态的两个变量，零协方差可推出独立。P03 中 $S,D$ 的任意线性组合都是独立正态变量的线性组合，因而满足联合正态这个前提。
+Linear independence alone is weaker. For independent standard normals $A,B$, the pair $A,A+B$ is linearly independent since $\Var(sA+t(A+B))=(s+t)^2+t^2$ vanishes only for $s=t=0$. Yet $\Cov(A,A+B)=1$. || 线性无关这个条件更弱。取独立标准正态变量 $A,B$，则 $A,A+B$ 线性无关，因为 $\Var(sA+t(A+B))=(s+t)^2+t^2$ 只有在 $s=t=0$ 时才为零。然而 $\Cov(A,A+B)=1$，故它们不独立。
+
+@@exchange|independence|Standard|The sum and difference of two coins|两枚硬币的和与差|exchange normal ce hw9-1 r7 p3
+Do exchangeability and $E[X\mid X+Y]=(X+Y)/2$ imply independence of the sum and difference? || 两项可交换且 $E[X\mid X+Y]=(X+Y)/2$，能推出和与差独立吗？
+%%
+\textbf{Use independent fair bits.} Let $S=X+Y$ and $D=X-Y$ for independent $X,Y\sim\operatorname{Bern}(1/2)$. Exchangeability gives equal conditional means, and their sum is $S$. Hence $E[X\mid S]=S/2$. || \textbf{取独立的公平伯努利变量。} 设 $X,Y\sim\operatorname{Bern}(1/2)$ 相互独立，令 $S=X+Y$、$D=X-Y$。由可交换性，两项的条件均值相等，又因为它们相加等于 $S$，所以 $E[X\mid S]=S/2$。
+\textbf{Test a pair of events.} The event $S=0$ forces $D=0$. || \textbf{只检验一对事件。} 一旦 $S=0$，必然有 $D=0$。
+\[P(D=0\mid S=0)=1,\qquad P(D=0)=\tfrac12.\]
+Even though $\Cov(S,D)=\Var(X)-\Var(Y)=0$, the variables are dependent. || 即使 $\Cov(S,D)=\Var(X)-\Var(Y)=0$，和与差仍不独立。
+%%
+Exchangeability suffices for the conditional mean with integrable inputs. For independent normal inputs of equal variance, joint normality of the sum and difference makes zero covariance sufficient for independence. || 对可积变量，可交换性已经足以求条件均值。对等方差的独立正态变量，和与差联合正态，此时再算出零协方差就能证明独立。
+
+@@variance|independence|Core|A conditional variance can increase|条件方差在某一组反而变大|projection conditional-moment tower g-projection r3 q-T8
+Does adding information reduce the conditional variance at every outcome? || 增加信息后，条件方差在每个样本点都会减小或不变吗？
+%%
+\textbf{Split off the central value.} Let $X$ be uniform on $\{-1,0,1\}$, let $\C$ be trivial, and set $\mathcal H=\sigma(|X|)$. Thus $\C\subseteq\mathcal H$. || \textbf{把中间值单独分出来。} 令 $X$ 在 $\{-1,0,1\}$ 上等概率取值，$\C$ 为平凡域，$\mathcal H=\sigma(|X|)$。显然 $\C\subseteq\mathcal H$。
+\[\Var(X\mid\C)=E[X^2]-(E X)^2=\tfrac23.\]
+\textbf{Compute within each group.} When $|X|=0$ the value is known. When $|X|=1$ the signs remain equally likely, giving conditional mean zero and second moment one. || \textbf{分别算两组的方差。} 当 $|X|=0$ 时，数值已知。当 $|X|=1$ 时，正负号仍等概率，于是条件均值为零，条件二阶矩为一。
+\[\Var(X\mid\mathcal H)=I_{\{|X|=1\}}.\]
+On an event of probability $2/3$, the variance rises from $2/3$ to $1$. The expected variance stays at $2/3$. || 条件方差在概率为 $2/3$ 的事件上从 $2/3$ 增加到 $1$。它的期望仍为 $2/3$。
+%%
+Projection compares the average squared errors. For $X\in L^2$ and $M_{\C}=E[X\mid\C]$, $M_{\mathcal H}=E[X\mid\mathcal H]$, the cross term vanishes by orthogonality. || 投影比较的是平均平方误差。若 $X\in L^2$，记 $M_{\C}=E[X\mid\C]$、$M_{\mathcal H}=E[X\mid\mathcal H]$。由正交性，展开平方时交叉项为零。
+\[\begin{aligned}&E[(X-M_{\C})^2]-E[(X-M_{\mathcal H})^2]\\&\qquad=E[(M_{\mathcal H}-M_{\C})^2]\ge0.\end{aligned}\]
+
+@@boundary|weak|Core|Mass approaching a discontinuity|点质量撞上跳点|cdf mapping weak g-skorokhod r5 hw6-3
+Does weak convergence imply pointwise CDF convergence everywhere or convergence for every bounded test? || 弱收敛能保证分布函数处处收敛，或每个有界函数的期望都收敛吗？
+%%
+\textbf{Move one point toward zero.} Take constants $X_n=1/n$ and $X=0$. There is even a.s. convergence. The distribution functions are || \textbf{让一个点从右侧逼近零。} 取常数 $X_n=1/n$、$X=0$，甚至有几乎处处收敛。分布函数分别为
+\[F_n(x)=I_{\{x\ge1/n\}},\qquad F(x)=I_{\{x\ge0\}}.\]
+At every $x\ne0$, eventually $F_n(x)=F(x)$. At the jump $x=0$ we get || 对每个 $x\ne0$，最终 $F_n(x)=F(x)$。但在跳点 $x=0$，
+\[F_n(0)=0,\quad F(0)=1,\quad\sup_x|F_n(x)-F(x)|=1.\]
+\textbf{Turn the jump into a test.} For $g(x)=I_{\{x>0\}}$, $E[g(X_n)]=1$ but $E[g(X)]=0$. Even uniform integrability cannot repair a discontinuity charged by the limit. For $h(x)=xI_{\{x>1\}}$, take $X_n=1+1/n$ and $X=1$ to get the same failure. || \textbf{把跳点写成检验函数。} 取 $g(x)=I_{\{x>0\}}$，则 $E[g(X_n)]=1$，但 $E[g(X)]=0$。即使一致可积也无法消除极限落在间断点的问题。换成 $h(x)=xI_{\{x>1\}}$，取 $X_n=1+1/n$、$X=1$ 同样失效。
+%%
+Weak convergence tests the continuity points of $F$. If $F$ is continuous everywhere, CDF convergence is uniform. For a bounded Borel $g$, it suffices that $P(X\in D_g)=0$, where $D_g$ is its discontinuity set. || 弱收敛只要求在 $F$ 的连续点收敛。若 $F$ 处处连续，分布函数就一致收敛。对有界 Borel 函数 $g$，若间断点集 $D_g$ 满足 $P(X\in D_g)=0$，则期望收敛。
+
+@@quantile|weak|Core|A quantile that oscillates at the median|在中位点跳动的分位数|quantile weak cdf g-skorokhod q-T11 r5
+Does the Skorokhod quantile construction converge for every $u\in(0,1)$? || Skorokhod 分位数构造能保证每个 $u\in(0,1)$ 都收敛吗？
+%%
+\textbf{Oscillate around the cutoff.} Let $X_n$ take 0 with probability $p_n$ and 1 otherwise. Let $X$ be a fair Bernoulli variable. || \textbf{让零点的概率在临界值两边振荡。} 取 $X_n$ 以概率 $p_n$ 取 0，其余取 1。令 $X$ 为公平伯努利变量。
+\[p_n=\tfrac12+\frac{(-1)^n}{4n}\to\tfrac12.\]
+The CDFs converge even uniformly since $\sup_x|F_n(x)-F(x)|=|p_n-1/2|$. For $Q_n(u)=\inf\{x:F_n(x)\ge u\}$, || 由于 $\sup_x|F_n(x)-F(x)|=|p_n-1/2|$，分布函数甚至一致收敛。按定义 $Q_n(u)=\inf\{x:F_n(x)\ge u\}$，
+\[Q_n(u)=I_{\{u>p_n\}},\qquad Q(u)=I_{\{u>1/2\}}.\]
+\textbf{Substitute the jump point.} At $u=1/2$, the even terms give 0 and the odd terms give 1. At any other fixed $u$, eventually $p_n$ and $1/2$ lie on the same side of $u$. || \textbf{代入跳点。} 当 $u=1/2$ 时，偶数项为 0，奇数项为 1。在其他任意固定的 $u$ 处，$p_n$ 与 $1/2$ 最终位于 $u$ 的同一侧。
+%%
+Convergence holds at every continuity point of $Q$. A monotone quantile has at most countably many jumps, so a common $U\sim U(0,1)$ avoids all of them a.s. Thus $Q_n(U)\asto Q(U)$. || 在 $Q$ 的每个连续点都能得到收敛。单调分位数函数至多有可数个跳点，共用的 $U\sim U(0,1)$ 几乎必然避开它们，所以 $Q_n(U)\asto Q(U)$。
+
+@@joint|weak|Core|Fixed marginals, alternating sums|边缘不变，和的分布却来回变化|marginals mapping weak g-skorokhod q-T12 ex-sign
+If both coordinates converge in law, must their sums converge in law? || 两个分量各自依分布收敛，和就一定依分布收敛吗？
+%%
+\textbf{Change the pairing only.} Take $Z\sim N(0,1)$ and set $X_n=Z$, $Y_n=(-1)^n Z$. Each marginal is standard normal for every $n$. || \textbf{只改变配对方式。} 取 $Z\sim N(0,1)$，令 $X_n=Z$、$Y_n=(-1)^n Z$。每个 $n$ 下两个分量的边缘分布都是标准正态。
+\textbf{Separate the two subsequences.} || \textbf{分开看两条子列。}
+\[X_{2k}+Y_{2k}=2Z,\qquad X_{2k-1}+Y_{2k-1}=0.\]
+Even sums have law $N(0,4)$ and odd sums are concentrated at zero. These are different weak limits. The same construction works with a fair sign in place of $Z$. || 偶数项的和服从 $N(0,4)$，奇数项的和恒为零，两个弱极限不同。把 $Z$ 换成等概率正负号也可以。
+%%
+Apply the continuous mapping theorem to the vector $(X_n,Y_n)$ after proving joint convergence. If one component converges in probability to a constant, Slutsky gives the required joint convergence. || 使用连续映射定理时，应先证明向量 $(X_n,Y_n)$ 联合收敛。若其中一个分量依概率收敛到常数，另一个分量依分布收敛，则可用 Slutsky 定理。
+
+@@ratio|weak|Standard|A positive denominator tending to zero|分母项项为正，却趋于零|mapping delta g-skorokhod p7
+Can Slutsky be applied to a ratio whenever each denominator is positive? || 分母每一项都为正，就能对商使用 Slutsky 定理吗？
+%%
+\textbf{Let both terms vanish at the same rate.} Take two deterministic sequences. || \textbf{让分子分母以相同速度趋零。} 取两个确定性序列，
+\[X_n=\frac{(-1)^n}{n},\qquad Y_n=\frac1n>0.\]
+Both converge everywhere to zero. Yet || 两列均处处趋于零，然而
+\[\frac{X_n}{Y_n}=(-1)^n.\]
+The even and odd terms have distinct point masses as their laws. There is no weak limit. The map $(x,y)\mapsto x/y$ is undefined at the limiting point $(0,0)$. || 奇偶项分别集中在两个不同的点，连弱极限都不存在。映射 $(x,y)\mapsto x/y$ 在极限点 $(0,0)$ 没有定义。
+%%
+If $X_n\dto X$ and $Y_n\pto c\ne0$, Slutsky gives $X_n/Y_n\dto X/c$ for well-defined ratios. With a random denominator, check joint convergence and $P(Y=0)=0$. || 若 $X_n\dto X$、$Y_n\pto c\ne0$ 且商有定义，则 Slutsky 给出 $X_n/Y_n\dto X/c$。随机分母情形要检查联合收敛以及 $P(Y=0)=0$。
+
+@@unbounded|weak|Core|A small mixture component carries the mean|很小的混合概率贡献了整个单位的均值|ui weak vitali a7 p5 ex-spike
+Under weak convergence, does continuity of $g$ alone imply $E[g(X_n)]\to E[g(X)]$? || 弱收敛下，只要 $g$ 连续就能推出 $E[g(X_n)]\to E[g(X)]$ 吗？
+%%
+\textbf{Reuse A07.} For $n\ge2$, draw from $U(0,1)$ with probability $1-1/n$, and put all remaining mass at $n$. Write $U\sim U(0,1)$. For every bounded continuous $f$, || \textbf{沿用 A07 的构造。} 对 $n\ge2$，以概率 $1-1/n$ 从均匀分布 $U(0,1)$ 抽样，以其余概率直接取值 $n$。记 $U\sim U(0,1)$。对每个有界连续函数 $f$，
+\[\begin{aligned}E[f(X_n)]&=(1-1/n)E[f(U)]+f(n)/n\\&\longrightarrow E[f(U)].\end{aligned}\]
+Thus $X_n\dto U$. The bounded test $f(x)=e^{-x}$ on the nonnegative support gives limit $1-e^{-1}$. || 因此 $X_n\dto U$。取在非负支撑集上有界的 $f(x)=e^{-x}$，期望极限为 $1-e^{-1}$。
+\textbf{Try the identity function.} Its value at the exceptional point cancels the small probability. || \textbf{再试恒等函数。} 尖峰高度恰好抵消了那一支的小概率。
+\[E X_n=(1-1/n)\tfrac12+n\cdot\tfrac1n\to\tfrac32\ne E U.\]
+For every $a>1$ choose $n>a$. Then $E[X_n I_{\{X_n>a\}}]=1$, so uniform integrability fails. || 对任意 $a>1$ 取 $n>a$，则 $E[X_n I_{\{X_n>a\}}]=1$，所以这一族不一致可积。
+%%
+For continuous $g$, uniform integrability of $\{g(X_n)\}$ suffices. On Skorokhod copies, use continuity to get a.s. convergence and Vitali to pass to expectations. Marginal laws determine these expectations. || 若 $g$ 连续，再要求 $\{g(X_n)\}$ 一致可积就足够。在 Skorokhod 副本上先由连续性得到几乎处处收敛，再用 Vitali 交换极限和期望。每项的期望都只由边缘分布决定。
+
+@@escape|weak|Standard|Mass escaping to infinity|概率质量逃向无穷远|weak cdf mapping g-skorokhod q-A8.9 r5
+Does pointwise convergence of characteristic functions always yield a weak limit? || 特征函数逐点收敛，就一定存在弱极限吗？
+%%
+\textbf{Spread the mass out.} Let $X_n$ be uniform on $[-n,n]$. For $t\ne0$, integrate the complex exponential. || \textbf{让概率质量摊得越来越开。} 令 $X_n$ 在 $[-n,n]$ 上均匀分布。当 $t\ne0$ 时直接积分，
+\[\phi_n(t)=\frac1{2n}\int_{-n}^n e^{itx}\,dx=\frac{\sin(nt)}{nt}\to0.\]
+At $t=0$, $\phi_n(0)=1$. The pointwise limit equals $I_{\{t=0\}}$ and is discontinuous at zero. || 当 $t=0$ 时，$\phi_n(0)=1$。所以逐点极限为 $I_{\{t=0\}}$，在零点不连续。
+\textbf{Rule out a probability limit.} Any characteristic function is continuous at zero by DCT, because $|e^{itX}|=1$ and $e^{itX}\to1$. The candidate fails this test. Indeed for fixed $M>0$ and $n>M$, || \textbf{排除概率分布极限。} 任意特征函数在零点连续，因为 $|e^{itX}|=1$、$e^{itX}\to1$，可用 DCT。候选极限没有这一性质。事实上，对固定 $M>0$ 和 $n>M$，
+\[P(|X_n|\le M)=M/n\to0.\]
+%%
+Lévy's continuity theorem requires continuity at zero of the pointwise limit. This ensures the limit is a characteristic function and yields weak convergence. || 使用 Lévy 连续性定理时，要检查逐点极限在零点连续。这保证极限仍是特征函数，并给出弱收敛。
+
+@@fractional|moments|Core|A spike below the Jensen range|当幂次小于一时，条件均值会放大矩|jensen moment conditional-moment p4 q-T4 g-conditional-moments
+Does the conditional $L^p$ contraction still hold when $0<p<1$? || 当 $0<p<1$ 时，条件期望的 $L^p$ 收缩性仍成立吗？
+%%
+\textbf{Put the spike in the unobserved variable.} Take independent $U,V\sim U(0,1)$, $\C=\sigma(U)$ and $X_n=nU I_{\{V\le1/n\}}$. Each $X_n$ is integrable. || \textbf{把尖峰放在没观测到的变量上。} 令 $U,V\sim U(0,1)$ 相互独立，$\C=\sigma(U)$，取 $X_n=nU I_{\{V\le1/n\}}$。每个 $X_n$ 都可积。
+\[\begin{aligned}E[X_n\mid\C]&=nU P(V\le1/n)=U,\\ E[|X_n|^p\mid\C]&=n^{p-1}U^p.\end{aligned}\]
+\textbf{Compare both sides.} For $n>1$, $n^{p-1}<1$. Since $E U^p=1/(p+1)$, || \textbf{比较两边。} 对 $n>1$，有 $n^{p-1}<1$。又因 $E U^p=1/(p+1)$，
+\[\begin{aligned}E|E[X_n\mid\C]|^p&=\frac1{p+1},\\ E|X_n|^p&=\frac{n^{p-1}}{p+1}\to0.\end{aligned}\]
+There is no fixed finite multiplier that makes the proposed upper bound hold for every $n$. || 即使在原来的上界前乘一个固定的有限常数，也无法让估计对所有 $n$ 成立。
+%%
+For $p\ge1$ the convex function $|x|^p$ gives contraction by conditional Jensen. For $0<p<1$, $x^p$ is concave on $[0,\infty)$, reversing this comparison for nonnegative variables. The separate bound $|x+y|^p\le|x|^p+|y|^p$ remains valid in that range. || 当 $p\ge1$ 时，$|x|^p$ 为凸函数，可以用条件 Jensen 得到收缩性。当 $0<p<1$ 时，$x^p$ 在 $[0,\infty)$ 上为凹函数，对非负变量比较方向反过来。这个范围内仍有 $|x+y|^p\le|x|^p+|y|^p$。
+
+@@signed|moments|Core|Opposite tails cancel|正负尾部相互抵消|ui vitali event g-vitali r6 ex-spike
+Can the absolute value be omitted from the tail expectation in uniform integrability? || 一致可积的尾期望里，能省略被积变量外面的绝对值吗？
+%%
+\textbf{Give the spike both signs.} Let $U\sim U(0,1)$ and let $R$ be an independent fair sign. Set $X_n=nR I_{\{U\le1/n\}}$. For any $a>0$, $n\le a$ leaves no tail. When $n>a$, || \textbf{给尖峰随机加上正负号。} 令 $U\sim U(0,1)$，另取独立的等概率正负号 $R$。设 $X_n=nR I_{\{U\le1/n\}}$。固定 $a>0$，若 $n\le a$，尾部为空。当 $n>a$ 时，
+\[\begin{aligned}E[X_n I_{\{|X_n|>a\}}]&=nE[R]P(U\le1/n)=0,\\ E[|X_n| I_{\{|X_n|>a\}}]&=nP(U\le1/n)=1.\end{aligned}\]
+\textbf{Take the supremum.} The signed test is zero at every threshold. The absolute tail supremum is always one because we can always choose $n>a$. The family is not uniformly integrable. || \textbf{再取上确界。} 带符号的检验在每个阈值下都是零。因为总能选取 $n>a$，绝对尾期望的上确界始终为一，所以这一族不一致可积。
+%%
+For nonnegative variables the two expressions coincide. For general integrable variables use the absolute value both inside the event and in the integrand. || 若变量非负，两种写法一致。一般可积变量必须同时对事件里的变量和被积变量取绝对值。
+\[\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]\xrightarrow{a\to\infty}0.\]
+
+@@tail|moments|Core|A logarithmic tail|衰减到零的尾概率仍可能不可积|tails integral markov q-A5.22 r8 hw8-1
+Does $tP(X>t)\to0$ for $X\ge0$ imply $E X<\infty$? || 对 $X\ge0$，$tP(X>t)\to0$ 能推出 $E X<\infty$ 吗？
+%%
+\textbf{Make the tail just a little smaller than $1/t$.} Use the following survival function for $t\ge0$. The downward jump at $e$ places the remaining probability at $e$. || \textbf{让尾部只比 $1/t$ 小一点。} 在 $t\ge0$ 上指定以下生存函数。它在 $e$ 处的向下跳跃对应放在 $e$ 上的概率质量。
+\[P(X>t)=\begin{cases}1,&0\le t<e,\\1/(t\log t),&t\ge e.\end{cases}\]
+Then $tP(X>t)=1/\log t\to0$ as $t\to\infty$. || 当 $t\to\infty$ 时，确有 $tP(X>t)=1/\log t\to0$。
+\textbf{Test the entire area.} The tail integral formula gives, for $R>e$, || \textbf{再看整个尾部面积。} 对 $R>e$，由尾积分公式，
+\[\begin{aligned}E X&\ge\int_e^R\frac{dt}{t\log t}\\&=\log\log R\to\infty.\end{aligned}\]
+%%
+The forward implication follows from $tP(X>t)\le E[X I_{\{X>t\}}]$ and DCT for integrable $X$. For the converse one sufficient bound is $P(X>t)\le C t^{-1-\delta}$ for all large $t$ and some $\delta>0$. || 若 $X$ 可积，正向推论可由 $tP(X>t)\le E[X I_{\{X>t\}}]$ 和 DCT 得到。反向若要保证均值有限，一个充分条件是存在 $\delta>0$，使充分大的 $t$ 满足 $P(X>t)\le C t^{-1-\delta}$。
+
+@@fubini|moments|Core|Summing rows versus columns|先按行求和与先按列求和|integral product g-integration q-A5.19 r8
+If both iterated integrals exist and are finite, may we switch their order? || 两个累次积分都存在且有限，就一定可以交换积分次序吗？
+%%
+\textbf{Use counting measure on the positive integers.} Put $+1$ on the diagonal and $-1$ immediately below it. || \textbf{在正整数集上使用计数测度。} 主对角线上放 $+1$，紧挨着的下对角线上放 $-1$。
+\[a_{ij}=I_{\{i=j\}}-I_{\{i=j+1\}},\qquad i,j\ge1.\]
+\[(a_{ij})=\begin{pmatrix}1&0&0&\cdots\\-1&1&0&\cdots\\0&-1&1&\cdots\\\vdots&\vdots&\ddots&\ddots\end{pmatrix}.\]
+\textbf{Compute in both orders.} The first row sums to one. Every later row has two terms that cancel. Every column also has two terms that cancel. || \textbf{分两种顺序计算。} 第一行的和为一，此后每行恰有两个非零项，相加为零。每一列也恰好正负抵消。
+\[\sum_i\Big(\sum_j a_{ij}\Big)=1,\qquad \sum_j\Big(\sum_i a_{ij}\Big)=0.\]
+Each column contributes two to the absolute sum, so $\sum_{i,j}|a_{ij}|=\infty$. Both the positive and negative parts have infinite integral. || 每一列的绝对值之和为二，所以 $\sum_{i,j}|a_{ij}|=\infty$。正部和负部的积分都为无穷大。
+%%
+On σ-finite spaces use Tonelli for nonnegative functions. For a signed function first use Tonelli on its absolute value. If that integral is finite, Fubini permits the interchange. A5.19 separately tests the σ-finiteness hypothesis. || 在 σ 有限空间上，非负函数可用 Tonelli。有符号函数先对绝对值用 Tonelli，确认绝对可积后，再用 Fubini 交换次序。题库 A5.19 另外考查 σ 有限性这一前提。
+
+@@lognormal|moments|Standard|A lognormal variable|对数正态变量的各阶矩与矩母函数|lp moment integral q-A5.20 g-moments
+Do all finite positive moments guarantee a finite moment generating function near zero? || 所有正阶矩都有限，就能保证矩母函数在零点附近有限吗？
+%%
+\textbf{Exponentiate a normal variable.} Let $G\sim N(0,1)$ and $X=e^G$. Completing the square in the normal density gives, for every $k>0$, || \textbf{对正态变量取指数。} 取 $G\sim N(0,1)$、$X=e^G$。在正态密度的指数中配方，任取 $k>0$，
+\[kg-g^2/2=k^2/2-(g-k)^2/2,\]
+\[E[X^k]=E[e^{kG}]=e^{k^2/2}<\infty.\]
+\textbf{Test the exponential moment.} For any fixed $t>0$, || \textbf{检查指数矩。} 对任意固定的 $t>0$，
+\[E[e^{tX}]=\frac1{\sqrt{2\pi}}\int_{\R}\exp(te^g-g^2/2)\,dg.\]
+As $g\to\infty$, $te^g-g^2/2\to\infty$. The integrand is at least one on an infinite tail, so the integral diverges. || 当 $g\to\infty$ 时，$te^g-g^2/2\to\infty$。从某处起，积分号内的函数始终至少为一，所以积分发散。
+%%
+A positive exponential moment does imply all positive integer moments of a nonnegative variable, since $x^k\le k!t^{-k}e^{tx}$ for $x\ge0$. The converse fails here for every $t>0$. || 对非负变量，存在有限的正指数矩能推出所有正整数阶矩有限，因为当 $x\ge0$ 时有 $x^k\le k!t^{-k}e^{tx}$。本例的逆命题对每个 $t>0$ 都失效。
+
+@@averages|moments|Standard|Averages of rare spikes|稀有尖峰的算术平均|modes bc marginals q-A6.16 q-D3 ex-coupling
+Does $X_n\pto0$ imply $(X_1+\cdots+X_n)/n\pto0$? || 若 $X_n\pto0$，就有 $(X_1+\cdots+X_n)/n\pto0$ 吗？
+%%
+\textbf{Let one late hit dominate the average.} Take independent $U_k\sim U(0,1)$ on the same space, put $A_k=\{U_k\le1/k\}$, $X_k=kI_{A_k}$ and $S_n=\sum_{k=1}^nX_k$. For $k>\varepsilon>0$, $P(X_k>\varepsilon)=1/k\to0$. || \textbf{让后半段的一次命中就足以抬高平均值。} 在同一空间取相互独立的 $U_k\sim U(0,1)$，令 $A_k=\{U_k\le1/k\}$、$X_k=kI_{A_k}$，记 $S_n=\sum_{k=1}^nX_k$。当 $k>\varepsilon>0$ 时，$P(X_k>\varepsilon)=1/k\to0$。
+\textbf{Look at $n=2m$.} A single hit with $m<k\le2m$ forces $S_{2m}/(2m)>1/2$, since all terms are nonnegative. By independence the no-hit probability telescopes. || \textbf{只看 $n=2m$。} 因各项非负，只要在 $m<k\le2m$ 内出现一次尖峰，就有 $S_{2m}/(2m)>1/2$。由独立性，全部未命中的概率可用连乘约去中间项。
+\[\begin{aligned}P(S_{2m}/(2m)>1/2)&\ge1-\prod_{k=m+1}^{2m}\frac{k-1}{k}\\&=1-\frac m{2m}=\tfrac12.\end{aligned}\]
+%%
+If $X_n\to0$ in $L^1$, the triangle inequality gives $E|S_n/n|\le n^{-1}\sum_{k=1}^n E|X_k|\to0$ by ordinary Cesàro averaging. Almost sure convergence also passes to averages by working path by path. || 若 $X_n\to0$ 在 $L^1$ 中成立，由三角不等式及普通数列的 Cesàro 平均，$E|S_n/n|\le n^{-1}\sum_{k=1}^n E|X_k|\to0$。若已知几乎处处收敛，也可固定路径后取算术平均。
+
+@@standardize|moments|Standard|Rare contamination of a normal variable|正态变量中混入稀有尖峰|clt mapping vitali p7 hw7-3 ex-unbounded
+If $X_n\dto N(0,1)$, must centering by its own mean and dividing by its own standard deviation preserve this limit? || 已有 $X_n\dto N(0,1)$，再用各自的均值和标准差做标准化，极限一定不变吗？
+%%
+\textbf{Add a rare shift.} Let $Z\sim N(0,1)$ and $B_n\sim\operatorname{Bern}(1/n)$ be independent of $Z$. Put $X_n=Z+nB_n$. The perturbation is nonzero with probability $1/n$, so $X_n\pto Z$ and $X_n\dto Z$. || \textbf{以很小的概率把变量抬高。} 取 $Z\sim N(0,1)$，$B_n\sim\operatorname{Bern}(1/n)$ 与 $Z$ 独立。令 $X_n=Z+nB_n$。扰动非零的概率为 $1/n$，故 $X_n\pto Z$，也有 $X_n\dto Z$。
+\[\begin{aligned}E X_n&=n(1/n)=1,\\ \Var(X_n)&=1+n^2(1/n)(1-1/n)=n.\end{aligned}\]
+\textbf{Split off the rare event.} On $B_n=0$ the standardized value is $(Z-1)/\sqrt n$. Thus, for $\varepsilon>0$, || \textbf{把稀有事件单独分出来。} 在 $B_n=0$ 上，标准化后的值等于 $(Z-1)/\sqrt n$。于是对 $\varepsilon>0$，
+\[\begin{aligned}&P\big(|X_n-1|/\sqrt n>\varepsilon\big)\\&\quad\le 1/n+P(|Z-1|>\varepsilon\sqrt n)\to0.\end{aligned}\]
+The standardized sequence converges in probability to zero, despite having variance one at each index. || 标准化后的序列依概率趋于零，尽管每一项的方差都为一。
+%%
+Slutsky works if the centering and scale converge to the intended constants, here $0$ and $1$. Uniform integrability of $\{X_n^2\}$ together with this weak limit would ensure the required convergence of moments. || 使用 Slutsky 时，先检查中心和尺度是否趋向所需的常数，本例中应分别趋向 $0$ 和 $1$。若再有 $\{X_n^2\}$ 一致可积，结合这里的弱极限即可得到所需的矩收敛。
+
+@@truncation|moments|Standard|Truncation with frequent changes|截断经常发生，总误差仍可忽略|tails markov lindeberg q-A9.12 q-A7.25 hw7-1
+If normalized truncation error tends to zero, must the probability of changing any term tend to zero? || 归一化后的截断误差趋零，就能推出改动至少一项的概率趋零吗？
+%%
+\textbf{Choose a tail and two scales.} Take independent identically distributed nonnegative $X_i\ge1$ with $P(X_i>t)=t^{-2}$ for $t\ge1$. For $n\ge2$ let $Y_{ni}=X_i I_{\{X_i\le\sqrt n\}}$ and $B_n=\sqrt{n\log n}$. || \textbf{选定尾概率和两个尺度。} 取独立同分布的 $X_i\ge1$，满足 $P(X_i>t)=t^{-2}$，其中 $t\ge1$。对 $n\ge2$ 令 $Y_{ni}=X_i I_{\{X_i\le\sqrt n\}}$，取 $B_n=\sqrt{n\log n}$。
+\textbf{Count changes.} Each term is changed with probability $1/n$. Independence gives || \textbf{先看有没有改动。} 每项被截掉的概率为 $1/n$。由独立性，
+\[P(\exists i\le n:X_i\ne Y_{ni})=1-(1-1/n)^n\to1-e^{-1}.\]
+\textbf{Measure their total size.} The density on $x>1$ is $2x^{-3}$. Nonnegativity lets us sum the expected errors. || \textbf{再看改动总量。} 在 $x>1$ 上密度为 $2x^{-3}$。因被截部分非负，可以直接加总误差的期望。
+\[\begin{aligned}E\left|\frac{\sum_{i=1}^n(X_i-Y_{ni})}{B_n}\right|&=\frac n{B_n}\int_{\sqrt n}^{\infty}2x^{-2}\,dx\\&=\frac2{\sqrt{\log n}}\to0.\end{aligned}\]
+%%
+Markov gives negligible normalized error in probability. A vanishing probability of any change is a stronger sufficient condition. With cutoff $B_n$ instead, the union bound gives $nP(X_1>B_n)=1/\log n\to0$. || 由 Markov 可得归一化误差依概率趋零。改动任何一项的概率趋零是更强的充分条件。若把截断点升到 $B_n$，由并集上界得到 $nP(X_1>B_n)=1/\log n\to0$。

@@ -119,3 +119,75 @@ h1 .term{color:inherit;text-decoration-thickness:1.6px;text-underline-offset:.16
 .applyLink b{font-weight:570}.applyLink .ic{align-self:center;flex:none;margin-left:auto;width:16px}
 @media(max-width:690px){.applyLink{gap:8px}.derivation .stepTitle{margin-top:1.38em}}
 @media print{.applyLink{display:none}.derivation .stepTitle{color:#111}.derivation .stepTitle::before{display:none}}
+
+/* The four modes share one clickable truth table. Keep the second line of each entry for the construction. */
+#pager[hidden]{display:none}
+.exIndex h1{margin-bottom:9px}
+.exIntro{font-size:.96em;line-height:1.6;color:var(--text)}
+.implications{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;margin:18px 0 10px;font-size:.92em;line-height:1.45;font-variant-numeric:tabular-nums}
+.implications th,.implications td{padding:0;border-bottom:1px solid var(--line)}
+.implications th{background:var(--rail);height:40px;font-weight:620;color:var(--ink)}
+.implications th:first-child{border-right:1px solid var(--line)}
+.implications thead th:first-child,.implications .self{color:var(--soft);font-weight:450}
+.implications .holds{color:var(--mint);font-weight:700;font-size:1.14em}
+.implications a{display:grid;place-items:center;min-height:43px;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9eaee5}
+.implications a:is(:hover,:focus-visible),.exRow:is(:hover,:focus-visible){background:var(--lite)}
+.exNote,.exCount{font-size:.82em;color:var(--soft);line-height:1.62}
+.exTools{margin:26px 0 9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(138px,36%);gap:10px}
+.exTools label,.exTools select{border-radius:7px;min-height:43px;border:1px solid #c4cee2;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:15px;min-width:0;background:white;width:100%;color:var(--text)}
+.exTools label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.exTools label .ic{color:var(--soft)}
+.exTools input{min-width:0;width:100%;background:none;border:0;padding:0;outline:none}
+.exTools input::placeholder{color:var(--soft)}
+#exampleRows h2{display:flex;align-items:baseline;gap:.65em;font-size:1.08em;padding:0 0 10px;margin:24px 0 0;border-bottom:1px solid #bdcbe5}
+#exampleRows h2 small,.exRow small{font:450 .84em/1.45 var(--sans);color:var(--soft)}
+.exRow{display:grid;grid-template-columns:2.3em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:15px 4px;color:var(--ink);font-size:.98em;line-height:1.58;border-bottom:1px solid var(--line)}
+.exRow small{display:block;margin-top:5px}
+.exRow small b{font-weight:560;font-size:.95em;margin-inline-start:.85em;color:var(--mint)}
+.exRow .ic{align-self:center;width:16px;color:var(--soft)}
+.exCode{font:600 .92em/1.5 var(--sans);font-variant-numeric:tabular-nums;color:var(--blue)}
+.exQuestion{border-block:1px solid var(--line);padding:12px 0 15px;margin-bottom:24px}
+.exQuestion .inline{font-size:.86em;padding:0 0 6px}
+.exQuestion .ic{width:15px}
+.exQuestion p{font-weight:550;color:var(--ink);line-height:1.65}
+.exRepair{margin:26px 0 18px;padding:16px 19px;background:#f0f8f6;border-left:3px solid var(--mint);font-size:.97em}
+.exRepair h2{font-size:1.04em;display:flex;align-items:center;gap:7px;color:var(--mint);margin:0 0 7px}
+.exampleMore{display:flex;align-items:baseline;border-bottom:1px solid var(--line)}
+.links .exampleMore .cap{border:0;margin:0}
+.exampleMore>.ic{margin-left:auto;width:15px;align-self:center}
+@media (min-width:981px) and (max-width:1360px){#sections{gap:clamp(10px,1vw,14px)}}
+@media (min-width:981px) and (max-width:1130px),(min-width:611px) and (max-width:725px){
+ #sections a span{display:none}#sections b{display:block;font-weight:580}
+ #sections a[href="#counterexamples"] span{display:block}#sections a[href="#counterexamples"] b{display:none}
+}
+@media (max-width:610px){
+ #sections{padding-inline:12px}#sections a{min-width:32px}
+ .implications{margin-top:13px;font-size:14px}
+ .implications a{min-height:40px}
+ .implications th{height:35px}
+ .exTools{margin-top:19px;gap:7px;grid-template-columns:minmax(0,1fr) minmax(106px,38%)}
+ .exTools label,.exTools select{padding:6px;font-size:14px;gap:4px}
+ .exTools label .ic{width:16px}
+ .exRow{padding:13px 0;gap:5px}
+ .exRepair{padding:13px}
+}
+@media print{.exTools,.exQuestion .inline{display:none}.exRow,.exRepair{break-inside:avoid}}
+#railHead .shortcut+.shortcut{margin-top:7px}
+.skIndex .exRow{grid-template-columns:2.85em minmax(0,1fr) auto}
+.skLink,.skTrail{display:flex;gap:9px;align-items:center;margin:14px 0 20px;line-height:1.55;font-size:.9em;font-weight:590}
+.skLink{width:fit-content}
+.skLink .ic,.skTrail .ic{width:17px;flex-shrink:0}
+.skLink:hover{text-decoration:underline;text-underline-offset:4px}
+.skTrail{flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:.84em;font-weight:520}
+.skTrail .inline{padding:0}
+.exIndex .skLink{margin:10px 0 0}
+.exTools{margin-top:17px}
+.exTools label,.exTools select{line-height:1.4}
+.exTools input[type="search"]{margin:0;padding:0;height:28px;font-size:inherit;line-height:1.35}
+@media(max-width:690px){#context .shortcut+.shortcut{margin-top:9px}}
+@media(max-width:405px){
+ html[lang=en] #sections{font-size:12px;padding-inline:10px}
+ html[lang=en] #sections a{min-width:26px}
+ .exTools select{font-size:13px}
+}
+@media print{.skLink,.skTrail{display:none}}

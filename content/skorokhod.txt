@@ -1,0 +1,148 @@
+@@01|construct|Core|A Bernoulli threshold that moves|两点分布，阈值怎么选？|quantile weak cdf g-skorokhod q-T11 ex-quantile
+Suppose $P(X_n=0)=p_n=1/2-1/(n+2)$ and $P(X_n=1)=1-p_n$. Construct copies using one uniform variable. Show almost sure convergence to a fair Bernoulli variable on that space. What happens at $u=1/2$? || 已知 $P(X_n=0)=p_n=1/2-1/(n+2)$，$P(X_n=1)=1-p_n$。用同一个均匀变量构造副本，证明副本几乎处处收敛到公平伯努利变量。$u=1/2$ 处发生什么？
+%%
+\textbf{Allocate lengths to the two atoms.} The CDF first reaches $p_n$ at 0 and reaches 1 at 1. For $0<u<1$ its generalized inverse is || \textbf{按概率给两个原子分配区间长度。} 分布函数在 0 处首次达到 $p_n$，到 1 处达到 1。因此对 $0<u<1$，广义逆为
+\[Q_n(u)=\begin{cases}0,&u\le p_n,\\1,&u>p_n.\end{cases}\]
+\textbf{Use the same input and check the laws.} Let $U\sim U(0,1)$ and take || \textbf{代入同一个输入，核对分布。} 令 $U\sim U(0,1)$，取
+\[X_n^*=I_{\{U>p_n\}},\qquad X^*=I_{\{U>1/2\}}.\]
+Then $P(X_n^*=0)=P(U\le p_n)=p_n$, and $P(X^*=1)=1/2$. This determines both two-point distributions. || 于是 $P(X_n^*=0)=P(U\le p_n)=p_n$，且 $P(X^*=1)=1/2$。这已确定两个两点分布。
+\textbf{Fix $u$ and let $n$ grow.} If $u<1/2$, eventually $u\le p_n$ and both values are zero. If $u>1/2$, both are one for every $n$. At $u=1/2$, $Q_n(u)=1$ but $Q(u)=0$. || \textbf{固定 $u$，再让 $n$ 增大。} 若 $u<1/2$，最终有 $u\le p_n$，两者都为零。若 $u>1/2$，每个 $n$ 下两者都为一。在 $u=1/2$ 处，$Q_n(u)=1$，但 $Q(u)=0$。
+\[P(X_n^*\to X^*)=1-P(U=1/2)=1.\]
+Since the copies have the required laws, $X_n\dto\operatorname{Bern}(1/2)$. || 副本分布已经核对，故原序列满足 $X_n\dto\operatorname{Bern}(1/2)$。
+%%
+The endpoint convention matters when evaluating a quantile. A single exceptional input is harmless for a uniform variable. Try the two preset inputs below. || 代入分位数时，端点取等号的约定很重要。单个例外输入对均匀变量的几乎处处结论没有影响。下图可以对照跳点和普通点。
+
+@@02|construct|Core|From a discrete grid to a continuous uniform law|离散网格怎样逼近连续均匀分布？|weak quantile density mapping q-A8.18 ex-boundary
+Let $X_n$ have mass $1/n$ at each $k/n$, $k=1,\ldots,n$. Construct copies to prove weak convergence to $U(0,1)$ and evaluate the limit for every bounded continuous test function $g$. || $X_n$ 在每个 $k/n$ 上有概率 $1/n$，其中 $k=1,\ldots,n$。构造副本证明它弱收敛到 $U(0,1)$，并求任意有界连续检验函数 $g$ 的期望极限。
+%%
+\textbf{Read off the quantile intervals.} The first $k$ atoms have total mass $k/n$. To output $k/n$, the uniform input must land in $((k-1)/n,k/n]$. This rounds $nU$ up to the next integer. || \textbf{写出分位数的各段。} 前 $k$ 个原子的总概率是 $k/n$。要让输出为 $k/n$，输入就应落在 $((k-1)/n,k/n]$。这恰好对应把 $nU$ 向上取整。
+\[U\sim U(0,1),\qquad X_n^*=\frac{\lceil nU\rceil}{n},\quad X^*=U.\]
+\[\begin{aligned}P(X_n^*=k/n)&=P((k-1)/n<U\le k/n)\\&=1/n.\end{aligned}\]
+\textbf{Bound the rounding error.} Since $x\le\lceil x\rceil<x+1$, || \textbf{控制取整误差。} 由 $x\le\lceil x\rceil<x+1$，
+\[0\le X_n^*-U<1/n.\]
+Thus $X_n^*\asto U$ and the original laws converge weakly to the uniform law. || 于是 $X_n^*\asto U$，故原分布弱收敛到均匀分布。
+\textbf{Return an expectation.} Continuity gives $g(X_n^*)\to g(U)$ a.s. The finite constant $\sup_x|g(x)|$ permits DCT. || \textbf{把期望传回去。} 连续性给出 $g(X_n^*)\to g(U)$ a.s.，有限常数 $\sup_x|g(x)|$ 可作 DCT 的控制变量。
+\[\begin{aligned}\frac1n\sum_{k=1}^n g(k/n)&=E[g(X_n^*)]\\&\longrightarrow E[g(U)]=\int_0^1g(u)\,du.\end{aligned}\]
+%%
+The error bound is for this pairing. The expectation uses one law at a time. Taking $g=I_{\mathbb Q}$ would give one at every grid point but integral zero, so boundedness by itself is insufficient. || 误差界是对这里的配对而言的，期望则每次只用一个分布。取 $g=I_{\mathbb Q}$ 时，每个网格点都给出一，而积分为零，说明只假设有界还不够。
+
+@@03|construct|Core|A geometric waiting time becomes exponential|几何等待时间的指数极限|weak quantile tails q-A8.20 r5
+Let $0<p_n<1$, $p_n\to0$, and let $G_n$ be the trial number of the first success, so $P(G_n>k)=(1-p_n)^k$ for integers $k\ge0$. Construct copies proving $p_nG_n\dto\operatorname{Exp}(1)$. || 设 $0<p_n<1$、$p_n\to0$。令 $G_n$ 为首次成功的试验序号，对整数 $k\ge0$ 有 $P(G_n>k)=(1-p_n)^k$。用副本证明 $p_nG_n\dto\operatorname{Exp}(1)$。
+%%
+\textbf{Match the tails.} Write $(1-p_n)^k=e^{-c_nk}$ with $c_n=-\log(1-p_n)>0$. Take one $U\sim U(0,1)$ and set $W=-\log(1-U)$. For $t\ge0$, || \textbf{先把两种尾概率写成相同形式。} 令 $c_n=-\log(1-p_n)>0$，则 $(1-p_n)^k=e^{-c_nk}$。只取一个 $U\sim U(0,1)$，令 $W=-\log(1-U)$。对 $t\ge0$，
+\[P(W>t)=P(U>1-e^{-t})=e^{-t}.\]
+\textbf{Round to a trial number.} For an integer $k$, $\lceil x\rceil>k$ exactly when $x>k$. Thus the following copy starts at one and has the required tail. || \textbf{取整得到试验次数。} 对整数 $k$，$\lceil x\rceil>k$ 等价于 $x>k$。所以以下副本从一开始取值，尾概率恰好符合要求。
+\[G_n^*=\left\lceil\frac{W}{c_n}\right\rceil,\]
+\[\begin{aligned}P(G_n^*>k)&=P(W>kc_n)\\&=e^{-kc_n}=(1-p_n)^k.\end{aligned}\]
+\textbf{Squeeze the scaled waiting time.} Multiply the rounding inequality by $p_n$. || \textbf{用取整误差夹逼。} 把向上取整的不等式乘以 $p_n$，
+\[\frac{p_n}{c_n}W\le p_nG_n^*<\frac{p_n}{c_n}W+p_n.\]
+Since $-\log(1-p_n)/p_n\to1$ and $W$ is finite a.s., both bounds tend to $W$. The copies converge a.s., and equality in law yields $p_nG_n\dto\operatorname{Exp}(1)$. || 由 $-\log(1-p_n)/p_n\to1$ 且 $W$ 几乎处处有限，左右两端都趋于 $W$。副本几乎处处收敛，再由同分布得到 $p_nG_n\dto\operatorname{Exp}(1)$。
+%%
+When deriving weak convergence, verify the copies and prove their convergence directly. Invoking the representation theorem with the desired weak convergence as its hypothesis would be circular. || 若目标本身是证明弱收敛，应直接构造副本并验证收敛。此时若先假设待证的弱收敛，再引用表示定理，就会循环论证。
+
+@@04|construct|Standard|The gap between a maximum and one|样本最大值离 1 还有多远？|weak quantile dom tails a7 q-A8.18
+For independent $U_i\sim U(0,1)$ let $M_n=\max_{1\le i\le n}U_i$ and $T_n=n(1-M_n)$. Construct copies to find the weak limit of $T_n$. Use DCT to obtain the limits of $E T_n$ and $E[T_n^2]$. || 设 $U_i\sim U(0,1)$ 相互独立，记 $M_n=\max_{1\le i\le n}U_i$、$T_n=n(1-M_n)$。通过构造副本求 $T_n$ 的弱极限，再用 DCT 求 $E T_n$ 和 $E[T_n^2]$ 的极限。
+%%
+\textbf{Invert the distribution of the maximum.} For $0\le x\le1$, independence gives || \textbf{先求最大值的分布，再求逆。} 当 $0\le x\le1$ 时，由独立性，
+\[P(M_n\le x)=P(U_1\le x,\ldots,U_n\le x)=x^n.\]
+With a single $U\sim U(0,1)$ take $M_n^*=U^{1/n}$. Indeed $P(U^{1/n}\le x)=P(U\le x^n)=x^n$. || 取同一个 $U\sim U(0,1)$，令 $M_n^*=U^{1/n}$。验证得 $P(U^{1/n}\le x)=P(U\le x^n)=x^n$。
+\textbf{Turn the power into an exponential.} Set $W=-\log U$. Then $P(W>t)=e^{-t}$ for $t\ge0$ and || \textbf{把幂改写成指数。} 记 $W=-\log U$，则对 $t\ge0$ 有 $P(W>t)=e^{-t}$，且
+\[T_n^*=n(1-e^{-W/n})\longrightarrow W\quad\mathrm{a.s.}\]
+This uses $(1-e^{-x})/x\to1$ as $x\to0$. Since $T_n^*\overset d=T_n$, we get $T_n\dto\operatorname{Exp}(1)$. || 这里用到 $x\to0$ 时 $(1-e^{-x})/x\to1$。由 $T_n^*\overset d=T_n$，得到 $T_n\dto\operatorname{Exp}(1)$。
+\textbf{Find one bound for all indices.} Use $1-e^{-x}\le x$ for $x\ge0$. Thus || \textbf{找到与项号无关的控制变量。} 对 $x\ge0$ 用 $1-e^{-x}\le x$，得到
+\[0\le T_n^*\le W,\qquad (T_n^*)^2\le W^2.\]
+By integration by parts $E W=\int_0^\infty te^{-t}\,dt=1$ and $E[W^2]=2E W=2$. DCT applies twice. || 分部积分得 $E W=\int_0^\infty te^{-t}\,dt=1$、$E[W^2]=2E W=2$。分别应用 DCT，
+\[\begin{aligned}E T_n&=E T_n^*\to1,\\ E[T_n^2]&=E[(T_n^*)^2]\to2.\end{aligned}\]
+%%
+The single $U$ represents each maximum's marginal distribution. It need not reproduce the dependence between successive sample maxima. The a.s. limit was proved only on the constructed space. || 同一个 $U$ 实现了各个最大值的边缘分布，不必保留相邻样本最大值之间的依赖关系。这里的几乎处处极限只在副本空间上得到。
+
+@@05|proof|Core|A moving cutoff inside a Gaussian integral|移动阈值下的正态积分|weak mapping dom indicator q-A8.19 q-D5 ex-boundary
+Suppose $X_n\dto Z\sim N(0,1)$ and $a_n\to0$ are constants. Find the limit without assuming the $X_n$ have densities. || 已知 $X_n\dto Z\sim N(0,1)$，常数列 $a_n\to0$。不假设各 $X_n$ 有密度，求下列极限。
+\[\lim_{n\to\infty}E[e^{-X_n^2}I_{\{X_n>a_n\}}].\]
+%%
+\textbf{Invoke Skorokhod.} Take $X_n^*\overset d=X_n$ and $Z^*\overset d=Z$ on one space with $X_n^*\asto Z^*$. Subtract the deterministic cutoff. || \textbf{直接用 Skorokhod 表示。} 在同一空间上取 $X_n^*\overset d=X_n$、$Z^*\overset d=Z$，且 $X_n^*\asto Z^*$。减去确定的阈值后，
+\[X_n^*-a_n\longrightarrow Z^*\quad\mathrm{a.s.}\]
+\textbf{Deal with the discontinuity.} On $Z^*>0$ the difference is eventually positive. On $Z^*<0$ it is eventually negative. The normal law gives $P(Z^*=0)=0$, so || \textbf{先解决示性函数的间断点。} 在 $Z^*>0$ 上差值最终为正，在 $Z^*<0$ 上最终为负。标准正态分布满足 $P(Z^*=0)=0$，故
+\[e^{-(X_n^*)^2}I_{\{X_n^*>a_n\}}\asto e^{-(Z^*)^2}I_{\{Z^*>0\}}.\]
+\textbf{Use DCT and return to the original laws.} Every integrand lies between zero and one. The cutoff is deterministic, so the expectation at each $n$ uses only the law of $X_n$. || \textbf{用 DCT，再传回原分布。} 被积变量始终在零和一之间。阈值是确定数，对每个 $n$，期望都只依赖 $X_n$ 的分布。
+\[\begin{aligned}E[e^{-X_n^2}I_{\{X_n>a_n\}}]&=E[e^{-(X_n^*)^2}I_{\{X_n^*>a_n\}}]\\&\longrightarrow E[e^{-Z^2}I_{\{Z>0\}}].\end{aligned}\]
+\textbf{Compute with the limiting density.} Substitute $y=\sqrt3\,x$ and use symmetry. || \textbf{最后才使用极限密度。} 令 $y=\sqrt3\,x$，再用标准正态的对称性，
+\[\begin{aligned}\frac1{\sqrt{2\pi}}\int_0^\infty e^{-3x^2/2}\,dx&=\frac1{\sqrt3}P(Z>0)\\&=\frac1{2\sqrt3}.\end{aligned}\]
+%%
+A moving cutoff makes the test function depend on $n$. Check the eventual sign of the difference. If the limiting law has an atom at the cutoff, this step can fail. || 阈值在移动，检验函数也随 $n$ 变化。先看差值的符号能否最终稳定。若极限分布在阈值处有原子，这一步可能失效。
+
+@@06|proof|Core|An unbounded payoff and a second moment bound|无界函数的期望，怎样用二阶矩过极限？|weak ui vitali holder q-A8.31 a7 ex-unbounded
+Suppose $X_n\dto Z\sim N(0,1)$ and $M=\sup_n E[X_n^2]<\infty$. For fixed $a\in\R$, find $\lim_n E[(X_n-a)^+]$, where $x^+=\max(x,0)$. || 设 $X_n\dto Z\sim N(0,1)$，且 $M=\sup_n E[X_n^2]<\infty$。对固定 $a\in\R$，求 $\lim_n E[(X_n-a)^+]$，其中 $x^+=\max(x,0)$。
+%%
+\textbf{Get a.s. convergence on copies.} By Skorokhod take $X_n^*\overset d=X_n$, $Z^*\overset d=Z$ with $X_n^*\asto Z^*$. By continuity, || \textbf{先在副本空间得到几乎处处收敛。} 由 Skorokhod 取 $X_n^*\overset d=X_n$、$Z^*\overset d=Z$，且 $X_n^*\asto Z^*$。由连续性，
+\[V_n=(X_n^*-a)^+\asto V=(Z^*-a)^+.\]
+\textbf{Build a uniform tail estimate.} The function is unbounded. Use $V_n^2\le2(X_n^*)^2+2a^2$. For $K>0$, on $V_n>K$ we have $V_n\le V_n^2/K$. || \textbf{用二阶矩控制尾部。} 函数无界，先写 $V_n^2\le2(X_n^*)^2+2a^2$。对 $K>0$，在 $V_n>K$ 上有 $V_n\le V_n^2/K$，于是
+\[\begin{aligned}\sup_n E[V_n I_{\{V_n>K\}}]&\le K^{-1}\sup_n E[V_n^2]\\&\le (2M+2a^2)/K\to0.\end{aligned}\]
+Hence $\{V_n\}$ is uniformly integrable. By Vitali $E|V_n-V|\to0$, so $E[(X_n-a)^+]=E V_n\to E V$. || 所以 $\{V_n\}$ 一致可积。由 Vitali 得 $E|V_n-V|\to0$，从而 $E[(X_n-a)^+]=E V_n\to E V$。
+\textbf{Evaluate the limit.} Let $\varphi,\Phi$ be the standard normal density and CDF. Since $\varphi'(z)=-z\varphi(z)$, || \textbf{计算极限。} 记标准正态密度和分布函数为 $\varphi,\Phi$。利用 $\varphi'(z)=-z\varphi(z)$，
+\[\begin{aligned}E V&=\int_a^\infty(z-a)\varphi(z)\,dz\\&=\varphi(a)-a[1-\Phi(a)].\end{aligned}\]
+For $a=0$ this is $1/\sqrt{2\pi}$. || 特别地，$a=0$ 时答案为 $1/\sqrt{2\pi}$。
+%%
+A uniform bound on second moments transfers to the copies by equality in law. It gives uniform integrability for this linearly growing function. A common integrable dominating variable has not been assumed. || 二阶矩上界由同分布传给副本，足以推出这个线性增长函数对应的一致可积性。不能直接把各项二阶矩有界当成有共同可积控制变量。
+
+@@07|proof|Core|From pointwise CDF limits to a uniform bound|从弱收敛推到分布函数一致收敛|weak cdf uc q-D6 q-A8.5 q-A8.33 ex-boundary
+Suppose $X_n\dto X$ with continuous limiting CDF $F$. Write $F_n$ for the CDF of $X_n$. Use Skorokhod to prove $\sup_{x\in\R}|F_n(x)-F(x)|\to0$. || 已知 $X_n\dto X$，极限分布函数 $F$ 连续。记 $X_n$ 的分布函数为 $F_n$。用 Skorokhod 表示证明 $\sup_{x\in\R}|F_n(x)-F(x)|\to0$。
+%%
+\textbf{Turn weak convergence into a small error probability.} Use Skorokhod copies $X_n^*\overset d=X_n$, $X^*\overset d=X$ with $X_n^*\asto X^*$. For fixed $\delta>0$, a.s. convergence gives || \textbf{把弱收敛变成一个小概率。} 取 Skorokhod 副本 $X_n^*\overset d=X_n$、$X^*\overset d=X$，使 $X_n^*\asto X^*$。固定 $\delta>0$，由几乎处处收敛得到
+\[r_n=P(|X_n^*-X^*|>\delta)\longrightarrow0.\]
+\textbf{Sandwich events away from the error set.} If $|X_n^*-X^*|\le\delta$, then for every real $x$, || \textbf{在好事件上夹住两个变量。} 若 $|X_n^*-X^*|\le\delta$，则对任意实数 $x$，
+\[X^*\le x-\delta\ \Longrightarrow\ X_n^*\le x\ \Longrightarrow\ X^*\le x+\delta.\]
+Accounting for the exceptional event and using the CDFs of the copies gives || 把坏事件的概率加回去，再用副本和原变量分布函数相同，得
+\[F(x-\delta)-r_n\le F_n(x)\le F(x+\delta)+r_n.\]
+\textbf{Take a supremum with a bound independent of $x$.} Define $\omega_F(\delta)=\sup_{|s-t|\le\delta}|F(s)-F(t)|$. The two bounds give || \textbf{得到不依赖 $x$ 的上界后再取上确界。} 定义 $\omega_F(\delta)=\sup_{|s-t|\le\delta}|F(s)-F(t)|$。从两边的界分别相减可得
+\[\sup_x|F_n(x)-F(x)|\le r_n+\omega_F(\delta).\]
+A continuous CDF is uniformly continuous. Choose $M$ so both tails outside $[-M,M]$ have mass below $\varepsilon$. For $\delta<1$, points at distance at most $\delta$ either both lie in $[-M-1,M+1]$ or lie in the same tail. Use uniform continuity on the compact interval and the tail bound elsewhere. || 连续分布函数在实轴上一致连续。先取 $M$，使 $[-M,M]$ 外两侧的尾概率各小于 $\varepsilon$。当 $\delta<1$ 时，距离不超过 $\delta$ 的两点要么同在 $[-M-1,M+1]$ 中，要么同在一侧尾部。前者用紧区间上的一致连续性，后者用尾概率界。
+\textbf{Choose the limits in order.} First let $n\to\infty$ at fixed $\delta$, then let $\delta\downarrow0$. || \textbf{最后按顺序取极限。} 固定 $\delta$ 先令 $n\to\infty$，再令 $\delta\downarrow0$。
+\[\limsup_n\sup_x|F_n(x)-F(x)|\le\omega_F(\delta)\to0.\]
+%%
+The auxiliary probability $r_n$ belongs to the new space. The quantity being bounded depends only on $F_n,F$, so the final assertion applies to the original laws. || 辅助概率 $r_n$ 是在新空间上算的。被估计的量只由 $F_n,F$ 决定，因此最终结论适用于原来的分布。
+
+@@08|joint|Core|Adding two independent coordinates|两个独立分量的和，为什么要用两个均匀变量？|weak quantile marginals mapping q-D4 g-skorokhod ex-joint
+Let $X_n\dto X$ and $Y_n\dto Y$. Assume $X_n,Y_n$ are independent for each $n$ and $X,Y$ are independent. Use copies to prove $X_n+Y_n\dto X+Y$. || 已知 $X_n\dto X$、$Y_n\dto Y$。对每个 $n$，$X_n,Y_n$ 相互独立，且极限变量 $X,Y$ 相互独立。用副本证明 $X_n+Y_n\dto X+Y$。
+%%
+\textbf{Keep two sources of randomness.} Denote the quantiles for the two sequences by $Q_n,R_n$ and the limiting quantiles by $Q,R$. Take independent $U,V\sim U(0,1)$. Reuse $U$ for every first coordinate and $V$ for every second coordinate. || \textbf{准备两个独立的随机输入。} 记两列的分位数为 $Q_n,R_n$，极限分位数为 $Q,R$。取相互独立的 $U,V\sim U(0,1)$。第一列始终共用 $U$，第二列始终共用 $V$。
+\[\begin{gathered}X_n^*=Q_n(U),\qquad X^*=Q(U),\\Y_n^*=R_n(V),\qquad Y^*=R(V).\end{gathered}\]
+\textbf{Check the joint laws.} Quantiles give the marginals. Independence of $U,V$ gives independence within each new pair. With $F_n,G_n$ the original CDFs, || \textbf{核对每一对的联合分布。} 分位数构造保证边缘分布正确，$U,V$ 独立保证新的一对也相互独立。记原来的两个分布函数为 $F_n,G_n$，则
+\[\begin{aligned}P(X_n^*\le x,Y_n^*\le y)&=F_n(x)G_n(y)\\&=P(X_n\le x,Y_n\le y).\end{aligned}\]
+The limiting pair agrees in law by the same argument. No independence across different $n$ is required. || 对极限的一对变量，同理可得联合分布相同。这里不要求不同 $n$ 之间独立。
+\textbf{Take the sum on the intersection of two full-measure sets.} The quantile form of Skorokhod gives $X_n^*\asto X^*$ and $Y_n^*\asto Y^*$. Thus || \textbf{在两个满测集的交集上取和。} Skorokhod 的分位数构造给出 $X_n^*\asto X^*$ 和 $Y_n^*\asto Y^*$。因此
+\[X_n^*+Y_n^*\asto X^*+Y^*.\]
+The joint laws just checked give $X_n^*+Y_n^*\overset d=X_n+Y_n$ and $X^*+Y^*\overset d=X+Y$, proving the claim. || 前面核对的联合分布保证 $X_n^*+Y_n^*\overset d=X_n+Y_n$，且 $X^*+Y^*\overset d=X+Y$，所以原来的和依分布收敛。
+%%
+Using the same input for both coordinates can destroy independence. If the given $X,Y$ have no specified dependence, the conclusion refers to the sum of independent copies of their laws. || 两个坐标若共用同一个随机输入，可能破坏独立性。若只知道极限 $X,Y$ 的两个边缘分布，结论应写成两个独立副本之和的分布。
+
+@@09|joint|Core|Why independence prevents convergence to the target|HW 6.3 的另一种证明，独立副本为何靠不近？|weak marginals modes hw6-3 q-A8.10 ex-copy
+Assume $X_n\dto X$, the CDF $F$ of $X$ is continuous, and each $X_n$ is independent of $X$. Use Skorokhod to show $X_n$ cannot converge in probability to this $X$. || 已知 $X_n\dto X$，$X$ 的分布函数 $F$ 连续，且每个 $X_n$ 与 $X$ 独立。用 Skorokhod 表示证明 $X_n$ 不会依概率收敛到这个 $X$。
+%%
+\textbf{Identify the pair whose law must be preserved.} To study $|X_n-X|$, the two coordinates must remain independent. Take independent $U,V\sim U(0,1)$, let $Q_n,Q$ be the quantiles, and set || \textbf{先想清楚要保留哪一对的分布。} 研究 $|X_n-X|$ 时，必须保留两项的独立性。取相互独立的 $U,V\sim U(0,1)$，记分位数为 $Q_n,Q$，令
+\[A_n=Q_n(U),\quad A=Q(U),\quad B=Q(V).\]
+Then $A_n\asto A$ by the quantile representation. Also $(A_n,B)\overset d=(X_n,X)$ by independence and the correct marginals. || 由分位数表示有 $A_n\asto A$。同时由于独立性和边缘分布正确，$(A_n,B)\overset d=(X_n,X)$。
+\textbf{Use a bounded continuous test of the distance.} Let $h(t)=\min\{1,|t|\}$. Since $A,B$ are independent with the same continuous CDF, || \textbf{对距离取一个有界连续函数。} 令 $h(t)=\min\{1,|t|\}$。因为 $A,B$ 独立且有相同的连续分布函数，
+\[P(A=B)=\int_{\R} P(A=b)\,dF(b)=0.\]
+Thus $h(A-B)>0$ a.s. DCT and equality of the pair laws give || 因此 $h(A-B)>0$ a.s.。由整对同分布及 DCT，
+\[\begin{aligned}E[h(X_n-X)]&=E[h(A_n-B)]\\&\longrightarrow E[h(A-B)]>0.\end{aligned}\]
+\textbf{Contradict convergence in probability.} For every $0<\varepsilon<1$ we also have || \textbf{与依概率收敛矛盾。} 对每个 $0<\varepsilon<1$，按误差是否超过阈值拆开，有
+\[E[h(X_n-X)]\le\varepsilon+P(|X_n-X|>\varepsilon).\]
+If $X_n\pto X$, first sending $n$ to infinity and then $\varepsilon$ to zero would give limit zero. || 若 $X_n\pto X$，先令 $n$ 趋于无穷，再令 $\varepsilon$ 趋于零，就会得到极限为零，矛盾。
+%%
+The coupled limit of $A_n$ is $A$. The original target is represented by $B$. Both have law $F$, but replacing $B$ with $A$ would lose the original independence and change the error distribution. || 跟随 $A_n$ 一起收敛的极限是 $A$，原题指定的目标变量由 $B$ 代表。二者分布都是 $F$。若把 $B$ 换成 $A$，就丢掉了原题的独立性，误差分布也随之改变。
+
+@@10|joint|Core|Conditioning at an independent random threshold|综合题，随机阈值下的条件期望|ce weak independence dom a3 r5 ex-observation
+Suppose $X_n\dto X$ with CDFs $F_n,F$. Suppose $Y\sim U(0,1)$ is independent of each $X_n$ and of $X$. Set $\C=\sigma(Y)$. Compute $E[I_{\{X_n\le Y\}}\mid\C]$ and prove convergence to $E[I_{\{X\le Y\}}\mid\C]$ a.s. and in $L^1$, even when $F$ has jumps. || 已知 $X_n\dto X$，相应的分布函数为 $F_n,F$。令 $Y\sim U(0,1)$ 与每个 $X_n$ 以及 $X$ 分别独立，取 $\C=\sigma(Y)$。计算 $E[I_{\{X_n\le Y\}}\mid\C]$，证明它几乎处处且在 $L^1$ 中收敛到 $E[I_{\{X\le Y\}}\mid\C]$。允许 $F$ 有跳点。
+%%
+\textbf{Identify the conditional expectation on the original space.} With $Y=y$ fixed, independence suggests $F_n(y)$. This gives a $\C$-measurable candidate $F_n(Y)$. For each Borel set $B$ use the product law and integrate first over $X_n$. || \textbf{先在原空间上认出条件期望。} 固定 $Y=y$，由独立性猜测答案为 $F_n(y)$。候选量 $F_n(Y)$ 对 $\C$ 可测。对任意 Borel 集 $B$，用乘积分布先对 $X_n$ 积分，
+\[\begin{aligned}&E[I_{\{Y\in B\}}I_{\{X_n\le Y\}}]\\&\quad=\int_{B\cap(0,1)}P(X_n\le y)\,dy\\&\quad=E[I_{\{Y\in B\}} F_n(Y)].\end{aligned}\]
+These events exhaust $\sigma(Y)$. By definition the answer is $F_n(Y)$, and the limiting conditional expectation is $F(Y)$. || 这些事件遍历了 $\sigma(Y)$。由定义可知所求为 $F_n(Y)$，极限变量对应的条件期望同理是 $F(Y)$。
+\textbf{Prove convergence using copies at a fixed threshold.} Take Skorokhod copies $X_n^*\asto X^*$ with the original marginals. At every fixed $y$ with $P(X^*=y)=0$, the inequality eventually has the correct truth value. || \textbf{先固定阈值，用副本证明收敛。} 取边缘分布正确的 Skorokhod 副本 $X_n^*\asto X^*$。固定满足 $P(X^*=y)=0$ 的 $y$，除去零测集后，不等号两侧的大小顺序最终稳定。
+\[I_{\{X_n^*\le y\}}\asto I_{\{X^*\le y\}}.\]
+The indicators are bounded by one, so DCT gives || 示性函数被 1 控制，由 DCT 得
+\[F_n(y)=E[I_{\{X_n^*\le y\}}]\to E[I_{\{X^*\le y\}}]=F(y).\]
+\textbf{Substitute the observed threshold.} A CDF has at most countably many jumps. Since $Y$ has no atoms, it avoids them a.s. Hence $F_n(Y)\asto F(Y)$. Another application of DCT, using $|F_n(Y)-F(Y)|\le1$, gives || \textbf{最后才代入观测值。} 分布函数至多有可数个跳点。$Y$ 无原子，几乎必然避开它们，因此 $F_n(Y)\asto F(Y)$。再由 $|F_n(Y)-F(Y)|\le1$ 用一次 DCT，得到
+\[E|F_n(Y)-F(Y)|\to0.\]
+%%
+The CDF convergence at fixed continuity points also follows from the definition of weak convergence. Here the copy proof shows why the jump set matters. The first step used independence on the original space, so no conditional expectation was transferred using only marginal laws. || 固定连续点处的收敛也可直接由弱收敛定义得到。这里用副本证明，可以看到为什么要避开跳点。第一步已经在原空间用独立性算出条件期望，整个论证没有仅凭边缘同分布就搬运条件期望。

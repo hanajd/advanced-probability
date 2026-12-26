@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)];
 const {pages:P,formulas,macros}=DB;
 const items=Object.values(P),ids=items.map(x=>x.id);
-const codes={cards:['Concepts','知识卡片'],sprint:['Practice','半天刷题'],quick:['Recall','考前速查'],homework:['HW 5–9','作业 5–9'],guide:['Theory','专题复习'],bank:['Exercises','公开题库']};
-const types=Object.keys(codes), tabs=Object.fromEntries(types.map(k=>[k,items.filter(x=>x.tab===k)]));
+const codes={cards:['Concepts','知识卡片'],sprint:['Practice','半天刷题'],quick:['Recall','考前速查'],examples:['Counterexamples','反例'],homework:['HW 5–9','作业 5–9'],guide:['Theory','专题复习'],bank:['Exercises','公开题库']};
+const types=Object.keys(codes), tabs=Object.fromEntries(types.map(k=>[k,items.filter(x=>x.tab===k&&!x.index)]));
 // Timing and order are independent of stable public IDs and saved progress.
 tabs.sprint=Object.keys(DB.plan).map(id=>P[id]);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
@@ -50,7 +50,14 @@ function math(s){
 }
 const rawTitle=p=>loc(p.name), title=p=>math(rawTitle(p));
 function plain(s){return s.replace(/⟪(\d+)⟫/g,(_,i)=>formulas[i][0].replace(/\\(?:mathbb|mathcal|mathrm|text)\s*/g,'').replace(/[\\{}]/g,'')).replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>')}
-function code(p){return p.tab==='bank'?p.no:p.tab==='sprint'?p.id[0].toUpperCase()+nn(p.no):p.tab==='homework'?'HW '+p.no:({cards:'K',guide:'S',quick:'R'})[p.tab]+nn(tabs[p.tab].indexOf(p)+1)}
+function code(p){
+ if(p.index)return p.tab==='examples'?'E':'SK';
+ if(p.series)return p.series+p.no;
+ if(p.tab==='bank')return p.no;
+ if(p.tab==='sprint')return p.id[0].toUpperCase()+nn(p.no);
+ if(p.tab==='homework')return 'HW '+p.no;
+ return ({cards:'K',guide:'S',quick:'R',examples:'E'})[p.tab]+nn(tabs[p.tab].indexOf(p)+1);
+}
 const paths={
  menu:'M3 6h18M3 12h18M3 18h18',search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
  bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z',saved:'M3 6V4h7l2 3h9v13H3V6Zm0 4h18',
@@ -76,8 +83,8 @@ function head(){
  document.title=plain(rawTitle(record()))+' · '+Z('高等概率论','Advanced Probability');
  $('#brandText').innerHTML=Z('高等概率论<small>期末复习手册</small>','Probability<small>Final review</small>');
  $('#menu').innerHTML=icon('menu');$('#menu').ariaLabel=Z('打开目录','Open contents');
- const short=Z(['知识卡','刷题','速查','作业','专题','题库'],['Cards','Drill','Recall','HW','Guide','Bank']);
- $('#sections').innerHTML=types.map((k,i)=>'<a href="#'+(state.recent[k]||tabs[k][0].id)+'"'+(tab()===k?' aria-current="page"':'')+' aria-label="'+loc(codes[k])+'"><span>'+loc(codes[k])+'</span><b>'+short[i]+'</b></a>').join('');
+ const short=Z(['知识卡','刷题','速查','反例','作业','专题','题库'],['Cards','Drill','Recall','Counterex.','HW','Guide','Bank']);
+ $('#sections').innerHTML=types.map((k,i)=>'<a href="#'+(k==='examples'?'counterexamples':state.recent[k]||tabs[k][0].id)+'"'+(tab()===k?' aria-current="page"':'')+' aria-label="'+loc(codes[k])+'"><span>'+loc(codes[k])+'</span><b>'+short[i]+'</b></a>').join('');
  $('#tools').innerHTML=ico('search','search',Z('搜索全部内容','Search all topics'))+ico('saved','saved',Z('收藏夹和错题','Bookmarks and retries'))+
  btn('paper',icon('paper')+'<span>'+Z('组卷','Paper')+'</span>','tool','aria-label="'+Z('我的试卷','Build a practice paper')+'"')+btn('type','Aa','sizeBtn','aria-label="'+Z('字号与学习记录','Text size and progress')+'"')+
  '<div class="seg">'+btn('zh','中<span>文</span>','',pressed(zh))+btn('en','EN','',pressed(!zh))+'</div>';
@@ -92,6 +99,8 @@ function visible(){
  return ls;
 }
 function group(p){
+ if(p.index)return '';
+ if(p.series)return Z('Skorokhod 例题','Skorokhod examples');
  if(p.tab==='sprint'){
   if(!minutes(p))return Z('选练 · 综合与证明','Extra practice');
   if(['a1','a2','p3','p6'].includes(p.id))return Z('条件期望与预测','Conditioning and prediction');
@@ -99,6 +108,7 @@ function group(p){
   return Z('回顾关键步骤','Review selected steps');
  }
  if(p.tab==='cards')return loc(DB.groups[p.group]);
+ if(p.tab==='examples'&&!p.index)return loc(DB.exampleGroups[p.group]);
  if(p.tab==='homework')return 'HW '+p.no.split('.')[0]+' · '+loc([['Tails','尾概率'],['Convergence','收敛'],['CLT','中心极限定理'],['Moments','矩估计'],['Conditioning','条件期望']][p.no[0]-5]);
  if(p.tab==='guide')return Z('第 '+p.lecture+' 讲','Lecture '+p.lecture);
  if(p.tab==='bank')return loc(DB.names[p.topic]);
@@ -113,15 +123,16 @@ function rail(){
  const k=tab(),ls=k==='sprint'?tabs.sprint:visible(),nums=tabs[k],n=nums.filter(p=>state.done.includes(p.id)).length, prev=$('#list').scrollTop;
  let options='';
  if(k==='cards')options=btn('compare',icon('compare')+Z('易混条件辨析','Compare conditions')+icon('right'),'shortcut');
+ if(k==='examples')options=link('counterexamples',icon('list')+Z('收敛关系表与反例索引','Implication table and index')+icon('right'),'shortcut');
  if(k==='sprint')options='<div class="seg wide">'+[2,3,4].map(h=>btn('time',h+Z(' 小时','h'),'','data-v="'+h+'" '+pressed(state.hours===h))).join('')+'</div>'+btn('strategy',icon('clock')+Z('时间分配与选题依据','Plan and rationale')+icon('right'),'shortcut');
  if(k==='quick')options=btn('diagnose',icon('clock')+Z('5 分钟应用诊断','5-minute diagnostic')+icon('right'),'shortcut');
  if(k==='quick'){
   const redo=tabs.quick.filter(x=>state.retry.some(k=>P[k].see.includes(x.id)||x.see.includes(k)||k===x.id)&&!state.done.includes(x.id));
   if(redo.length)options+='<div class="targeted">'+Z('优先复测','Recheck')+' '+redo.map(p=>link(p.id,code(p))).join(' ')+'</div>';
  }
- if(k==='guide')options=btn('quiz',icon('check')+Z('11 道判断自测','11 true/false tests')+icon('right'),'shortcut');
+ if(k==='guide')options=link('skorokhod',icon('list')+Z('Skorokhod 构造与证明','Skorokhod practice')+icon('right'),'shortcut')+btn('quiz',icon('check')+Z('11 道判断自测','11 true/false tests')+icon('right'),'shortcut');
  if(k==='bank')options='<div class="seg wide">'+['all','1','2','core'].map((x,i)=>btn('filter',loc([['All','全部'],['First','首轮'],['Next','次轮'],['Core','核心']][i]),'','data-v="'+x+'" '+pressed(filter===x))).join('')+'</div>';
- $('#railHead').innerHTML=btn('search',icon('search')+Z('搜索题号、概念或公式','Search topics or IDs')+'<kbd>/</kbd>','find')+'<div class="railTitle"><b>'+loc(codes[k])+'</b><span>'+ls.length+' '+Z(k==='cards'?'张':k==='guide'?'节':'题','')+'</span>'+ico('menu','close',Z('关闭','Close'),'hideLeft')+'</div>'+options;
+ $('#railHead').innerHTML=btn('search',icon('search')+Z('搜索题号、概念或公式','Search topics or IDs')+'<kbd>/</kbd>','find')+'<div class="railTitle"><b>'+loc(codes[k])+'</b><span>'+ls.length+' '+Z(k==='cards'?'张':k==='guide'?'节':k==='examples'?'例':'题','')+'</span>'+ico('menu','close',Z('关闭','Close'),'hideLeft')+'</div>'+options;
  const list=$('#list');let a='',last=null;
  for(const p of ls){
   const g=group(p);if(g!==last){if(last)a+='</details>';last=g;if(g)a+='<details class="navgroup" '+((k==='bank'&&filter==='all'||k==='sprint'&&!minutes(p))&&g!==group(record())?'':'open')+'><summary>'+icon('down')+'<span>'+g+'</span><small>'+ls.filter(x=>group(x)===g).length+'</small></summary>'}
@@ -134,9 +145,12 @@ function rail(){
 }
 function saveBtn(p){const yes=state.saved.includes(p.id);return btn('save',icon('bookmark')+'<span>'+Z(yes?'已收藏':'收藏',yes?'Saved':'Save')+'</span>','save','data-id="'+p.id+'" '+pressed(yes))}
 function neighbors(){
- const list=visible(),pos=list.findIndex(p=>p.id===here),k=tab(),p=record();
- const prev=list[pos-1],next=list[pos+1]||(k==='sprint'?P.r1:null);
- const l=Z(k==='cards'?'上一张':k==='guide'?'上一节':'上一题','Previous'),r=Z(k==='cards'?'下一张':k==='guide'?'下一节':next?.tab==='quick'&&k==='sprint'?'速查':'下一题','Next');
+ const list=readingOrder(),pos=list.findIndex(p=>p.id===here),k=tab(),p=record();
+ $('#pager').hidden=!!p.index;
+ if(p.index){$('#pager').replaceChildren();return}
+ const index=k==='examples'?P.counterexamples:p.series?P.skorokhod:null;
+ const prev=list[pos-1]||index,next=list[pos+1]||(k==='sprint'?P.r1:index);
+ const l=prev?.index?Z('目录','Index'):Z(k==='cards'?'上一张':k==='guide'&&!p.series?'上一节':k==='examples'?'上一例':'上一题','Previous'),r=next?.index?Z('目录','Index'):Z(k==='cards'?'下一张':k==='guide'&&!p.series?'下一节':k==='examples'?'下一例':next?.tab==='quick'&&k==='sprint'?'速查':'下一题','Next');
  $('#pager').innerHTML=(prev?link(prev.id,icon('back')+'<span>'+l+'</span>','move'):'<span class="ghost"></span>')+'<div>'+
  btn('retry',icon('retry')+Z('再看','Retry'),'mark retry',pressed(state.retry.includes(here)))+btn('done',icon('check')+Z(state.done.includes(here)?'已掌握':'标记掌握',state.done.includes(here)?'Mastered':'Got it'),'mark done',pressed(state.done.includes(here)))+'</div>'+
  (next?link(next.id,'<span>'+r+'</span>'+icon('next'),'move next'):btn('saved',Z('回顾','Review')+icon('next'),'move next'));
@@ -203,11 +217,14 @@ function exercise(p){
 }
 const levelNames={P1:['Core','核心'],P2:['Standard','常规'],P3:['Optional','拓展'],Short:['Quick','快练'],Extra:['Reserve','备选'],Core:['Core','核心'],Standard:['Standard','常规'],Marked:['Marked','重点'],Bridge:['Bridge','衔接']};
 function pageBody(p){
+ if(p.id==='skorokhod')return skIndex();
+ if(p.index)return exampleIndex();
  const quick=p.tab==='quick',sprint=p.tab==='sprint',guide=p.tab==='guide',cls=p.tab;
  const sub=group(p)||loc(codes[p.tab]);
  const meta='<div class="meta"><span>'+esc(sub)+'</span>'+(p.level?'<span class="badge">'+loc(levelNames[p.level])+'</span>':'')+(sprint&&minutes(p)?'<span class="time">'+icon('clock')+minutes(p)+Z(' 分钟',' min')+'</span>':'')+'</div>';
- const content=guide?'<p class="lead">'+math(loc(p.lead))+'</p>'+tryApplication(p)+'<div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):exercise(p);
- return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+content;
+ const content=p.series?skBody(p):guide?'<p class="lead">'+math(loc(p.lead))+'</p>'+tryApplication(p)+'<div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):p.tab==='examples'?exampleBody(p):exercise(p);
+ const shortcut=['g-skorokhod','weak','quantile','p5','r5','a7','hw6-3'].includes(p.id)?skLink():'';
+ return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+content;
 }
 function mapPanel(){
  const nodes=[[11,13,112,Z('几乎处处','Almost surely')],[163,13,112,'Lᵖ '+Z('收敛','limit')],[87,92,112,Z('依概率','In probability')],[87,169,112,Z('依分布','In law')]];
@@ -229,17 +246,27 @@ function drawSpike(){
 function related(p){
  const side=(arr,head,lim=5)=>arr.length?'<section class="links">'+head+arr.slice(0,lim).map(id=>link(id,'<small>'+code(P[id])+'</small><span>'+title(P[id])+'</span>'+icon('right'),'rel')).join('')+'</section>':'';
  let m=p.see.filter(id=>P[id].tab==='cards'),r=p.see.filter(id=>P[id].tab!=='cards');
- let top=['modes','arrows','weak','vitali'].includes(p.id)?mapPanel():['event','ui','dom','uniform-events','conditional-ui'].includes(p.id)?spikePanel():'';
+ let top=['modes','arrows','weak','vitali'].includes(p.id)?mapPanel():['event','ui','dom','uniform-events','conditional-ui','ex-spike','ex-orders'].includes(p.id)?spikePanel():'';
+ if(p.tab==='examples'&&!p.index)top+=link('counterexamples',icon('list')+Z('全部反例','All counterexamples')+icon('right'),'shortcut');
  if(p.tab==='cards'||p.tab==='quick'||p.tab==='guide')r=[...tabs.sprint.map(x=>x.id).filter(x=>r.includes(x)),...r.filter(x=>P[x].tab!=='sprint')];
  if(isQ(p))top+=btn('add',icon(state.paper.includes(p.id)?'check':'plus')+Z(state.paper.includes(p.id)?'已加入试卷':'加入试卷',state.paper.includes(p.id)?'Added to paper':'Add to paper'),'toPaper',pressed(state.paper.includes(p.id)));
  if(p.tab==='sprint')top+=btn('strategy',icon('clock')+Z('复习计划 · '+state.hours+' 小时',state.hours+'h practice plan')+icon('right'),'shortcut');
  if(p.tab==='quick'){const a=[30,20,15][4-state.hours];top+='<section class="quickPlan">'+label('查漏补缺','Last review','clock')+'<p>'+Z('先做 5 分钟诊断，再用 '+(a-10)+' 分钟复习标记题，最后 5 分钟复测。','Diagnose for 5 min. Review marked items for '+(a-10)+' min. Retest for 5 min.')+'</p>'+btn('diagnose',Z('开始诊断','Start')+icon('next'),'inline')+'</section>'}
- if(p.tab==='guide')top+=btn('quiz',icon('check')+Z('判断自测','True or false')+icon('right'),'shortcut');
- if(p.tab==='guide')top+=btn('proofs',icon('list')+Z('展开或收起全部证明','Toggle all proofs'),'shortcut');
+ if(p.tab==='guide'&&!p.series&&!p.index){
+  top+=btn('quiz',icon('check')+Z('判断自测','True or false')+icon('right'),'shortcut');
+  top+=btn('proofs',icon('list')+Z('展开或收起全部证明','Toggle all proofs'),'shortcut');
+ }
+ if(p.series)top+=link('skorokhod',icon('list')+Z('全部 Skorokhod 例题','All Skorokhod examples')+icon('right'),'shortcut');
+ if(p.id==='skorokhod')top+=link('counterexamples',icon('list')+Z('查找反例','Counterexamples')+icon('right'),'shortcut');
  top+=btn('notation',icon('book')+Z('常用记号','Notation')+icon('right'),'shortcut');
  if(p.tab==='cards'&&p.group==='A')top+=btn('compare',icon('compare')+Z('辨析相近概念','Compare concepts')+icon('right'),'shortcut');
  let priority=p.tab==='quick'?items.filter(x=>state.retry.includes(x.id)&&x.see.includes(p.id)).map(x=>x.id):[];
- return top+side(priority,label('我的再看清单','My retries','retry'))+side(m,label('相关知识卡','Related cards','book'),4)+side(r,label('关联内容','Continue studying','list'),8);
+ const examples=p.tab==='examples'?[]:tabs.examples.filter(e=>e.see.includes(p.id)).map(e=>e.id);
+ if(!p.index&&!p.series&&p.tab!=='examples'){
+  const practice=skPages.filter(e=>e.see.includes(p.id)).map(e=>e.id);
+  if(practice.length)r.unshift(...practice.slice(0,2));
+ }
+ return top+side(priority,label('我的再看清单','My retries','retry'))+side(m,label('相关知识卡','Related cards','book'),4)+side(examples,link('counterexamples',label('相关反例','Counterexamples','list')+icon('right'),'exampleMore'),3)+side(r,label('关联内容','Continue studying','list'),8);
 }
 function fit(root=document){
  const blocks=all('.formula',root).filter(f=>f.clientWidth);
@@ -261,7 +288,7 @@ function render(reset=false){
  if(!visible().some(x=>x.id===here))filter='all';
  head();rail();
  $('#reading').innerHTML=pageBody(p);$('#context').innerHTML=related(p);
- neighbors();if(p.tab==='guide')figures();drawSpike();fit($('#reader'));
+ neighbors();if(p.tab==='guide'||p.tab==='examples')figures();drawSpike();fit($('#reader'));
  const a=$('#reading .answer');if(a)a.addEventListener('toggle',()=>{view[p.id]=a.open});
  if(reset)window.scrollTo(0,0);
  const now=$('#sections [aria-current]'), bar=$('#sections');
