@@ -24,7 +24,8 @@ const rules=[
  ['conditional-moment',/条件方差|零误差|零预测误差|\bconditional variance|zero (?:prediction )?error\b/i],
  ['kernel',/正则条件(?:概率|分布)|条件分布|概率核|转移核|\b(?:regular conditional (?:distribution|probabilit(?:y|ies)|law)|conditional (?:distributions?|laws?)|probability kernel|kernel)\b/i],
  ['ce',/条件期望(?:的定义)?|条件均值|条件概率|\bconditional (?:expectations?|means?|probabilit(?:y|ies))\b/i],
- ['generator',/生成族|生成类|π[–—-]λ|单调类|\b(?:generating class|generator|pi[-– ]lambda|monotone class)\b/i],
+ ['as',/非负变量的零积分性质|零积分性质|零期望性质|\bzero[- ]integral property\b/i],
+ ['generator',/⟪\d+⟫[–-]⟪\d+⟫\s*定理|生成族|生成类|π[–—-]λ|单调类|\b(?:generating class|generator|pi[-– ]lambda|monotone class)\b/i],
  ['sigma',/子?\s?⟪\d+⟫\s*[-–]?\s*(?:代数|域)|(?:子\s*)?σ\s*(?:代数|域)|可测性?|信息集|博雷尔集|\b(?:Borel(?![–— -]Cantelli)|measurable|measurability|subfield|information set|sigma[ -](?:field|algebra))\b|(?:sub[ -])?⟪\d+⟫[ -](?:field|algebra)s?/i],
  ['projection',/正交投影|投影|正交性?|最优(?:线性)?预测|均方(?:预测)?误差|平方损失|\b(?:orthogonal(?:ity)?|projection|best (?:linear )?predictor|mean[- ]square(?:d)? (?:prediction )?error|squared loss)\b/i],
  ['tower',/塔式性质|塔式法则|提出(?:已知|无界|可测)因子|可测因子|平滑公式|\b(?:tower property|taking out|pull[- ]out|smoothing)\b/i],
@@ -33,8 +34,8 @@ const rules=[
  ['fatou',/条件\s*Fatou|法图(?:引理|不等式)?|\b(?:conditional )?Fatou\b/i],
  ['dom',/条件\s*DCT|(?:条件)?(?:支配|控制)收敛(?:定理)?|可积(?:的)?(?:上界|控制(?:变量)?)|共同控制|\b(?:conditional )?(?:DCT|dominated convergence(?: theorem)?)\b|integrable (?:dominator|envelope|bound|majorant)/i],
  ['jensen',/条件\s*Jensen|詹森(?:不等式)?|琴生(?:不等式)?|收缩性|凸函数|\b(?:conditional )?(?:Jensen|convex function|contraction)\b/i],
- ['holder',/柯西[–—-]?施瓦茨|共轭指数|施瓦茨不等式|\b(?:H[oö]lder|Cauchy[–— -]Schwarz|Schwar[t]?z inequality)\b/i],
- ['markov',/马尔可夫(?:不等式)?|切比雪夫(?:不等式)?|尾概率|\b(?:Markov|Cheby(?:s|sh)hev|tail probabilit(?:y|ies))\b/i],
+ ['holder',/条件\s*(?:Cauchy[–— -]Schwarz|Hölder)|柯西[–—-]?施瓦茨|共轭指数|施瓦茨不等式|\b(?:H[oö]lder|Cauchy[–— -]Schwarz|Schwar[t]?z inequality)\b/i],
+ ['markov',/条件\s*(?:Chebyshev|Markov)|马尔可夫(?:不等式)?|切比雪夫(?:不等式)?|尾概率|\b(?:Markov|Cheby(?:s|sh)hev|tail probabilit(?:y|ies))\b/i],
  ['moment',/幂和不等式|三角不等式|矩不等式|矩范数|明可夫斯基|\b(?:Minkowski|triangle inequality|moment inequalities)\b/i],
  ['integral',/绝对可积性?|累次积分|积分换序|交换积分|富比尼|\b(?:Fubini|Tonelli|iterated integrals?|absolute integrability|absolutely integrable)\b/i],
  ['tails',/尾积分(?:公式)?|尾部积分|尾分布|\b(?:tail integrals?|tail formula|layer[- ]cake)\b/i],
@@ -98,10 +99,16 @@ function fromTex(tex,id){
  if(/\\sum.*\\E.*2\+\\delta/.test(tex))return 'lindeberg';
  return '';
 }
-module.exports=({pages,formulas})=>(p,s,lang)=>{
+module.exports=({pages,formulas})=>(p,s,lang,solution=false)=>{
+ const visited=new Set();
  const hint=id=>(lang?'查看卡片 · ':'View card · ')+pages[id].name[lang].replace(/"/g,'&quot;');
  const lex=(id,text)=>{
    if(!id)return text;
+   if(solution){
+    // Don't interrupt a derivation with links on every occurrence of a symbol.
+    if(visited.has(id)||(/⟪/.test(text)&&id!=='generator')||/a\.s\.|几乎处处$|几乎必然$|^可测$|^独立$|^measurable$/i.test(text))return text;
+    visited.add(id);
+   }
    if(!pages[id]||pages[id].tab!=='cards')throw Error('Missing term '+id);
    return '<button type="button" class="term" title="'+hint(id)+'" data-card="'+id+'" aria-haspopup="dialog">'+text+'</button>';
  };
@@ -129,6 +136,6 @@ module.exports=({pages,formulas})=>(p,s,lang)=>{
    })).join('');
  }).join('').replace(/<div class="formula">⟪(\d+)⟫/g,(m,n)=>{
    const id=fromTex(formulas[n][0],p.id);
-   return id?'<div class="formula termDisplay" title="'+hint(id)+'" data-card="'+id+'" role="button" tabindex="0" aria-haspopup="dialog">⟪'+n+'⟫':m;
+   return id&&!solution?'<div class="formula termDisplay" title="'+hint(id)+'" data-card="'+id+'" role="button" tabindex="0" aria-haspopup="dialog">⟪'+n+'⟫':m;
  });
 };

@@ -91,6 +91,29 @@ for(const s of db.pages['uniform-events'].parts[1])assert(expand(s).includes('\\
 for(const [t] of db.formulas)if(t.includes('\\int'))assert(!/[FG](?:_n)?\(d[a-z]\)/.test(t),t);
 for(const s of db.pages['q-A5.17'].prompt)assert(s.includes('data-card="stieltjes"')&&expand(s).includes('dF(x)')&&expand(s).includes('dG(x)'));
 assert.equal(db.modeRows.length,4);
-assert.deepEqual(counts,{cards:48,sprint:7,quick:10,homework:12,guide:12,bank:156});
+const drills=list.filter(p=>p.tab==='sprint');
+assert.deepEqual(Object.keys(db.plan).sort(),drills.map(x=>x.id).sort());
+assert.equal(drills.filter(p=>p.id.startsWith('a')).length,7);
+assert(drills.every(p=>p.parts.length===5&&p.worked));
+assert(['a1','a2','a3','a4','a5','a6','a7'].every(id=>db.plan[id].every(n=>n>0)&&!db.pages[id].printed));
+for(const [i,h] of [2,3,4].entries()){
+ const worked=Object.values(db.plan).reduce((t,minutes)=>t+minutes[i],0);
+ assert.equal(worked+[5,10,10][i]+[15,20,30][i],60*h,'timed practice plan');
+}
+for(const lang of [0,1]){
+ for(const [id,name] of [['hw9-2','as'],['hw9-2','markov'],['p2','mct'],['a3','fatou'],['a5','holder'],['a6','jensen'],['a7','weak']]){
+  assert(db.pages[id].worked[lang].includes('data-card="'+name+'"'),id+' solution missing '+name);
+ }
+}
+assert(list.filter(p=>p.tab==='guide').every(p=>p.see.some(id=>/^a[1-7]$/.test(id))));
+assert(db.diagnostic.every(s=>['a1','a4','a5'].every(id=>s.includes('href="#'+id+'"'))));
+for(const p of list.filter(p=>['homework','sprint','quick'].includes(p.tab))){
+ // R6 translates the prose between its two mathematical conditions.
+ const displays=s=>[...s.matchAll(/⟪(\d+)⟫/g)].filter(m=>db.formulas[m[1]][1]).map(m=>{
+  const tex=db.formulas[m[1]][0];
+  return p.id==='r6'?tex.replace('且 ','and ').replace(' 一致可积',' is UI'):tex;
+ });
+ for(const [i,[en,zh]] of p.parts.entries())assert.deepEqual(displays(en),displays(zh),p.id+' displays '+i);
+}
+assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:12,bank:156});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);
-

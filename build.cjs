@@ -15,7 +15,8 @@ const byId=(a,b)=>{assert.deepEqual(a.map(x=>x[0][0]),b.map(x=>x[0][0]));return 
 const groups={A:['Continuity and measures','连续性与测度'],B:['Small events and tails','小事件与尾积分'],C:['Conditioning','条件期望与独立性'],D:['Convergence and limits','收敛与极限定理'],E:['Conditional expectation tools','条件期望的证明工具'],F:['Inequalities and limits','不等式、积分与极限']};
 const extra={products:['Tails and applications','尾积分与应用'],lln:['Laws of large numbers','大数定律'],clt:['CLT and delta method','中心极限定理与 Delta 方法']};
 const names={...extra};
-const prefix={sprint:'p',quick:'r',homework:'hw'};
+const prefix={applications:'a',sprint:'p',quick:'r',homework:'hw'};
+const plan=json('plan');
 const toHW=s=>'hw'+s.replace('.','-');
 const order=['modes','arrows','weak','lindeberg','uc','ac','measure','density','cdf','event','ui','uniform-events','vitali','conditional-ui','ce','generator','independence','dom'];
 const allCards=blocks('concept-cards');
@@ -33,7 +34,7 @@ const notation=json('notation').map(([id,tex,a,b,c,d])=>{
  return [id,fmt('$'+tex+'$'),[a,b],[fmt(c),fmt(d)]];
 });
 const compare=json('compare').map(([id,tex,a,b,c,d])=>[id,fmt('$'+tex+'$'),[a,b],[c,d]]);
-for(const key of ['sprint','quick','homework']){
+for(const key of Object.keys(prefix)){
  for(const [[n,en,topic,bank,level,special,hw],[,cn],a,b] of byId(blocks(key),blocks(key,true))){
   const A=a.split(/^%%$/m).map(x=>x.trim()),B=b.split(/^%%$/m).map(x=>x.trim()); assert.equal(A.length,B.length,n);
   const id=prefix[key]+n.replace('.','-'), cards=(refs[id]||'').split(' ').filter(Boolean);
@@ -42,7 +43,7 @@ for(const key of ['sprint','quick','homework']){
   const parts=A.map((t,i)=>pair(t,B[i]));
   if(key==='homework')assert([2,3].includes(parts.length),id);
   const correction=key==='homework'&&parts.length===3?parts.pop():undefined;
-  add(id,key,{name:[en,cn],no:n,topic,level,correction,parts,see});
+  add(id,key==='applications'?'sprint':key,{name:[en,cn],no:n,topic,level,correction,parts,see});
  }
 }
 for(const [[slug,lecture,pp,level,en,h],[,,,,cn,ch],a,b] of byId(blocks('review'),blocks('review',true))){
@@ -73,6 +74,14 @@ for(const [topic,ids] of Object.entries(topics)){
     parts:[[Q(r.problem),Q(z.problem||r.problem)],[fmt(bookMath(r.answer)),fmt(bookMath(z.answer||r.answer))]],see:[...new Set(see.filter(Boolean))]});
  }
 }
+// Hand-picked routes from a concept or a review prompt to a calculation.
+for(const [target,drill] of Object.entries({
+ 'g-definition':'a1','g-laws':'a2','g-projection':'a5','g-moments':'a6','g-integration':'a3',
+ r3:'a5',r7:'a1',r8:'a5','hw9-2':'a4','hw5-1':'a5','hw6-1':'a4',
+ 'p3':'a5','p6':'a3','p1':'a2','p2':'a3','p4':'a6','p5':'a7'
+})){
+ const p=pages[target];if(!p.see.includes(drill))p.see.push(drill);
+}
 for(const p of Object.values(pages)){
  for(const id of p.see){const target=pages[id];assert(target,p.id+' → '+id);
   if(!target.see.includes(p.id)&&p.tab!=='bank'&&target.tab!=='bank'&&p.tab!==target.tab)target.see.push(p.id)}
@@ -92,12 +101,17 @@ for(const p of Object.values(pages)){
  if(p.id==='q-A6.5')p.parts[0]=p.parts[0].map(s=>s.split(/<strong>Recall:|回顾定义/)[0].trim());
  p.prompt=p.parts[0].map(annotate);
  p.heading=p.name.map(annotate);
+ // Link the first mention of each rule in a solution. Keep unmarked originals for export.
  if(['hw6-2','q-A8.2'].includes(p.id))p.worked=p.parts[1].map(annotate);
+ else {
+  const marked=p.parts[1].map((s,i)=>prepare(p,s,i,true));
+  if(marked.some((s,i)=>s!==p.parts[1][i]))p.worked=marked;
+ }
  if(originals[p.id])p.printed=originals[p.id].map(annotate);
  if(p.correction)assert(p.printed&&p.tab==='homework',p.id);
 }
 for(const q of quizzes)q.prompt=q.q.map((s,i)=>prepare({id:'test-'+q.topic},s,i));
-const data={pages,names,groups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:prepare({id:'diagnose'},content('diagnostic.html'),0)};
+const data={pages,plan,names,groups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:[0,1].map(i=>prepare({id:'diagnose'},theory(content('diagnostic.html')),i))};
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
 const app=['app','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
@@ -106,4 +120,3 @@ const html=read('src/frame.html').replace('/*STYLE*/',()=>fonts+'\n'+read('src/s
 assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');
 fs.writeFileSync(draft?'preview.html':'index.html',html);
 console.log(Object.keys(pages).length+' items, '+order.length+' cards, '+quizzes.length+' self-tests, '+formulas.length+' distinct expressions, '+(Buffer.byteLength(html)/1e6).toFixed(2)+' MB');
-

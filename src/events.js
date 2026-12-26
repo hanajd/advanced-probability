@@ -31,11 +31,11 @@ function notation(){reference('notation')}
 function timing(){
  let min=0,html='';
  const slot=(title,d)=>{html+='<div class="slot"><span>'+Math.floor(min/60)+':'+nn(min%60)+'</span><div>'+title+'</div><b>'+d+Z(' 分',' min')+'</b></div>';min+=d};
- tabs.sprint.forEach((p,i)=>{if(i===3)slot(Z('休息','Break'),state.hours===2?5:10);const time=minutes(p.no);if(time)slot(link(p.id,title(p)),time)});
+ tabs.sprint.forEach(p=>{if(p.id==='a3')slot(Z('休息','Break'),state.hours===2?5:10);const time=minutes(p);if(time)slot(link(p.id,code(p)+' · '+title(p)),time)});
  slot(link('r1',Z('考前速查','Quick review')),[30,20,15][4-state.hours]);
  modal('strategy',Z('半天刷题','Practice plan'),'<div class="seg wide">'+[2,3,4].map(k=>btn('time',k+Z(' 小时','h'),'','data-v="'+k+'" '+pressed(state.hours===k))).join('')+'</div>'+html+DB.strategy);
 }
-function diagnostic(){modal('diagnose',Z('考前速查','Last review'),DB.diagnostic.replace('<!--UI-GIVEN-->',uiGiven()).replace('<details class="strategy test">','<details class="strategy test" open>'))}
+function diagnostic(){modal('diagnose',Z('考前速查','Last review'),math(loc(DB.diagnostic)).replace('<!--UI-GIVEN-->',uiGiven()))}
 function quiz(){
  const actual=Object.keys(testVotes),score=actual.filter(n=>DB.quizzes[n].ans===testVotes[n]).length;
  modal('quiz',Z('判断自测','True or false'),' <div class="quizTools">'+Z('已答 '+actual.length+' / 11，答对 '+score,actual.length+' of 11 answered · '+score+' correct')+btn('resetQuiz',Z('重新开始','Restart'),'secondary')+'</div>'+
@@ -50,8 +50,8 @@ function match(p,q){
  if(!searchIndex){
   searchIndex={};
   for(const o of items){
-   const text=[code(o),o.id,...o.name,...(o.parts?.[0]||o.lead||[]),o.topic||'',...(o.topic?DB.names[o.topic]:[]),...(o.see.filter(x=>P[x].tab==='cards').flatMap(x=>P[x].name))].join(' ');
-   const known={modes:'as Lp L1 L2 几乎处处 依概率 依分布 依律 弱收敛 in probability in distribution',arrows:'L1 L2 Lp 反例 implication',uc:'uniform continuity',ui:'UI uniform integrability 一致可积',ce:'conditional expectation 条件期望',generator:'pi lambda π λ 派兰姆达',weak:'Skorohod Skorokhod 弱收敛',event:'UAC 绝对连续',vitali:'L1 L2 Lp'};
+   const text=[code(o),o.id,...o.name,...(o.parts?.[0]||o.lead||[]),...(o.tab==='sprint'?o.parts[2]:[]),o.topic||'',...(o.topic?DB.names[o.topic]:[]),...(o.see.filter(x=>P[x].tab==='cards').flatMap(x=>P[x].name))].join(' ');
+   const known={modes:'as Lp L1 L2 几乎处处 依概率 依分布 依律 弱收敛 in probability in distribution',arrows:'L1 L2 Lp 反例 implication',as:'零积分性质 非负随机变量 几乎处处相等 zero expectation equality',tower:'提出因子 塔式性质 conditional mean',uc:'uniform continuity',ui:'UI uniform integrability 一致可积',ce:'conditional expectation 条件期望',generator:'pi lambda π λ 派兰姆达',weak:'Skorohod Skorokhod 弱收敛',event:'UAC 绝对连续',vitali:'L1 L2 Lp'};
    searchIndex[o.id]=norm(plain(text)+' '+(known[o.id]||''));
   }
  }
@@ -131,7 +131,7 @@ document.addEventListener('click',e=>{
   case 'save':toggle('saved',id);save();b.outerHTML=saveBtn(P[id]);rail();toast(Z(state.saved.includes(id)?'已收藏，可在收藏夹查看':'已取消收藏',state.saved.includes(id)?'Bookmark saved':'Bookmark removed'));break;
   case 'vote':refreshChoice(b);break;
   case 'height':all('.diagram [data-act=height]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawSpike();break;
-  case 'time':state.hours=+v;save();if(dialog.open)timing();if(tab()==='sprint'&&!minutes(record().no)&&!dialog.open)location.hash='p1';else render();break;
+  case 'time':state.hours=+v;save();if(dialog.open)timing();render();break;
   case 'strategy':timing();break;
   case 'diagnose':diagnostic();break;
   case 'quiz':quiz();break;
@@ -192,4 +192,3 @@ addEventListener('hashchange',()=>{
  render(true);if(memScroll.has(here))window.scrollTo(0,memScroll.get(here))
 });
 render(true);document.fonts.ready.then(()=>fit());
-

@@ -1,58 +1,63 @@
 @@1|Identify a conditional mean. Test independence.|independence|T1 T2 D11|Core|1|5.2
 Which field determines the test events? Why do rectangles suffice?
 %%
-For $W\in L^1$, $M=\E[W\mid\C]$ means $M\in L^1$ is $\C$-measurable and
+\textbf{To verify a prediction, read the field on the left.} Suppose $W\in L^1$, $\C=\sigma(Z)$ and $\mathcal H=\sigma(Y,Z)$. To try $M=\E[W\mid\C]$ as the answer given $\mathcal H$, note that $M$ is already integrable and $\mathcal H$-measurable. The remaining test is
 \[
-\int_A M\,dP=\int_A W\,dP\quad\text{for every }A\in\C.
+\int_D W\,dP=\int_D M\,dP\quad(D\in\mathcal H).
 \]
-To prove uniqueness of two candidates $M,N$, take $A=\{M>N\}\in\C$. The nonnegative variable $(M-N)\ind_A$ integrates to zero. Swap $M,N$.
+Start with $D=C\cap\{Y\in B\}$, where $C\in\C$ and $B$ is Borel. These events form a generating $\pi$-system. The good events form a $\lambda$-system because $W-M$ is integrable with mean zero. Apply the $\pi$–$\lambda$ theorem.
 
-With $\C=\sigma(Z)$ and $\mathcal H=\sigma(Y,Z)$,
+\textbf{To compute under conditional independence, remove an observation.} If $X\perp Y\mid Z$ and $g(X)$ is integrable, then
 \[
-X\perp Y\mid Z\iff \E[g(X)\mid\mathcal H]=\E[g(X)\mid\C]
+\E[g(X)\mid Y,Z]=\E[g(X)\mid Z].
 \]
-for every bounded Borel $g$. The right side is automatically $\mathcal H$-measurable. Test every $D\in\mathcal H$. First prove the integral equality on $C\cap\{Y\in B\}$. Those sets form a generating $\pi$-system. The good events form a $\lambda$-system by complements and countable disjoint unions. Invoke $\pi$–$\lambda$.
-
-\textbf{Trap.} One test $g(x)=x$ fails for symmetric standard normal $X$, $Y=X^2$ and constant $Z$.
+For example, if $P(X=1\mid Z)=p_Z$ for a binary $X$, pull out the known $Y$ for bounded $Y$.
+\[
+\E[XY\mid Y,Z]=Yp_Z,\qquad \E[XY\mid Z]=p_Z\E[Y\mid Z].
+\]
+Testing only the mean cannot establish conditional independence in general. Take a standard normal $X$, $Y=X^2$ and constant $Z$. The mean stays zero, while the second moment given $Y$ becomes $Y$.
 @@2|Conditional MCT, Fatou and DCT|limits|T6 T7|Core|2|6.2
 Name the monotone sequence. Where do both DCT bounds come from?
 %%
-If $0\le Y_n\uparrow Y$, the measurable limit $M=\liminf_n \E[Y_n\mid\C]$ satisfies, for all $A\in\C$,
+\textbf{Nonnegative increasing sums give equality.} If $W_k\ge0$, the partial sums are increasing. Conditional MCT lets us condition term by term. For independent $U,V\sim U(0,1)$ and $W_k=U V^k/2^k$,
 \[
-\begin{aligned}
-\int_A M\,dP&=\lim_n\int_A \E[Y_n\mid\C]\,dP\\
-&=\lim_n\int_A Y_n\,dP=\int_A Y\,dP.
-\end{aligned}
+\E\left[\sum_{k=0}^{\infty}W_k\mid U\right]
+=U\sum_{k=0}^\infty\frac{1}{2^k(k+1)}=2U\log 2.
 \]
-Use ordinary MCT, the definition, then ordinary MCT. Thus $\E[Y_n\mid\C]\uparrow \E[Y\mid\C]$ a.s.
+Use $\E[V^k]=1/(k+1)$ and $\sum_{j\ge1}x^j/j=-\log(1-x)$ at $x=1/2$.
 
-For arbitrary nonnegative $Y_n$, use $V_m=\inf_{k\ge m}Y_k\uparrow\liminf_nY_n$ and
+\textbf{With only nonnegativity use a one-sided bound.} Apply conditional Fatou to $Y_n\ge0$.
 \[
-\begin{gathered}
-\E[V_m\mid\C]\le\inf_{k\ge m}\E[Y_k\mid\C],\\
-\E[\liminf_n Y_n\mid\C]\le\liminf_n \E[Y_n\mid\C].
-\end{gathered}
+\E[\liminf_nY_n\mid\C]\le\liminf_n\E[Y_n\mid\C].
 \]
-For $X_n\to X$ a.s., $|X_n|\le H\in L^1$, apply Fatou to $H+X_n$ and $H-X_n$. Cancelling the finite $\E[H\mid\C]$ yields
+The increasing sequence behind this step is $V_m=\inf_{k\ge m}Y_k$. For $Y_n=nU\ind_{\{V\le1/n\}}$ and $\C=\sigma(U)$ the two sides are $0$ and $U$.
+
+\textbf{For a two-sided conclusion find a common bound.} If $X_n\to X$ a.s. and $|X_n|\le H\in L^1$, Fatou on $H+X_n$ bounds the liminf from below and Fatou on $H-X_n$ bounds the limsup from above. Conditional DCT gives
 \[
-\begin{aligned}
-\E[X\mid\C]&\le\liminf_n \E[X_n\mid\C]\\
-&\le\limsup_n \E[X_n\mid\C]\le \E[X\mid\C].
-\end{aligned}
+\E[X_n\mid\C]\asto \E[X\mid\C].
 \]
-\textbf{Trap.} $\sup_n\E|X_n|<\infty$ does not supply one integrable dominating variable.
+For $X_n=U\cos(n^{-1}V)$ take $H=U$ and $\C=\sigma(U)$. The answer tends to $U$. Separate bounds depending on $n$ will not justify this step.
 @@3|Projection and zero error|projection|T8|Core|3|9.2
 How do you remove the cross term? What gives almost sure equality?
 %%
-Take $X\in L^2$, $M=\E[X\mid\C]$, $Z\in L^2(\C)$. The product is integrable by Cauchy–Schwarz. Conditioning gives $\E[(X-M)(M-Z)]=0$, hence
+\textbf{For prediction, add and subtract the conditional mean.} Set $M=\E[X\mid\C]$ for $X\in L^2$, and let $Z\in L^2(\C)$. Conditional Jensen gives $M\in L^2$ and Cauchy–Schwarz gives an integrable product. Pull out $M-Z$.
 \[
-\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2].
+\begin{aligned}
+\E[(X-M)(M-Z)]
+&=\E[(M-Z)\E[X-M\mid\C]]=0,\\
+\E[(X-Z)^2]&=\E[(X-M)^2]+\E[(M-Z)^2].
+\end{aligned}
 \]
-The optimizer is $M$ a.s. The minimum equals $\E[\Var(X\mid\C)]$. Choosing $Z=\E X$ gives the total variance formula
+The minimizer is $M$ a.s. The minimum is $\E[\Var(X\mid\C)]$. With $Z=\E X$ this gives
 \[
 \Var X=\E[\Var(X\mid\C)]+\Var(M).
 \]
-If $\E[X^2\mid\C]=M^2$, then $\E[(X-M)^2]=0$. A nonnegative variable with expectation zero vanishes a.s. This is stronger than a sequence of squared errors tending to zero in expectation.
+
+\textbf{For equality, compute the error itself.} If $\E[X^2\mid\C]=M^2$, the conditional variance is zero. The tower property gives
+\[
+\E[(X-M)^2]=0\quad\Longrightarrow\quad P(X=M)=1.
+\]
+Cite the zero-integral property for nonnegative variables. For a sequence, $\E[(X_n-X)^2]\to0$ only guarantees convergence in probability via Markov. Almost sure convergence needs more.
 @@4|Moment inequalities and exponent ranges|conditional-moments|T4 T5 T15|Core|4|8.2
 Which inequality needs $p\ge1$? What is the constant below one?
 %%
@@ -73,6 +78,12 @@ Hölder controls a product for $p,q>1$, $1/p+1/q=1$. Minkowski controls a sum fo
 \E|AB|\le\|A\|_p\|B\|_q,\qquad
 \|A+B\|_p\le\|A\|_p+\|B\|_p.
 \]
+\textbf{When the event is rare, use its indicator as one factor.} Take $B=\ind_D$ and $q=p/(p-1)$. Since $\|\ind_D\|_q=P(D)^{1/q}$, Hölder yields
+\[
+\E[|A|\ind_D]\le\|A\|_p P(D)^{1-1/p}.
+\]
+For $\E A^2\le9$ and $P(D)\le0.04$, the bound is $3\sqrt{0.04}=0.6$. The conditional version with $p=2$ converts moments into probability bounds.
+
 \textbf{Trap.} For $0<p<1$ and nonnegative $X$, Jensen reverses because $x^p$ is concave on $[0,\infty)$.
 @@5|Skorokhod and weak convergence|skorokhod|T11 T12|Core|5|6.3
 What exactly is preserved? What stays on the new space?
@@ -102,7 +113,7 @@ Lecture 5, p. 9. For $\{X_i:i\in I\}\subset L^1$, UI means\[\sup_{i\in I}\E\!\le
 
 \textbf{Weak only.} Independent identically distributed fair signs $X,Y$ and $X_n=Y$ fail to converge in probability to $X$. A constant limit is an exception, $X_n\dto c$ implies $X_n\pto c$.
 
-\textbf{Power mean without a.s.} Independent events $P(A_n)=1/n$, $X_n=\ind_{A_n}$. Every finite positive moment tends to zero, yet infinitely many spikes occur a.s.
+\textbf{Power mean without a.s.} Choose independent events $A_n$ with $P(A_n)=1/n$ and put $X_n=\ind_{A_n}$. Every finite positive moment tends to zero, yet infinitely many spikes occur a.s.
 
 \textbf{Almost sure without first mean.} One uniform $U$, $X_n=n\ind_{\{U\le1/n\}}$. Paths eventually vanish but $\E X_n=1$.
 
@@ -164,6 +175,16 @@ Let $\C\subseteq\mathcal H$, $W\in L^1$. For $\C$-measurable $V$ with $VW\in L^1
 \end{aligned}
 \]
 If $W$ is independent of $\C$, then $\E[W\mid\C]=\E W$. Zero covariance alone is insufficient.
+
+\textbf{When the observation is a random threshold, freeze it.} Take independent $U,V\sim U(0,1)$. Given $U=u$, integrate over $v\in(0,u]$.
+\[
+\begin{aligned}
+P(V\le U\mid U)&=U,\\
+\E[V\ind_{\{V\le U\}}\mid U]&=\int_0^U v\,dv=U^2/2,\\
+\E[V\ind_{\{V\le U\}}]&=\E[U^2]/2=1/6.
+\end{aligned}
+\]
+Independence allows the use of the uniform density for $V$. The indicator still contains $V$.
 
 For $Z\in L^1(\A)$, splitting into $\{Z>0\}$ and $\{Z<0\}$ gives the HW5 test
 \[

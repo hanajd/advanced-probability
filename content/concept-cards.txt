@@ -149,7 +149,7 @@ For $p>0$, the standard implications are\[\begin{gathered}X_n\asto X\ \Longright
 Use the tail union for the first arrow. For the second apply Markov,\[P(|X_n-X|>\varepsilon)\le\frac{\E|X_n-X|^p}{\varepsilon^p}.\]For the third use $r_n=P(|X_n-X|>\varepsilon)$ to get\[F(x-\varepsilon)-r_n\le F_n(x)\le F(x+\varepsilon)+r_n.\]Let $n\to\infty$ and then $\varepsilon\downarrow0$ at a continuity point of $F$.
 第一条用尾并集包含单个事件。第二条用 Markov 不等式，@1@第三条记 $r_n=P(|X_n-X|>\varepsilon)$，用事件包含关系夹住分布函数，@2@先令 $n\to\infty$，再在 $F$ 的连续点令 $\varepsilon\downarrow0$。
 \textbf{No a.s. limit at zero.} Let $X_n=\ind_{A_n}$ for independent events with $P(A_n)=1/n$. Every positive absolute moment tends to zero but the events recur a.s. by Borel–Cantelli.\[\textstyle\sum_nP(A_n)=\infty.\]\textbf{No moment convergence.} For the same $U\sim U(0,1)$ throughout, $X_n=n^{1/p}\ind_{\{U\le1/n\}}\asto0$, yet $\E|X_n|^p=1$.\[\textstyle\E|X_n|^p=n\cdot(1/n)=1.\]\textbf{No convergence in probability to the specified limit.} Let $X,Y$ be independent fair signs and $X_n=Y$. The laws coincide but $P(|X_n-X|>1)=1/2$.
-\textbf{依概率甚至 $L^p$ 都不推出 a.s.。} 取独立事件 $P(A_n)=1/n$，令 $X_n=\ind_{A_n}$。各阶绝对矩都趋零，但由第二 Borel–Cantelli 引理，事件几乎必然发生无穷多次，因为@1@\textbf{a.s. 也不推出 $L^p$。} 用同一个 $U\sim U(0,1)$，令 $X_n=n^{1/p}\ind_{\{U\le1/n\}}\asto0$。高度恰好抵消了概率，@2@\textbf{依分布不推出依概率。} 取相互独立、等概率取正负 1 的 $X,Y$，令 $X_n=Y$。边缘分布相同，但 $P(|X_n-X|>1)=1/2$。
+\textbf{依概率甚至 $L^p$ 都不推出 a.s.。} 取相互独立且满足 $P(A_n)=1/n$ 的事件 $A_n$，令 $X_n=\ind_{A_n}$。各阶绝对矩都趋零，但由第二 Borel–Cantelli 引理，事件几乎必然发生无穷多次，因为@1@\textbf{a.s. 也不推出 $L^p$。} 用同一个 $U\sim U(0,1)$，令 $X_n=n^{1/p}\ind_{\{U\le1/n\}}\asto0$。高度恰好抵消了概率，@2@\textbf{依分布不推出依概率。} 取相互独立、等概率取正负 1 的 $X,Y$，令 $X_n=Y$。边缘分布相同，但 $P(|X_n-X|>1)=1/2$。
 If $X_n\dto c$ for a constant $c$, can we strengthen the conclusion to $X_n\pto c$?
 若 $X_n\dto c$，且 $c$ 为常数，能否推出 $X_n\pto c$？
 Both $c-\varepsilon$ and $c+\varepsilon$ are continuity points of the limit CDF. Thus\[P(|X_n-c|>\varepsilon)\le F_n(c-\varepsilon)+1-F_n(c+\varepsilon)\to0.\]
@@ -291,8 +291,8 @@ For $X\in L^1$ and $\G\subseteq\C$, averaging a finer prediction over coarser in
 若 $X$ 可积且 $\G\subseteq\C$，先按较细的信息预测，再按较粗的信息求条件期望，几乎处处有@1@
 For a bounded $\C$-measurable factor $V$, use the following identity almost surely. For finite unbounded $V$ also check $VX\in L^1$.\[\E[VX\mid\C]=V\E[X\mid\C].\]
 若 $V$ 有界且对 $\C$ 可测，下式几乎处处成立。若 $V$ 取有限值但无界，还要检查乘积 $VX$ 可积。@1@
-A factor known given $\C$ may still be unknown given $\G$. Recheck the field at each conditioning step.
-对较细的域可测的因子，换成较粗的域后可能无法确定。每提出一次因子，都要看当前竖线右边的域。
+Apply both rules in sequence. Suppose $\G\subseteq\C$, $V$ is $\C$-measurable and $X,VX$ are integrable. Then\[\E[VX\mid\G]=\E[V\,\E[X\mid\C]\mid\G].\]Check that $V$ is also $\G$-measurable before applying the pull-out rule to the outer expectation.
+把两个性质连用。设 $\G\subseteq\C$，$V$ 仍对 $\C$ 可测，$X,VX$ 可积。先给定 $\C$ 取条件期望，再退回 $\G$，@1@若想对外层再用一次提出因子的性质，要检查 $V$ 是否也能由 $\G$ 确定。
 Can $V=\ind_A$ be taken out if $A\in\C$?
 若 $A\in\C$，能把 $V=\ind_A$ 提到条件期望外吗？
 Yes. The event is observable and its indicator is bounded, so $|VX|\le|X|$.
@@ -323,13 +323,13 @@ If $X$ takes values $\pm1$ with equal probability, is $X$ measurable with respec
 若 $X$ 只取 $\pm1$ 且概率相等，它对 $\sigma(X^2)$ 可测吗？
 No. Both values give the same square, so observing the square cannot decide $\{X=1\}$.
 不可测。两种取值的平方相同，只看平方无法判断事件 $\{X=1\}$ 是否发生。
-@@conditional-moment|Conditional variance and zero error|条件方差与零误差|E|no|projection,ce,jensen|Homework#hw9-2
+@@conditional-moment|Conditional variance and zero error|条件方差与零误差|E|no|projection,ce,jensen,as|Homework#hw9-2
 Measure the error around the conditional mean
 看条件均值周围还剩多少波动
 For $X\in L^2$, set $M=\E[X\mid\C]$. Conditional variance is the conditional mean of the squared error.\[\Var(X\mid\C)=\E[(X-M)^2\mid\C].\]
 设 $X$ 平方可积，记 $M=\E[X\mid\C]$。以条件均值为预测量，误差平方在已知信息下的条件均值就是条件方差。@1@
-On a finite partition, compute the mean in each positive-probability cell. Subtract that cell’s mean, square the deviations, then average with the probabilities within that cell.
-若信息来自有限划分，先在每个正概率分支内求均值。用各取值减去本分支的均值，平方后再按分支内的条件概率加权。
+For moment data use the shortcut\[\Var(X\mid\C)=\E[X^2\mid\C]-M^2.\]For example, if $M=2$ and the conditional second moment is 7 on a cell, predicting 2 there leaves a conditional squared error of $7-2^2=3$.
+已知两个条件矩时，直接相减。@1@例如在某一分支上，条件均值为 2，条件二阶矩为 7。用 2 预测时，该支的条件均方误差为 $7-2^2=3$。
 A signed error can average to zero by cancellation. For a squared error, use nonnegativity when checking whether it vanishes.
 正负误差可能抵消，平均误差为零仍可能有波动。判断平方误差能否为零时，关键在于每项都非负。
 If a cell has two distinct values with positive conditional probabilities, can its conditional variance vanish?
@@ -518,15 +518,15 @@ Does equality in distribution suffice for this weak convergence?
 仅凭同分布能推出这种弱收敛吗？
 No. Let $X$ take the values $\pm1$ with equal probability and set $X_n=-X$. Testing with $Y=X$ gives $-1$ rather than $1$.
 不能。令 $X$ 等概率取正负一，$X_n=-X$。用 $Y=X$ 检验，左边恒为 $-1$，右边为 $1$。
-@@as|Almost surely and zero expectation|几乎处处与非负变量的零期望|F|yes|ce,modes,conditional-moment|Homework#hw9-2
+@@as|Almost surely and zero expectation|几乎处处与非负变量的零期望|F|yes|ce,modes,conditional-moment,arrows,bc|Homework#hw9-2
 Zero error versus errors going to zero
 误差等于零和误差趋于零
 An identity holds almost surely when the event where it fails has probability zero. For nonnegative $Z$,\[\E Z=0\ \Longleftrightarrow\ P(Z=0)=1.\]
 等式几乎处处成立，指不成立的样本点构成零概率事件。对非负随机变量 $Z$，有@1@
-To compare two variables one can set $Z=(X-Y)^2$. For a proof from first principles, use $P(Z\ge1/n)\le n\E Z$ and take a countable union.
-比较两个变量时可取 $Z=(X-Y)^2$。若需要从头证明，对每个 $n$ 用 $P(Z\ge1/n)\le n\E Z$，再取可数并。
-The conclusion for a single nonnegative variable uses equality to zero. Convergence of mean squared errors to zero alone implies convergence in probability.
-单个非负变量的期望等于零才能直接使用这个结论。均方误差趋于零能推出依概率收敛，未必能推出几乎处处收敛。
+For a fixed pair take $Z=|X-Y|^2$. If $\E Z=0$, Markov and continuity from below give\[\begin{aligned}P(|X-Y|\ge1/m)&\le m^2\E Z=0,\\P(X\ne Y)&=\lim_mP(|X-Y|\ge1/m)=0.\end{aligned}\]Any positive gap will exceed one of the decreasing thresholds.
+固定一对变量，取 $Z=|X-Y|^2$。若 $\E Z=0$，先用 Markov 不等式，再用概率测度的下连续性，@1@因为只要差距为正，总有一个门槛 $1/m$ 能把它检出。
+For a sequence the error probability can be positive at every index. Take independent events $A_n$ with $P(A_n)=1/n$. Then\[\E|\ind_{A_n}|^2=1/n\to0,\qquad P(A_n\text{ i.o.})=1.\]The second conclusion uses Borel–Cantelli II. With probability one infinitely many errors occur.
+如果换成一列变量，每项出错的概率仍可能为正。取独立事件 $A_n$，使 $P(A_n)=1/n$，则@1@后一个等号由第二 Borel–Cantelli 引理得到。误差平方的期望趋于零，误差却几乎必然发生无穷多次。
 If $X=Y$ a.s. and $Y=Z$ a.s., is $X=Z$ a.s.?
 若 $X=Y$ a.s. 且 $Y=Z$ a.s.，则 $X=Z$ a.s. 吗？
 Yes. The union of the two exceptional events still has probability zero.
@@ -570,15 +570,15 @@ Does pointwise convergence of $x^n$ on $[0,1]$ give uniform convergence there?
 $x^n$ 在 $[0,1]$ 上逐点收敛，它在该区间上一致收敛吗？
 No. The limit jumps at one, whereas a uniform limit of continuous functions is continuous.
 否。极限在 1 处不连续，而连续函数的一致极限仍连续。
-@@indicator|Indicators and truncation|示性函数与截断|F|yes|event,ui,dom|Practice#q-A5.15
+@@indicator|Indicators and truncation|示性函数与截断|F|yes|event,ui,mct,dom|Practice#q-A5.15
 Restrict a calculation to an event
 把计算限制到事件上
 An indicator $I_A$ equals one on $A$ and zero elsewhere. For integrable $X$,\[\E[X I_A]=\int_A X\,dP.\]
 示性函数 $I_A$ 在 $A$ 上取 1，在其他地方取 0。对可积变量 $X$ 有@1@
 On $A=\{|X|>a\}$, use the lower bound on the absolute value. On its complement, $|X|\le a$. When a reciprocal is involved, define the restricted variable by cases.
 令 $A=\{|X|>a\}$。在 $A$ 上可利用绝对值下界，在补集上有 $|X|\le a$。若涉及倒数，先用分段定义明确分母为零时取什么值。
-For nonnegative $X$, $X\wedge a$ keeps the value $a$ on $\{X>a\}$ while $X I_{\{X\le a\}}$ vanishes there.
-对非负 $X$，$X\wedge a$ 在 $X>a$ 时取值为 $a$，而 $XI_{\{X\le a\}}$ 在这一支取零。
+For $X\ge0$, $X\wedge n$ retains height $n$ above the cutoff. Use MCT since $X\wedge n\uparrow X$. For signed $X\in L^1$, the variables $X_n=XI_{\{|X|\le n\}}$ need not increase. Use DCT with $|X_n|\le |X|$. To bound a product $X_nY$, check $\E|XY|<\infty$ first.
+若 $X\ge0$，则 $X\wedge n$ 在超标时保留高度 $n$，且 $X\wedge n\uparrow X$，可用 MCT。若 $X\in L^1$ 有正有负，$X_n=XI_{\{|X|\le n\}}$ 未必递增，但 $|X_n|\le |X|$，可用 DCT。若处理的是乘积 $X_nY$，先检查 $\E|XY|<\infty$。
 Does $I_A^2=I_A$ imply $\E[I_A^2]=P(A)$?
 由 $I_A^2=I_A$ 能推出 $\E[I_A^2]=P(A)$ 吗？
 Yes. Integrating an indicator gives the probability of the event.

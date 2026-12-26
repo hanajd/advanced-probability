@@ -1,0 +1,336 @@
+@@1|A random threshold with two levels of information|properties|T9 D14|Core|10|9.1
+Let $U,V$ be independent $U(0,1)$ variables. Put $B=\{V\le U\}$, $Y=(U+V)\ind_B$, $\C=\sigma(U)$ and $\G=\sigma(\{U\le1/2\})$.
+\begin{enumerate}[label=(\alph*)]
+\item Calculate $P(B\mid\C)$ and $\E[Y\mid\C]$.
+\item Find $\E[Y\mid\G]$ as a random variable and check its mean.
+\item Compute the number $\E[Y\mid B]$. Can you use the same nested fields as in (b)?
+\end{enumerate}
+%%
+\textbf{(a) Freeze the observed coordinate.} Given $U=u$, the independent variable $V$ is still uniform. The event restricts $v$ to $(0,u]$. Thus
+\[
+P(B\mid\C)=\int_0^U 1\,dv=U.
+\]
+The factor $U$ is known, but the indicator still depends on $V$. Take out only the known factor and integrate the remaining term.
+\[
+\begin{aligned}
+\E[Y\mid\C]
+&=U P(B\mid\C)+\E[V\ind_B\mid\C]\\
+&=U^2+\int_0^U v\,dv=\tfrac32 U^2.
+\end{aligned}
+\]
+In particular, multiplying $\E V=1/2$ by $U$ would give the wrong second term. The same $V$ occurs in both factors.
+
+\textbf{(b) Average over the observed interval.} Write $A=\{U\le1/2\}$. Since $A\in\C$, the tower property gives
+\[
+\E[Y\mid\G]=\E[\E[Y\mid\C]\mid\G]=\E[\tfrac32 U^2\mid\G].
+\]
+A $\G$-measurable answer is constant on each of $A,A^c$. Divide each integral by the probability of its own interval.
+\[
+\begin{aligned}
+\E[Y\mid A]&=\frac{\int_0^{1/2}(3/2)u^2\,du}{1/2}=\tfrac18,\\
+\E[Y\mid A^c]&=\frac{\int_{1/2}^1(3/2)u^2\,du}{1/2}=\tfrac78.
+\end{aligned}
+\]
+\[
+\boxed{\E[Y\mid\G]=\tfrac18\ind_A+\tfrac78\ind_{A^c}.}
+\]
+Check the two routes to the mean. The weighted average is $(1/8+7/8)/2=1/2$, in agreement with $\E[(3/2)U^2]=1/2$.
+
+\textbf{(c) Condition on a single event.} If $B$ were observable from $U$, then $P(B\mid\C)$ would be $\ind_B$. In fact it equals $U\in(0,1)$ a.s. Thus $\sigma(B)$ is not contained in $\C$. Use $Y\ind_B=Y$ and $P(B)=\E U=1/2$.
+\[
+\E[Y\mid B]=\frac{\E[Y\ind_B]}{P(B)}=\frac{1/2}{1/2}=1.
+\]
+Conditioning on the entire field $\sigma(B)$ would give the random variable $1\cdot\ind_B+0\cdot\ind_{B^c}$.
+%%
+Fix $U=u$ and draw the allowed interval for $v$. For the coarser observation, list its two cells.
+%%
+This uses the same conditional expectation definition as HW 9.1, with a threshold that depends on the observation.
+%%
+You can distinguish a restricted integral, a branch mean and the weight of that branch.
+@@2|Two Bernoulli trials with a shared success probability|independence|T1 D11|Core|1|9.1
+Let $P(Z=0)=P(Z=1)=1/2$ and put $p_0=1/4$, $p_1=3/4$. Given $Z=z$, the variables $X,Y$ are independent Bernoulli variables with success probability $p_z$.
+\begin{enumerate}[label=(\alph*)]
+\item Find $\E[X\mid Z]$, $\E[X\mid Y,Z]$ and $\E[XY\mid Z]$.
+\item Compute $\Cov(X,Y)$ and decide whether $X,Y$ are independent.
+\item If only $Y$ is observed, find $\E[X\mid Y]$.
+\end{enumerate}
+%%
+\textbf{(a) Keep the conditioning information in every line.} The conditional success probability is the random variable $p_Z=1/4+Z/2$. Given $Z$, observing $Y$ reveals nothing further about $X$. Conditional independence also lets us factor the product.
+\[
+\begin{aligned}
+\E[X\mid Y,Z]&=\E[X\mid Z]=p_Z,\\
+\E[XY\mid Z]&=\E[X\mid Z]\E[Y\mid Z]=p_Z^2.
+\end{aligned}
+\]
+This uses two forms of the same hypothesis. Removing $Y$ is justified here by conditional independence. The tower property alone cannot remove it.
+
+\textbf{(b) Average the product before comparing it with the product of the means.} Each environment has weight $1/2$.
+\[
+\begin{aligned}
+\E X=\E Y&=\E p_Z=\tfrac12,\\
+\E[XY]&=\E[p_Z^2]=\tfrac12(\tfrac1{16}+\tfrac9{16})=\tfrac5{16},\\
+\Cov(X,Y)&=\tfrac5{16}-\tfrac14=\tfrac1{16}.
+\end{aligned}
+\]
+The positive covariance rules out independence. It equals $\Var(p_Z)$ because both trials share the same random success probability.
+
+\textbf{(c) Compute both branches.} Since $\sigma(Y)\subseteq\sigma(Y,Z)$, the tower property gives $\E[X\mid Y]=\E[p_Z\mid Y]$. An equivalent shortcut uses $Y=\ind_{\{Y=1\}}$ and $P(Y=1)=1/2$.
+\[
+\begin{aligned}
+\E[X\mid Y=1]&=\frac{\E[XY]}{P(Y=1)}=\tfrac58,\\
+\E[X\mid Y=0]&=\frac{\E X-\E[XY]}{P(Y=0)}=\tfrac38.
+\end{aligned}
+\]
+\[
+\boxed{\E[X\mid Y]=\tfrac38+\tfrac14Y.}
+\]
+A success raises the prediction from $1/2$ to $5/8$ because it makes the high-success environment more likely.
+%%
+Since $X,Y$ take values zero and one, $XY$ indicates two successes. Average its conditional probability over $Z$.
+%%
+Use conditional independence to compute a covariance and two different predictions with the same data.
+%%
+Explain which equality uses conditional independence and which one uses nested fields.
+@@3|Three limits given the same observation|limits|T6 T7|Core|2|8.1 6.2
+Let $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$ be independent. Put $\C=\sigma(U)$. For each sequence below, find its a.s. limit, the limit of its conditional means given $\C$, and decide whether the limit passes through conditional expectation.
+\[
+\begin{aligned}
+Y_n&=U(T\wedge n),\\
+Z_n&=UT\cos(T/n),\\
+W_n&=nU\ind_{\{T>\log n\}}.
+\end{aligned}
+\]
+Compute $\E[Y_n\mid\C]$ and $\E[W_n\mid\C]$ exactly. Bound the $L^1$ error of $\E[Z_n\mid\C]$ by $1/n$.
+%%
+\textbf{First compute the common target.} The factor $U$ is observed. The exponential law of $T$ stays unchanged, so $\E[T\mid\C]=1$, $\E[T^2\mid\C]=2$ and $\E[UT\mid\C]=U$.
+
+\textbf{Increasing truncations.} Since $0\le Y_n\uparrow UT$, conditional MCT gives the limit $U$. For the finite calculation, integrate the tail only up to $n$.
+\[
+\begin{aligned}
+\E[Y_n\mid\C]&=U\,\E[T\wedge n]\\
+&=U\int_0^n e^{-t}\,dt=U(1-e^{-n})\uparrow U.
+\end{aligned}
+\]
+The missing conditional mean is exactly $Ue^{-n}$.
+
+\textbf{An oscillating factor.} Here $Z_n\to UT$ a.s. Although we have no monotone approximation, $|Z_n|\le UT$ for every $n$ and $\E[UT]=1/2$. Conditional DCT gives $\E[Z_n\mid\C]\to U$ a.s. To get a rate use $|1-\cos x|\le |x|$ by the mean value theorem.
+\[
+\begin{aligned}
+|\E[Z_n\mid\C]-U|
+&\le \E[UT|1-\cos(T/n)|\mid\C]\\
+&\le \frac{U}{n}\E[T^2\mid\C]=\frac{2U}{n}.
+\end{aligned}
+\]
+Taking expectations gives the required $L^1$ bound $2\E U/n=1/n$.
+
+\textbf{A rare event with a large payoff.} For each finite $T$ the indicator eventually vanishes, hence $W_n\asto0$. But independence gives
+\[
+\begin{aligned}
+\E[W_n\mid\C]&=nU P(T>\log n)\\
+&=nU e^{-\log n}=U.
+\end{aligned}
+\]
+Conditional Fatou is strict here. The left side is $\E[\liminf_n W_n\mid\C]=0$ and the right side is $U>0$ a.s. Each $W_n$ is bounded by its own $n$. A single integrable bound for the entire sequence would force equality by conditional DCT.
+
+\textbf{Compute the full tail contribution.} Fix $a>0$ and choose $n>a$. On the spike, $W_n>a$ exactly when $U>a/n$. Independence gives
+\[
+\begin{aligned}
+\E[W_n\ind_{\{W_n>a\}}]
+&=nP(T>\log n)\int_{a/n}^1u\,du\\
+&=\tfrac12(1-a^2/n^2)\longrightarrow\tfrac12.
+\end{aligned}
+\]
+For each $a>0$ the supremum over $n$ is $1/2$, since every tail integral is at most $\E W_n=1/2$. This rules out UI.
+%%
+For each row, compare $U$ with the other factor. Which part is known? Which part changes with $n$? Use $P(T>t)=e^{-t}$ for $t\ge0$.
+%%
+The same observation gives a monotone limit, a dominated limit and a strict conditional Fatou inequality.
+%%
+Name the common dominator when one exists, and locate the escaping tail when the exchange fails.
+@@4|The same probabilities and two different sample paths|modes|T14 A8.2|Core|6|6.2
+Let $U,U_1,U_2,\ldots$ be independent $U(0,1)$ variables. For $\alpha\ge0$ set
+\[
+X_n=n^\alpha\ind_{\{U\le1/n\}},\qquad
+Y_n=n^\alpha\ind_{\{U_n\le1/n\}}.
+\]
+For each sequence decide whether it converges to zero a.s., in probability, in distribution and in $L^p$ for $0<p<\infty$. Determine when the family is uniformly integrable. Specialize to $p=2$ and $\alpha=0,1/2,1$.
+%%
+\textbf{Use the marginal distributions first.} Write $Z_n$ for either sequence. For each fixed $\varepsilon>0$ the error occurs only on the spike, so $P(|Z_n|>\varepsilon)\le1/n$. Both sequences converge in probability and hence in distribution to zero for every $\alpha$.
+
+\textbf{Multiply height to the power $p$ by probability.} Here
+\[
+\E|Z_n|^p=(n^\alpha)^p\frac1n=n^{\alpha p-1}.
+\]
+Thus $L^p$ convergence to zero holds exactly when $\alpha p<1$. At the boundary the moment stays equal to one.
+
+\textbf{Check one path at a time.} With the shared $U>0$, all $n>1/U$ give $X_n=0$. This proves $X_n\asto0$ for every $\alpha$. For the fresh draws put $A_n=\{U_n\le1/n\}$. The events are independent and
+\[
+\sum_n P(A_n)=\sum_n\frac1n=\infty.
+\]
+Borel–Cantelli II gives $P(A_n\text{ i.o.})=1$. Since each spike has height at least one, $Y_n$ cannot tend to zero a.s. The independent complements also have divergent probability sum, so almost every path has infinitely many zeros.
+
+\textbf{Test uniform integrability with one threshold for the family.} For either sequence,
+\[
+\sup_{n\ge1}\E[|Z_n|\ind_{\{|Z_n|>a\}}]
+=\sup_{n\ge1} n^{\alpha-1}\ind_{\{n^\alpha>a\}}.
+\]
+For $\alpha=0$ this vanishes for $a\ge1$. For $0<\alpha<1$ the condition $n>a^{1/\alpha}$ bounds it by $a^{(\alpha-1)/\alpha}\to0$. At $\alpha=1$ the supremum is one and for $\alpha>1$ it is infinite.
+
+\textbf{Read off the three cases.} At $\alpha=0$ both sequences converge in $L^2$, yet $Y_n$ fails a.s. convergence. At $\alpha=1/2$ both are UI and converge in $L^1$ but $\E Z_n^2=1$. At $\alpha=1$ even $L^1$ convergence fails, although $X_n\asto0$.
+
+In HW 9.2 the error has expectation exactly zero. Here $\E Y_n^2=1/n$ at $\alpha=0$, leaving a positive probability of error at each index.
+%%
+Compute the probability and the moment before using any independence. For almost sure convergence compare the events at different indices.
+%%
+HW 6.2 specifies the marginals only. In this exercise the two constructions are explicit, so both path questions have definite answers.
+%%
+You can identify the cutoffs for UI and for $L^2$ and explain the exceptional role of dependence.
+@@5|From two conditional moments to probability bounds|conditional-moments|A6.20 T5|Core|4|8.2 9.2
+Let $Y\ge0$ be in $L^2$ and let $M=\E[Y\mid\C]>0$ a.s. Suppose $\E[Y^2\mid\C]\le cM^2$ for a constant $c\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item For $0<\theta<1$, find a positive lower bound in terms of $c,\theta$ for $P(Y>\theta M\mid\C)$.
+\item Bound $P(|Y-M|\ge 2M\mid\C)$ from above. What happens at $c=1$?
+\item Take independent $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$, set $Y=UT$, $\C=\sigma(U)$. Evaluate both bounds for $\theta=1/2$ and compare with the exact probabilities.
+\end{enumerate}
+%%
+\textbf{(a) Leave enough of the mean on the target event.} Put $A=\{Y>\theta M\}$. On $A^c$ the payoff is at most $\theta M$, so by monotonicity
+\[
+\begin{aligned}
+\E[Y\ind_A\mid\C]
+&=M-\E[Y\ind_{A^c}\mid\C]\\
+&\ge M-\theta M=(1-\theta)M.
+\end{aligned}
+\]
+We have a lower bound on a restricted mean. To get the desired probability use conditional Cauchy–Schwarz on $Y$ and $\ind_A$. Its second factor is especially useful because $\ind_A^2=\ind_A$.
+\[
+\begin{aligned}
+(1-\theta)^2M^2
+&\le \E[Y\ind_A\mid\C]^2\\
+&\le \E[Y^2\mid\C]P(A\mid\C)\\
+&\le cM^2 P(A\mid\C).
+\end{aligned}
+\]
+Since $0<M<\infty$ a.s., divide by $cM^2$ to get
+\[
+\boxed{P(Y>\theta M\mid\C)\ge (1-\theta)^2/c.}
+\]
+
+\textbf{(b) Use conditional Chebyshev for the upper tail.} Set $B=\{|Y-M|\ge2M\}$. The comparison $4M^2\ind_B\le (Y-M)^2$ holds pointwise. Take conditional expectations and pull out the observed threshold.
+\[
+\begin{aligned}
+4M^2P(B\mid\C)&\le \E[(Y-M)^2\mid\C]\\
+&=\E[Y^2\mid\C]-M^2\le(c-1)M^2.
+\end{aligned}
+\]
+The bound is $\min\{1,(c-1)/4\}$. At $c=1$ the entire conditional squared error is zero. Its expectation is zero too, so $Y=M$ a.s. The vanishing of a single large-deviation probability would be insufficient.
+
+\textbf{(c) Substitute the law.} Independence gives $M=U$ and $\E[Y^2\mid\C]=2U^2$, so take $c=2$. Cancel $U>0$ inside each event. Since $T\ge0$, the only possible branch of $|T-1|\ge2$ is $T\ge3$.
+\[
+\begin{aligned}
+P(Y>M/2\mid\C)&=e^{-1/2}\ge1/8,\\
+P(|Y-M|\ge2M\mid\C)&=e^{-3}\le1/4.
+\end{aligned}
+\]
+Both bounds use only the moments. The exact values require the exponential tail.
+%%
+Split the mean over $\{Y>\theta M\}$ and its complement. In the upper bound square the deviation before conditioning.
+%%
+A conditional version of the second moment method brings together the restricted integral in HW 8.2 and the zero-error case of HW 9.2.
+%%
+Use an indicator to obtain a lower probability bound and a squared deviation to obtain an upper bound.
+@@6|From a fourth moment bound to prediction accuracy|vitali|T13 A6.9|Core|4|5.2 8.2
+Suppose $X_n\pto X$ and $\sup_n\E|X_n|^4\le16$. Write $M_n=\E[X_n\mid\C]$ and $M=\E[X\mid\C]$ for a fixed sub-$\sigma$-field $\C$.
+\begin{enumerate}[label=(\alph*)]
+\item Show that $\E|X|^4\le16$ and that $M_n\to M$ in $L^2$.
+\item If $P(|X_n-X|>0.1)\le10^{-6}$ at a particular $n$, bound $P(|M_n-M|\ge1/2)$.
+\item Must $M_n\to M$ in $L^4$?
+\end{enumerate}
+%%
+\textbf{(a) Get the missing moment first.} Convergence in probability gives a subsequence $X_{n_k}\asto X$. Apply Fatou along this subsequence.
+\[
+\E|X|^4\le\liminf_k \E|X_{n_k}|^4\le16.
+\]
+This justifies all conditional means. For $D_n=X_n-X$, the power inequality with $p=4$ gives
+\[
+\E|D_n|^4\le8(\E|X_n|^4+\E|X|^4)\le256.
+\]
+
+\textbf{Turn the probability hypothesis into a mean square bound.} Fix $\delta>0$ and set $A_n=\{|D_n|>\delta\}$. The squared error on $A_n^c$ is bounded by $\delta^2$. For the other part use Cauchy–Schwarz on $D_n^2$ and $\ind_{A_n}$.
+\[
+\begin{aligned}
+\E D_n^2
+&\le\delta^2+\E[D_n^2\ind_{A_n}]\\
+&\le\delta^2+(\E D_n^4)^{1/2}P(A_n)^{1/2}\\
+&\le\delta^2+16\sqrt{P(A_n)}.
+\end{aligned}
+\]
+Now use conditional Jensen with $x^2$ and the tower property.
+\[
+\begin{aligned}
+\E|M_n-M|^2&=\E\big[|\E[D_n\mid\C]|^2\big]\\
+&\le \E\big[\E[D_n^2\mid\C]\big]=\E D_n^2.
+\end{aligned}
+\]
+First send $n\to\infty$ at fixed $\delta$. The limsup is at most $\delta^2$. Then send $\delta\downarrow0$. The estimate holds for the full sequence.
+
+\textbf{(b) Keep the constants.} Take $\delta=0.1$ in the preceding bound and then apply Markov to the squared error.
+\[
+\begin{aligned}
+\E|M_n-M|^2&\le0.01+16\cdot10^{-3}=0.026,\\
+P(|M_n-M|\ge1/2)&\le4\cdot0.026=0.104.
+\end{aligned}
+\]
+
+\textbf{(c) Test the endpoint with a spike.} Take a common $U\sim U(0,1)$, $\C=\sigma(U)$ and $X_n=n^{1/4}\ind_{\{U\le1/n\}}$. Then $X_n\asto0$, $M_n=X_n$ and $M=0$. However,
+\[
+\E|M_n|^4=1,\qquad \E|M_n|^2=n^{-1/2}.
+\]
+The fourth moment is bounded throughout but does not tend to zero. To get $L^4$ convergence by Vitali one would need UI of the fourth powers.
+%%
+To turn a small probability into a small integral, pair $|X_n-X|^2$ with the indicator of the large-error event.
+%%
+A quantitative estimate can prove convergence and give a numerical probability bound before taking any limit.
+%%
+You can explain the fourth moment, the square root of the probability, and the factor four in the last bound.
+@@7|A vanishing tail that changes the mean|skorokhod|T11 T12|Core|5|6.3
+For $n\ge2$, the law of $X_n$ is a mixture. With probability $1-1/n$ it is uniform on $(0,1)$ and with probability $1/n$ it equals $n$.
+\begin{enumerate}[label=(\alph*)]
+\item Identify the weak limit. Use a single uniform variable to construct copies converging almost surely.
+\item Calculate the limits of $\E[e^{-X_n}]$ and $\E X_n$. Explain the difference using UI.
+\item Can you infer convergence in probability to a particular $U(0,1)$ variable on the original space?
+\end{enumerate}
+%%
+\textbf{(a) Give the uniform part its correct mass.} Let $F$ be the $U(0,1)$ distribution function and $b_n=1-1/n$. For every fixed $x$,
+\[
+F_n(x)=b_nF(x)+\tfrac1n\ind_{\{x\ge n\}}\longrightarrow F(x).
+\]
+This proves weak convergence. On the new space take $U\sim U(0,1)$. The quantile construction gives
+\[
+X_n^*=\begin{cases}
+U/b_n,&U\le b_n,\\
+n,&U>b_n .
+\end{cases}
+\]
+Conditionally on the first branch, $U$ is uniform on $(0,b_n)$ up to endpoints, so $U/b_n$ is uniform on $(0,1)$. The second branch has mass $1/n$. For every $U<1$ the first branch eventually applies and $U/b_n\to U$.
+
+\textbf{(b) Check the size on the rare branch.} The copies are nonnegative, so $0<e^{-X_n^*}\le1$. DCT on the copies and equality of marginal laws yield
+\[
+\E[e^{-X_n}]=\E[e^{-X_n^*}]\to\int_0^1 e^{-u}\,du=1-e^{-1}.
+\]
+The unbounded test $x$ gives a different answer. Evaluate the mean by conditioning on the mixture branch.
+\[
+\E X_n=\frac{1-1/n}{2}+\frac1n\cdot n\to\frac32,\qquad \E U=\frac12.
+\]
+For every $a>1$ choose $n>a$. Then $\E[X_n\ind_{\{X_n>a\}}]=1$. The missing unit of mean is exactly the contribution of that tail. UI fails.
+
+\textbf{(c) The pairing matters.} On the same space take $V\sim U(0,1)$ independent of $U$. Using $X_n^*$ as the sequence and $V$ as the designated target,
+\[
+P(|X_n^*-V|>1/2)\to P(|U-V|>1/2)=1/4.
+\]
+Indeed the indicators converge a.s. since $P(|U-V|=1/2)=0$. Apply DCT. The last probability is the area of two triangles of side $1/2$ in the unit square. Matching the marginal law does not determine the pairing.
+%%
+Divide $(0,1)$ into intervals of lengths $1-1/n$ and $1/n$. Work out how to rescale the first interval.
+%%
+This is a concrete Skorokhod construction. The two tests use the same copies, so their different behavior can be traced to the tail.
+%%
+Identify the law of each copy, specify the dominator, and account for the extra unit in the limiting mean.

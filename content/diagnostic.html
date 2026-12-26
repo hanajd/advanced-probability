@@ -1,4 +1,33 @@
-<details class="strategy test"><summary><span lang="en">Start here · Five-minute application test</span><span lang="zh">先做这一组 · 5 分钟应用诊断</span></summary>
+<div class="diagnostic">
+<h3><span lang="zh">1. 已知的项怎么提出去？</span><span lang="en">1. Which factors are known?</span></h3>
+<p lang="zh">设 $U,V$ 独立且平方可积，$\E V=0$、$\E V^2=1$。求 $\E[(2U+V)^2\mid U]$。</p>
+<p lang="en">Let $U,V$ be independent and square integrable, with $\E V=0$ and $\E V^2=1$. Find $\E[(2U+V)^2\mid U]$.</p>
+<details class="strategy"><summary><span lang="zh">核对计算</span><span lang="en">Check the calculation</span></summary>
+<p lang="zh">先展开，提出 $U$ 的函数，再利用独立性。交叉项可积由 Cauchy–Schwarz 保证。</p><p lang="en">Expand, take out the observed factors, then use independence. Cauchy–Schwarz makes the cross term integrable.</p>
+$$\begin{aligned}\E[(2U+V)^2\mid U]&=4U^2+4U\E[V\mid U]+\E[V^2\mid U]\\&=4U^2+1.\end{aligned}$$
+<a href="#a1"><span lang="zh">A01 · 练习随机上限</span><span lang="en">A01 · A random threshold</span></a></details>
+
+<h3><span lang="zh">2. 一致可积能保证哪一阶收敛？</span><span lang="en">2. Which moment does UI control?</span></h3>
+<p lang="zh">设 $U\sim U(0,1)$，$X_n=\sqrt n\,\ind_{\{U\le1/n\}}$。判断 $X_n$ 是否几乎处处、在 $L^1$ 和 $L^2$ 中趋于零。</p>
+<p lang="en">For $U\sim U(0,1)$ put $X_n=\sqrt n\,\ind_{\{U\le1/n\}}$. Does $X_n$ tend to zero almost surely, in $L^1$ and in $L^2$?</p>
+<details class="strategy"><summary><span lang="zh">核对三种结论</span><span lang="en">Check the three conclusions</span></summary>
+<p lang="zh">同一个 $U>0$，当 $n>1/U$ 时尖峰消失，所以几乎处处收敛。再算矩，</p><p lang="en">For the same $U>0$ the spike disappears once $n>1/U$, giving a.s. convergence. The two moments are</p>
+$$\E|X_n|=\frac{\sqrt n}{n}\to0,\qquad \E X_n^2=1.$$
+<p lang="zh">所以有 $L^1$ 收敛，且 $\{X_n\}$ 一致可积。要靠 Vitali 得到 $L^2$ 收敛，需要的是平方族的一致可积性。这里取 $n>a$ 就有 $\E[X_n^2\ind_{\{X_n^2>a\}}]=1$。</p><p lang="en">Thus there is $L^1$ convergence and the family is UI. For $L^2$ convergence, Vitali would need UI of the squares. Here $n>a$ gives $\E[X_n^2\ind_{\{X_n^2>a\}}]=1$.</p>
+<a href="#a4"><span lang="zh">A04 · 换成独立尖峰</span><span lang="en">A04 · Switch to independent spikes</span></a></details>
+
+<h3><span lang="zh">3. 条件矩能给出多小的误差概率？</span><span lang="en">3. How small is the error probability?</span></h3>
+<p lang="zh">已知 $\E[Y\mid\C]=M$、$\E[Y^2\mid\C]=M^2+2$，且 $Y\in L^2$。估计 $P(|Y-M|\ge4\mid\C)$。</p>
+<p lang="en">Suppose $Y\in L^2$, $\E[Y\mid\C]=M$ and $\E[Y^2\mid\C]=M^2+2$. Bound $P(|Y-M|\ge4\mid\C)$.</p>
+<details class="strategy"><summary><span lang="zh">核对上界</span><span lang="en">Check the bound</span></summary>
+<p lang="zh">先算条件方差，再对偏差平方用条件 Markov 不等式。阈值也要平方。</p><p lang="en">Compute the conditional variance, then use conditional Markov on the squared error. Square the threshold too.</p>
+$$\begin{aligned}
+\E[(Y-M)^2\mid\C]&=M^2+2-M^2=2,\\
+P(|Y-M|\ge4\mid\C)&\le2/4^2=1/8.
+\end{aligned}$$
+<a href="#a5"><span lang="zh">A05 · 再求概率下界</span><span lang="en">A05 · Find a lower bound too</span></a></details>
+</div>
+<details class="strategy test"><summary><span lang="en">Extra practice · UI and conditional means</span><span lang="zh">加练 · 一致可积与条件期望</span></summary>
 <!--UI-GIVEN-->
 <div lang="en"><p>1. Given convergence in probability and UI, what convergence of the conditional means follows? Prove it in two lines.</p><p>2. Replace UI by bounded first absolute moments. With two independent uniforms, construct an example that fails even for a nontrivial conditioning field.</p><p>3. Which pair of hypotheses restores almost sure convergence? Explain why testing one conditional mean cannot characterize conditional independence.</p></div>
 <div lang="zh"><p>1. 若依概率收敛并且 UI，条件期望按哪种方式收敛？写两行证明。</p><p>2. 把 UI 换成一阶绝对矩有界。用两个独立均匀变量，在非平凡的条件信息下构造反例。</p><p>3. 加哪两个假设能保证条件期望几乎处处收敛？为什么只检验一个条件均值不能刻画条件独立？</p></div>

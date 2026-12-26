@@ -8,45 +8,63 @@ For any random variable $X$ and $a>0$, show that for $r>0$,
 \end{aligned}
 \]
 %%
-\textbf{Translate the tail into an indicator.} Put $A=\{|X|\ge a\}$, $h(t)=t^r/(1+t^r)$ for $t\ge0$, and $c=h(a)>0$. The function $h$ is increasing and bounded by one. On $A$ its value is at least $c$, and on $A^c$ its value is at most $c$. Thus
+\textbf{Choose a threshold on the scale of the expectation.} Put $A=\{|X|\ge a\}$ and $h(t)=t^r/(1+t^r)$ for $t\ge0$. Since $r>0$, the identity
 \[
-c\ind_A\le h(|X|)\le \ind_A+c\ind_{A^c}.
+h(t)=1-\frac1{1+t^r}
 \]
-\textbf{Take expectations.} The first inequality gives the upper bound on the probability. The second gives the lower bound.
+shows that $h$ is increasing with values in $[0,1)$. Thus $c=h(a)$ lies in $(0,1)$ and $A=\{h(|X|)\ge c\}$. Boundedness guarantees that $\E h(|X|)$ exists even if $\E|X|^r=\infty$.
+
+\textbf{Upper bound on the probability.} Each outcome in $A$ contributes at least $c$ to $h(|X|)$. Off $A$ the transform is nonnegative. The pointwise inequality $c\ind_A\le h(|X|)$ gives Markov's bound
+\[
+cP(A)\le\E h(|X|),\qquad
+P(A)\le\frac{1+a^r}{a^r}\E h(|X|).
+\]
+
+\textbf{Lower bound on the probability.} Work out how large the expectation could be if $P(A)$ were small. Use $h(|X|)\le1$ on $A$ and $h(|X|)\le c$ on $A^c$. Splitting the integral yields
 \[
 \begin{aligned}
-cP(A)&\le \E h(|X|),\\
-\E h(|X|)&\le P(A)+cP(A^c)\le P(A)+c.
+\E h(|X|)
+&=\E[h(|X|)\ind_A]+\E[h(|X|)\ind_{A^c}]\\
+&\le P(A)+cP(A^c)\le P(A)+c.
 \end{aligned}
 \]
-Rearranging gives $\E h(|X|)-c\le P(A)\le \E h(|X|)/c$. The bounded transform is integrable for every $X$, even if $\E|X|^r=\infty$.
+Subtract $c=a^r/(1+a^r)$ to get the requested lower bound. If the difference is negative, the inequality still holds because $P(A)\ge0$.
 @@5.2|Uniform convergence over events|vitali|D1|Core
 Let $\{X_n,n\ge1\}$ be a sequence of integrable random variables on $(\Omega,\A,P)$. Show that $X_n\xrightarrow{L^1} X$ if and only if, uniformly over all $A\in\A$,
 \[
 \E[X_n I_A]\longrightarrow \E[X I_A].
 \]
 %%
-\textbf{Make “uniformly” explicit.} With the usual integrable target $X$, put $Z_n=X_n-X$ and
+\textbf{What can vary with the index?} Write $Z_n=X_n-X$ and interpret the expectations as finite real numbers. In particular the right side at $A=\Omega$ requires $X\in L^1$. The uniform statement means
 \[
-d_n=\sup_{A\in\A}\left|\int_A Z_n\,dP\right|.
+d_n:=\sup_{A\in\A}\left|\E[Z_n I_A]\right|\to0.
 \]
-The statement on the right is $d_n\to0$. All the expectations here are finite. In particular the target expectation with $A=\Omega$ is understood as a finite real number.
+For every $\varepsilon>0$ there must be one $N$ such that, for every $n\ge N$ and every $A\in\A$, $|\E[Z_n I_A]|<\varepsilon$. An argument that chooses $N$ after fixing $A$ would only establish pointwise convergence over the events.
 
-\textbf{Forward direction.} For every $A$,
+\textbf{Forward direction. Find one bound for all events.} By the triangle inequality and $0\le I_A\le1$,
 \[
 \left|\int_A Z_n\,dP\right|\le\int_A |Z_n|\,dP\le \E|Z_n|.
 \]
-The rightmost bound works for every event at once. Taking the supremum gives $d_n\le\|Z_n\|_1$.
+Taking the supremum preserves the last bound. Thus $L^1$ convergence gives $0\le d_n\le\|Z_n\|_1\to0$.
 
-\textbf{Reverse direction.} Choose $A_n^+=\{Z_n>0\}$ and $A_n^-=\{Z_n<0\}$. On each event the sign is fixed, so positive and negative errors cannot cancel.
+\textbf{Reverse direction. Prevent cancellation.} Taking $A=\Omega$ alone could conceal a positive error of the same size as a negative one. Use the two sign events $A_n^+=\{Z_n>0\}$ and $A_n^-=\{Z_n<0\}$. Both are allowed because the bound $d_n$ applies to every event at this $n$. For $Z_n^+=\max(Z_n,0)$ and $Z_n^-=\max(-Z_n,0)$,
 \[
 \begin{aligned}
-\E|Z_n|
-&=\int_{A_n^+} Z_n\,dP-\int_{A_n^-} Z_n\,dP\\
-&\le d_n+d_n=2d_n.
+\E Z_n^+&=\int_{A_n^+} Z_n\,dP\le d_n,\\
+\E Z_n^-&=-\int_{A_n^-} Z_n\,dP\le d_n.
 \end{aligned}
 \]
-Hence $d_n\to0$ forces $\E|X_n-X|\to0$. Uniformity is what permits the events to change with $n$. The same sign-set argument proves uniqueness of a conditional expectation when both candidates are measurable for the testing field.
+Since $|Z_n|=Z_n^++Z_n^-$, adding gives the two-sided comparison
+\[
+\boxed{d_n\le\E|X_n-X|\le2d_n.}
+\]
+Now $d_n\to0$ forces $X_n\xrightarrow{L^1}X$.
+
+\textbf{Compare with uniform integrability.} Here the supremum ranges over events, and the absolute value surrounds a signed integral. Uniform integrability takes a supremum over indices and uses absolute values inside the expectation,
+\[
+\sup_{n\ge1}\E\!\left[|X_n|I_{\{|X_n|>a\}}\right]\xrightarrow{a\to\infty}0.
+\]
+For instance $X_n=(-1)^n$ is uniformly integrable since the tails vanish for $a\ge1$. With target $X=0$, taking $A=\Omega$ gives $d_n=1$ for every $n$.
 @@6.1|A constant Bernoulli sequence|modes|A8.10|Core
 Suppose $X$ and $Y$ are i.i.d. $\operatorname{Bern}(p)$, i.e.,
 \[
@@ -58,23 +76,33 @@ Let $X_n=Y$ for $n\ge1$. Show that
 \item $X_n$ does not converge in probability to $X$.
 \end{enumerate}
 %%
-\textbf{(i) Distribution.} Since $Y$ and $X$ have the same law, for every real $t$,
+\textbf{(i) Compare the distributions.} For every $n$ the CDF of $X_n=Y$ is
 \[
-P(X_n\le t)=P(Y\le t)=P(X\le t).
+P(X_n\le t)=
+\begin{cases}
+0,&t<0,\\
+1-p,&0\le t<1,\\
+1,&t\ge1.
+\end{cases}
 \]
-In particular the CDFs converge at every continuity point of the target CDF.
+This equals $P(X\le t)$ for all $t$, so convergence holds at every continuity point of the target CDF. This proves $X_n\dto X$ using only the equality of the two Bernoulli laws.
 
-\textbf{(ii) Test the distance to $X$.} Since $X_n=Y$ for every $n$, the sequence converges almost surely and in probability to $Y$. To check convergence in probability to $X$, consider $P(|Y-X|>\varepsilon)$.
+\textbf{(ii) Fix the target before testing convergence.} For the target $Y$ we have $|X_n-Y|=0$ for every $n$, so $X_n\asto Y$ and $X_n\pto Y$. For the target $X$ the distance is $|Y-X|$. To disprove convergence in probability it suffices to find one fixed $\varepsilon>0$ for which the error probability fails to tend to zero.
 
-For $0<\varepsilon<1$, the difference exceeds $\varepsilon$ precisely when the two Bernoulli outcomes differ. Independence gives
+\textbf{Compute the error probability.} The distance can only be $0$ or $1$. For $0<\varepsilon<1$, exceeding $\varepsilon$ means the outcomes differ. The two possible mismatches are disjoint. Within each mismatch, independence of $X$ and $Y$ allows multiplication,
 \[
 \begin{aligned}
 P(|X_n-X|>\varepsilon)
 &=P(Y=1,X=0)+P(Y=0,X=1)\\
+&=p(1-p)+(1-p)p\\
 &=2p(1-p)>0.
 \end{aligned}
 \]
-This positive number does not shrink with $n$. Equal laws alone give no control of the difference on this probability space.
+This number is constant in $n$ and positive because $0<p<1$. Thus convergence in probability to $X$ fails. In fact the path is constantly $Y$, so
+\[
+P\!\left(\lim_n X_n=X\right)=P(Y=X)=1-2p(1-p)<1.
+\]
+Part (i) compares laws. The distance in (ii) also depends on how the variables are paired.
 %%
 Part (ii) omits the target of convergence. The exercise specifies convergence in probability to $X$.
 @@6.2|Rare spikes and three modes of convergence|modes|A8.2|Core
@@ -89,34 +117,51 @@ P(X_n=n)=\frac1n,\qquad P(X_n=0)=1-\frac1n.
 \end{enumerate}
 Prove the conclusions that hold and give counterexamples where needed.
 %%
-\textbf{(i) and (ii).} For every fixed $\varepsilon>0$ and all $n>\varepsilon$,
+\textbf{(i) Read the limiting law from the CDF.} Both possible values are nonnegative. Fix $t$. For all $n>t$ the spike at $n$ lies above the cutoff. Thus
+\[
+P(X_n\le t)=
+\begin{cases}
+0,&t<0,\\
+1-1/n,&0\le t<n
+\end{cases}
+\ \longrightarrow\ I_{\{t\ge0\}}.
+\]
+The limit is the CDF of the constant zero, so $X_n\dto0$.
+
+\textbf{(ii) Test the distance to zero.} For every fixed $\varepsilon>0$ and all $n>\varepsilon$,
 \[
 P(|X_n|>\varepsilon)=P(X_n=n)=1/n\longrightarrow0.
 \]
-Thus $X_n\pto0$, which implies $X_n\dto0$. Both answers follow from the one-dimensional distributions.
+Thus $X_n\pto0$. Both parts use only the stated marginal laws. The implication from convergence in distribution to convergence in probability also holds here because the limit is constant.
 
-\textbf{(iii) Almost sure convergence is not guaranteed.} The question gives the law of each $X_n$ separately. It says nothing about independence across $n$. Define the event of a spike by
+\textbf{(iii) Which paths fail to converge to zero?} Write
 \[
 A_n:=\{X_n=n\},\qquad P(A_n)=1/n.
 \]
-Then $X_n=n\ind_{A_n}$ a.s. A path converges to zero exactly when only finitely many spikes occur, up to a null set. Thus
+For each $n$ the two specified probabilities add to one. Removing the union of the countably many exceptional null sets gives $X_n=n\ind_{A_n}$ for every $n$ simultaneously. After the last spike a path stays at zero. On a path with infinitely many spikes a subsequence diverges to infinity. Hence, up to a null set,
 \[
 \{X_n\not\to0\}=\limsup_n A_n
-=\bigcap_{m=1}^\infty\bigcup_{n\ge m}A_n\quad\text{a.s.}
+=\bigcap_{m=1}^\infty\bigcup_{n\ge m}A_n.
 \]
-Although $\sum_n P(A_n)=\infty$, the hypothesis needed for the second Borel–Cantelli lemma has not been given. We may choose the dependence when constructing examples. Both sequences below have the required marginal laws.
+The sum $\sum_nP(A_n)=\infty$ rules out an application of the first Borel–Cantelli lemma. The second requires an independence hypothesis missing from the question. To see why this matters, construct two sequences with the specified marginal laws.
 
-\textbf{Example 1. A single uniform variable gives convergence.} Take $U\sim U(0,1)$ and set
+\textbf{Example 1. Nested events.} Use one common $U\sim U(0,1)$ and put
 \[
 A_n^{(1)}=\{U\le 1/n\},\qquad X_n^{(1)}=n\ind_{A_n^{(1)}}.
 \]
-Here $P(A_n^{(1)})=1/n$. The events decrease. Whenever $U(\omega)>0$, every $n>1/U(\omega)$ gives $X_n^{(1)}(\omega)=0$. Hence $X_n^{(1)}\to0$ a.s. even though the series of spike probabilities diverges.
+Here $P(A_n^{(1)})=1/n$ and the events decrease. For $U(\omega)>0$ every $n>1/U(\omega)$ gives $X_n^{(1)}(\omega)=0$. Equivalently, continuity from above gives
+\[
+P(\limsup_n A_n^{(1)})
+=P\!\left(\bigcap_{m\ge1} A_m^{(1)}\right)
+=\lim_{m\to\infty}\frac1m=0.
+\]
+Thus $X_n^{(1)}\asto0$ even though the series of spike probabilities diverges.
 
-\textbf{Example 2. A counterexample with independent coordinates.} For this example alone, choose independent $U_1,U_2,\ldots$ with each $U_n\sim U(0,1)$, for instance the coordinates of the product space $(0,1)^{\mathbb N}$ with product uniform measure. Define
+\textbf{Example 2. Independent events.} For this example alone choose independent $U_1,U_2,\ldots$ with each $U_n\sim U(0,1)$, for instance the coordinates of $(0,1)^{\mathbb N}$ under product uniform measure. Define
 \[
 A_n^{(2)}:=\{U_n\le 1/n\},\qquad X_n^{(2)}:=n\ind_{A_n^{(2)}}.
 \]
-Again $P(X_n^{(2)}=n)=1/n$ and $P(X_n^{(2)}=0)=1-1/n$. Each event depends on a different coordinate. For any distinct indices $n_1,\ldots,n_k$, independence of our chosen $U_n$ gives
+Again $P(X_n^{(2)}=n)=1/n$ and $P(X_n^{(2)}=0)=1-1/n$. Each event depends on a different coordinate. For any distinct $n_1,\ldots,n_k$ the chosen independence gives
 \[
 \begin{aligned}
 P\!\left(\bigcap_{j=1}^k A_{n_j}^{(2)}\right)
@@ -125,15 +170,23 @@ P\!\left(\bigcap_{j=1}^k A_{n_j}^{(2)}\right)
 =\prod_{j=1}^kP(A_{n_j}^{(2)}).
 \end{aligned}
 \]
-This proves independence of the events for this construction. We can now apply the second Borel–Cantelli lemma,
+This proves independence of the events in this construction. Now apply the second Borel–Cantelli lemma,
 \[
 \sum_n P(A_n^{(2)})=\sum_n 1/n=\infty
 \quad\Longrightarrow\quad
 P(\limsup_n A_n^{(2)})=1.
 \]
-The complements are also independent across $n$, with $\sum_n(1-1/n)=\infty$. The same lemma gives infinitely many zeros almost surely. Thus $\liminf_n X_n^{(2)}=0$ and $\limsup_n X_n^{(2)}=\infty$ a.s. This sequence has no a.s. limit. The marginal laws alone cannot decide (iii).
+The complements are also independent across $n$, with $\sum_n(1-1/n)=\infty$. The same lemma gives infinitely many zeros almost surely. Intersecting these two probability-one events yields
+\[
+\liminf_n X_n^{(2)}=0,\qquad \limsup_n X_n^{(2)}=\infty\quad\text{a.s.}
+\]
+Thus the second sequence has no almost sure limit. The given marginal laws allow both outcomes for (iii).
 
-\textbf{Useful extension.} In either construction $\E X_n=1$ and $\E[X_n\ind_{\{X_n>K\}}]=1$ whenever $n>K$. The family is not uniformly integrable and does not converge in $L^1$ to zero.
+\textbf{Why a first-moment bound does not give UI.} In both examples $\E|X_n|=n\cdot(1/n)=1$, which already rules out $L^1$ convergence to zero. For every fixed $a>0$, choose an integer $n>a$. Then the entire mean is in the tail,
+\[
+\E[|X_n| I_{\{|X_n|>a\}}]=nP(A_n)=1.
+\]
+As no tail expectation exceeds the full mean, their supremum over $n$ is exactly one for every $a$. It cannot tend to zero as $a\to\infty$.
 @@6.3|A continuous limit and independent copies|skorokhod|T11|Core
 Suppose $X_n\dto X\sim F$ and $F$ is continuous.
 \begin{enumerate}[label=(\roman*)]
@@ -141,21 +194,35 @@ Suppose $X_n\dto X\sim F$ and $F$ is continuous.
 \item If $X_n$ and $X$ are independent for each $n\ge1$, prove that $X_n$ does not converge to $X$ in probability.
 \end{enumerate}
 %%
-\textbf{(i) Choose independent copies.} Take independent $X,Y\sim U(0,1)$ and set $X_n=Y$ for every $n$. The laws match. Yet
-\[
-P(|X_n-X|>1/2)\ge P(Y\le1/4,\ X>3/4)=1/16.
-\]
-The lower bound is strictly positive for every $n$.
-
-\textbf{(ii) Separate two parts of the limiting distribution.} Since $F$ is continuous with limits zero and one, choose $a<b$ with $F(a)=1/4$ and $F(b)=3/4$. If $X_n\le a$ and $X>b$, then $|X_n-X|>b-a$. Write $F_n$ for the CDF of $X_n$. By independence of this pair and convergence at $a$,
+\textbf{(i) Match the laws but keep two independent coordinates.} Take independent $X,Y\sim U(0,1)$ and set $X_n=Y$ for every $n$. Then $P(X_n\le t)=P(X\le t)$ at every $t$, so $X_n\dto X$ with continuous limit CDF. To make the distance exceed $1/2$, it suffices to put $Y$ in the bottom quarter and $X$ in the top quarter. Independence gives
 \[
 \begin{aligned}
-P(|X_n-X|>b-a)
-&\ge P(X_n\le a,\ X>b)\\
-&=F_n(a)[1-F(b)]\longrightarrow 1/16.
+P(|X_n-X|>1/2)&\ge P(Y\le1/4,\ X>3/4)\\
+&=P(Y\le1/4)P(X>3/4)=1/16.
 \end{aligned}
 \]
-The left-hand side therefore has positive limit inferior. The proof never requires independence among the $X_n$. Skorokhod representation can change how the variables are paired, so it does not contradict this result.
+The same positive lower bound works for every $n$, ruling out convergence in probability to $X$.
+
+\textbf{(ii) Recreate these two tails for the given law.} Now $X_n$ can have a different CDF $F_n$ at each $n$. Since $F$ is continuous with limits zero and one, the intermediate value theorem gives $a,b$ with
+\[
+F(a)=1/4,\qquad F(b)=3/4.
+\]
+Monotonicity forces $a<b$, even if $F$ has flat stretches. Fix $\varepsilon=b-a>0$ once and for all. Then
+\[
+\{X_n\le a\}\cap\{X>b\}
+\subseteq \{|X_n-X|>\varepsilon\}.
+\]
+Independence between $X_n$ and $X$ factors the probability on the left. Weak convergence at the continuity point $a$ evaluates its limit,
+\[
+\begin{aligned}
+P(|X_n-X|>\varepsilon)&\ge F_n(a)[1-F(b)],\\
+\liminf_{n\to\infty} P(|X_n-X|>\varepsilon)
+&\ge F(a)[1-F(b)]=1/16.
+\end{aligned}
+\]
+This contradicts the limit zero required for convergence in probability. No independence among the $X_n$ is needed.
+
+\textbf{Check what Skorokhod's theorem preserves.} In (i) the copies $X_n^*=X^*=U$ with a common uniform $U$ have exactly the required individual laws and zero distance. The original pair was independent. The event controlling its distance involves both variables, so its probability can change under this new pairing.
 @@7.1|Two consequences of the Lindeberg condition|moments|A9.1|Standard
 Let $\{X_n,n\ge1\}$ be independent, with $\E X_n=a_n$, $\Var X_n=\sigma_n^2<\infty$, and $B_n^2=\sum_{k=1}^n\sigma_k^2$. Assume the Lindeberg condition for every $\varepsilon>0$,
 \[
@@ -168,14 +235,17 @@ Show that
 \item $\displaystyle \lim_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}=0$.
 \end{enumerate}
 %%
-\textbf{Introduce one tail sum.} Write $Z_k=X_k-a_k$ and use $n$ with $B_n>0$, as required for the ratios to be defined. Set
+\textbf{Identify the quantity that tends to zero.} Write $Z_k=X_k-a_k$, so $\E Z_k^2=\sigma_k^2$. Work with $n$ such that $B_n>0$, as required by the ratios. For fixed $\varepsilon>0$ define
 \[
-L_n(\varepsilon)=B_n^{-2}\sum_{k=1}^n
-\E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}].
+\begin{gathered}
+A_{n,k}=\{|Z_k|\ge\varepsilon B_n\},\\
+L_n(\varepsilon)=\frac1{B_n^2}\sum_{k=1}^n
+\E[Z_k^2 I_{A_{n,k}}].
+\end{gathered}
 \]
-The assumption gives $L_n(\varepsilon)\to0$ for every fixed $\varepsilon>0$.
+The Lindeberg condition gives $L_n(\varepsilon)\to0$. Both parts will use this same sum of nonnegative tail moments.
 
-\textbf{(i) Express the maximum event as a union.} Fix $\varepsilon>0$ and set $A_{n,k}=\{|Z_k|\ge\varepsilon B_n\}$. The maximum reaches the threshold exactly when at least one term does. This gives the equality below. The union bound then gives the inequality.
+\textbf{(i) Express the maximum event as a union.} At least one coordinate must reach the threshold. Distinct coordinates can exceed it together, so the union bound gives an inequality when we pass to the sum,
 \[
 \begin{aligned}
 P\!\left(\max_{1\le k\le n}\frac{|Z_k|}{B_n}\ge\varepsilon\right)
@@ -183,11 +253,12 @@ P\!\left(\max_{1\le k\le n}\frac{|Z_k|}{B_n}\ge\varepsilon\right)
 &\le\sum_{k=1}^n P(A_{n,k}).
 \end{aligned}
 \]
-On $A_{n,k}$ we have $Z_k^2\ge\varepsilon^2 B_n^2$. On the complement both sides of the next inequality vanish. Thus
+
+\textbf{Keep the tail indicator in the estimate.} On $A_{n,k}$ we have $Z_k^2\ge\varepsilon^2 B_n^2$. On its complement both sides below vanish. Therefore
 \[
 I_{A_{n,k}}\le\frac{Z_k^2}{\varepsilon^2 B_n^2}I_{A_{n,k}}.
 \]
-Take expectations and sum over $k$. Keeping the tail indicator gives the Lindeberg expression,
+Taking expectations and summing over $k$ gives exactly the tail sum from the hypothesis,
 \[
 \begin{aligned}
 \sum_{k=1}^n P(A_{n,k})
@@ -195,21 +266,23 @@ Take expectations and sum over $k$. Keeping the tail indicator gives the Lindebe
 &=\frac{L_n(\varepsilon)}{\varepsilon^2}\longrightarrow0.
 \end{aligned}
 \]
-Dropping the indicator would give the ordinary Chebyshev bound $1/\varepsilon^2$ after summing. That bound does not vanish.
+The bound also controls the event with $>\varepsilon$, proving convergence in probability. Dropping the indicator would give only $\sum_{k=1}^n\sigma_k^2/(\varepsilon^2B_n^2)=1/\varepsilon^2$, which stays constant.
 
-\textbf{(ii) Split a single variance before taking the maximum.} On the small part $Z_k^2/B_n^2<\varepsilon^2$. The remaining term is bounded by the sum of all nonnegative tail terms.
+\textbf{(ii) Split one variance before taking the maximum.} On $A_{n,k}^c$ the squared ratio is below $\varepsilon^2$. The contribution on $A_{n,k}$ is at most the sum of all the nonnegative tail contributions. Thus for every $k\le n$,
 \[
 \begin{aligned}
 \frac{\sigma_k^2}{B_n^2}
-&\le\varepsilon^2+\frac{\E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}]}{B_n^2}\\
+&=\frac{\E[Z_k^2 I_{A_{n,k}^c}]}{B_n^2}
++\frac{\E[Z_k^2 I_{A_{n,k}}]}{B_n^2}\\
+&\le \varepsilon^2P(A_{n,k}^c)+L_n(\varepsilon)\\
 &\le \varepsilon^2+L_n(\varepsilon).
 \end{aligned}
 \]
-The bound is uniform in $k$. Take the maximum and then the upper limit,
+The bound is uniform in $k$, so it also bounds the largest variance ratio. First hold $\varepsilon$ fixed and let $n\to\infty$,
 \[
 0\le\limsup_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}\le\varepsilon^2.
 \]
-Let $\varepsilon\downarrow0$ to obtain the desired limit. Independence is used later for the CLT. These two bounds themselves require only the moment assumptions.
+Now let $\varepsilon\downarrow0$. The order matters because the hypothesis gives convergence for each fixed threshold factor. Neither estimate requires independence. That assumption enters the central limit theorem used in HW 7.3.
 @@7.2|From Lyapunov to Lindeberg|moments|A9.17|Standard
 Let $X_k$ be independent with $\E X_k=a_k$, $\Var(X_k)=\sigma_k^2$, and $B_n^2=\sum_{k=1}^n\sigma_k^2$. Assume $B_n>0$ for all sufficiently large $n$. Suppose there is a $\delta>0$ such that $\E|X_k|^{2+\delta}<\infty$ for every $k$ and the Lyapunov condition holds,
 \[
@@ -218,19 +291,30 @@ Let $X_k$ be independent with $\E X_k=a_k$, $\Var(X_k)=\sigma_k^2$, and $B_n^2=\
 \]
 Prove that the Lindeberg condition of HW 7.1 holds for every $\varepsilon>0$.
 %%
-\textbf{Convert the tail restriction into a power.} Fix $\varepsilon>0$ and write $Z_k=X_k-a_k$. On the event $\{|Z_k|\ge\varepsilon B_n\}$, $(|Z_k|/(\varepsilon B_n))^\delta\ge1$. Thus, on the entire space,
+\textbf{Match the given moment to the target.} Fix $\varepsilon>0$ and set $Z_k=X_k-a_k$. For all sufficiently large $n$, $B_n>0$. We want to control the second moment on $A_{n,k}=\{|Z_k|\ge\varepsilon B_n\}$ using a moment of order $2+\delta$. The missing power is $\delta$.
+
+\textbf{Use the threshold to supply that power.} On $A_{n,k}$ we have $|Z_k|^\delta\ge(\varepsilon B_n)^\delta$ since $\delta>0$. Off $A_{n,k}$ the indicator is zero. Combining both cases gives
 \[
-Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}\le
-\frac{|Z_k|^{2+\delta}}{\varepsilon^\delta B_n^\delta}.
+I_{A_{n,k}}\le
+\left(\frac{|Z_k|}{\varepsilon B_n}\right)^\delta.
 \]
-\textbf{Sum with the required normalization.} Taking expectations, summing over $k$, and dividing by $B_n^2$ gives
+Multiply by $Z_k^2$ and take expectations. The resulting estimate is
+\[
+\E[Z_k^2 I_{A_{n,k}}]
+\le\frac{\E|Z_k|^{2+\delta}}{\varepsilon^\delta B_n^\delta}.
+\]
+
+\textbf{Track both powers of the normalizing factor.} Summing over $k$ and dividing by $B_n^2$ brings the denominator to $B_n^{2+\delta}$,
 \[
 \begin{aligned}
-L_n(\varepsilon)&:=\frac{1}{B_n^2}\sum_{k=1}^n\E[Z_k^2 I_{\{|Z_k|\ge\varepsilon B_n\}}]\\
-&\le\varepsilon^{-\delta}\frac{\sum_{k=1}^n\E|Z_k|^{2+\delta}}{B_n^{2+\delta}}\longrightarrow0.
+L_n(\varepsilon)
+&:=\frac{1}{B_n^2}\sum_{k=1}^n\E[Z_k^2 I_{A_{n,k}}]\\
+&\le\frac1{\varepsilon^\delta}
+\frac{\sum_{k=1}^n\E|Z_k|^{2+\delta}}{B_n^{2+\delta}}\\
+&\longrightarrow0.
 \end{aligned}
 \]
-The factor $\varepsilon^{-\delta}$ is constant in $n$. Since the argument holds for every $\varepsilon>0$, this proves Lindeberg.
+The last ratio tends to zero by (0.1). The factor $\varepsilon^{-\delta}$ stays fixed as $n$ grows. The same $\delta$ from the hypothesis works for every $\varepsilon>0$, which is exactly the Lindeberg condition.
 %%
 The original moment assumption omits absolute values. For general $\delta>0$, the power of a negative value may be undefined over the reals. We use $\E|X_k|^{2+\delta}<\infty$.
 @@7.3|Normalizing a sum of independent uniforms|moments|A9.4|Standard
@@ -239,30 +323,50 @@ Let $\{X_n,n\ge1\}$ be independent with $X_n\sim U(-\sqrt n,\sqrt n)$. Let $S_n=
 \frac{S_n-\E[S_n]}{\sqrt{\Var(S_n)}}\dto N(0,1).
 \]
 %%
-\textbf{Step 1. Compute the mean and variance.} By symmetry $\E X_k=0$, hence $\E S_n=0$. Integrating the uniform density gives, for $r>0$,
+\textbf{Find the scale of the whole sum.} Each $X_k$ has density $1/(2\sqrt k)$ on $(-\sqrt k,\sqrt k)$ and zero elsewhere. Symmetry gives $\E X_k=0$, hence $\E S_n=0$. Since both second and higher moments will be needed, compute them together. For $r>0$,
 \[
-\E|X_k|^r=\frac{1}{\sqrt k}\int_0^{\sqrt k}x^r\,dx
+\begin{aligned}
+\E|X_k|^r
+&=\frac1{2\sqrt k}\int_{-\sqrt k}^{\sqrt k}|x|^r\,dx\\
+&=\frac1{\sqrt k}\int_0^{\sqrt k}x^r\,dx
 =\frac{k^{r/2}}{r+1}.
+\end{aligned}
 \]
-For $r=2$ this gives $\Var(X_k)=k/3$. Independence allows the variances to add,
+Putting $r=2$ gives $\Var(X_k)=\E X_k^2=k/3$. Independence makes all cross covariances zero, so
 \[
 B_n^2=\Var(S_n)=\sum_{k=1}^n\frac{k}{3}=\frac{n(n+1)}6.
 \]
-The standard deviation is therefore $B_n=\sqrt{n(n+1)/6}$. To check the scale, $\Var(S_n/B_n)=1$, whereas $\Var(S_n/B_n^2)=1/B_n^2\to0$. Since the mean is zero, the latter ratio tends to zero in $L^2$.
+Thus the standard deviation is $B_n=\sqrt{n(n+1)/6}$.
 
-\textbf{Step 2. Verify the Lyapunov condition.} Choose $\delta=2$ so that a fourth moment suffices. Substitution of $r=4$ gives $\E|X_k|^4=k^2/5$. Since $\E X_k=0$, the Lyapunov ratio is
+\textbf{Verify the Lyapunov hypothesis from HW 7.2.} We may choose any single $\delta>0$ for which the ratio tends to zero. Choose $\delta=2$ because the fourth moments are easy to sum. Set $r=4$ above and use $\E X_k=0$,
+\[
+\begin{aligned}
+\sum_{k=1}^n\E|X_k-\E X_k|^4
+&=\frac15\sum_{k=1}^n k^2\\
+&=\frac{n(n+1)(2n+1)}{30}.
+\end{aligned}
+\]
+The required denominator is the square of the total variance. Substituting it gives
 \[
 \begin{aligned}
 \frac{\sum_{k=1}^n\E|X_k-\E X_k|^4}{B_n^4}
-&=\frac{\sum_{k=1}^n k^2/5}{[n(n+1)/6]^2}\\
+&=\frac{2n+1}{30}\,\frac{36}{n(n+1)}\\
 &=\frac{6(2n+1)}{5n(n+1)}\to0.
 \end{aligned}
 \]
-\textbf{Step 3. Apply the central limit theorem.} HW 7.2 gives the Lindeberg condition. The variables are independent, so the Lindeberg central limit theorem yields
+
+\textbf{Apply the central limit theorem.} HW 7.2 gives the Lindeberg condition. The centered summands are independent and have finite variances, with total variance $B_n^2\to\infty$. The Lindeberg central limit theorem yields
 \[
 \boxed{\frac{S_n-\E[S_n]}{\sqrt{\Var(S_n)}}
 =\sqrt{\frac6{n(n+1)}}\,S_n\dto N(0,1).}
 \]
+
+\textbf{Check the denominator.} Dividing by $B_n$ gives variance one. If we divide by $B_n^2$ instead, the zero mean yields
+\[
+\E\!\left[\left(\frac{S_n}{B_n^2}\right)^2\right]
+=\frac{\Var(S_n)}{B_n^4}=\frac1{B_n^2}\to0.
+\]
+That ratio tends to zero in $L^2$, hence in probability and in distribution. Its limiting law is concentrated at zero.
 %%
 The original below omits the upper limit $n$ and divides by the variance. The exercise restores $n$ and divides by the standard deviation $\sqrt{\Var(S_n)}$.
 @@8.1|The tail integral formula|integration|A5.22|Core
@@ -271,22 +375,36 @@ For any nonnegative random variable $X$ and $p>0$, use Fubini’s theorem to sho
 \E[X^p]=\int_0^\infty p x^{p-1}[1-F(x)]\,dx.\qquad(0.1)
 \]
 %%
-\textbf{Write a power as an integral.} Let $F(x)=P(X\le x)$. For each outcome,
+\textbf{Start with the quantity inside the expectation.} For a fixed number $s>0$, integrate the derivative of $x^p$ up to $s$. For $0<p<1$ the derivative has a singularity at zero, but
+\[
+\int_0^s p x^{p-1}\,dx
+=\lim_{\delta\downarrow0}(s^p-\delta^p)=s^p.
+\]
+Both sides are zero at $s=0$. Substitute $s=X(\omega)$ and use an indicator to put the integral on the same interval for all outcomes.
 \[
 X(\omega)^p=\int_0^\infty p x^{p-1}\ind_{\{X(\omega)>x\}}\,dx.
 \]
-Indeed the integrand is supported on $(0,X(\omega))$ up to endpoints. When $0<p<1$, integrate from a positive lower cutoff and let it decrease to zero. The singularity is integrable there.
 
-\textbf{Exchange the order.} The integrand is measurable and nonnegative, so the nonnegative form of Fubini’s theorem (Tonelli) applies even when the answer is infinite.
+\textbf{Convert the indicator into a tail probability.} The integrand is jointly measurable because $X(\omega)-x$ is measurable on the product space. It is nonnegative for $x>0$. Thus Tonelli, the nonnegative case of Fubini, allows the exchange even if the moment is infinite.
 \[
 \begin{aligned}
 \E X^p
-&=\int_0^\infty p x^{p-1}\E[\ind_{\{X>x\}}]\,dx\\
+&=\int_{\Omega}\int_0^\infty p x^{p-1}\ind_{\{X>x\}}\,dx\,dP\\
+&=\int_0^\infty p x^{p-1}\left(\int_\Omega\ind_{\{X>x\}}\,dP\right)dx\\
 &=\int_0^\infty p x^{p-1}P(X>x)\,dx\\
 &=\int_0^\infty p x^{p-1}[1-F(x)]\,dx.
 \end{aligned}
 \]
-The strict tail $P(X>x)$ agrees with $1-F(x)$ even at atoms.
+Here $F(x)=P(X\le x)$, so the strict tail $P(X>x)$ is correct even at atoms.
+
+\textbf{Apply the formula to a capped observation.} For $X\sim\operatorname{Exp}(1)$, $a>0$ and $W=X\wedge a$, the event $\{W>x\}$ is empty when $x\ge a$. For $0\le x<a$ its probability is $e^{-x}$. Hence
+\[
+\begin{aligned}
+\E W&=\int_0^a e^{-x}\,dx=1-e^{-a},\\
+\E W^2&=\int_0^a 2xe^{-x}\,dx=2-2(a+1)e^{-a}.
+\end{aligned}
+\]
+The tail already accounts for the mass at $a$. Adding an extra $a^pP(W=a)$ would count it twice.
 @@8.2|A second moment bound from a tail estimate|moments|T15|Core
 Let $X$ and $Y$ be nonnegative random variables. For every $t>0$, suppose
 \[
@@ -297,49 +415,67 @@ Use Q1 and Hölder’s inequality to prove
 \E(Y^2)\le4\E(X^2).
 \]
 %%
-\textbf{Make the division legitimate.} If $\E X^2=\infty$ the extended inequality holds. Otherwise let $Y_M=Y\wedge M$ for a finite $M>0$. Its second moment is finite before we know anything about $\E Y^2$.
+\textbf{Why truncate the variable on the left?} The case $\E X^2=\infty$ is automatic in the extended sense. Assume $\E X^2<\infty$. Applying Hölder directly would give an inequality involving $\|Y\|_2$ on both sides. We have yet to show this factor is finite. Take $Y_M=Y\wedge M$ with $M>0$. Then $\E Y_M^2\le M^2$.
 
-\textbf{Use the tail bound inside Q1.} For $0<t<M$, $\{Y_M>t\}=\{Y>t\}$, and for $t\ge M$ the truncated tail is zero. Thus
+\textbf{Match the power of the threshold to the assumption.} Use Q1 with $p=2$. For $0<t<M$ we have $\{Y_M>t\}=\{Y>t\}$, and above that range the truncated tail vanishes. The factor $t$ in the integral cancels the $1/t$ in the hypothesis.
 \[
 \begin{aligned}
 \E Y_M^2
-&=\int_0^M 2t P(Y>t)\,dt\\
-&\le 2\int_0^M \E[X\ind_{\{Y>t\}}]\,dt\\
-&=2\E\!\left[X\int_0^M\ind_{\{Y>t\}}\,dt\right]\\
-&=2\E[X Y_M].
+&=\int_0^M 2tP(Y>t)\,dt\\
+&\le2\int_0^M \E[X\ind_{\{Y>t\}}]\,dt\\
+&=2\E\left[X\int_0^M\ind_{\{Y>t\}}\,dt\right].
 \end{aligned}
 \]
-The exchange follows from Tonelli. The inner integral is the length of $(0,Y)\cap(0,M)$.
-
-\textbf{Apply Hölder with exponents two and two.} This is Cauchy–Schwarz, so
+The exchange uses Tonelli because $X\ge0$. For each outcome the inner integral is a length.
 \[
-\|Y_M\|_2^2\le2\|X\|_2\|Y_M\|_2.
+\int_0^M\ind_{\{Y>t\}}\,dt
+=\begin{cases}Y,&Y<M,\\ M,&Y\ge M.\end{cases}
 \]
-If $\|Y_M\|_2=0$ the desired bound holds. Otherwise divide by the finite positive norm and square. Either way $\E Y_M^2\le4\E X^2$.
+This is exactly $Y_M$. Using $Y\ind_{\{Y\le M\}}$ would lose the whole upper branch.
 
-\textbf{Remove the truncation.} Since $Y_M^2\uparrow Y^2$, MCT gives $\E Y^2=\lim_{M\to\infty}\E Y_M^2\le4\E X^2$. Dividing by $\|Y\|_2$ at the start would have assumed precisely the finiteness we needed to prove.
+\textbf{Isolate the unknown norm.} Apply Hölder with both exponents equal to two. In other words, use Cauchy–Schwarz.
+\[
+\|Y_M\|_2^2\le2\E[XY_M]\le2\|X\|_2\|Y_M\|_2.
+\]
+If $\|Y_M\|_2=0$ the estimate holds at once. Otherwise divide by this finite positive number and square to obtain
+\[
+\|Y_M\|_2\le2\|X\|_2,\qquad \E Y_M^2\le4\E X^2.
+\]
+
+\textbf{Remove the cutoff.} The upper bound no longer depends on $M$. Since $0\le Y_M^2\uparrow Y^2$, MCT gives
+\[
+\boxed{\E Y^2=\lim_{M\to\infty}\E Y_M^2\le4\E X^2.}
+\]
+For example, if $\E X^2\le 9$, we now have $\E Y^2\le36$. Markov immediately turns this into $P(Y\ge12)\le36/144=1/4$.
 @@9.1|A summand given the sum|properties|D12|Core
 $X$ and $Y$ are i.i.d. $U(-1,1)$ random variables. Compute $\E[X\mid X+Y]$.
 %%
-\textbf{Identify what is observed.} Put $S=X+Y$ and $\C=\sigma(S)$. The conditional expectation must be a function of $S$. The two summands have identical roles under their joint law, so try $S/2$.
-
-\textbf{Justify the symmetry using the defining integrals.} For any Borel set $B$, the event $A=\{S\in B\}$ stays unchanged when $X$ and $Y$ exchange places. Because $(X,Y)$ and $(Y,X)$ have the same law,
-\[
-\E[X\ind_A]=\E[Y\ind_A].
-\]
-Consequently, for every such $A$,
+\textbf{What stays the same if we swap the summands?} Put $S=X+Y$ and $\C=\sigma(S)$. Independence and equal laws imply $(X,Y)\overset{d}{=}(Y,X)$. The sum is unchanged by this swap. Since both variables are bounded, for every Borel $B$ we can integrate $f(x,y)=x\ind_{\{x+y\in B\}}$ under either joint law.
 \[
 \begin{aligned}
-\int_A X\,dP
-&=\frac12\left(\int_A X\,dP+\int_A Y\,dP\right)\\
-&=\int_A \frac{S}{2}\,dP.
+\E[X\ind_{\{S\in B\}}]&=\E[f(X,Y)]\\
+&=\E[f(Y,X)]=\E[Y\ind_{\{S\in B\}}].
 \end{aligned}
 \]
-These events comprise $\sigma(S)$. Also $S/2$ is integrable and $\sigma(S)$-measurable. The definition and almost sure uniqueness therefore give
+Every event in $\C$ is of this form. The defining integrals and uniqueness of conditional expectation therefore give $\E[X\mid S]=\E[Y\mid S]$ a.s.
+
+\textbf{Use the observed sum as a second equation.} The sum is $\C$-measurable. Linearity gives
 \[
-\boxed{\E[X\mid X+Y]=\frac{X+Y}{2}\quad\text{a.s.}}
+\begin{aligned}
+2\E[X\mid S]
+&=\E[X\mid S]+\E[Y\mid S]\\
+&=\E[X+Y\mid S]=S.
+\end{aligned}
 \]
-The argument uses integrability and exchangeability. The specific uniform density is unnecessary.
+\[
+\boxed{\E[X\mid X+Y]=(X+Y)/2\quad\text{a.s.}}
+\]
+
+\textbf{Check the result on a related calculation.} Multiplying by the observed $S$ and taking expectations gives
+\[
+\E[XS]=\E[S\,\E[X\mid S]]=\tfrac12\E S^2=\tfrac13.
+\]
+Indeed $\E X^2=1/3$ by the uniform law and $\E[XY]=\E X\,\E Y=0$. Independence of $X$ and $Y$ does not make $X$ independent of $S$. In fact $\E X\,\E S=0$, whereas $\E[XS]=1/3$.
 @@9.2|First and second conditional moments|projection|T8|Core
 $X$ and $Y$ are integrable on $(\Omega,\A,P)$ and $\E(Y^2)<\infty$. Let $\C$ be a sub-$\sigma$-field of $\A$. If
 \[
@@ -347,24 +483,51 @@ $X$ and $Y$ are integrable on $(\Omega,\A,P)$ and $\E(Y^2)<\infty$. Let $\C$ be 
 \]
 show that $X=Y$ a.s.
 %%
-\textbf{Check the products first.} Take the $\C$-measurable version of $X=\E[Y\mid\C]$. The second identity and the tower property give
-\[
-\E X^2=\E\{\E[Y^2\mid\C]\}=\E Y^2<\infty.
-\]
-Thus $X,Y\in L^2$ and $\E|XY|\le\|X\|_2\|Y\|_2<\infty$. We may use the pull-out property with $X$.
+\textbf{What do the two given moments tell us?} Use $X$ as the prediction of $Y$. The first equality puts the prediction at the conditional mean. The second lets us compute the remaining error. Working with $\E[Y-X]$ would only show that positive and negative errors balance. A squared error avoids this cancellation.
 
-\textbf{Expand the conditional squared error.} The two given moments are precisely the terms needed to make the square vanish.
+\textbf{Check that the cross term can be used.} Take the $\C$-measurable version $X=\E[Y\mid\C]$. Take expectations in the second identity and use the tower property. Use Cauchy–Schwarz to bound the product.
+\[
+\begin{aligned}
+\E X^2&=\E\{\E[Y^2\mid\C]\}=\E Y^2<\infty,\\
+\E|XY|&\le(\E X^2)^{1/2}(\E Y^2)^{1/2}<\infty.
+\end{aligned}
+\]
+The factor $X$ may be unbounded. Its measurability and the integrability of $XY$ justify pulling it out. The square $X^2$ is already known.
+\[
+\E[XY\mid\C]=X\E[Y\mid\C]=X^2,\qquad
+\E[X^2\mid\C]=X^2.
+\]
+
+\textbf{Compute the conditional variance.} Substitute these two quantities and the given second moment.
 \[
 \begin{aligned}
 \E[(Y-X)^2\mid\C]
-&=\E[Y^2\mid\C]-2\E[XY\mid\C]+\E[X^2\mid\C]\\
-&=\E[Y^2\mid\C]-2X\E[Y\mid\C]+X^2\\
+&=\E[Y^2\mid\C]-2\E[XY\mid\C]\\
+&\quad+\E[X^2\mid\C]\\
 &=X^2-2X^2+X^2=0.
 \end{aligned}
 \]
-\textbf{Pass from a conditional identity to an almost sure identity.} Put $W=(Y-X)^2$. Taking expectations gives $\E W=\E\{\E[W\mid\C]\}=0$. A nonnegative random variable with zero expectation vanishes almost surely. Indeed for every positive integer $m$,
+Now remove the conditioning by taking expectations.
 \[
-P(W\ge1/m)\le m\E W=0,\qquad
-\{W>0\}=\bigcup_{m=1}^{\infty}\{W\ge1/m\}.
+\E[(Y-X)^2]=\E\{\E[(Y-X)^2\mid\C]\}=0.
 \]
-A countable union of null events is null. Hence $W=0$ a.s., so $\boxed{X=Y\text{ a.s.}}$ The squared error of this single pair is exactly zero. For a sequence, $\E[(Y_n-X)^2]\to0$ alone would only give $L^2$ convergence and its usual weaker consequences.
+
+\textbf{Why is the equality almost sure?} The zero-integral property says that a nonnegative random variable with zero mean vanishes a.s. Apply it to $W=(Y-X)^2$ to obtain
+\[
+\boxed{P(X=Y)=P(W=0)=1.}
+\]
+This finishes the proof. To see the property directly, set $A_m=\{|Y-X|\ge1/m\}$. As $m$ increases the threshold falls. Every strictly positive difference eventually exceeds it.
+\[
+\begin{aligned}
+P(A_m)&\le m^2\E[(Y-X)^2]=0,\\
+A_m&\uparrow\{X\ne Y\},\\
+P(X\ne Y)&=\lim_mP(A_m)=0.
+\end{aligned}
+\]
+The first line uses Markov and the last uses continuity from below.
+
+\textbf{What changes if the mean squared error only tends to zero?} For a sequence, Markov gives only
+\[
+P(|Y_n-X|\ge\varepsilon)\le\frac{\E|Y_n-X|^2}{\varepsilon^2}\to0.
+\]
+For example, choose independent events $B_n$ with $P(B_n)=1/n$ and put $Y_n=\ind_{B_n}$, $X=0$. Then $\E Y_n^2=1/n$, yet $P(B_n\text{ i.o.})=1$ by Borel–Cantelli II. In this example the error can recur infinitely often. In the problem one fixed pair has zero probability of error at every positive threshold.

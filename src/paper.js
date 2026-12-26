@@ -26,7 +26,7 @@ function paperContent(){
  return '<div class="sheet"><h1>'+Z('高等概率论','Advanced Probability')+' · '+loc({problem:['Problems','试题'],answer:['Solutions','答案与解析'],both:['Practice with solutions','试题与解析']}[paperMode])+'</h1>'+
  chosen().map((p,i)=>'<section class="paperQuestion"><h2>'+nn(i+1)+'　'+title(p)+' <small>'+code(p)+'</small></h2>'+
  (showProblem?'<div class="statement">'+part(p,0)+'</div>':'')+
- (showAnswer?'<div class="answerText">'+label('解析','Solution','list')+part(p,1)+'</div>':'')+prov(p)+'</section>').join('')+'</div>'
+ (showAnswer?'<div class="answerText">'+label('解析','Solution','list')+solution(p,false)+'</div>':'')+prov(p)+'</section>').join('')+'</div>'
 }
 function paper(){
  const choices=select('paperMode',[['problem',Z('仅试题','Problems')],['answer',Z('仅答案与解析','Solutions')],['both',Z('试题与解析','Both')]],paperMode);
@@ -58,4 +58,3 @@ function outputSheet(print){
   '<!--'+document.head.childNodes[Array.from(document.head.childNodes).findIndex(n=>n.nodeType===8)].textContent+'--></head><body class="exported">'+page+'</body></html>';
  download('probability-'+paperMode+'-'+(zh?'zh':'en')+'.html',html,'text/html;charset=utf-8')
 }
-

@@ -1,4 +1,11 @@
 {
+  "a1": "ce tower sigma exchange",
+  "a2": "independence tower conditional-moment",
+  "a3": "mct dom fatou ui",
+  "a4": "modes arrows bc ui",
+  "a5": "conditional-moment holder markov",
+  "a6": "jensen holder moment vitali",
+  "a7": "weak quantile ui dom",
   "p1": "ce independence sigma generator",
   "p2": "mct fatou dom ui modes",
   "p3": "normal ce projection conditional-moment",
@@ -9,7 +16,7 @@
   "diagnose": "ui event",
   "r1": "ce independence generator sigma",
   "r2": "mct fatou dom",
-  "r3": "projection conditional-moment",
+  "r3": "projection conditional-moment as",
   "r4": "moment holder jensen",
   "r5": "weak quantile mapping",
   "r6": "modes arrows ui event vitali",
@@ -27,6 +34,6 @@
   "hw7-3": "clt lindeberg",
   "hw8-1": "integral tails",
   "hw9-1": "ce exchange tower",
-  "hw9-2": "ce as conditional-moment projection",
+  "hw9-2": "ce as conditional-moment projection arrows",
   "hw8-2": "holder tails integral"
 }
