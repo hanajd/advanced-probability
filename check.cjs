@@ -121,11 +121,23 @@ assert.equal(lectures.length,12);
 assert(lectures.every(p=>p.see.some(id=>/^a[1-7]$/.test(id))));
 const examples=list.filter(p=>p.tab==='examples'&&!p.index),sk=list.filter(p=>p.series==='SK');
 assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod']);
-assert.equal(examples.length,36);
+assert.equal(examples.length,37);
+assert.equal(examples.at(-1).id,'ex-conditional-spike');
 assert.deepEqual([...new Set(examples.map(p=>p.group))],Object.keys(db.exampleGroups));
 assert.deepEqual([...new Set(sk.map(p=>p.group))],Object.keys(db.skGroups));
 assert.deepEqual(sk.map(p=>p.id),Array.from({length:10},(_,i)=>'sk-'+String(i+1).padStart(2,'0')));
 const tokens=s=>s.match(/⟪\d+⟫/g)||[];
+// Row is the hypothesis. Keep the diagram and the table on the same 12 implications.
+assert.deepEqual(db.convergence.map(row=>row.map(cell=>cell&&(cell.example||true))),[
+ [null,true,'ex-spike',true],['ex-independent',null,'ex-spike',true],
+ ['ex-moving',true,null,true],['ex-sign','ex-sign','ex-copy',null]
+]);
+for(const [en,zh] of [...db.convergence.flat().filter(Boolean).map(c=>c.note),...Object.values(db.boundaries).flatMap(c=>c.parts)]){
+ assert.deepEqual(tokens(en).sort(),tokens(zh).sort(),en.slice(0,50));
+ assert(!/[\u4e00-\u9fff]/.test(en)&&/[\u4e00-\u9fff]/.test(zh));
+}
+assert.deepEqual(Object.keys(db.boundaries),['condition','copies']);
+assert.equal(examples[28].id,'ex-fractional');
 for(const p of [...examples,...sk]){
  assert.equal(p.parts.length,3,p.id);
  assert(p.see.some(id=>db.pages[id].tab==='cards')&&p.see.some(id=>['bank','sprint','quick','homework'].includes(db.pages[id].tab)),p.id);
@@ -149,5 +161,5 @@ for(const p of list.filter(p=>p.series||['homework','sprint','quick','examples']
  });
  for(const [i,[en,zh]] of p.parts.entries())assert.deepEqual(displays(en),displays(zh),p.id+' displays '+i);
 }
-assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:37});
+assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:38});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);

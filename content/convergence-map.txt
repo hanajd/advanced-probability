@@ -1,0 +1,33 @@
+@@0|1|holds
+For each $\varepsilon>0$, $I_{\{|X_n-X|>\varepsilon\}}\asto0$. It is bounded by one, so DCT gives $P(|X_n-X|>\varepsilon)\to0$. || 对每个 $\varepsilon>0$，有 $I_{\{|X_n-X|>\varepsilon\}}\asto0$。示性函数被 1 控制，用 DCT 得 $P(|X_n-X|>\varepsilon)\to0$。
+@@0|2|spike
+Spikes can have vanishing probability and constant $p$th moment. Uniform integrability of $\{|X_n|^p\}$ suffices by Vitali. For DCT look for $|X_n|\le Y$ for all $n$ with $E[Y^p]<\infty$. Then $|X|\le Y$ a.s., so || 尖峰的概率趋零，$p$ 阶矩仍可恒为一。若再有 $\{|X_n|^p\}$ 一致可积，可用 Vitali 定理。也可以找共同控制量。若对所有 $n$ 都有 $|X_n|\le Y$ 且 $E[Y^p]<\infty$，则 $|X|\le Y$ a.s.，由 DCT 得
+\[|X_n-X|^p\le (2Y)^p,\qquad E|X_n-X|^p\to0.\]
+@@0|3|holds
+Go through convergence in probability. Alternatively, at each continuity point $x$ of $F$, $P(X=x)=0$. Thus the indicators $I_{\{X_n\le x\}}$ converge a.s. to $I_{\{X\le x\}}$. DCT gives $F_n(x)\to F(x)$. || 可经由依概率收敛推出。也可固定 $F$ 的连续点 $x$，由 $P(X=x)=0$ 可知 $I_{\{X_n\le x\}}$ 几乎处处收敛到 $I_{\{X\le x\}}$，用 DCT 得 $F_n(x)\to F(x)$。
+@@1|0|independent
+\textbf{There is always an a.s. convergent subsequence.} Choose $n_k$ successively so that $P(|X_{n_k}-X|>1/k)\le 2^{-k}$. Borel–Cantelli I gives $|X_{n_k}-X|\le 1/k$ eventually a.s. || \textbf{总能抽出几乎处处收敛的子列。} 依概率收敛允许逐个选取递增的 $n_k$，使 $P(|X_{n_k}-X|>1/k)\le 2^{-k}$。右侧可求和，由第一 Borel–Cantelli 引理，$|X_{n_k}-X|\le 1/k$ 最终几乎处处成立。
+For the full sequence, if $\sum_n P(|X_n-X|>\varepsilon)<\infty$ for every $\varepsilon>0$, apply Borel–Cantelli I at $\varepsilon=1/k$ and intersect over $k$. No independence is needed. || 若要证整列，可以检查偏差概率是否可求和。若对每个 $\varepsilon>0$ 都有 $\sum_n P(|X_n-X|>\varepsilon)<\infty$，对 $\varepsilon=1/k$ 分别用第一 Borel–Cantelli 引理，再对 $k$ 取可数交。无需独立性。
+@@1|2|spike
+By Vitali, the missing condition is uniform integrability of $\{|X_n|^p\}$. To check it, look for $q>p$ with $M=\sup_n E|X_n|^q<\infty$. On $|X_n|^p>a$ we have $|X_n|^{q-p}>a^{(q-p)/p}$, so || 由 Vitali 定理，还需要 $\{|X_n|^p\}$ 一致可积。可以试着找 $q>p$ 使 $M=\sup_n E|X_n|^q<\infty$。在 $|X_n|^p>a$ 上，$|X_n|^{q-p}>a^{(q-p)/p}$，从而
+\[\sup_n E[|X_n|^p I_{\{|X_n|^p>a\}}]\le M a^{1-q/p}\to0.\]
+@@1|3|holds
+Fix $\delta>0$ and write $r_n=P(|X_n-X|>\delta)$. When the error is at most $\delta$, $X\le x-\delta$ implies $X_n\le x$, which in turn implies $X\le x+\delta$. Taking probabilities costs at most $r_n$ on either side. || 固定 $\delta>0$，令 $r_n=P(|X_n-X|>\delta)$。在偏差不超过 $\delta$ 的事件上，由 $X\le x-\delta$ 可推 $X_n\le x$，再推 $X\le x+\delta$。取概率时，两边最多各差一个 $r_n$。
+\[F(x-\delta)-r_n\le F_n(x)\le F(x+\delta)+r_n.\]
+First let $n\to\infty$ so that $r_n\to0$. Then let $\delta\downarrow0$ at any continuity point $x$ of $F$. This squeezes $F_n(x)$ to $F(x)$. || 先令 $n\to\infty$，此时 $r_n\to0$。在 $F$ 的任一连续点 $x$ 处，再令 $\delta\downarrow0$，由夹逼得 $F_n(x)$ 趋于 $F(x)$。
+@@2|0|moving
+Moving intervals can hit every point repeatedly. Convergence in probability still gives an a.s. convergent subsequence. For the full sequence, a useful stronger hypothesis is $\sum_n E|X_n-X|^p<\infty$. Markov gives, for each $\varepsilon>0$, || 移动区间能反复覆盖每个点。先推到依概率收敛，就能抽出几乎处处收敛的子列。若要证整列，可再检查 $\sum_n E|X_n-X|^p<\infty$。若成立，对任意 $\varepsilon>0$ 用 Markov 不等式得
+\[\sum_n P(|X_n-X|>\varepsilon)\le\varepsilon^{-p}\sum_n E|X_n-X|^p<\infty.\]
+Apply Borel–Cantelli I at $\varepsilon=1/k$ for all positive integers $k$ and take the countable intersection. || 对所有正整数 $k$ 取 $\varepsilon=1/k$，逐一用第一 Borel–Cantelli 引理，再取可数交即可。
+@@2|1|holds
+Apply Markov to $|X_n-X|^p$ at the threshold $\varepsilon^p$ for each $\varepsilon>0$. || 任取 $\varepsilon>0$，对 $|X_n-X|^p$ 用 Markov 不等式，阈值取 $\varepsilon^p$。
+\[P(|X_n-X|>\varepsilon)\le\frac{E|X_n-X|^p}{\varepsilon^p}\to0.\]
+@@2|3|holds
+Markov gives convergence in probability, which implies convergence in law. This works even for $0<p<1$. || 用 Markov 先推出依概率收敛，再推出依分布收敛。即使 $0<p<1$，这条推理仍然成立。
+@@3|0|sign
+Skorokhod gives a.s. convergence of copies. On the original space even a constant limit alone is insufficient. Summable error probabilities at every positive threshold suffice. || Skorokhod 表示定理给出副本的几乎处处收敛。原空间中，即使极限为常数也不够。若每个正阈值的超差概率均可求和，则可用第一 Borel–Cantelli 引理。
+@@3|1|sign
+If the limit is a constant $c$, the implication holds. Both $c-\varepsilon$ and $c+\varepsilon$ are continuity points of its CDF for every $\varepsilon>0$. || 若极限为常数 $c$，就可以反推。对每个 $\varepsilon>0$，常数分布的分布函数在 $c-\varepsilon$ 和 $c+\varepsilon$ 两处都连续。
+\[P(|X_n-c|>\varepsilon)\le F_n(c-\varepsilon)+1-F_n(c+\varepsilon)\to0.\]
+@@3|2|copy
+The error uses the joint law of $(X_n,X)$. Even identical marginal laws and boundedness can fail. For a constant limit, add uniform integrability of $\{|X_n|^p\}$ and use Vitali. || 误差依赖 $(X_n,X)$ 的联合分布。即使同分布且一致有界也可能失败。若极限为常数，再有 $\{|X_n|^p\}$ 一致可积，就能用 Vitali 得到结论。

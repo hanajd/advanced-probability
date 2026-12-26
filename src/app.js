@@ -91,7 +91,7 @@ function head(){
 }
 const minutes=p=>DB.plan[p.id][state.hours-2];
 function visible(){
- const ls=tabs[tab()];
+ const ls=tab()==='examples'?groupedExamples:tabs[tab()];
  if(filter==='retry')return ls.filter(x=>state.retry.includes(x.id));
  if(filter==='saved')return ls.filter(x=>state.saved.includes(x.id));
  if(tab()==='bank')return ls.filter(x=>filter==='all'||(filter==='core'?x.level==='P1':x.round===Number(filter)));
@@ -123,7 +123,7 @@ function rail(){
  const k=tab(),ls=k==='sprint'?tabs.sprint:visible(),nums=tabs[k],n=nums.filter(p=>state.done.includes(p.id)).length, prev=$('#list').scrollTop;
  let options='';
  if(k==='cards')options=btn('compare',icon('compare')+Z('易混条件辨析','Compare conditions')+icon('right'),'shortcut');
- if(k==='examples')options=link('counterexamples',icon('list')+Z('收敛关系表与反例索引','Implication table and index')+icon('right'),'shortcut');
+ if(k==='examples')options=link('counterexamples',icon('chart')+Z('收敛脑图与反例索引','Convergence map and index')+icon('right'),'shortcut');
  if(k==='sprint')options='<div class="seg wide">'+[2,3,4].map(h=>btn('time',h+Z(' 小时','h'),'','data-v="'+h+'" '+pressed(state.hours===h))).join('')+'</div>'+btn('strategy',icon('clock')+Z('时间分配与选题依据','Plan and rationale')+icon('right'),'shortcut');
  if(k==='quick')options=btn('diagnose',icon('clock')+Z('5 分钟应用诊断','5-minute diagnostic')+icon('right'),'shortcut');
  if(k==='quick'){
@@ -223,7 +223,8 @@ function pageBody(p){
  const sub=group(p)||loc(codes[p.tab]);
  const meta='<div class="meta"><span>'+esc(sub)+'</span>'+(p.level?'<span class="badge">'+loc(levelNames[p.level])+'</span>':'')+(sprint&&minutes(p)?'<span class="time">'+icon('clock')+minutes(p)+Z(' 分钟',' min')+'</span>':'')+'</div>';
  const content=p.series?skBody(p):guide?'<p class="lead">'+math(loc(p.lead))+'</p>'+tryApplication(p)+'<div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):p.tab==='examples'?exampleBody(p):exercise(p);
- const shortcut=['g-skorokhod','weak','quantile','p5','r5','a7','hw6-3'].includes(p.id)?skLink():'';
+ const shortcut=['g-skorokhod','weak','quantile','p5','r5','a7','hw6-3'].includes(p.id)?skLink():
+  ['arrows','modes','g-modes','r6','vitali','a4','hw6-2'].includes(p.id)?mapLink():'';
  return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+content;
 }
 function mapPanel(){
@@ -231,7 +232,7 @@ function mapPanel(){
  const svg='<svg role="img" aria-label="'+Z('几乎处处与 Lᵖ 收敛都推出依概率收敛，依概率收敛推出依分布收敛。','Almost sure or power mean convergence implies convergence in probability, which implies convergence in law.')+'" viewBox="0 0 286 223"><defs><marker id="arr" viewBox="0 0 7 7" markerWidth="6" markerHeight="6" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#566dbe"/></marker></defs>'+
  '<g stroke="#566dbe" fill="none" stroke-width="1.7" marker-end="url(#arr)"><path d="M67 49V60Q67 68 75 68H111Q119 68 119 77V90"/><path d="M219 49V60Q219 68 211 68H175Q167 68 167 77V90"/><path d="M143 128V166"/></g>'+
  nodes.map(([x,y,w,s],i)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="36" rx="8" stroke="'+(i===2?'#354baf':'#bac9ec')+'" fill="'+(i===2?'#354baf':'white')+'"/><text font-size="13.25" font-weight="580" fill="'+(i===2?'white':'#233564')+'" x="'+(x+w/2)+'" y="'+(y+23)+'" text-anchor="middle">'+s+'</text>').join('')+'</svg>';
- return '<div class="diagram">'+label('收敛关系','Implications','chart')+svg+'<div class="caption">'+Z('箭头表示可以推出。若极限是常数，最后一条也能反推。','Each arrow is an implication. The last also reverses for a constant limit.')+'</div>'+link('arrows',Z('查看证明与反例','Proofs and counterexamples')+icon('next'),'inline')+'</div>'
+ return '<div class="diagram">'+label('收敛关系','Implications','chart')+svg+'<div class="caption">'+Z('箭头表示可以推出。若极限是常数，最后一条也能反推。','Each arrow is an implication. The last also reverses for a constant limit.')+'</div>'+link('counterexamples',Z('查看脑图与反例','Map and counterexamples')+icon('next'),'inline')+'</div>'
 }
 function spikePanel(){
  return '<div class="diagram">'+label('尖峰实验','A shrinking spike','chart')+'<svg id="spike" viewBox="0 0 270 148"></svg><div class="caption">'+Z('蓝色面积表示期望。调整 n 观察概率和高度。','The area is the mean. Change n to compare height and probability.')+'</div><label class="range">n <input aria-label="n" id="nSpike" type="range" min="1" max="20" value="5"><output id="nVal">5</output></label><div class="seg wide">'+btn('height','n','','data-v="1" '+pressed(true))+btn('height','√n','','data-v="0.5" '+pressed(false))+'</div><p id="spikeOut"></p></div>'
@@ -288,6 +289,7 @@ function render(reset=false){
  if(!visible().some(x=>x.id===here))filter='all';
  head();rail();
  $('#reading').innerHTML=pageBody(p);$('#context').innerHTML=related(p);
+ mountConvergenceMap();
  neighbors();if(p.tab==='guide'||p.tab==='examples')figures();drawSpike();fit($('#reader'));
  const a=$('#reading .answer');if(a)a.addEventListener('toggle',()=>{view[p.id]=a.open});
  if(reset)window.scrollTo(0,0);

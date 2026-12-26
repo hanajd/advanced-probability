@@ -1,0 +1,23 @@
+@@condition|Which limits survive conditioning?|取条件期望后，哪种收敛能保留？|ex-conditional-spike ex-fractional a3
+Fix $\C$. Suppose $X_n\asto X$ and $M=\sup_n E[X_n^2]<\infty$. Which modes are guaranteed for $E[X_n\mid\C]\to E[X\mid\C]$? Decide separately for $L^1$, convergence in probability and a.s. convergence. || 固定 $\C$。已知 $X_n\asto X$ 且 $M=\sup_n E[X_n^2]<\infty$。对 $E[X_n\mid\C]\to E[X\mid\C]$，分别判断 $L^1$ 收敛、依概率收敛和几乎处处收敛是否一定成立。
+%%
+\textbf{Both $L^1$ and convergence in probability hold.} First use the second moments to control the tails uniformly. || \textbf{$L^1$ 和依概率收敛都成立。} 先用二阶矩一致控制尾部。
+\[\sup_n E[|X_n|I_{\{|X_n|>a\}}]\le M/a\to0.\]
+Thus $\{X_n\}$ is uniformly integrable. Since $X_n\pto X$, Vitali gives $E|X_n-X|\to0$. Now use conditional Jensen and the tower property. || 故 $\{X_n\}$ 一致可积。又有 $X_n\pto X$，由 Vitali 得 $E|X_n-X|\to0$。再用条件 Jensen 和塔式性质。
+\[E|E[X_n-X\mid\C]|\le E|X_n-X|\to0.\]
+Markov gives convergence in probability. \textbf{Almost sure convergence can fail.} In E37 the conditional mean hits 1 in every block. A common integrable bound would suffice by conditional DCT. || 用 Markov 即得依概率收敛。\textbf{几乎处处收敛未必成立。} E37 中条件均值在每组都会跳到 1。若另有共同可积控制量，则可用条件 DCT。
+\textbf{Check the exponent.} For $1\le p<\infty$ and $Z\in L^p$, conditional Jensen gives the following contraction. E29 shows why it fails for $0<p<1$. || \textbf{留意指数范围。} 当 $1\le p<\infty$ 且 $Z\in L^p$，由条件 Jensen 得下式。$0<p<1$ 时可用 E29 反驳。
+\[E|E[Z\mid\C]|^p\le E|Z|^p.\]
+
+@@copies|What transfers from Skorokhod copies?|Skorokhod 副本能把哪些结论传回原空间？|sk-06 ex-copy sk-10
+Suppose $X_n\dto X$ and $\sup_n E[X_n^2]<\infty$. The observation $Y$ is fixed. Which conclusions follow from these assumptions alone? || 已知 $X_n\dto X$ 且 $\sup_n E[X_n^2]<\infty$，观测变量 $Y$ 固定。仅凭这些条件，下列哪些结论一定成立？
+\[\begin{aligned}\mathrm{(i)}\quad &E[X_n]\to E[X],\\\mathrm{(ii)}\quad &E|X_n-X|\to0,\\\mathrm{(iii)}\quad &E[X_n\mid Y]\xrightarrow{L^1} E[X\mid Y].\end{aligned}\]
+%%
+\textbf{Only (i).} By Skorokhod, choose copies on a common space with || \textbf{只有 (i) 必然成立。} 由 Skorokhod 表示定理，在同一空间取副本满足
+\[X_n^*\overset d=X_n,\qquad X^*\overset d=X,\qquad X_n^*\asto X^*.\]
+The second moment bound passes to the copies, giving uniform integrability. Vitali yields $E|X_n^*-X^*|\to0$. Each individual expectation depends only on its marginal law, so || 副本继承二阶矩上界，从而一致可积。由 Vitali 得 $E|X_n^*-X^*|\to0$。单个期望只依赖边缘分布，因此
+\[E[X_n]=E[X_n^*]\longrightarrow E[X^*]=E[X].\]
+\textbf{One example rules out (ii) and (iii).} Take independent fair signs $X,X'$ and set $Y=X$, $X_n=X'$ for every $n$. Their marginals agree, but the signs differ with probability $1/2$. || \textbf{一个例子同时否定 (ii)、(iii)。} 取独立的 $X,X'$，各以相同概率取正负 1。令 $Y=X$，对每个 $n$ 都令 $X_n=X'$。边缘分布相同，但符号相反的概率为 $1/2$。
+\[E|X_n-X|=2P(X'\ne X)=1.\]
+\[E[X_n\mid Y]=0,\qquad E[X\mid Y]=X.\]
+The conditional means also differ by 1 in $L^1$. One-dimensional copies need not preserve the joint laws of $(X_n,X)$ and $(X_n,Y)$. || 两个条件均值的 $L^1$ 距离也恒为 1。一维副本未必保留原空间上 $(X_n,X)$ 和 $(X_n,Y)$ 的联合分布。

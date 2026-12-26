@@ -1,4 +1,30 @@
 function figures(){
+if($('#pathLab')){
+ const [u,v]=all('#pathLab input'),grid=$('#pathLab .pathGrid'),header=grid.innerHTML;
+ function comparePaths(){
+  for(const input of [u,v]){
+   const value=(input.value/100).toFixed(2);
+   input.previousElementSibling.value=value;
+   input.setAttribute('aria-valuetext',value);
+  }
+  let cells=header;
+  for(let k=1;k<=4;k++){
+   const count=2**k,j=Math.floor(count*u.value/100);
+   cells+='<span>'+k+'</span>';
+   for(const height of [count*v.value<=100?count:0,1]){
+    const marks=Array.from({length:count},(_,i)=>i===j&&height?'<i class="hit"></i>':'<i></i>').join('');
+    cells+='<div>'+marks+'<b>'+height+'</b></div>';
+   }
+  }
+  grid.innerHTML=cells;
+  let first=1;
+  while(2**first*v.value<=100)first++;
+  $('#pathLab figcaption span').textContent=Z('从 k = '+first+' 起，原序列每组全为零。改变 V，条件均值每组的那个 1 仍留在原位。改变 U，观察它的位置。',
+   'From k = '+first+' on, the original blocks are all zero. Changing V leaves the single 1 in each conditional block in place. Move U to shift it.');
+ }
+ u.oninput=v.oninput=comparePaths;
+ comparePaths();
+}
 function line(x,y,x2,y2,c='#9faeca',w=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
 function txt(x,y,s,a='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>'}
 function dot(x,y,c,r=5){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}

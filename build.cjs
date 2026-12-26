@@ -162,9 +162,26 @@ for(const [[n,group,level,en,cn,refs],body] of blocks('skorokhod')){
  p.reminder=parts[2].map((s,i)=>prepare(p,s,i,true));
 }
 for(const p of Object.values(pages))for(const id of p.see)assert(pages[id],p.id+' → '+id);
+// The mind map, its explanations and the comparison table share one directed relation.
+data.convergence=modeRows.map(()=>modeRows.map(()=>null));
+for(const [[from,to,result],body] of blocks('convergence-map')){
+ const id=result==='holds'?null:'ex-'+result;
+ assert(from!==to&&!data.convergence[from][to]&&(!id||pages[id]?.tab==='examples'),from+' → '+to);
+ const parts=workedParts(from+' → '+to,body);
+ assert.equal(parts.length,1);
+ const note=parts[0].map((s,i)=>prepare(pages.counterexamples,s,i,true));
+ data.convergence[from][to]={example:id,note};
+}
+data.boundaries={};
+for(const [[id,en,cn,refs],body] of blocks('boundary-checks')){
+ const parts=workedParts(id,body),see=refs.split(' ');
+ assert.equal(parts.length,2,id);
+ assert(see.every(key=>pages[key]),id);
+ data.boundaries[id]={name:[en,cn],see,parts:parts.map((a,j)=>a.map((s,i)=>prepare({id},s,i,j===1)))};
+}
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
-const app=['app','examples','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
+const app=['app','examples','convergence','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
 new Function('DB',app);
 const html=read('src/frame.html').replace('/*STYLE*/',()=>fonts+'\n'+read('src/style.css')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
 assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');

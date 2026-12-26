@@ -405,3 +405,21 @@ If normalized truncation error tends to zero, must the probability of changing a
 \[\begin{aligned}E\left|\frac{\sum_{i=1}^n(X_i-Y_{ni})}{B_n}\right|&=\frac n{B_n}\int_{\sqrt n}^{\infty}2x^{-2}\,dx\\&=\frac2{\sqrt{\log n}}\to0.\end{aligned}\]
 %%
 Markov gives negligible normalized error in probability. A vanishing probability of any change is a stronger sufficient condition. With cutoff $B_n$ instead, the union bound gives $nP(X_1>B_n)=1/\log n\to0$. || 由 Markov 可得归一化误差依概率趋零。改动任何一项的概率趋零是更强的充分条件。若把截断点升到 $B_n$，由并集上界得到 $nP(X_1>B_n)=1/\log n\to0$。
+
+@@conditional-spike|conditioning|Core|A spike that disappears before conditioning|原序列最终为零，条件均值却反复跳动|ce tower ui vitali dom jensen conditional-ui g-limits a3 p2 ex-moving ex-conditional-l1
+If $X_n\asto0$ and $\sup_n E[X_n^2]<\infty$, must $E[X_n\mid\C]\asto0$ for a fixed $\C$? || 已知 $X_n\asto0$ 且 $\sup_n E[X_n^2]<\infty$。固定 $\C$ 后，一定有 $E[X_n\mid\C]\asto0$ 吗？
+%%
+\textbf{Work backwards from a moving interval.} We want the conditional mean to hit 1 once per block. Let $U,V$ be independent uniforms on $[0,1)$ and observe only $U$, so $\C=\sigma(U)$. For each $k\ge0$, enumerate $j=0,\ldots,2^k-1$ in order. Put || \textbf{从打字机序列倒推构造。} 想让条件均值在每一组都跳到 1 一次。取独立的 $U,V$，都在 $[0,1)$ 上均匀分布，只观察 $U$，即 $\C=\sigma(U)$。对每个 $k\ge0$，依次取 $j=0,\ldots,2^k-1$。记
+\[n=2^k+j,\qquad A_{k,j}=[j2^{-k},(j+1)2^{-k}).\]
+Multiply the moving indicator by an independent spike of mean 1. Its height cancels its probability when we average over $V$. || 给移动区间的示性函数乘上一个独立且均值为 1 的尖峰。对 $V$ 求平均时，尖峰高度恰好抵消出现概率。
+\[X_n=2^k I_{\{U\in A_{k,j}\}}I_{\{V\le 2^{-k}\}}.\]
+\textbf{Verify both assumptions.} Almost surely $V>0$, so eventually $2^{-k}<V$ and all remaining blocks vanish. By independence, || \textbf{先核对两个已知条件。} 几乎处处有 $V>0$，所以最终 $2^{-k}<V$，从此整组整组地为零。由独立性，
+\[E[X_n^2]=2^{2k}\cdot2^{-k}\cdot2^{-k}=1.\]
+\textbf{Condition and track one path.} The first indicator is known, and the second is independent of $\C$. Hence || \textbf{计算条件均值，再看一条路径。} 第一个示性函数已知，可以提出。第二个与 $\C$ 独立，于是
+\[\begin{aligned}E[X_n\mid\C]&=2^k I_{\{U\in A_{k,j}\}}P(V\le 2^{-k})\\&= I_{\{U\in A_{k,j}\}}.\end{aligned}\]
+Fix $U=u$. Every block $k\ge1$ contains exactly one 1 and at least one 0. Thus the conditional means have limsup 1 and liminf 0 a.s., although their $L^1$ errors equal $2^{-k}\to0$. || 固定 $U=u$。每组 $k\ge1$ 都恰有一个 1，至少有一个 0。所以条件均值的上极限为 1，下极限为 0，几乎处处不收敛。它的 $L^1$ 误差却等于 $2^{-k}\to0$。
+%%
+\textbf{Why conditional DCT does not apply.} For $2^{-k-1}<V\le 2^{-k}$ choose the unique interval containing $U$ at level $k$. Thus no single integrable random variable dominates all terms. || \textbf{为什么不能用条件 DCT？} 当 $2^{-k-1}<V\le 2^{-k}$，选第 $k$ 组中包含 $U$ 的那个区间。这一项就达到下式的高度，因此找不到共同的可积控制量。
+\[\sup_n X_n\ge 2^k\ge\frac1{2V},\qquad E\!\left[\frac1{2V}\right]=\infty.\]
+\textbf{Even $L^2$ convergence can fail to give an a.s. limit after conditioning.} For $k\ge1$ replace the spike by $(2^k/k)I_{\{V\le k2^{-k}\}}$. Its mean is still 1 and $k2^{-k}\to0$, so the input still vanishes eventually and the conditional means are unchanged. Now || \textbf{加强到 $L^2$ 收敛也不够。} 对 $k\ge1$，把尖峰换成 $(2^k/k)I_{\{V\le k2^{-k}\}}$。它的均值仍为 1，且 $k2^{-k}\to0$，所以原序列仍最终为零，条件均值仍为上述移动示性函数。这次还有
+\[E[X_n^2]=(2^k/k)^2\,2^{-k}\,(k2^{-k})=1/k\to0.\]

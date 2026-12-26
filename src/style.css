@@ -191,3 +191,102 @@ h1 .term{color:inherit;text-decoration-thickness:1.6px;text-underline-offset:.16
  .exTools select{font-size:13px}
 }
 @media print{.skLink,.skTrail{display:none}}
+
+/* Convergence map. Direction remains visible without relying on color. */
+#convergencePanel{--yes:#087666;--no:#a03e31;--no-line:#c76350;container-type:inline-size}
+.mapTitle,.mapKey,.mapKey span,.modeSource,.reasonExample,.mapBack{display:flex;align-items:center}
+.mapTitle,.modeSource{justify-content:space-between;gap:10px}
+.mapTitle{margin-bottom:14px}
+.exIndex .mapTitle h1{margin:0}
+.mapTitle .seg{flex:none}
+.mapTitle .seg button{min-width:57px;min-height:32px}
+.mapKey{font-size:14px;line-height:1.45;gap:20px;flex-wrap:wrap;color:var(--soft)}
+.mapKey span{gap:7px;font-weight:570;position:relative}
+.mapKey .valid,.modeReason .valid{color:var(--yes)}
+.mapKey .invalid,.modeReason .invalid{color:var(--no)}
+.mapKey span:before{content:"";width:27px;border-top:2px solid currentColor}
+.mapKey span:after{content:"";position:absolute;left:22px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0}
+.mapKey .invalid:before{border-top-style:dashed}
+.mapKey small,.mapBack{margin-left:auto;font-size:.95em;line-height:30px}
+.mapKey em{font-style:normal}
+.mapBack,#convergencePanel.focused .mapKey small{display:none}
+#convergencePanel.focused .mapBack{display:flex;gap:4px;color:var(--blue);font-weight:600}
+.mapBack .ic{width:15px}
+.modeBoard{position:relative;max-width:650px;margin:11px auto 15px;--nodeHeight:80px;--gap:82px;height:calc(3 * var(--nodeHeight) + 2 * var(--gap))}
+.modeLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.modeLines>path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.modeLines>path.valid{stroke:var(--yes);stroke-width:2.5}
+.modeLines>path.invalid{stroke:var(--no-line);stroke-width:1.8;stroke-dasharray:5 5}
+.modeLines marker .valid{fill:var(--yes)}
+.modeLines marker .invalid{fill:var(--no-line)}
+.modeNode{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:var(--nodeHeight);width:32%;font:1em/1.32 var(--sans);border:1.5px solid #9aafe4;background:#f6f8ff;border-radius:13px;color:#203870;box-shadow:0 2px 3px #223a7109;transition:background-color .14s,border-color .14s,box-shadow .14s}
+.modeNode strong{font-weight:650;white-space:nowrap}
+.modeNode .katex{font-size:1.03em;color:inherit}
+.modeNode.node0{top:0;left:2.5%}
+.modeNode.node2{top:0;right:2.5%}
+.modeNode.node1,.modeNode.node3{left:50%;transform:translateX(-50%);width:34%}
+.modeNode.node1{top:calc(var(--nodeHeight) + var(--gap))}
+.modeNode.node3{bottom:0}
+#convergencePanel:not(.focused) .node1,.modeNode[aria-pressed=true]{background:#324ca7;border-color:#324ca7;color:white;box-shadow:0 2px 5px #1c35741a}
+.modeNode:is(:focus-visible,:hover){border-color:#304bad;box-shadow:0 0 0 3px #3857be22}
+.mapCase,.modeMethod{position:absolute;transform:translate(-50%,-50%);font:600 14px/1.4 var(--sans);padding:2px 7px;white-space:nowrap}
+.modeMethod{color:var(--yes);background:white;text-decoration:underline dotted #62a395;text-underline-offset:3px}
+.modeMethod:hover,.modeMethod:focus-visible{background:#ecf8f4;border-radius:5px;text-decoration-style:solid}
+.mapCase{border:1px solid #e7b9ad;color:var(--no);background:#fff9f6;border-radius:6px;font-variant-numeric:tabular-nums}
+.mapCase:after{content:"";position:absolute;inset:-6px -4px}
+.mapCase:hover,.mapCase:focus-visible{border-color:var(--no);background:#fff0ea;text-decoration:underline;text-underline-offset:3px}
+#modeNotes:not(:empty){border-block:1px solid #d4dff1;margin:24px 0 12px;font-size:.94em;line-height:1.65}
+.modeSource{padding:11px 0;color:var(--ink)}
+.modeSource .katex{margin-inline-start:6px}
+#reading .modeReason{margin:0;scroll-margin-top:8px}
+#reading .modeReason summary{padding-block:10px;color:var(--ink)}
+.modeReason summary span:first-child{min-width:6.2em;font-size:.9em}
+html[lang=en] .modeReason summary span:first-child{min-width:9em}
+.modeReason .detailBody,.boundaryCheck .detailBody{padding:0 0 13px}
+.modeReason .detailBody,.checkResult .detailBody{line-height:1.75}
+.boundaryCheck{font-size:.95em}
+.boundaryCheck summary b{font-size:.88em;line-height:1.45;padding:3px 8px;white-space:nowrap;background:#edf2ff;border-radius:5px}
+.boundaryCheck summary .ic{flex:none}
+.boundaryCheck .inlineRef{font-weight:620;text-decoration:underline;text-underline-offset:3px}
+.boundaryCheck .checkResult .detailBody{padding-bottom:0}
+.boundaryCheck:has(+.skLink){border-bottom:1px solid var(--line)}
+.skIndex .mapLink{margin:0 0 10px}
+#reading h1+.mapLink{margin:0 0 12px}
+.mapLink{font-size:.88em}
+#pathLab .sliders{margin:12px 0 16px}
+#pathLab .sliders label{min-width:96px;font-variant-numeric:tabular-nums}
+.pathGrid{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:9px 12px;text-align:center;font-size:13px;line-height:1.3;align-items:center;font-variant-numeric:tabular-nums}
+.pathGrid>div{display:flex;align-items:center;gap:1px;color:var(--blue)}
+.pathGrid>div:nth-of-type(even){color:var(--mint)}
+.pathGrid i{height:18px;flex:1;background:#e7ecf6;border-radius:2px}
+.pathGrid i.hit{background:currentColor}
+.pathGrid div b{width:1.4em;text-align:right}
+#pathLab figcaption span{color:var(--ink)}
+.reasonExample{width:fit-content;margin-top:6px;gap:4px;font-size:.93em;font-weight:600}
+.reasonExample .ic{width:14px}
+@container(max-width:515px){
+ .mapKey em{display:none}
+ .mapTitle{margin-bottom:9px}
+ .mapTitle .seg button{min-width:46px;padding:6px 9px}
+ .mapKey{font-size:13px;gap:12px}
+ .mapKey span{gap:5px}
+ .mapKey span:before{width:20px}
+ .mapKey span:after{left:14px;width:5px;height:5px}
+ .modeBoard{--nodeHeight:74px;--gap:71px;margin-top:7px}
+ .modeNode{font-size:clamp(14px,4cqi,16px);width:34%;gap:2px;border-radius:10px}
+ .modeNode.node0{left:0}
+ .modeNode.node2{right:0}
+ .modeNode.node1,.modeNode.node3{width:39%}
+ .modeMethod,.mapCase{font-size:13px;padding:2px 5px}
+}
+@container(max-width:410px){
+ html[lang=en] .mapTitle h1{font-size:clamp(17px,6cqi,24px);white-space:nowrap}
+}
+@container(max-width:340px){
+ .modeBoard{--nodeHeight:72px;--gap:68px}
+ .modeNode{font-size:13px;width:35.5%}
+ .modeNode.node1,.modeNode.node3{width:40%}
+ .mapKey{gap:9px;font-size:12px}
+ .modeMethod,.mapCase{font-size:12px}
+}
+@media print{.mapTitle .seg,.mapKey small,.mapBack{display:none}.modeBoard{break-inside:avoid;print-color-adjust:exact}}

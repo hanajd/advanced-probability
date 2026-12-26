@@ -8,8 +8,9 @@
 - **常用记号** 对照第 5–8 讲与 Resnick 的 *A Probability Path*。用 $P$、$E$、$I_A$ 和 $E[X\mid\mathcal C]$。分布积分写 $dF(w)$，一般条件概率核用 $K(x,dy)$。`#stieltjes` 比较离散分布和密度两种情况。`#uniform-events` 对照 HW 5.2 与一致可积的不同量词。
 - **半天刷题** 有 7 道应用题和 7 道综合题。A01–A07 为新编练习，P03、P06 可对照小测回忆题面。先用条件期望的性质计算，再做收敛、矩估计和弱收敛的应用。2、3、4 小时方案都含休息和考前速查。未排入当前计划的题收在选练区。
 - **考前速查** 有 10 个检查点。5 分钟诊断依次核对条件二阶矩、两种均值收敛和条件概率界，每题可单独看答案。时间与选题是复习建议。
-- **反例** 按收敛与一致可积、条件期望、独立与预测、弱收敛、矩与积分收录 36 例。收敛表从行读向列，点击编号可查看构造、失败原因、补充条件及原题。可筛选核心例子或搜索题号。
-- **Skorokhod 构造与证明** 收录 10 道例题，可由反例索引、专题复习和相关知识卡进入。SK01–04 从分布出发构造副本，SK05–07 由弱收敛证明积分、矩与分布函数收敛，SK08–10 处理独立性、HW 6.3 和条件期望。
+- **收敛脑图** 从「反例」进入。点一种收敛，沿箭头看另外三种。绿色实线表示成立，点方法名看证明。红色虚线表示一般推不出，点编号看反例。图下可逐条查看推导、可补的条件及定义。点「查看全图」或在图内按 Esc 取消聚焦，也可以切回从行读向列的表格。
+- **反例** 按收敛与一致可积、条件期望、独立与预测、弱收敛、矩与积分收录 37 例。可筛选核心例子或搜索题号。脑图下的快检连到 [E37](https://hanajd.github.io/advanced-probability/#ex-conditional-spike)，拖动两个滑块，对比原序列和条件均值沿同一条路径的表现。
+- **Skorokhod 构造与证明** 收录 10 道例题。目录上方的快检对比边缘分布与原空间的联合分布。SK01–04 从分布出发构造副本，SK05–07 由弱收敛证明积分、矩与分布函数收敛，SK08–10 处理独立性、HW 6.3 和条件期望。
 - **作业 5–9** 按原顺序整理 12 题，每题可展开对照英文题面。HW 6.1(ii)、7.2、7.3 默认显示修正后的题干。勘误说明和原始印法只在展开对照时出现，组卷与导出使用修正版。网站不附原始 PDF。
 - **专题复习** 有 12 节讲义复习、10 道 Skorokhod 例题和 11 道判断题。基础定理的证明与例题解析默认折叠，每节有相关应用题入口。
 - **公开题库** 有 156 道转述或改编题，参考出处列在题面上方，含 Resnick 的 *A Probability Path* 与 Driver 的概率论笔记。公开题库与课程作业分区。
@@ -26,6 +27,7 @@
 | 应用题与复习顺序 | `content/applications*.txt`、`content/plan.json`、`content/strategy.html` |
 | 刷题、速查、作业 | `content/sprint*.txt`、`quick*.txt`、`homework*.txt` |
 | 复习专题与判断题 | `content/review*.txt`、`recall*.txt` |
+| 收敛脑图、对照表与快检 | `content/convergence-map.txt`、`content/boundary-checks.txt`、`src/convergence.js` |
 | 反例与 Skorokhod 例题 | `content/counterexamples.txt`、`content/skorokhod.txt`、`content/sk-intro.txt`、`src/examples.js` |
 | 题库及分类 | `content/library.json`、`library.zh.json`、`topics.json` |
 | 题下卡片与题干链接 | `content/links.json`、`src/terms.cjs`、`build.cjs` |
