@@ -55,14 +55,37 @@ Let $P(Z=0)=P(Z=1)=1/2$ and put $p_0=1/4$, $p_1=3/4$. Given $Z=z$, the variables
 \item If only $Y$ is observed, find $\E[X\mid Y]$.
 \end{enumerate}
 %%
-\textbf{(a) Keep the conditioning information in every line.} The conditional success probability is the random variable $p_Z=1/4+Z/2$. Given $Z$, observing $Y$ reveals nothing further about $X$. Conditional independence also lets us factor the product.
+\textbf{(a) First find the mean for each value of the observation.} Given $Z=z$, the Bernoulli variable $X$ has mean $0\cdot(1-p_z)+1\cdot p_z=p_z$. Thus
 \[
 \begin{aligned}
-\E[X\mid Y,Z]&=\E[X\mid Z]=p_Z,\\
-\E[XY\mid Z]&=\E[X\mid Z]\E[Y\mid Z]=p_Z^2.
+\E[X\mid Z=0]&=p_0=\tfrac14,\\
+\E[X\mid Z=1]&=p_1=\tfrac34.
 \end{aligned}
 \]
-This uses two forms of the same hypothesis. Removing $Y$ is justified here by conditional independence. The tower property alone cannot remove it.
+The observed value of $Z$ selects the corresponding mean. Since $\ind_{\{Z=0\}}=1-Z$ and $\ind_{\{Z=1\}}=Z$,
+\[
+\begin{aligned}
+\E[X\mid Z]
+&=\tfrac14\ind_{\{Z=0\}}+\tfrac34\ind_{\{Z=1\}}\\
+&=\tfrac14(1-Z)+\tfrac34 Z.
+\end{aligned}
+\]
+\[
+\boxed{\E[X\mid Z]=p_Z=\tfrac14+\tfrac12 Z.}
+\]
+Weighting the two means by $1/2$ each would give the unconditional mean $\E X$.
+
+\textbf{Now use conditional independence.} Given $Z$, observing $Y$ adds no information about $X$. This step needs conditional independence. The tower property alone does not justify it.
+\[
+\E[X\mid Y,Z]=\E[X\mid Z]=\tfrac14+\tfrac12 Z.
+\]
+Since $\E[Y\mid Z]=p_Z$ too, conditional independence gives the product formula. Use $Z^2=Z$ in the last step.
+\[
+\begin{aligned}
+\E[XY\mid Z]&=\E[X\mid Z]\E[Y\mid Z]\\
+&=p_Z^2=\tfrac1{16}+\tfrac12 Z.
+\end{aligned}
+\]
 
 \textbf{(b) Average the product before comparing it with the product of the means.} Each environment has weight $1/2$.
 \[
