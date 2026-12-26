@@ -1,0 +1,173 @@
+@@1|Identify a conditional mean. Test independence.|independence|T1 T2 D11|Core|1|5.2
+Which field determines the test events? Why do rectangles suffice?
+%%
+For $W\in L^1$, $M=\E[W\mid\C]$ means $M\in L^1$ is $\C$-measurable and
+\[
+\int_A M\,dP=\int_A W\,dP\quad\text{for every }A\in\C.
+\]
+To prove uniqueness of two candidates $M,N$, take $A=\{M>N\}\in\C$. The nonnegative variable $(M-N)\ind_A$ integrates to zero. Swap $M,N$.
+
+With $\C=\sigma(Z)$ and $\mathcal H=\sigma(Y,Z)$,
+\[
+X\perp Y\mid Z\iff \E[g(X)\mid\mathcal H]=\E[g(X)\mid\C]
+\]
+for every bounded Borel $g$. The right side is automatically $\mathcal H$-measurable. Test every $D\in\mathcal H$. First prove the integral equality on $C\cap\{Y\in B\}$. Those sets form a generating $\pi$-system. The good events form a $\lambda$-system by complements and countable disjoint unions. Invoke $\pi$–$\lambda$.
+
+\textbf{Trap.} One test $g(x)=x$ fails for symmetric standard normal $X$, $Y=X^2$ and constant $Z$.
+@@2|Conditional MCT, Fatou and DCT|limits|T6 T7|Core|2|6.2
+Name the monotone sequence. Where do both DCT bounds come from?
+%%
+If $0\le Y_n\uparrow Y$, the measurable limit $M=\liminf_n \E[Y_n\mid\C]$ satisfies, for all $A\in\C$,
+\[
+\begin{aligned}
+\int_A M\,dP&=\lim_n\int_A \E[Y_n\mid\C]\,dP\\
+&=\lim_n\int_A Y_n\,dP=\int_A Y\,dP.
+\end{aligned}
+\]
+Use ordinary MCT, the definition, then ordinary MCT. Thus $\E[Y_n\mid\C]\uparrow \E[Y\mid\C]$ a.s.
+
+For arbitrary nonnegative $Y_n$, use $V_m=\inf_{k\ge m}Y_k\uparrow\liminf_nY_n$ and
+\[
+\begin{gathered}
+\E[V_m\mid\C]\le\inf_{k\ge m}\E[Y_k\mid\C],\\
+\E[\liminf_n Y_n\mid\C]\le\liminf_n \E[Y_n\mid\C].
+\end{gathered}
+\]
+For $X_n\to X$ a.s., $|X_n|\le H\in L^1$, apply Fatou to $H+X_n$ and $H-X_n$. Cancelling the finite $\E[H\mid\C]$ yields
+\[
+\begin{aligned}
+\E[X\mid\C]&\le\liminf_n \E[X_n\mid\C]\\
+&\le\limsup_n \E[X_n\mid\C]\le \E[X\mid\C].
+\end{aligned}
+\]
+\textbf{Trap.} $\sup_n\E|X_n|<\infty$ does not supply one integrable dominating variable.
+@@3|Projection and zero error|projection|T8|Core|3|9.2
+How do you remove the cross term? What gives almost sure equality?
+%%
+Take $X\in L^2$, $M=\E[X\mid\C]$, $Z\in L^2(\C)$. The product is integrable by Cauchy–Schwarz. Conditioning gives $\E[(X-M)(M-Z)]=0$, hence
+\[
+\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2].
+\]
+The optimizer is $M$ a.s. The minimum equals $\E[\Var(X\mid\C)]$. Choosing $Z=\E X$ gives the total variance formula
+\[
+\Var X=\E[\Var(X\mid\C)]+\Var(M).
+\]
+If $\E[X^2\mid\C]=M^2$, then $\E[(X-M)^2]=0$. A nonnegative variable with expectation zero vanishes a.s. This is stronger than a sequence of squared errors tending to zero in expectation.
+@@4|Moment inequalities and exponent ranges|conditional-moments|T4 T5 T15|Core|4|8.2
+Which inequality needs $p\ge1$? What is the constant below one?
+%%
+For all $p>0$,
+\[
+|x+y|^p\le C_p(|x|^p+|y|^p),\quad C_p=\max(1,2^{p-1}).
+\]
+Conditional Jensen for convex $\varphi$ gives $\varphi(\E[X\mid\C])\le \E[\varphi(X)\mid\C]$ when the expectations exist. For $p\ge1$ this yields
+\[
+\begin{aligned}
+|\E[X\mid\C]|^p&\le \E[|X|^p\mid\C],\\
+\|\E[X\mid\C]\|_p&\le\|X\|_p,\\
+\E\big[|X-\E[X\mid\C]|^p\mid\C\big]&\le2^p \E[|X|^p\mid\C].
+\end{aligned}
+\]
+Hölder controls a product for $p,q>1$, $1/p+1/q=1$. Minkowski controls a sum for $p\ge1$. Their respective bounds are
+\[
+\E|AB|\le\|A\|_p\|B\|_q,\qquad
+\|A+B\|_p\le\|A\|_p+\|B\|_p.
+\]
+\textbf{Trap.} For $0<p<1$ and nonnegative $X$, Jensen reverses because $x^p$ is concave on $[0,\infty)$.
+@@5|Skorokhod and weak convergence|skorokhod|T11 T12|Core|5|6.3
+What exactly is preserved? What stays on the new space?
+%%
+For real $X_n\dto X$, the quantile construction uses a single $U\sim U(0,1)$ and gives
+\[
+\begin{aligned}
+Q_F(u)&=\inf\{x:F(x)\ge u\},\\
+X_n^*&=Q_{F_n}(U)\asto Q_F(U)=X^*.
+\end{aligned}
+\]
+The quantiles converge at continuity points of $Q_F$. The copies preserve individual laws. For bounded continuous $f$, DCT on the copies gives $\E f(X_n)\to\E f(X)$. With UI, Vitali on the copies gives $\E X_n\to\E X$.
+
+\textbf{Do not transfer the pairing.} $\E|X_n-X|$ depends on their joint law. Even $Y_n=X/n\to0$ a.s. for a fair sign $X$ leaves $\E[X\mid Y_n]=X$ while $\E[X\mid0]=0$. Here the conditioning field changes.
+@@6|Convergence arrows, UI and counterexamples|modes|T13 T14 A8.2|Core|5|6.1 6.2
+Can you break each reverse implication with an explicit construction?
+%%
+\[
+X_n\asto X\Longrightarrow X_n\pto X\Longrightarrow X_n\dto X,
+\qquad X_n\xrightarrow{L^p}X\Longrightarrow X_n\pto X.
+\]
+For $p>0$ on a common probability space,
+\[
+X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{and }\{|X_n|^p\}\text{ is UI}.
+\]
+UI of $Z_n$ means $\lim_{K\to\infty}\sup_n\E[|Z_n|\ind_{\{|Z_n|>K\}}]=0$.
+
+\textbf{Weak only.} Independent identically distributed fair signs $X,Y$ and $X_n=Y$ fail to converge in probability to $X$. A constant limit is an exception, $X_n\dto c$ implies $X_n\pto c$.
+
+\textbf{Power mean without a.s.} Independent events $P(A_n)=1/n$, $X_n=\ind_{A_n}$. Every finite positive moment tends to zero, yet infinitely many spikes occur a.s.
+
+\textbf{Almost sure without first mean.} One uniform $U$, $X_n=n\ind_{\{U\le1/n\}}$. Paths eventually vanish but $\E X_n=1$.
+
+\textbf{Subsequence test.} Convergence in probability is equivalent to every subsequence having a further subsequence converging a.s. to the same target.
+@@7|Two quiz calculations|definition|D13 A10.7|Short|6|9.1
+What changes when an observation is censored? When does zero covariance imply independence?
+%%
+For $X\sim\operatorname{Exp}(1)$, $a>0$, $W=X\wedge a$, the atom has probability $e^{-a}$ and mean $a+1$ by memorylessness. Thus
+\[
+\E[X\mid W]=X\ind_{\{X<a\}}+(a+1)\ind_{\{X\ge a\}}.
+\]
+For independent standard normals, $S=X+Y$, $D=X-Y$ are jointly Gaussian with zero covariance, hence independent. Since $\E D^2=2$,
+\[
+\E[XY\mid S]=\tfrac14(S^2-\E[D^2\mid S])=(S^2-2)/4.
+\]
+Exchangeability alone gives $\E[X\mid S]=S/2$ for integrable summands. It does not imply independence of sum and difference.
+@@8|Tail integrals and finite truncation|integration|A5.22 T15|Standard|6|8.1 8.2
+Why truncate before applying Hölder?
+%%
+For $Y\ge0,\ p>0$, Tonelli applied to the indicator integral gives
+\[
+\E Y^p=\int_0^\infty p t^{p-1}P(Y>t)\,dt.
+\]
+If $X\ge0$ and $tP(Y>t)\le\E[X\ind_{\{Y>t\}}]$, set $Y_M=Y\wedge M$. For $X\in L^2$,
+\[
+\begin{aligned}
+\E Y_M^2&\le2\int_0^M\E[X\ind_{\{Y>t\}}]dt\\
+&=2\E[XY_M]\le2\|X\|_2\|Y_M\|_2.
+\end{aligned}
+\]
+Divide only if the finite norm is positive. Square and apply MCT to get $\E Y^2\le4\E X^2$. This can establish the $L^2$ premise before using projection. For signed integrals check absolute integrability before applying Fubini.
+@@9|Lindeberg, Lyapunov and scaling|moments|A9.4|Extra|7|7.1 7.2 7.3
+Which denominator belongs in a CLT? Which tail comparison is enough?
+%%
+For independent centered $Z_k$ with $B_n^2=\sum_{k\le n}\E Z_k^2>0$, $B_n^2<\infty$,
+\[
+\begin{aligned}
+L_n(\varepsilon)&=\frac1{B_n^2}\sum_{k\le n}\E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}]\\
+&\le\frac{\sum_{k\le n}\E|Z_k|^{2+\delta}}{\varepsilon^\delta B_n^{2+\delta}},\qquad \delta>0.
+\end{aligned}
+\]
+If the last expression tends to zero, then Lindeberg holds for each $\varepsilon>0$ and $\sum Z_k/B_n\dto N(0,1)$. The union bound gives
+\[
+\begin{aligned}
+P(\max_{k\le n}|Z_k|\ge\varepsilon B_n)&\le L_n(\varepsilon)/\varepsilon^2,\\
+\max_{k\le n}\Var(Z_k)/B_n^2&\le\varepsilon^2+L_n(\varepsilon).
+\end{aligned}
+\]
+First let $n\to\infty$, then $\varepsilon\downarrow0$. In HW7 Q3 the standard deviation is $\sqrt{n(n+1)/6}$.
+@@10|Which conditioning rule applies?|properties|T9 D12|Core|1|5.2 9.1
+Check measurability, nested fields and integrability before moving a term.
+%%
+Let $\C\subseteq\mathcal H$, $W\in L^1$. For $\C$-measurable $V$ with $VW\in L^1$,
+\[
+\begin{aligned}
+\E[VW\mid\C]&=V\,\E[W\mid\C],\\
+\E\big[\E[W\mid\mathcal H]\mid\C\big]&=\E[W\mid\C],\\
+\E\big[\E[W\mid\C]\mid\mathcal H\big]&=\E[W\mid\C].
+\end{aligned}
+\]
+If $W$ is independent of $\C$, then $\E[W\mid\C]=\E W$. Zero covariance alone is insufficient.
+
+For $Z\in L^1(\A)$, splitting into $\{Z>0\}$ and $\{Z<0\}$ gives the HW5 test
+\[
+\sup_{A\in\A}\left|\int_A Z\,dP\right|
+\le\E|Z|\le2\sup_{A\in\A}\left|\int_A Z\,dP\right|.
+\]
+For $Z=X_n-X$ the supremum may choose a different event each time. Restricting to $\C$ only identifies $\E[Z\mid\C]$ unless $Z$ is itself $\C$-measurable.

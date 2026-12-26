@@ -1,0 +1,6 @@
+[
+ ["Almost surely","几乎处处收敛","X_n\\asto X","P\\big(\\lim_{n\\to\\infty} X_n=X\\big)=1","Check a whole sample path outside a null set.","除一个零测集外，每条路径都收敛。"],
+ ["In probability","依概率收敛","X_n\\pto X","P(|X_n-X|>\\varepsilon)\\to 0","For each fixed ε > 0, control the probability of a large error at n.","对任意固定 ε > 0，控制第 n 项误差超标的概率。"],
+ ["In power mean","Lᵖ 收敛","X_n\\xrightarrow{L^p}X","\\E[|X_n-X|^p]\\to0","For p > 0 with finite pth absolute moments. For p = 2 check mean squared error.","p > 0，变量有有限 p 阶绝对矩。p = 2 时看均方误差。"],
+ ["In distribution","依分布收敛（弱收敛）","X_n\\dto X","F_n(x)\\to F(x)","At every continuity point x of the limit CDF F.","只在极限分布函数 F 的每个连续点 x 检验。"]
+]

@@ -1,0 +1,278 @@
+@@1|When does observing Y add no information?|independence|T1 T2 D11|Core|1|5.2
+Let $X,Y,Z$ be real random variables, $\C=\sigma(Z)$ and $\mathcal H=\sigma(Y,Z)$. All conditional identities hold a.s. for each specified test.
+
+Prove the equivalence of the following three statements.
+\begin{enumerate}[label=(\alph*)]
+\item For all Borel $A,B$, the conditional probability of $\{X\in A,Y\in B\}$ given $\C$ factors into the two conditional probabilities.
+\item For all bounded Borel functions $g,h$,
+\[
+\E[g(X)h(Y)\mid\C]=\E[g(X)\mid\C]\,\E[h(Y)\mid\C].
+\]
+\item For all bounded Borel functions $g$,
+\[
+\E[g(X)\mid\mathcal H]=\E[g(X)\mid\C].
+\]
+\end{enumerate}
+Extend (c) to $g(X)\in L^1$. Would testing only $g(x)=x$ suffice for integrable $X$?
+%%
+\textbf{(a) implies (b).} Start with indicators. Their product is the indicator of the intersection, so (a) gives (b) immediately for that pair. Linearity gives finite linear combinations. For nonnegative bounded Borel functions take nonnegative simple $g_n\uparrow g$ and $h_n\uparrow h$. Their products also increase. Apply conditional MCT to all three conditional expectations, then split each signed function into positive and negative parts.
+
+\textbf{(b) implies (c). Identify the candidate.} Set $W=g(X)$ and $M=\E[W\mid\C]$. Since $\C\subseteq\mathcal H$, $M$ is $\mathcal H$-measurable and integrable. To identify it as $\E[W\mid\mathcal H]$ the remaining task is exactly
+\[
+\int_D W\,dP=\int_D M\,dP\quad(D\in\mathcal H).
+\]
+\textbf{First test rectangles.} Take $D=C\cap\{Y\in B\}$, $C\in\C$, $J=\ind_{\{Y\in B\}}$. Using the definition on $C$, then (b), the pull-out property and the definition again gives
+\[
+\begin{aligned}
+\int_D W\,dP
+&=\int_C \E[WJ\mid\C]\,dP\\
+&=\int_C M\,\E[J\mid\C]\,dP\\
+&=\int_C \E[MJ\mid\C]\,dP=\int_D M\,dP.
+\end{aligned}
+\]
+\textbf{Pass to all events.} The rectangles form a $\pi$-system $\mathcal P$ containing $\Omega$. They generate $\mathcal H$ since they include each $C$ and each $\{Y\in B\}$. Set
+\[
+\mathcal L=\{D\in\mathcal H:\int_D(W-M)\,dP=0\}.
+\]
+It contains $\Omega$. Subtract integrals to obtain complements. For disjoint events, countable additivity of the integral of the integrable difference gives closure under countable disjoint unions. Thus $\mathcal L$ is a $\lambda$-system containing $\mathcal P$. The $\pi$–$\lambda$ theorem gives $\mathcal H=\sigma(\mathcal P)\subseteq\mathcal L$. By the defining conditions and a.s. uniqueness, (c) follows.
+
+\textbf{(c) implies (a).} Write $I=\ind_{\{X\in A\}}$. Since $J$ is $\mathcal H$-measurable, the tower property and (c) give
+\[
+\begin{aligned}
+\E[IJ\mid\C]
+&=\E\big[\E[IJ\mid\mathcal H]\mid\C\big]\\
+&=\E\big[J\,\E[I\mid\mathcal H]\mid\C\big]\\
+&=\E\big[J\,\E[I\mid\C]\mid\C\big]\\
+&=\E[I\mid\C]\,\E[J\mid\C].
+\end{aligned}
+\]
+\textbf{Extension.} For $g\ge0$, use $g\wedge n$ in (c), then conditional MCT on each side. This includes extended nonnegative values. For $g(X)\in L^1$ apply the result separately to $g^+$ and $g^-$. Both conditional means are finite a.s., so subtraction is legitimate.
+
+\textbf{One mean loses information.} Take $X\sim N(0,1)$, $Y=X^2$ and constant $Z$. By symmetry $\E[X\mid Y]=0=\E X$, yet $A=\{|X|\le1\}=\{Y\le1\}$ has probability $q\in(0,1)$. Independence would require $q=q^2$. The indicator of this event detects the dependence.
+%%
+In (b) to (c), keep $\E[g(X)\mid\C]$ fixed as the candidate. The larger field $\mathcal H$ determines which events must be tested. Begin with $C\cap\{Y\in B\}$.
+%%
+Lecture 8, pp. 7–8 and 20–21. The instructor emphasized the equivalence. Midterm Q3 also extended independence from events to functions. The single-mean counterexample tests precisely the missing quantifier. HW5 Q2 helps with event integrals.
+%%
+You can state both defining conditions, construct $\mathcal P,\mathcal L$, justify the inclusion and give the counterexample without notes.
+@@2|Pass a limit through conditional expectation|limits|T6 T7|Core|2|6.2
+Fix a sub-$\sigma$-field $\C$.
+\begin{enumerate}[label=(\alph*)]
+\item Prove conditional MCT from ordinary MCT and the definition of conditional expectation.
+\item Derive conditional Fatou for $Y_n\ge0$. Then prove conditional DCT if $X_n\to X$ a.s. and $|X_n|\le H$ for one $H\in L^1$.
+\item Let $U,V$ be independent $U(0,1)$ variables, $\C=\sigma(U)$ and $X_n=nU\ind_{\{V\le1/n\}}$. Does a.s. convergence with bounded first absolute moments suffice? What if $X_n\pto X$ and the family is uniformly integrable?
+\end{enumerate}
+%%
+\textbf{(a) Build a measurable limit.} Let $0\le Y_n\uparrow Y$ a.s. Monotonicity gives $\E[Y_n\mid\C]\le \E[Y_{n+1}\mid\C]$ simultaneously off a countable union of null sets. Set $M=\liminf_n \E[Y_n\mid\C]$. It is $\C$-measurable and equals the increasing limit a.s. For every $A\in\C$,
+\[
+\begin{aligned}
+\int_A M\,dP
+&=\lim_n\int_A \E[Y_n\mid\C]\,dP\\
+&=\lim_n\int_A Y_n\,dP\\
+&=\int_A Y\,dP.
+\end{aligned}
+\]
+The first and last steps are ordinary MCT applied after multiplying by $\ind_A$. The middle step is the defining identity. If $Y\in L^1$, taking $A=\Omega$ proves integrability of $M$. The same proof allows the extended nonnegative definition. By uniqueness $M=\E[Y\mid\C]$ a.s.
+
+\textbf{(b) Produce a monotone sequence for Fatou.} Put $V_m=\inf_{k\ge m}Y_k$. Removing early terms can only raise the infimum, so $V_m\uparrow\liminf_nY_n$. For each $k\ge m$, $V_m\le Y_k$. Monotonicity and a common null set for the countably many comparisons give
+\[
+\E[V_m\mid\C]\le\inf_{k\ge m}\E[Y_k\mid\C].
+\]
+Applying (a) to the left and taking the limit on the right gives
+\[
+\begin{aligned}
+\E[\liminf_n Y_n\mid\C]&=\lim_m \E[V_m\mid\C]\\
+&\le\liminf_n \E[Y_n\mid\C].
+\end{aligned}
+\]
+\textbf{DCT needs both bounds.} Apply Fatou to the nonnegative sequences $H+X_n$ and $H-X_n$. Since $\E[H\mid\C]<\infty$ a.s.,
+\[
+\begin{aligned}
+\E[H\mid\C]+\E[X\mid\C]&\le \E[H\mid\C]+\liminf_n \E[X_n\mid\C],\\
+\E[H\mid\C]-\E[X\mid\C]&\le \E[H\mid\C]-\limsup_n \E[X_n\mid\C].
+\end{aligned}
+\]
+Cancel $\E[H\mid\C]$ and reverse the second inequality after multiplying by $-1$. Thus
+\[
+\begin{aligned}
+\E[X\mid\C]&\le\liminf_n \E[X_n\mid\C]\\
+&\le\limsup_n \E[X_n\mid\C]\le \E[X\mid\C].
+\end{aligned}
+\]
+This proves almost sure convergence. Also $|\E[X_n\mid\C]-\E[X\mid\C]|\le2\E[H\mid\C]\in L^1$, so ordinary DCT gives $L^1$ convergence.
+
+\textbf{(c) Test the missing hypothesis.} Since $V>0$ a.s., the indicators eventually vanish. But $U$ is known given $\C$ and $V$ is independent of $\C$, so
+\[
+\E[X_n\mid\C]=nU P(V\le1/n)=U,\qquad \E|X_n|=1/2.
+\]
+The conditional means fail to tend to $\E[0\mid\C]=0$. A uniform first-moment bound is insufficient.
+
+\textbf{With UI.} Vitali gives $\E|X_n-X|\to0$. Conditional Jensen and the tower property give
+\[
+\begin{aligned}
+\E|\E[X_n\mid\C]-\E[X\mid\C]|&\le\E\big[\E[|X_n-X|\mid\C]\big]\\
+&=\E|X_n-X|\to0.
+\end{aligned}
+\]
+This gives $L^1$ convergence. An almost sure conclusion for the full sequence requires further justification.
+%%
+For MCT, check measurability and test every $A\in\C$. For Fatou, the tail infima are monotone. For DCT, ask which two nonnegative sequences give opposite inequalities.
+%%
+Lecture 8 p. 15, Lecture 5 pp. 9–11 and HW6 Q2. The earlier Fatou quiz and the midterm MCT counterexample make a proof followed by a failed hypothesis particularly worth practising.
+%%
+You can name the two ordinary MCT steps and get the correct sign with $H-X_n$ without looking.
+@@3|The best predictor given a sum|projection|T8 D12 D13|Core|3|9.1 9.2
+Let $X,Y$ be independent standard normals. Put $S=X+Y$, $D=X-Y$ and $\C=\sigma(S)$.
+\begin{enumerate}[label=(\alph*)]
+\item Prove $S$ and $D$ are independent. Find $\E[X\mid S]$, $\E[X^2\mid S]$ and $\E[XY\mid S]$.
+\item Among $Z\in L^2(\C)$ find the best predictor of $X$ under squared loss and its minimum mean squared error. Prove optimality.
+\item In general, if $W\in L^2$, $\E[W\mid\C]=M$ and $\E[W^2\mid\C]=M^2$, prove $W=M$ a.s.
+\end{enumerate}
+%%
+\textbf{(a) Separate the observed and independent coordinates.} A linear transformation of a Gaussian vector is jointly Gaussian. Here
+\[
+\Cov(S,D)=\Var X-\Var Y=0,\qquad S,D\sim N(0,2).
+\]
+Joint normality makes zero covariance sufficient for independence. Therefore $\E[D\mid S]=0$ and $\E[D^2\mid S]=2$. Substituting $X=(S+D)/2$ and $Y=(S-D)/2$ gives
+\[
+\begin{aligned}
+\E[X\mid S]&=S/2,\\
+\E[X^2\mid S]&=(S^2+2S\E[D\mid S]+\E[D^2\mid S])/4\\
+&=(S^2+2)/4,\\
+\E[XY\mid S]&=(S^2-\E[D^2\mid S])/4=(S^2-2)/4.
+\end{aligned}
+\]
+\textbf{(b) Show why the cross term vanishes.} Set $M=\E[X\mid\C]\in L^2$ by conditional Jensen. Since $M-Z$ is $\C$-measurable and the product is integrable by Cauchy–Schwarz,
+\[
+\E[(X-M)(M-Z)]
+=\E[(M-Z)\E[X-M\mid\C]]=0.
+\]
+Expanding $X-Z=(X-M)+(M-Z)$ now gives
+\[
+\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2].
+\]
+The minimum occurs exactly when $Z=M$ a.s. Here $M=S/2$ and $X-M=D/2$. The minimum is $\E[D^2]/4=1/2$.
+
+\textbf{(c) The equality case.} By taking expectations, $\E M^2=\E W^2<\infty$. Since $M$ is $\C$-measurable, the pull-out rule gives
+\[
+\E[(W-M)^2\mid\C]=M^2-2M^2+M^2=0.
+\]
+Taking expectations yields a nonnegative variable of expectation zero. It vanishes a.s., hence $W=M$ a.s. This uses exact zero squared error for a single pair. A sequence of errors tending to zero in mean square need not converge a.s.
+%%
+Write $X$ in terms of $S,D$. In the general proof add and subtract the conditional mean, then condition the cross term on $\C$.
+%%
+Lecture 8 pp. 12–14 and HW9 link exchangeability, projection and zero conditional variance. The Gaussian quiz supplied a natural calculation. The new targets are the second moment and the prediction error.
+%%
+You can obtain all three conditional moments, prove orthogonality and distinguish zero error from a limit of errors.
+@@4|Which moment bounds survive conditioning?|conditional-moments|T4 T5 T15|Core|4|8.2
+Fix a sub-$\sigma$-field $\C$. For $1\le p<\infty$ prove that taking conditional expectations given $\C$ cannot increase $L^p$ distances. Deduce a bound on $\E\big[|X-\E[X\mid\C]|^p\mid\C\big]$. Can contraction hold for $0<p<1$, even for integrable variables? As a check, give the conditional version of Cauchy–Schwarz.
+%%
+\textbf{Contraction.} For $X,Y\in L^p$ apply conditional Jensen to the convex function $|x|^p$, then use the tower property to obtain
+\[
+\begin{aligned}
+|\E[X\mid\C]-\E[Y\mid\C]|^p&\le \E[|X-Y|^p\mid\C],\\
+\|\E[X\mid\C]-\E[Y\mid\C]\|_p^p&\le\E|X-Y|^p.
+\end{aligned}
+\]
+Thus $L^p$ convergence passes through conditioning.
+
+\textbf{Residual.} Convexity at the midpoint gives $|x+y|^p\le 2^{p-1}(|x|^p+|y|^p)$. Put $M=\E[X\mid\C]$. Since $M$ is $\C$-measurable, we obtain
+\[
+\begin{aligned}
+\E[|X-M|^p\mid\C]&\le2^{p-1}\{\E[|X|^p\mid\C]+|M|^p\}\\
+&\le 2^p \E[|X|^p\mid\C].
+\end{aligned}
+\]
+At $p=2$ the sharper identity is $\E[(X-M)^2\mid\C]=\E[X^2\mid\C]-M^2\le\E[X^2\mid\C]$.
+
+\textbf{Below one.} The pointwise bound remains true with constant one by subadditivity, but the convexity step fails. For the independent uniforms and $X_n=nU\ind_{\{V\le1/n\}}$ of Problem 2,
+\[
+\E|X_n|^p=\frac{n^{p-1}}{p+1}\to0,\qquad
+\E|\E[X_n\mid\C]|^p=\frac1{p+1}.
+\]
+\textbf{Conditional Cauchy–Schwarz.} For $A,B\in L^2$, $\E[(A+tB)^2\mid\C]\ge0$ for every rational $t$ simultaneously off one null set. Continuity in $t$ gives all real $t$. The quadratic has nonpositive discriminant when $\E[B^2\mid\C]>0$. If that coefficient is zero, the linear coefficient must vanish too. Hence
+\[
+|\E[AB\mid\C]|^2\le \E[A^2\mid\C]\E[B^2\mid\C]\quad\text{a.s.}
+\]
+%%
+Start with $|\E[X-Y\mid\C]|^p$ and check exactly when $|x|^p$ is convex. The pointwise sum inequality has a different range.
+%%
+Lecture 8 p. 16 and the marked moment inequalities on Lecture 4 pp. 17–19. The same hypothesis check as in HW8 prevents circular use of a moment bound.
+%%
+You can explain why the pointwise inequality works below one but contraction fails there.
+@@5|Weak convergence on which space?|skorokhod|T11 T12 T13 T14|Core|5|6.1 6.2 6.3
+Suppose $X_n\dto X$ on the real line.
+\begin{enumerate}[label=(\alph*)]
+\item Construct Skorokhod copies with a common uniform variable. Prove convergence of $\E f(X_n)$ for bounded continuous $f$.
+\item If $\{X_n\}$ is UI, prove $\E X_n\to\E X$. Does $X_n\pto X$ follow on the original space?
+\item Find a sequence converging in $L^2$ but failing to converge a.s., and one converging a.s. but failing to converge in $L^1$.
+\end{enumerate}
+%%
+\textbf{(a) Match laws.} Write $Q_F(u)=\inf\{x:F(x)\ge u\}$. For the same $U\sim U(0,1)$ put $X_n^*=Q_{F_n}(U)$ and $X^*=Q_F(U)$. Then
+\[
+P(Q_F(U)\le x)=P(U\le F(x))=F(x).
+\]
+At a continuity point $u\in(0,1)$ of $Q_F$, let $q=Q_F(u)$. Choose continuity points $a,b$ of $F$ arbitrarily close on either side of $q$ with $F(a)<u<F(b)$. The right strict inequality is possible because a flat stretch at level $u$ to the right of $q$ would give a right jump of $Q_F$. Weak convergence gives $F_n(a)<u<F_n(b)$ eventually. Hence $a<Q_{F_n}(u)\le b$. Squeezing proves convergence. The monotone quantile has at most countably many discontinuities, so $X_n^*\to X^*$ a.s.
+
+On this new space continuity and boundedness allow us to apply ordinary DCT, giving
+\[
+\E f(X_n)=\E f(X_n^*)\longrightarrow \E f(X^*)=\E f(X).
+\]
+\textbf{(b) Unbounded test.} UI is determined by each marginal tail integral, so it transfers to the copies. By Vitali, $\E|X_n^*-X^*|\to0$. Consequently
+\[
+|\E X_n-\E X|\le\E|X_n^*-X^*|\to0.
+\]
+The joint pairing with the original $X$ may change. Take independent fair signs $X,Y$ and $X_n=Y$. This bounded family is UI and each law is correct, yet $P(|X_n-X|>1)=1/2$.
+
+\textbf{(c) Two broken arrows.} Take independent events $A_n$ of probability $1/n$. For $Z_n=\ind_{A_n}$, $\E Z_n^2=1/n\to0$. Since $\sum_n P(A_n)=\infty$, Borel–Cantelli II gives infinitely many ones a.s. Zeros also occur infinitely often a.s., so there is no a.s. limit.
+
+With one common uniform $U$, $W_n=n\ind_{\{U\le1/n\}}\to0$ a.s. but $\E|W_n|=1$. These spikes also show why UI is needed for convergence of expectations.
+%%
+First identify which expectations depend only on a marginal law. In the counterexamples, choose the dependence across $n$ deliberately.
+%%
+Lecture 6 pp. 3–8, Lecture 5 pp. 8–11 and HW6. This is the strongest separate topic outside conditioning. The class singled out Skorokhod and counterexamples.
+%%
+You can say where DCT is applied and which conclusions can be transferred back. You can construct both failed arrows.
+@@6|Censoring, a tail atom and prediction error|definition|A10.7 A10.12|Short|7|8.1 8.2
+Let $X\sim\operatorname{Exp}(1)$, $a>0$ and $W=\min(X,a)$. Find $\E[X\mid W]$ and the minimum squared prediction risk. Derive the first two residual moments using the tail integral.
+%%
+\textbf{Split the observation.} On $\{W<a\}$ the value of $X$ is known exactly. The event $\{W=a\}=\{X\ge a\}$ has probability $e^{-a}$. On this event, for $t\ge0$,
+\[
+P(X-a>t\mid X\ge a)=e^{-(a+t)}/e^{-a}=e^{-t}.
+\]
+For $R=X-a$ under this conditional law the tail integral gives
+\[
+\E R=\int_0^\infty e^{-t}dt=1,\qquad
+\E R^2=\int_0^\infty 2te^{-t}dt=2.
+\]
+Hence the conditional variance on the atom is $2-1^2=1$. Off the atom the prediction is exact, giving
+\[
+\E[X\mid W]=W+\ind_{\{W=a\}},\qquad
+\Var(X\mid W)=\ind_{\{W=a\}}.
+\]
+By projection the minimum risk equals $\E[\Var(X\mid W)]=e^{-a}$. The probability $e^{-a}$ weights the unconditional error. The branch mean itself is $a+1$.
+%%
+What can you reconstruct when $W<a$? What event remains when $W=a$? Normalize the tail by the probability of that event.
+%%
+The quiz asked for the conditional mean. HW8 Q1 supplies the tail identity, while HW9 and Lecture 8 p. 14 suggest the new error calculation.
+%%
+You can distinguish the value on the atom, its indicator and its probability.
+@@7|A short CLT check|moments|A9.4 A9.17|Extra|9|7.1 7.2 7.3
+Let independent $X_k\sim U(-\sqrt k,\sqrt k)$ and $S_n=\sum_{k=1}^n X_k$. Find the normalization for a standard normal limit. Verify Lindeberg directly, then explain why division by the variance gives a different answer.
+%%
+Symmetry gives mean zero and $\Var X_k=k/3$. By independence $B_n^2=\Var S_n=n(n+1)/6$. All terms are bounded by $\sqrt n$, so
+\[
+\max_{k\le n}\frac{|X_k|}{B_n}\le\sqrt{\frac6{n+1}}\to0.
+\]
+For each fixed $\varepsilon>0$, all indicators of $\{|X_k|\ge\varepsilon B_n\}$ are eventually zero. Lindeberg follows. Consequently
+\[
+S_n/B_n\dto N(0,1),\qquad
+\E[(S_n/B_n^2)^2]=1/B_n^2\to0.
+\]
+The second ratio converges to zero in probability. HW7 Q3 also gives the required Lyapunov route using fourth moments.
+%%
+Compare the largest possible observation with the standard deviation of the entire sum.
+%%
+Lecture 6 p. 12 and HW7 directly support a normalization check. The recently emphasized proof topics have higher priority, so keep this short.
+%%
+You can identify the correct denominator and say when the Lindeberg tail vanishes.

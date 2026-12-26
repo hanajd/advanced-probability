@@ -1,0 +1,938 @@
+[
+  {
+    "id": "T14",
+    "title": "四种收敛之间有哪些蕴含关系？",
+    "problem": "设 $p\\ge1$，比较几乎处处收敛、依概率收敛、$L^p$ 收敛和依分布收敛。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 写出常用的蕴含关系，证明依分布收敛到常数可推出依概率收敛，并证明依概率收敛的子列判别法。\n\\item 在赋予均匀概率的 $(0,1)$ 上，按层从左到右依次列出半开二进区间的示性函数。判断该序列在上述四种意义下是否收敛到零。\n\\item 对 $X_n=n^{1/p}\\mathbf1_{(0,1/n)}$ 作同样的判断。设 $X_n=(-1)^n Z$，其中 $Z$ 服从标准正态分布，判断它在四种意义下是否收敛到 $Z$。另对 $p<q<\\infty$，构造一个在 $L^p$ 中收敛但在 $L^q$ 中不收敛的例子。\n\\end{enumerate}",
+    "answer": "\\textbf{(a) 蕴含关系。}令 $D_n=|X_n-X|$。对每个 $\\varepsilon>0$，\n\\[\n\\begin{aligned}\nD_n\\asto0&\\ \\Longrightarrow\\\n \\Pp(D_n>\\varepsilon)=\\E\\ind_{\\{D_n>\\varepsilon\\}}\\to0,\\\\\n\\E D_n^p\\to0&\\ \\Longrightarrow\\\n \\Pp(D_n>\\varepsilon)\\le\\varepsilon^{-p}\\E D_n^p\\to0.\n\\end{aligned}\n\\]\n第一行用常数一控制并应用控制收敛定理，第二行用 Markov 不等式。若 $X_n\\pto X$，令 $e_n=\\Pp(D_n>\\delta)$。在 $D_n\\le\\delta$ 上，$X\\le t-\\delta$ 推出 $X_n\\le t$，继而推出 $X\\le t+\\delta$。于是\n\\[\nF_X(t-\\delta)-e_n\\le F_{X_n}(t)\\le F_X(t+\\delta)+e_n.\n\\]\n在 $F_X$ 的连续点先令 $n\\to\\infty$，再令 $\\delta\\downarrow0$，得到 $X_n\\dto X$。若 $X_n\\dto c$，其中 $c$ 为常数，则 $c\\pm\\varepsilon$ 均为连续点，故\n\\[\n\\Pp(|X_n-c|>\\varepsilon)\n\\le F_{X_n}(c-\\varepsilon)+1-F_{X_n}(c+\\varepsilon)\\to0.\n\\]\n\n\\textbf{子列判别法。}若 $X_n\\pto X$，从任意子列中进一步选取 $n_j$ 使 $\\Pp(D_{n_j}>2^{-j})\\le2^{-j}$。概率之和有限，由 Borel–Cantelli 引理，几乎处处最终有 $D_{n_j}\\le2^{-j}$。反之，若不依概率收敛，则存在固定的 $\\varepsilon,\\eta$ 和某一子列满足 $\\Pp(D_{n_j}>\\varepsilon)\\ge\\eta>0$。由第一条蕴含关系，该子列不可能再有几乎处处收敛到 $X$ 的子列。\n\n\\textbf{(b) 移动区间。}第 $k$ 层取 $I_{k,j}=[j2^{-k},(j+1)2^{-k})\\cap(0,1)$，$0\\le j<2^k$。对 $U_n=\\ind_{I_{k,j}}$ 和 $0<\\varepsilon<1$，有\n\\[\n\\Pp(U_n>\\varepsilon)=\\E|U_n|^p=2^{-k}\\to0.\n\\]\n因此在 $L^p$ 中、依概率和依分布均收敛到零。每个固定点在每层恰有一次取一，另 $2^k-1$ 次取零，故逐点有 $\\liminf U_n=0$，$\\limsup U_n=1$。\n\n\\textbf{(c) 反例。}对每个 $\\omega>0$，尖峰最终不再覆盖 $\\omega$，故 $X_n\\asto0$，从而依概率、依分布收敛，但\n\\[\n\\E|n^{1/p}\\ind_{(0,1/n)}|^p=n\\cdot n^{-1}=1.\n\\]\n由对称性，$(-1)^nZ\\dto Z$。对奇数 $n$，误差为 $2|Z|$，且 $\\Pp(2|Z|>1)>0$ 与 $n$ 无关。因此不依概率收敛到 $Z$，也不几乎处处收敛或在 $L^p$ 中收敛到它。最后取 $V_n=n^{1/q}\\ind_{(0,1/n)}$，其中 $q>p$，得\n\\[\n\\E|V_n|^p=n^{p/q-1}\\to0,\\qquad \\E|V_n|^q=1 .\n\\]\n表中前两行的目标为零，末行的目标为原概率空间上的同一个 $Z$。\n\\[\n\\begin{array}{l|cccc}\n &\\text{a.s.}& L^p&\\Pp&\\text{law}\\\\ \\hline\n U_n &\\text{no}&\\text{yes}&\\text{yes}&\\text{yes}\\\\\n n^{1/p}\\ind_{(0,1/n)}&\\text{yes}&\\text{no}&\\text{yes}&\\text{yes}\\\\\n (-1)^nZ&\\text{no}&\\text{no}&\\text{no}&\\text{yes}\n\\end{array}\n\\]"
+  },
+  {
+    "id": "T15",
+    "title": "矩不等式",
+    "problem": "在概率空间上证明下列不等式，并说明所需的可积性条件。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明共轭指数下的 Hölder 不等式，以及 $1\\le p<\\infty$ 时的 Minkowski 不等式。\n\\item 证明范数比较式 $\\|X\\|_r\\le\\|X\\|_s$，其中 $1\\le r\\le s<\\infty$。\n\\item 证明非负随机变量的 Markov 不等式和用方差给出概率上界的 Chebyshev 不等式。\n\\end{enumerate}",
+    "answer": "\\textbf{(a) Hölder 不等式。}设 $1<p,q<\\infty$，$1/p+1/q=1$，取 $X\\in L^p$，$Y\\in L^q$。若某个范数为零，乘积几乎处处为零。否则令 $A=|X|/\\|X\\|_p$，$B=|Y|/\\|Y\\|_q$。逐点应用 Young 不等式并积分，得\n\\[\n\\frac{\\E|XY|}{\\|X\\|_p\\|Y\\|_q}\n=\\E(AB)\\le \\frac{\\E A^p}p+\\frac{\\E B^q}q\n=\\frac1p+\\frac1q=1.\n\\]\n乘回范数即得 $\\E|XY|\\le\\|X\\|_p\\|Y\\|_q$。当 $p=1,q=\\infty$ 时，对几乎处处成立的 $|XY|\\le |X|\\|Y\\|_\\infty$ 积分。交换 $X,Y$ 可得另一端点。\n\n\\textbf{Minkowski 不等式。}当 $X,Y\\in L^p$ 时，由 $|S|^p\\le2^{p-1}(|X|^p+|Y|^p)$ 知 $S=X+Y$ 属于 $L^p$。当 $p>1$ 时，分出一个因子 $|S|$，剩余幂次对应共轭指数 $q=p/(p-1)$，于是\n\\[\n\\big\\||S|^{p-1}\\big\\|_q\n=(\\E|S|^{(p-1)q})^{1/q}=\\|S\\|_p^{p-1}.\n\\]\n分别对两个乘积应用 Hölder 不等式，得\n\\[\n\\begin{aligned}\n\\|S\\|_p^p&\\le\\E[|X||S|^{p-1}]+\\E[|Y||S|^{p-1}]\\\\\n&\\le(\\|X\\|_p+\\|Y\\|_p)\\|S\\|_p^{p-1}.\n\\end{aligned}\n\\]\n若 $\\|S\\|_p>0$，两边相除得 $\\|S\\|_p\\le\\|X\\|_p+\\|Y\\|_p$。范数为零时显然成立。当 $p=1$ 时，直接对三角不等式积分。\n\n\\textbf{(b)} 取 $X\\in L^s$，$r<s$。对 $|X|^r$ 和 $1$ 用指数为 $s/r$ 和 $s/(s-r)$ 的 Hölder 不等式，得\n\\[\n\\E|X|^r\\le(\\E|X|^s)^{r/s}(\\E1)^{1-r/s}=\\|X\\|_s^r .\n\\]\n两边开 $r$ 次方。若 $r=s$，显然取等号。\n\n\\textbf{(c)} 若 $W\\ge0$ 可积且 $t>0$，则 $t\\ind_{\\{W\\ge t\\}}\\le W$。积分后除以 $t$。再对 $X\\in L^2$，$\\varepsilon>0$ 取 $W=(X-\\E X)^2$ 和 $t=\\varepsilon^2$，即得\n\\[\n\\begin{gathered}\n\\Pp(W\\ge t)\\le \\E W/t,\\\\\n\\Pp(|X-\\E X|\\ge\\varepsilon)\n=\\Pp(W\\ge\\varepsilon^2)\\le\\Var(X)/\\varepsilon^2.\n\\end{gathered}\n\\]"
+  },
+  {
+    "id": "T13",
+    "title": "Vitali 定理与幂平均收敛",
+    "problem": "设 $1\\le p<\\infty$，$X_n,X$ 是同一概率空间上的实随机变量，且 $X_n\\in L^p$。证明 $X\\in L^p$ 和 $\\|X_n-X\\|_p\\to0$ 同时成立当且仅当 $X_n\\to X$（依概率）且 $\\{|X_n|^p:n\\ge1\\}$ 一致可积。若只知道 $X_n\\dto X$，结论有什么变化？证明在弱收敛的前提下，同样的一致可积条件等价于 $\\E|X_n|^p\\to\\E|X|^p<\\infty$。",
+    "answer": "\\textbf{共同估计。}令 $D_n=|X_n-X|^p$，$U_n=|X_n|^p$。为在 $D_n$ 和 $U_n$ 之间转移一致可积性，使用幂和不等式及非负和的封闭性\n\\[\n\\begin{gathered}\nD_n\\le2^{p-1}(U_n+|X|^p),\\qquad\nU_n\\le2^{p-1}(D_n+|X|^p),\\\\\n(A+B)\\ind_{\\{A+B>2K\\}}\n\\le2A\\ind_{\\{A>K\\}}+2B\\ind_{\\{B>K\\}}\\quad(A,B\\ge0).\n\\end{gathered}\n\\]\n最后一式用两项中较大者的两倍控制其和。固定可积变量的尾期望由控制收敛定理趋零。\n\n\\textbf{必要性。}若 $\\E D_n\\to0$ 且 $X\\in L^p$，由 Markov 不等式得 $\\Pp(|X_n-X|>\\varepsilon)\\le\\E D_n/\\varepsilon^p\\to0$。对每个 $N\\ge2$，\n\\[\n\\sup_n\\E[D_n\\ind_{\\{D_n>K\\}}]\n\\le \\max_{n<N}\\E[D_n\\ind_{\\{D_n>K\\}}]+\\sup_{n\\ge N}\\E D_n .\n\\]\n先选 $N$ 使第二项小，再增大 $K$ 控制有限项的最大值。因此 $D_n$ 一致可积，结合共同估计即知 $U_n$ 一致可积。\n\n\\textbf{充分性。}设 $X_n\\pto X$ 且 $U_n$ 一致可积。选 $K$，使超过 $K$ 的尾期望的上确界至多为一。按 T14 抽取 $X_{n_j}\\asto X$。由 Fatou 引理，\n\\[\n\\E|X|^p\\le\\liminf_j\\E U_{n_j}\\le\\sup_n\\E U_n\\le K+1 .\n\\]\n共同估计给出 $D_n$ 一致可积。按 $D_n\\le\\delta$、$\\delta<D_n\\le M$ 和 $D_n>M$ 分解期望，得\n\\[\n\\E D_n\\le\\delta+M\\Pp(|X_n-X|>\\delta^{1/p})\n+\\E[D_n\\ind_{\\{D_n>M\\}}].\n\\]\n固定 $0<\\delta<M$ 对 $n$ 取上极限，再由一致可积性令 $M\\to\\infty$，最后令 $\\delta\\downarrow0$，即证 $\\|X_n-X\\|_p\\to0$。\n\n\\textbf{只有弱收敛时。}用 T11 构造副本 $Y_n\\asto Y$。令 $Z_n=|Y_n|^p$，$Z=|Y|^p$。一致可积性及均值仅依赖边缘分布。若一致可积，对指数一应用上述充分性得 $\\E|Z_n-Z|\\to0$，故 $\\E Z_n\\to\\E Z<\\infty$。反之，若均值收敛，则几乎处处有 $Z_n\\wedge Z\\to Z$，且有可积控制函数 $Z$。由控制收敛定理，\n\\[\n\\E|Z_n-Z|=\\E Z_n+\\E Z-2\\E(Z_n\\wedge Z)\\to0 .\n\\]\n再对指数一应用必要性得一致可积。将均值和尾期望的结论转回原分布即可。原空间上的误差依赖变量间的配对，见 T14 的交替符号例子。"
+  },
+  {
+    "id": "A6.12",
+    "title": "用有界变换刻画依概率收敛",
+    "problem": "设 $X_n$ 为实随机变量，对 $p>0$ 定义 $T_p(x)=|x|^p/(1+|x|^p)$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $X_n\\pto0$ 推出 $T_p(X_n)\\pto0$ 和 $\\E T_p(X_n)\\to0$。\n\\item 若对某个 $p>0$ 有 $T_p(X_n)\\pto0$，证明 $X_n\\pto0$。\n\\item 对每个 $p>0$，证明 $X_n\\pto0$ 当且仅当 $\\E T_p(X_n)\\to0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)、(b)} 固定 $p>0$。变换为偶函数，以一为上界，在 $[0,\\infty)$ 上严格递增。对 $0<u<1$，先解不等式再取概率，得\n\\[\nT_p(X_n)>u\\quad\\Longleftrightarrow\\quad\n(1-u)|X_n|^p>u\n\\quad\\Longleftrightarrow\\quad\n|X_n|>\\left(\\frac{u}{1-u}\\right)^{1/p}.\n\\]\n当 $u$ 遍历 $(0,1)$ 时，右侧阈值遍历所有正实数，故 $T_p(X_n)\\pto0$ 当且仅当 $X_n\\pto0$。\n\n\\textbf{(a)、(c)} 固定 $t>0$，令 $A_n=\\{|X_n|>t\\}$。阈值以下用 $T_p(t)$ 控制，以上用一控制。只保留 $A_n$ 的贡献得下界，故\n\\[\nT_p(t)\\ind_{A_n}\\le T_p(X_n)\\le T_p(t)+\\ind_{A_n}.\n\\]\n若 $X_n\\pto0$，则 $\\limsup_n\\E T_p(X_n)\\le T_p(t)$。令 $t\\downarrow0$ 即可。反之，若均值趋零，则\n\\[\n\\Pp(|X_n|>t)\\le\\frac{\\E T_p(X_n)}{T_p(t)}\\to0.\n\\]\n这里只需有界变换可积。"
+  },
+  {
+    "id": "A6.1",
+    "title": "单调性与尾部误差",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 设 $(X_n)$ 几乎处处单调，$X$ 为实随机变量。证明 $X_n\\pto X$ 推出 $X_n\\asto X$。\n\\item 对任意实随机变量 $X_n,X$，证明\n\\[X_n\\asto X\\quad\\Longleftrightarrow\\quad\\sup_{k\\ge n}|X_k-X|\\pto0.\\]\n这里允许尾部上确界取扩展实数值。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 由 $X_n\\pto X$ 可选严格递增的 $n_j$ 使\n\\[\n\\sum_j\\Pp(|X_{n_j}-X|>2^{-j})\\le\\sum_j2^{-j}<\\infty.\n\\]\n由 Borel–Cantelli 引理得 $X_{n_j}\\asto X$。对有该子列极限的单调样本路径，若 $n_j\\le n\\le n_{j+1}$，则\n\\[\n|X_n-X|\\le\\max(|X_{n_j}-X|,|X_{n_{j+1}}-X|)\\to0.\n\\]\n这同时涵盖单调递增和单调递减两种情形。\n\n\\textbf{(b)} 令 $R_n=\\sup_{k\\ge n}|X_k-X|$，逐路径极限为\n\\[\nR_n\\downarrow R=\\limsup_{k\\to\\infty}|X_k-X|,\\qquad\n\\{R=0\\}=\\{X_k\\to X\\}.\n\\]\n若 $R_n\\pto0$，则对所有 $t>0$ 有 $\\Pp(R>t)\\le\\Pp(R_n>t)\\to0$。取 $t=1/j$ 得几乎处处有 $R=0$。反之，若几乎处处有 $R=0$，则每个 $t>0$ 都满足 $\\ind_{\\{R_n>t\\}}\\asto0$。对示性函数使用有界收敛定理即得所求概率极限，即使某些 $R_n$ 为无穷大也成立。"
+  },
+  {
+    "id": "A6.29",
+    "title": "二进区间上的打字机序列",
+    "problem": "在赋予均匀概率的 $(0,1]$ 上，写成 $n=2^p+q$，其中 $p\\ge0$ 和 $0\\le q<2^p$ 均为整数。令 $A_n=[2^{-p}q,2^{-p}(q+1)]\\cap(0,1]$。证明 $\\ind_{A_n}\\pto0$，但逐点有 $\\limsup_n\\ind_{A_n}=1$ 和 $\\liminf_n\\ind_{A_n}=0$。",
+    "answer": "\\textbf{固定下标。}第 $2^p\\le n<2^{p+1}$ 层的每个区间长 $2^{-p}$。对 $0<\\varepsilon<1$，\n\\[\n\\Pp(|\\ind_{A_n}|>\\varepsilon)=\\Pp(A_n)=2^{-p}\\to0.\n\\]\n对 $\\varepsilon\\ge1$，该概率为零。故 $\\ind_{A_n}\\pto0$。\n\n\\textbf{固定样本点。}每个 $\\omega\\in(0,1]$ 在每层至少落入一个区间。闭区间只在端点重叠，故\n\\[\n1\\le\\sum_{q=0}^{2^p-1}\\ind_{A_{2^p+q}}(\\omega)\\le2.\n\\]\n当 $p\\ge2$ 时，每层多于两个区间，所以每层同时出现零和一。由此\n\\[\n\\limsup_n\\ind_{A_n}(\\omega)=1,\\qquad\n\\liminf_n\\ind_{A_n}(\\omega)=0 .\n\\]"
+  },
+  {
+    "id": "A8.2",
+    "title": "稀有尖峰与三种收敛",
+    "problem": "对每个整数 $n\\ge1$，设 $X_n$ 满足 $\\Pp(X_n=n)=1/n$ 和 $\\Pp(X_n=0)=1-1/n$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 判断 $X_n$ 是否依概率收敛，若收敛则求其极限。\n\\item 判断 $X_n$ 是否依分布收敛，若收敛则求其极限。\n\\item 现在进一步假设这些随机变量相互独立。判断是否几乎处处收敛，并求 $\\limsup_nX_n$ 和 $\\liminf_nX_n$ 的几乎处处取值。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)、(b)} 记 $A_n=\\{X_n=n\\}$。当 $n>\\varepsilon>0$ 时，\n\\[\n\\Pp(|X_n|>\\varepsilon)=\\Pp(A_n)=\\frac1n\\to0 .\n\\]\n故 $X_n\\pto0$，从而 $X_n\\dto0$。极限分布为零点的单位质量。\n\n\\textbf{(c)} 几乎处处极限取决于整个事件序列。独立性保证 $(A_n)$ 和 $(A_n^c)$ 各自构成独立事件族，且\n\\[\n\\sum_n\\Pp(A_n)=\\sum_n\\frac1n=\\infty,\\qquad\n\\sum_n\\Pp(A_n^c)=\\sum_n(1-1/n)=\\infty .\n\\]\n分别应用第二 Borel–Cantelli 引理，两类事件在同一个概率为一的集合上都发生无穷多次。尖峰高度趋于无穷，其余取值为零，所以\n\\[\n\\limsup_n X_n=+\\infty,\\qquad \\liminf_n X_n=0\\quad\\text{a.s.}\n\\]\n不存在几乎处处极限。为说明独立性的作用，在 $(0,1)$ 上取同一个均匀变量 $U$。副本 $n\\ind_{\\{U\\le1/n\\}}$ 保持相同边缘分布，却对所有 $n>1/U$ 都为零。"
+  },
+  {
+    "id": "A8.10",
+    "title": "同分布与原空间上的配对关系",
+    "problem": "设 $X,Y$ 为相互独立的 Bernoulli$(1/2)$ 随机变量，对每个 $n\\ge1$ 令 $X_n=Y$。证明 $X_n\\dto X$，但 $X_n$ 不依概率收敛到 $X$。",
+    "answer": "\\textbf{比较分布。}对每个 Borel 集 $B$ 及每个 $n$，\n\\[\n\\Pp(X_n\\in B)=\\Pp(Y\\in B)\n=\\tfrac12\\ind_B(0)+\\tfrac12\\ind_B(1)=\\Pp(X\\in B).\n\\]\n分布函数相同，故 $X_n\\dto X$。\n\n\\textbf{比较实际取值。}绝对误差只取零和一。由独立性，\n\\[\n\\begin{aligned}\n\\Pp(|X_n-X|>1/2)\n&=\\Pp(Y=1,X=0)+\\Pp(Y=0,X=1)\\\\\n&=\\tfrac12\\cdot\\tfrac12+\\tfrac12\\cdot\\tfrac12=\\tfrac12.\n\\end{aligned}\n\\]\n误差概率保持为正常数。该序列恒等于 $Y$，因而几乎处处且依概率收敛到 $Y$。"
+  },
+  {
+    "id": "A6.14",
+    "title": "稀有大值与样本路径的最终行为",
+    "problem": "设 $X_k$ 相互独立，满足 $\\Pp(X_k=k^2)=k^{-2}$ 和 $\\Pp(X_k=-1)=1-k^{-2}$。证明几乎处处有 $\\sum_{k=1}^nX_k\\to-\\infty$。",
+    "answer": "令 $A_k=\\{X_k=k^2\\}$。下标 $m$ 之后仍有正跳跃的概率满足\n\\[\n\\Pp\\left(\\bigcup_{k>m}A_k\\right)\n\\le\\sum_{k>m}k^{-2}\\longrightarrow0.\n\\]\n由第一 Borel–Cantelli 引理，几乎处处只发生有限次跳跃。在这样的路径上，于最后一次跳跃后选取 $N$。对所有 $n>N$，\n\\[\n\\sum_{k=1}^nX_k=\\sum_{k=1}^NX_k-(n-N)\\to-\\infty.\n\\]\n该证明无需独立性。"
+  },
+  {
+    "id": "A6.17",
+    "title": "离散空间上的依概率收敛",
+    "problem": "设 $\\Omega$ 为有限集或可数集，$\\A$ 为其幂集，$\\Pp$ 为任意概率测度。对实随机变量 $X_n,X$，证明 $X_n\\pto X$ 当且仅当 $X_n\\asto X$。",
+    "answer": "设 $X_n\\pto X$。固定满足 $p_\\omega=\\Pp(\\{\\omega\\})>0$ 的 $\\omega$。对任意整数 $j\\ge1$，\n\\[\np_\\omega\\ind_{\\{|X_n(\\omega)-X(\\omega)|>1/j\\}}\n\\le\\Pp(|X_n-X|>1/j)\\to0.\n\\]\n对每个 $j$，该示性函数最终必为零，故在 $\\omega$ 处收敛。由于 $\\Omega$ 可数，其余点构成零测集\n\\[\n\\Pp(\\{\\omega:p_\\omega=0\\})=\\sum_{\\omega:p_\\omega=0}p_\\omega=0.\n\\]\n反之，若 $X_n\\asto X$，则对每个 $t>0$，示性函数 $\\ind_{\\{|X_n-X|>t\\}}$ 几乎处处趋零且由一控制。控制收敛定理给出其期望趋零，即依概率收敛。"
+  },
+  {
+    "id": "A6.19",
+    "title": "依概率收敛的夹逼法",
+    "problem": "若几乎处处有 $0\\le X_n\\le Y_n$，且 $Y_n\\pto0$，证明 $X_n\\pto0$。",
+    "answer": "固定 $\\varepsilon>0$。由非负性可去掉绝对值，再由大小关系得除零测集外有 $\\{X_n>\\varepsilon\\}\\subseteq\\{Y_n>\\varepsilon\\}$。于是\n\\[\n0\\le\\Pp(|X_n|>\\varepsilon)=\\Pp(X_n>\\varepsilon)\n\\le\\Pp(|Y_n|>\\varepsilon)\\to0.\n\\]\n这正是 $X_n\\pto0$ 的定义。"
+  },
+  {
+    "id": "A6.21",
+    "title": "用 $L^2$ 距离表示对称差",
+    "problem": "对事件 $A_n,A$，记 $A_n\\triangle A=(A_n\\setminus A)\\cup(A\\setminus A_n)$ 和 $d(A_n,A)=\\Pp(A_n\\triangle A)$。证明\n\\[\n d(A_n,A)\\to0\\quad\\Longleftrightarrow\\quad\n \\ind_{A_n}\\longrightarrow\\ind_A\\text{ in }L^2.\n\\]",
+    "answer": "同时属于或同时不属于两个事件的点上，误差为零。在其余两个不交部分上，误差符号相反，故\n\\[\n\\ind_{A_n}-\\ind_A\n=\\ind_{A_n\\setminus A}-\\ind_{A\\setminus A_n}.\n\\]\n右侧两示性函数的乘积为零，平方得 $\\ind_{A_n\\triangle A}$。积分得\n\\[\n\\|\\ind_{A_n}-\\ind_A\\|_2^2\n=\\E\\ind_{A_n\\triangle A}=\\Pp(A_n\\triangle A)=d(A_n,A).\n\\]\n非负范数趋零当且仅当其平方趋零。"
+  },
+  {
+    "id": "A6.24",
+    "title": "分量收敛与向量收敛",
+    "problem": "用欧氏距离定义随机向量的依概率收敛。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $(X_n,Y_n)\\pto(X,Y)$ 当且仅当 $X_n\\pto X$ 且 $Y_n\\pto Y$。\n\\item 对连续映射 $f:\\R^2\\to\\R^d$，$d\\ge1$，证明上述条件推出 $f(X_n,Y_n)\\pto f(X,Y)$。\n\\item 证明上述条件还推出 $(X_n+Y_n,X_nY_n)\\pto(X+Y,XY)$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 记 $Z_n=(X_n,Y_n)$，$Z=(X,Y)$，$U_n=|X_n-X|$ 和 $V_n=|Y_n-Y|$。向量依概率收敛是指对每个 $\\varepsilon>0$ 有 $\\Pp(\\|Z_n-Z\\|>\\varepsilon)\\to0$，其中取欧氏范数。由\n\\[\n\\max(U_n,V_n)\\le\\|Z_n-Z\\|=\\sqrt{U_n^2+V_n^2}\\le U_n+V_n,\n\\]\n知向量收敛推出两个分量均收敛。反之，\n\\[\n\\Pp(\\|Z_n-Z\\|>\\varepsilon)\n\\le\\Pp(U_n>\\varepsilon/2)+\\Pp(V_n>\\varepsilon/2)\\to0 .\n\\]\n\n\\textbf{(b)} 从任意子列进一步选取下标 $n_j$，使 $\\Pp(\\|Z_{n_j}-Z\\|>2^{-j})\\le2^{-j}$。概率之和有限，先用 Borel–Cantelli 引理，再用连续性得\n\\[\nZ_{n_j}\\asto Z\\quad\\Longrightarrow\\quad\nf(Z_{n_j})\\asto f(Z).\n\\]\n若变换后不依概率收敛，则某个子列在固定正阈值下的误差概率有正下界，与该子列还有几乎处处收敛的子列矛盾。\n\n\\textbf{(c)} $f(x,y)=(x+y,xy)$ 的两个分量均连续，故由 (b) 得 $(X_n+Y_n,X_nY_n)\\pto(X+Y,XY)$。"
+  },
+  {
+    "id": "A6.16",
+    "title": "不同收敛方式下的 Cesàro 平均",
+    "problem": "对实随机变量 $X_i$，定义 $S_n=\\sum_{i=1}^nX_i$。证明下列命题。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item $X_n\\asto0$ 推出 $S_n/n\\asto0$。\n\\item 若 $X_n\\to0$ 在 $L^p$ 中成立，$p\\ge1$，则 $S_n/n\\to0$ 在 $L^p$ 中成立。\n\\item $X_n\\pto0$ 未必推出 $S_n/n\\pto0$。给出反例，并完整说明各变量如何在同一概率空间上构造。\n\\item $S_n/n\\pto0$ 推出 $X_n/n\\pto0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 固定满足 $X_i\\to0$ 的路径。给定 $\\varepsilon>0$，取 $N$，使得当 $i>N$ 时 $|X_i|\\le\\varepsilon$。于是\n\\[\n|S_n/n|\\le n^{-1}\\sum_{i=1}^N|X_i|+\\varepsilon\n\\quad(n>N).\n\\]\n先令 $n\\to\\infty$，再令 $\\varepsilon\\downarrow0$。这样的路径构成概率为一的集合。\n\n\\textbf{(b)} 对 $p\\ge1$，应用 Minkowski 不等式，再对 $\\|X_i\\|_p\\to0$ 使用同样的数列平均论证，得\n\\[\n\\|S_n/n\\|_p\\le n^{-1}\\sum_{i=1}^n\\|X_i\\|_p\\to0.\n\\]\n\n\\textbf{(c)} 在均匀单位区间的乘积空间上，令 $U_i$ 为独立坐标。取 $B_i=\\ind_{\\{U_i\\le1/i\\}}$，$X_i=2iB_i$。最终有 $\\Pp(|X_i|>\\varepsilon)=1/i$。但只要在 $m=\\lfloor n/2\\rfloor$ 之后成功一次，就有 $S_n>n$。由独立性，\n\\[\n\\begin{aligned}\n\\Pp(S_n/n>1)&\\ge 1-\\Pp(B_{m+1}=\\cdots=B_n=0)\\\\\n&=1-\\prod_{i=m+1}^n\\frac{i-1}{i}\n=1-\\frac mn\\to\\frac12.\n\\end{aligned}\n\\]\n因此平均值不依概率收敛到零。\n\n\\textbf{(d)} 对 $n\\ge2$，将相邻部分和相减，得\n\\[\n\\frac{X_n}{n}=\\frac{S_n}{n}\n-\\frac{n-1}{n}\\frac{S_{n-1}}{n-1}\\pto0.\n\\]\n两个平均值均依概率趋零，且乘数有界。"
+  },
+  {
+    "id": "A6.25",
+    "title": "收敛的可度量性、完备性与空间限制",
+    "problem": "对同一概率空间上的实随机变量，定义\n\\[\n \\rho(X,Y)=\\inf\\{\\delta>0:\\Pp(|X-Y|\\ge\\delta)\\le\\delta\\}.\n\\]\n\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $\\rho(X,Y)=0$ 当且仅当几乎处处有 $X=Y$。将几乎处处相等的随机变量视为同一元素，证明 $\\rho$ 是所得等价类空间上的度量。逐一验证非负性、对称性、正定性和三角不等式。\n\\item 证明 $X_n\\pto X$ 当且仅当 $\\rho(X_n,X)\\to0$。\n\\item 证明完备性，即关于 $\\rho$ 的每个 Cauchy 列都有关于 $\\rho$ 的极限。\n\\item 在无原子的 Lebesgue 单位区间上，证明在上述等价类空间中不存在一个度量，使其诱导的序列收敛恰好等同于几乎处处收敛。\n\\end{enumerate}\n注意第 (d) 问仅限于无原子的 Lebesgue 单位区间。",
+    "answer": "\\textbf{(a)} 若 $\\Pp(|X-Y|\\ge\\delta)\\le\\delta$，称 $\\delta>0$ 合格。$1$ 合格，且比合格值大的数都合格。若 $\\rho=0$，则每个 $1/j$ 均合格。由测度的下连续性，\n\\[\n\\Pp(X\\ne Y)=\\lim_j\\Pp(|X-Y|\\ge1/j)\\le\\lim_j1/j=0.\n\\]\n反向结论由每个正阈值均合格得出。定义中的概率对称，几乎处处修改不影响其值，且 $\\rho\\ge0$。对 $a>\\rho(X,Y)$ 和 $b>\\rho(Y,Z)$，由合格条件及 $\\R$ 上的三角不等式得\n\\[\n\\begin{aligned}\n\\Pp(|X-Z|\\ge a+b)\n&\\le\\Pp(|X-Y|\\ge a)+\\Pp(|Y-Z|\\ge b)\\\\\n&\\le a+b.\n\\end{aligned}\n\\]\n故 $\\rho(X,Z)\\le a+b$。令 $a,b$ 分别递减到相应下确界。\n\n\\textbf{(b)} 若 $X_n\\pto X$，则 $\\Pp(|X_n-X|\\ge\\delta)\\le\\Pp(|X_n-X|>\\delta/2)\\to0$。每个固定的 $\\delta>0$ 最终都合格，故 $\\rho(X_n,X)\\to0$。反之，对 $0<\\delta<t$，\n\\[\n\\rho(X_n,X)<\\delta\\ \\Longrightarrow\\\n\\Pp(|X_n-X|>t)\\le\\Pp(|X_n-X|\\ge\\delta)\\le\\delta.\n\\]\n先对 $n$ 取上极限，再令 $\\delta\\downarrow0$。\n\n\\textbf{(c)} 从 Cauchy 列选出严格递增下标 $n_j$ 使 $\\rho(X_{n_j},X_{n_{j+1}})<2^{-j}$。相邻项之差的绝对值至少为 $2^{-j}$ 的概率至多为 $2^{-j}$。由 Borel–Cantelli 引理，几乎处处对充分大的 $j$ 和每个 $m>j$ 有\n\\[\n|X_{n_m}-X_{n_j}|\\le\\sum_{i=j}^{m-1}2^{-i}\\le2^{1-j}.\n\\]\n路径在 $\\R$ 中为 Cauchy 列。令 $X$ 为路径极限，在例外集上取零。由 (b) 子列按 $\\rho$ 收敛。由 $\\rho(X_n,X)\\le\\rho(X_n,X_{n_j})+\\rho(X_{n_j},X)$ 令两个下标都充分大即得全列收敛。\n\n\\textbf{(d)} 按层数 $k$ 递增列出半开二进区间的示性函数 $I_n$。每项均值为 $2^{-k}$，故 $I_n\\pto0$，但几乎每点都无穷多次取一和零。由 T14，每个子列都有进一步几乎处处趋零的子列。若度量 $d$ 刻画几乎处处收敛，则必有 $d(I_n,0)\\to0$。否则存在满足 $d(I_{n_j},0)\\ge\\varepsilon>0$ 的子列，不可能再抽出这样的子列。于是 $I_n\\asto0$，矛盾。"
+  },
+  {
+    "id": "A6.33",
+    "title": "非负三角阵的夹逼法",
+    "problem": "设 $X_{n,k}\\ge0$，$1\\le k\\le n$，并定义 $S_n=\\sum_{k=1}^nX_{n,k}$ 和 $M_n=\\max_{k\\le n}X_{n,k}$。证明 $M_n\\pto0$ 推出 $S_n/n\\pto0$。",
+    "answer": "逐行利用非负性和最大值的定义，得\n\\[\n0\\le\\frac{S_n}{n}=\\frac1n\\sum_{k=1}^n X_{n,k}\n\\le\\frac1n\\sum_{k=1}^n M_n=M_n.\n\\]\n所以对每个 $\\varepsilon>0$，$\\Pp(|S_n/n|>\\varepsilon)\\le\\Pp(M_n>\\varepsilon)\\to0$。行内依赖关系不影响这一逐点比较。"
+  },
+  {
+    "id": "A6.3",
+    "title": "$L^p$ 证明中用到的幂和不等式",
+    "problem": "设 $X,Y\\ge0$，$p>0$。允许期望为无穷大。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $\\E(X+Y)^p\\le2^p(\\E X^p+\\E Y^p)$。\n\\item 当 $p>1$ 时，将 $2^p$ 换成 $2^{p-1}$，证明相应结论。\n\\item 当 $0<p\\le1$ 时，改用 $1$，证明相应结论。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 逐点考虑 $x,y\\ge0$。因 $p>0$ 保序，\n\\[\n(x+y)^p\\le(2\\max(x,y))^p\\le2^p(x^p+y^p).\n\\]\n\n\\textbf{(b)} 对 $p>1$，先平均再取幂，由凸性得更精细的估计\n\\[\n\\left(\\frac{x+y}{2}\\right)^p\\le\\frac{x^p+y^p}{2}\n\\quad\\Longrightarrow\\quad (x+y)^p\\le2^{p-1}(x^p+y^p).\n\\]\n\n\\textbf{(c)} 若 $0<p\\le1$ 且 $x+y>0$，令 $t=x/(x+y)$。在 $[0,1]$ 上有 $t^p\\ge t$，故\n\\[\n\\frac{x^p+y^p}{(x+y)^p}=t^p+(1-t)^p\\ge t+(1-t)=1.\n\\]\n两边乘以 $(x+y)^p$。在 $x=y=0$ 处两边均为零。将 $X,Y$ 代入三式，利用积分单调性即得结论，允许期望无穷大。"
+  },
+  {
+    "id": "A6.4",
+    "title": "加权部分和何时在 $L^2$ 中收敛",
+    "problem": "设 $X_i$ 独立同分布，满足 $\\E X_i=0$ 和 $0<\\E X_i^2=\\sigma^2<\\infty$。给定实常数 $a_i$，定义 $S_n=\\sum_{i=1}^na_iX_i$。证明 $(S_n)$ 在 $L^2$ 中收敛当且仅当 $\\sum_i a_i^2<\\infty$。注意这一等价关系需要 $\\sigma^2>0$。",
+    "answer": "当 $i\\ne j$ 时，由独立性和中心化得 $\\E[X_iX_j]=\\E X_i\\,\\E X_j=0$。对 $m>n$ 展开误差平方，得到\n\\[\n\\begin{aligned}\n\\|S_m-S_n\\|_2^2\n&=\\sum_{i=n+1}^m a_i^2\\E X_i^2\n+2\\sum_{n<i<j\\le m}a_i a_j\\E[X_iX_j]\\\\\n&=\\sigma^2\\sum_{i=n+1}^m a_i^2 .\n\\end{aligned}\n\\]\n在 $L^2$ 中收敛的序列是 Cauchy 列，且 $\\sigma^2>0$，故 $\\sum_i a_i^2$ 的尾和趋零。反之，若级数收敛，上式表明 $(S_n)$ 是 Cauchy 列。由 $L^2$ 的完备性得极限存在。若 $\\sigma^2=0$，则不论系数如何选，每个加项都几乎处处为零。"
+  },
+  {
+    "id": "A6.9",
+    "title": "Cauchy–Schwarz 不等式的等号条件",
+    "problem": "对实随机变量 $X,Y\\in L^2$，给出下式成立的充要条件\n\\[\n |\\E(XY)|^2=\\E X^2\\,\\E Y^2.\n\\]\n讨论须包括某个二阶矩为零的情形。",
+    "answer": "若 $\\E X^2=0$ 或 $\\E Y^2=0$，由非负函数积分为零知相应变量几乎处处为零，两边均为零。否则选 $t$ 使残差平方均值最小。配方得\n\\[\n\\begin{aligned}\n\\E[(X-tY)^2]&=\\E X^2-2t\\E(XY)+t^2\\E Y^2\\\\\n&=\\E X^2-\\frac{(\\E(XY))^2}{\\E Y^2}\n+\\E Y^2\\left(t-\\frac{\\E(XY)}{\\E Y^2}\\right)^2 .\n\\end{aligned}\n\\]\n当 $t_*=\\E(XY)/\\E Y^2$ 时，最后的平方项为零。因此\n\\[\n(\\E(XY))^2=\\E X^2\\,\\E Y^2\n\\ \\Longleftrightarrow\\ \\E[(X-t_*Y)^2]=0\n\\ \\Longleftrightarrow\\ X=t_*Y\\ \\text{a.s.}\n\\]\n包括零变量的情形在内，等号成立当且仅当两个变量几乎处处线性相关。"
+  },
+  {
+    "id": "A6.20",
+    "title": "由两个矩给出尾概率下界",
+    "problem": "设 $\\E X^2=1$ 且 $\\E|X|\\ge a>0$。对 $0\\le\\lambda\\le1$，证明\n\\[\n \\Pp(|X|\\ge\\lambda a)\\ge(1-\\lambda)^2a^2.\n\\]",
+    "answer": "令 $A=\\{|X|\\ge\\lambda a\\}$。在 $A^c$ 上用阈值控制，在 $A$ 上对 $|X|$ 和 $\\ind_A$ 应用 Cauchy–Schwarz 不等式以引出概率，得\n\\[\n\\begin{aligned}\na\\le\\E|X|&=\\E[|X|\\ind_{A^c}]+\\E[|X|\\ind_A]\\\\\n&\\le\\lambda a+\\sqrt{\\E X^2}\\sqrt{\\E\\ind_A^2}\\\\\n&=\\lambda a+\\sqrt{\\Pp(A)} .\n\\end{aligned}\n\\]\n由于 $0\\le\\lambda\\le1$，可减去 $\\lambda a$ 再平方，得\n\\[\n0\\le (1-\\lambda)a\\le\\sqrt{\\Pp(A)}\n\\quad\\Longrightarrow\\quad\n\\Pp(A)\\ge(1-\\lambda)^2a^2.\n\\]"
+  },
+  {
+    "id": "A6.27",
+    "title": "矩范数与一个错误的凸性命题",
+    "problem": "设 $X\\in L^1$ 且 $\\Pp(|X|>0)>0$。定义 $\\|X\\|_p=(\\E|X|^p)^{1/p}$ 和 $p_0=\\sup\\{p\\ge1:\\|X\\|_p<\\infty\\}$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $p\\mapsto\\|X\\|_p$ 在 $[1,p_0)$ 上连续。\n\\item 举反例否定原题中“$p\\mapsto\\log\\|X\\|_p$ 是凸函数”的说法。\n\\item 证明修正后的命题，即 $p\\mapsto\\log\\E|X|^p$ 在矩有限的区间上是凸函数。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对 $1\\le p<p_0$，由上确界的定义可取 $q>p$ 使 $q$ 阶矩有限。若区间内 $r\\to p$，则最终 $1\\le r<q$。以 $|X|=1$ 为界分段，得\n\\[\n|X|^r\\to|X|^p,\\qquad |X|^r\\le1+|X|^q\\in L^1 .\n\\]\n由控制收敛定理得 $\\E|X|^r\\to\\E|X|^p$。取 $1/r\\to1/p$ 次幂即得连续性，在 $p=1$ 处为右连续。\n\n\\textbf{(b)} 取 $X$ 服从 Bernoulli$(b)$ 分布，$0<b<1$。各正阶矩均为 $b$，故\n\\[\n\\log\\|X\\|_p=\\frac{\\log b}{p},\\qquad\n\\frac{d^2}{dp^2}\\log\\|X\\|_p=\\frac{2\\log b}{p^3}<0.\n\\]\n这是严格凹函数。\n\n\\textbf{(c)} 设 $p$ 阶和 $q$ 阶矩有限。对 $0<t<1$，用指数为 $1/t,1/(1-t)$ 的 Hölder 不等式，得\n\\[\n\\E|X|^{tp+(1-t)q}\n=\\E[(|X|^p)^t(|X|^q)^{1-t}]\n\\le(\\E|X|^p)^t(\\E|X|^q)^{1-t}.\n\\]\n由 $\\Pp(|X|>0)>0$ 知各矩为正。取对数得 $L(p)=\\log\\E|X|^p$ 时有 $L(tp+(1-t)q)\\le tL(p)+(1-t)L(q)$。端点权重下取等号。"
+  },
+  {
+    "id": "A6.28",
+    "title": "用反函数图像下的面积证明 Young 不等式",
+    "problem": "设 $u:[0,\\infty)\\to[0,\\infty)$ 连续、严格递增且满射。定义\n\\[\n U(x)=\\int_0^xu(s)\\,ds,\\qquad V(y)=\\int_0^yu^{-1}(s)\\,ds.\n\\]\n对 $x,y\\ge0$，证明 $xy\\le U(x)+V(y)$。进而在 $U(|X|),V(|Y|)\\in L^1$ 时推出 $XY\\in L^1$。讨论 $u(x)=x^{p-1}$，$p>1$ 的特例。",
+    "answer": "用 $t=u(s)$ 将矩形 $[0,x]\\times[0,y]$ 分成两部分。曲线下方的竖截面长 $\\min(y,u(s))$。上方由 $t>u(s)$ 等价于 $s<u^{-1}(t)$ 知横截面长 $\\min(x,u^{-1}(t))$。对截面长度积分得\n\\[\n\\begin{aligned}\nxy&=\\int_0^x\\min(y,u(s))\\,ds+\\int_0^y\\min(x,u^{-1}(t))\\,dt\\\\\n&\\le U(x)+V(y).\n\\end{aligned}\n\\]\n令 $x=|X|$，$y=|Y|$，即得 $\\E|XY|\\le\\E U(|X|)+\\E V(|Y|)<\\infty$。对 $u(s)=s^{p-1}$，令 $q=p/(p-1)$，则 $u^{-1}(t)=t^{q-1}$，故\n\\[\nxy\\le\\int_0^x s^{p-1}\\,ds+\\int_0^y t^{q-1}\\,dt\n=\\frac{x^p}{p}+\\frac{y^q}{q}.\n\\]\n因此 $X\\in L^p$ 和 $Y\\in L^q$ 足以保证乘积可积。"
+  },
+  {
+    "id": "A6.30",
+    "title": "本质上确界对应的端点情形",
+    "problem": "定义 $\\|X\\|_\\infty=\\inf\\{K\\ge0:|X|\\le K\\text{ a.s.}\\}$ 和 $L^\\infty=\\{X:\\|X\\|_\\infty<\\infty\\}$。对 $1<p<q<\\infty$，证明以下结论。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item $\\|X\\|_1\\le\\|X\\|_p\\le\\|X\\|_q\\le\\|X\\|_\\infty$。\n\\item $L^\\infty\\subseteq L^q\\subseteq L^p\\subseteq L^1$。\n\\item 当 $X\\in L^1$ 且 $Y\\in L^\\infty$ 时，$\\E|XY|\\le\\|X\\|_1\\|Y\\|_\\infty$。\n\\item $\\|X+Y\\|_\\infty\\le\\|X\\|_\\infty+\\|Y\\|_\\infty$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对满足 $X\\in L^s$ 的 $1\\le r<s$，$|X|^r\\le1+|X|^s$ 可积。对 $t\\mapsto t^{s/r}$ 使用 Jensen 不等式得\n\\[\n(\\E|X|^r)^{s/r}\\le\\E|X|^s\n\\quad\\Longrightarrow\\quad\\|X\\|_r\\le\\|X\\|_s .\n\\]\n右边为无穷时仍成立。若 $M=\\|X\\|_\\infty<\\infty$，每个 $M+1/j$ 都几乎处处控制 $|X|$。去掉可数个例外集的并，得几乎处处有 $|X|\\le M$。因此 $\\|X\\|_q^q\\le M^q\\E1=M^q$。\n\n\\textbf{(b)} 合并以上估计知任一位置有限则其左侧均有限，\n\\[\n\\begin{gathered}\n\\|X\\|_1\\le\\|X\\|_p\\le\\|X\\|_q\\le\\|X\\|_\\infty,\\\\\nL^\\infty\\subseteq L^q\\subseteq L^p\\subseteq L^1.\n\\end{gathered}\n\\]\n\n\\textbf{(c)} 提出 $|Y|$ 的常数上界，得\n\\[\n\\E|XY|\\le\\E[|X|\\|Y\\|_\\infty]=\\|X\\|_1\\|Y\\|_\\infty.\n\\]\n\n\\textbf{(d)} 几乎处处有 $|X+Y|\\le|X|+|Y|\\le\\|X\\|_\\infty+\\|Y\\|_\\infty$。因此 $|X+Y|$ 的所有几乎处处上界的下确界不超过该和。"
+  },
+  {
+    "id": "D1",
+    "title": "从小概率事件到小随机权重",
+    "problem": "在概率空间 $(\\Omega,\\A,\\Pp)$ 上，设 $\\Lambda$ 为一族可积实随机变量。若\n\\[\n \\lim_{K\\to\\infty}\\sup_{U\\in\\Lambda}\n \\E\\bigl[|U|\\ind_{\\{|U|\\ge K\\}}\\bigr]=0.\n\\]\n则称该族一致可积。证明这等价于以下两个条件同时成立。\n\\begin{enumerate}\n\n\\item $\\sup_{U\\in\\Lambda}\\E|U|<\\infty$。\n\\item 对每个 $\\varepsilon>0$，都存在 $\\delta>0$ 使得\n\\[\n \\sup_{U\\in\\Lambda}\\E(|U|h)<\\varepsilon\n \\quad\\text{for every measurable }h\\text{ with }0\\le h\\le1,\n \\quad\\E h<\\delta.\n\\]\n\n\\end{enumerate}\n Driver 将条件 (b) 称为广义一致绝对连续性。",
+    "answer": "\\textbf{必要性。}记 $r_K=\\sup_{U\\in\\Lambda}\\E[|U|\\ind_{\\{|U|\\ge K\\}}]$。在 $K$ 处分割并利用 $0\\le h\\le1$，得\n\\[\n\\begin{gathered}\n\\sup_U\\E|U|\\le K+r_K,\\\\\n\\E(|U|h)\\le K\\E h+\\E[|U|\\ind_{\\{|U|\\ge K\\}}]\\le K\\E h+r_K .\n\\end{gathered}\n\\]\n由一致可积性可选充分大的 $K$ 使第一式的上界有限。给定 $\\varepsilon>0$，选 $K>0$ 使 $r_K<\\varepsilon/2$，取 $\\delta=\\varepsilon/(2K)$。若 $\\E h<\\delta$，则第二式上界对所有 $U$ 均小于 $\\varepsilon$。\n\n\\textbf{充分性。}令 $C=\\sup_U\\E|U|<\\infty$，对误差 $\\varepsilon/2$ 按 (b) 选 $\\delta$。对 $K>C/\\delta$ 和每个 $U$，取 $h_U=\\ind_{\\{|U|\\ge K\\}}$。由 Markov 不等式，\n\\[\n\\E h_U=\\Pp(|U|\\ge K)\\le C/K<\\delta .\n\\]\n对每个 $h_U$ 应用 (b)，特别地，对其自身对应的 $U$ 有 $\\E[|U|h_U]<\\varepsilon/2$。取上确界得 $r_K\\le\\varepsilon/2<\\varepsilon$，故一致可积。"
+  },
+  {
+    "id": "A6.10",
+    "title": "一致可积的超线性矩判据",
+    "problem": "设 $f:[0,\\infty)\\to[0,\\infty)$ 递增且 $f(x)/x\\to\\infty$。若 $\\sup_n\\E f(|X_n|)<\\infty$，证明 $(X_n)$ 一致可积。具体讨论 $f(x)=x^p$（$p>1$）和 $f(x)=x(\\log x)_+$（$f(0)=0$）两种情形，其中 $z_+=\\max(z,0)$。",
+    "answer": "设 $C=\\sup_n\\E f(|X_n|)<\\infty$。由超线性增长，对任意 $\\eta>0$ 可选与 $n$ 无关的 $K$，使每个 $x>K$ 均满足 $x\\le\\eta f(x)$。因此\n\\[\n|X_n|\\ind_{\\{|X_n|>K\\}}\\le\\eta f(|X_n|),\n\\qquad\n\\sup_n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]\\le\\eta C .\n\\]\n截断点以下部分的期望至多为 $K$，故可积。令 $\\eta\\downarrow0$ 即得一致可积。\n\n\\textbf{具体估计。}在 $x>K>1$ 上写成 $x=x^p/x^{p-1}$ 或 $x=x\\log x/\\log x$，相应上界为\n\\[\n\\begin{aligned}\n\\sup_n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]\n&\\le K^{1-p}\\sup_n\\E|X_n|^p \\quad (p>1),\\\\\n\\sup_n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]\n&\\le \\frac{\\sup_n\\E f(|X_n|)}{\\log K}\n\\quad(f(x)=x(\\log x)_+).\n\\end{aligned}\n\\]\n当 $p=1$ 时第一个因子恒为一。事实上，在均匀单位区间上，$X_n=n\\ind_{(0,1/n)}$ 的期望为一，且当 $n>K$ 时尾期望也为一。"
+  },
+  {
+    "id": "A6.15",
+    "title": "非负随机变量 $L^1$ 收敛的均值判据",
+    "problem": "设对 $n\\ge0$ 有 $X_n\\ge0$，且各变量均可积。若 $X_n\\pto X_0$ 且 $\\E X_n\\to\\E X_0$，证明 $\\E|X_n-X_0|\\to0$。",
+    "answer": "\\textbf{先控制负偏差。}令 $D_n=(X_0-X_n)_+$。由两个符号条件得 $0\\le D_n\\le X_0$，且 $\\Pp(D_n>t)\\le\\Pp(|X_n-X_0|>t)\\to0$。在 $t$ 处分割，再用 $M$ 截断 $X_0$，得\n\\[\n\\begin{aligned}\n\\E D_n&=\\E[D_n\\ind_{\\{D_n\\le t\\}}]+\\E[D_n\\ind_{\\{D_n>t\\}}]\\\\\n&\\le t+M\\Pp(D_n>t)+\\E[X_0\\ind_{\\{X_0>M\\}}].\n\\end{aligned}\n\\]\n固定 $t,M$，令 $n\\to\\infty$，中间项趋零。由可积性，令 $M\\to\\infty$ 时末项趋零。最后令 $t\\downarrow0$ 得 $\\E D_n\\to0$。\n\n\\textbf{恢复双侧误差。}对 $u=X_n-X_0$，用恒等式 $|u|=u+2(-u)_+$ 得\n\\[\n\\E|X_n-X_0|=(\\E X_n-\\E X_0)+2\\E D_n\\to0 .\n\\]\n若允许有正有负，在 $\\pm n$ 两点各放质量 $1/(2n)$，剩余质量放在零点，则依概率趋零且均值为零，但绝对值的均值恒为一。"
+  },
+  {
+    "id": "A6.26",
+    "title": "可积控制、一致可积与正负抵消",
+    "problem": "在赋予均匀概率的 $(0,1)$ 上讨论。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对 $n\\ge3$，定义 $X_n=(n/\\log n)\\ind_{(0,1/n)}$。证明 $(X_n)$ 一致可积且 $\\E X_n\\to0$，但不存在一个可积随机变量几乎处处控制所有 $|X_n|$。\n\\item 对 $n\\ge2$，定义 $X_n=n\\ind_{(0,1/n)}-n\\ind_{(1/n,2/n)}$。证明 $X_n\\pto0$ 且 $\\E X_n\\to0$，但 $(X_n)$ 不一致可积。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 各尖峰高 $n/\\log n$、宽 $1/n$，故\n\\[\n\\E X_n=\\frac{1}{\\log n}\\to0,\\qquad\n\\E[X_n\\ind_{\\{X_n>K\\}}]=\\frac{\\ind_{\\{n/\\log n>K\\}}}{\\log n}.\n\\]\n给定 $\\varepsilon>0$，选 $N$ 使 $1/\\log N<\\varepsilon$，再选 $K$ 超过此前所有尖峰的高度。前面各项尾期望为零，之后各项均小于 $\\varepsilon$。\n\n在 $I_n=(1/(n+1),1/n)$ 上，任何共同控制变量 $Y$ 必须几乎处处满足 $Y\\ge n/\\log n$。由区间互不相交，\n\\[\n\\begin{aligned}\n\\E Y&\\ge\\sum_{n\\ge3}\\frac{n}{\\log n}\n \\left(\\frac1n-\\frac1{n+1}\\right)\\\\\n&=\\sum_{n\\ge3}\\frac1{(n+1)\\log n}=\\infty .\n\\end{aligned}\n\\]\n末项级数至少为 $\\sum_{n\\ge3}1/(n\\log n)$ 的一半，后者由积分判别法发散。\n\n\\textbf{(b)} 固定 $\\varepsilon>0$ 和 $n>\\varepsilon$，由两个区间互不相交得\n\\[\n\\Pp(|X_n|>\\varepsilon)=2/n\\to0,\\qquad\n\\E X_n=n/n-n/n=0 .\n\\]\n取绝对值后两项贡献均为正。对每个 $K$ 和 $n>K$，\n\\[\n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]=n(1/n+1/n)=2.\n\\]\n故不满足一致可积的尾部条件。"
+  },
+  {
+    "id": "A6.6",
+    "title": "减去同一个可积随机变量保持一致可积性",
+    "problem": "若 $(X_n)$ 一致可积且 $X\\in L^1$，证明 $(X_n-X)$ 一致可积。不假设独立性。",
+    "answer": "令 $D_n=|X_n-X|$。在 $D_n>2K$ 上，由 $D_n\\le|X_n|+|X|$ 知 $|X_n|,|X|$ 中至少有一个超过 $K$。较大绝对值的两倍控制 $D_n$，故\n\\[\nD_n\\ind_{\\{D_n>2K\\}}\n\\le2|X_n|\\ind_{\\{|X_n|>K\\}}+2|X|\\ind_{\\{|X|>K\\}}.\n\\]\n取期望再取上确界得\n\\[\n\\sup_n\\E[D_n\\ind_{\\{D_n>2K\\}}]\n\\le2\\sup_n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]\n+2\\E[|X|\\ind_{\\{|X|>K\\}}].\n\\]\n第一项由一致可积性趋零，第二项由 $|X|$ 控制，应用控制收敛定理也趋零。故差构成一致可积族。"
+  },
+  {
+    "id": "A6.8",
+    "title": "一致可积族的和",
+    "problem": "设 $(X_n)$ 和 $(Y_n)$ 是同一概率空间上的两个一致可积族。判断 $(X_n+Y_n)$ 是否必然一致可积并说明理由。不假设独立性。",
+    "answer": "必然一致可积。令 $Z_n=X_n+Y_n$，$M_n=\\max(|X_n|,|Y_n|)$。当 $|Z_n|>2K$ 时有 $M_n>K$ 和 $|Z_n|\\le2M_n$。取达到最大值的项得\n\\[\nM_n\\ind_{\\{M_n>K\\}}\n\\le |X_n|\\ind_{\\{|X_n|>K\\}}+|Y_n|\\ind_{\\{|Y_n|>K\\}}.\n\\]\n对任意族 $W=(W_n)$ 记 $r_W(K)=\\sup_n\\E[|W_n|\\ind_{\\{|W_n|>K\\}}]$。积分得\n\\[\nr_Z(2K)\\le2r_X(K)+2r_Y(K)\\to0.\n\\]\n由假设，右侧两个尾部上界均一致趋零。合并变量时只用了逐点不等式。"
+  },
+  {
+    "id": "A6.7",
+    "title": "中心正态随机变量的一致可积性",
+    "problem": "设 $X_n$ 服从 $\\Nlaw(0,\\sigma_n^2)$，其中 $\\sigma_n\\ge0$。给出关于 $(\\sigma_n)$ 的充要条件，使 $(X_n)$ 一致可积，并证明。无需指定联合分布。",
+    "answer": "充要条件为 $\\sup_n\\sigma_n<\\infty$。\n\n\\textbf{必要性。}由一致可积性可选 $K$，使所有绝对尾期望至多为一，故 $\\sup_n\\E|X_n|\\le K+1$。对 $Z\\sim\\Nlaw(0,1)$，$X_n$ 与 $\\sigma_n Z$ 同分布，也包括 $\\sigma_n=0$ 的情形。因此\n\\[\n\\E|X_n|\n=\\frac{2\\sigma_n}{\\sqrt{2\\pi}}\\int_0^\\infty z e^{-z^2/2}\\,dz\n=\\sqrt{2/\\pi}\\,\\sigma_n .\n\\]\n绝对一阶矩有界迫使标准差有界。\n\n\\textbf{充分性。}若 $M=\\sup_n\\sigma_n<\\infty$，对 $|x|>K>0$ 利用 $|x|\\le x^2/K$ 得\n\\[\n\\sup_n\\E[|X_n|\\ind_{\\{|X_n|>K\\}}]\n\\le\\frac{\\sup_n\\E X_n^2}{K}\n=\\frac{M^2}{K}\\to0 .\n\\]\n全部估计只涉及各自的边缘分布。"
+  },
+  {
+    "id": "A6.5",
+    "title": "样本均值的一致可积性",
+    "problem": "设 $X_i$ 独立同分布且可积，$S_n=\\sum_{i=1}^nX_i$。证明 $\\{S_n/n:n\\ge1\\}$ 一致可积。回顾定义，若当 $K\\to\\infty$ 时有 $\\sup_i\\E[|Z_i|\\ind_{\\{|Z_i|>K\\}}]\\to0$，则称 $(Z_i)$ 一致可积。",
+    "answer": "令 $Z_n=S_n/n$。先去掉各加项的有界部分。由于 $|x|\\le M+|x|\\ind_{\\{|x|>M\\}}$，\n\\[\n|Z_n|\\le n^{-1}\\sum_{i=1}^n |X_i|\\le M+R_n,\\qquad\nR_n=\\frac1n\\sum_{i=1}^n|X_i|\\ind_{\\{|X_i|>M\\}} .\n\\]\n在 $|Z_n|>2M$ 上有 $R_n\\ge|Z_n|-M>|Z_n|/2$，故处处有 $|Z_n|\\ind_{\\{|Z_n|>2M\\}}\\le2R_n$。由同分布性，\n\\[\n\\begin{aligned}\n\\E[|Z_n|\\ind_{\\{|Z_n|>2M\\}}]\n&\\le\\frac2n\\sum_{i=1}^n\\E[|X_i|\\ind_{\\{|X_i|>M\\}}]\\\\\n&=2\\E[|X_1|\\ind_{\\{|X_1|>M\\}}].\n\\end{aligned}\n\\]\n右边与 $n$ 无关，并由可积性趋零。取上确界即得一致可积。即便变量相依，只要同分布，证明仍然成立。"
+  },
+  {
+    "id": "D2",
+    "title": "样本均值的一致可积性",
+    "problem": "设 $(X_n)_{n\\ge1}$ 为同分布的可积实随机变量，定义 $S_n=\\sum_{j=1}^nX_j$。不假设独立性。证明下列样本均值族一致可积。\n\\[\n \\{S_n/n:n\\ge1\\}\\quad\\text{is uniformly integrable}.\n\\]",
+    "answer": "令 $Z_n=S_n/n$，$A_n=\\{|Z_n|>K\\}$ 和 $m=\\E|X_1|$。由三角不等式及 Markov 不等式，尾事件的概率一致趋零\n\\[\n\\E|Z_n|\\le\\frac1n\\sum_{j=1}^n\\E|X_j|=m,\n\\qquad \\Pp(A_n)\\le m/K .\n\\]\n估计 $A_n$ 上的贡献时不需要该事件与任何加项独立。对每个 $M>0$，\n\\[\n\\begin{aligned}\n\\E[|X_j|\\ind_{A_n}]\n&\\le M\\Pp(A_n)+\\E[|X_j|\\ind_{\\{|X_j|>M\\}}]\\\\\n&\\le Mm/K+\\E[|X_1|\\ind_{\\{|X_1|>M\\}}].\n\\end{aligned}\n\\]\n对 $j$ 取平均并利用 $|Z_n|\\le n^{-1}\\sum_{j=1}^n|X_j|$。上述界一致成立，所以\n\\[\n\\limsup_{K\\to\\infty}\\sup_n\\E[|Z_n|\\ind_{A_n}]\n\\le\\E[|X_1|\\ind_{\\{|X_1|>M\\}}].\n\\]\n已令 $K$ 趋于无穷，再利用可积性令 $M\\to\\infty$。"
+  },
+  {
+    "id": "A6.23",
+    "title": "通过几何分布的随机下标求 Abel 极限",
+    "problem": "设 $u_n\\ge0$ 为实数列且 $u_n\\to u<\\infty$。对 $0<s<1$，定义 $U(s)=\\sum_{n=0}^\\infty u_ns^n$。用依概率收敛证明\n\\[\\lim_{s\\uparrow1}(1-s)U(s)=u.\\]",
+    "answer": "权重 $(1-s)s^n$ 之和为一。在均匀单位区间上，当 $s^{n+1}<U\\le s^n$ 时选 $T_s=n$，$n\\ge0$。于是\n\\[\n\\Pp(T_s=n)=(1-s)s^n,\\qquad\n\\E u_{T_s}=\\sum_{n=0}^\\infty (1-s)s^n u_n=(1-s)U(s).\n\\]\n给定 $\\varepsilon>0$，选 $N$ 使 $n\\ge N$ 时有 $|u_n-u|\\le\\varepsilon$。随机下标落在有限例外集内的概率趋零，即\n\\[\n\\Pp(|u_{T_s}-u|>\\varepsilon)\n\\le\\Pp(T_s<N)=1-s^N\\to0 .\n\\]\n数列 $(u_n)$ 收敛，故 $C=\\sup_n|u_n-u|<\\infty$。按 $T_s<N$ 分解得\n\\[\n|(1-s)U(s)-u|\\le\\E|u_{T_s}-u|\\le C(1-s^N)+\\varepsilon .\n\\]\n先令 $s\\uparrow1$，再令 $\\varepsilon\\downarrow0$。"
+  },
+  {
+    "id": "D7",
+    "title": "三角形区域上的积分",
+    "problem": "设 $0<a<\\infty$，$f$ 是 $(0,a)$ 上的 Lebesgue 可积实函数。定义\n\\[\n g(x)=\\int_x^a\\frac{f(t)}t\\,dt,\\qquad 0<x<a.\n\\]\n证明 $g\\in L^1((0,a))$，且\n\\[\n \\int_0^a g(x)\\,dx=\\int_0^a f(t)\\,dt.\n\\]",
+    "answer": "\\textbf{区域与可测性。}对每个 $x>0$，由 $\\int_x^a |f(t)|/t\\,dt\\le\\|f\\|_1/x$ 知内积分有限。积分区域为\n\\[\n \\{0<x<a,\\ x<t<a\\}=\\{0<t<a,\\ 0<x<t\\}.\n\\]\n在 $(0,a)^2$ 上记 $H(x,t)=\\ind_{\\{0<x<t<a\\}}f(t)/t$。由 Tonelli 定理，$H^+$ 和 $H^-$ 的截面积分可测，有限之差 $g$ 也可测。\n\n\\textbf{绝对可积性。}尚未确定积分有限时即可对 $|H|$ 用 Tonelli 定理。固定 $t$，$x$ 的取值区间长 $t$。因此\n\\[\n\\begin{aligned}\n \\int_0^a |g(x)|\\,dx\n &\\le \\int_0^a\\int_x^a \\frac{|f(t)|}{t}\\,dt\\,dx\\\\\n &=\\int_0^a\\frac{|f(t)|}{t}\\left(\\int_0^t dx\\right)dt\\\\\n &=\\int_0^a|f(t)|\\,dt<\\infty.\n\\end{aligned}\n\\]\n这同时证明 $g\\in L^1$ 和乘积空间上的 $H\\in L^1$。现在由 Fubini 定理，\n\\[\n\\begin{aligned}\n \\int_0^a g(x)\\,dx\n &=\\int_0^a\\frac{f(t)}t\\left(\\int_0^t dx\\right)dt\\\\\n &=\\int_0^a f(t)\\,dt .\n\\end{aligned}\n\\]\n横截面的长度正好消去分母中的因子。单独对 $f(t)/t$ 积分可能在零附近发散。"
+  },
+  {
+    "id": "D8",
+    "title": "缺少绝对可积性时的累次积分",
+    "problem": "设 $\\mathbb N=\\{1,2,\\ldots\\}$，两个空间均赋予计数测度 $\\nu$，此时积分即求和。定义\n\\[\n f(m,n)=\\ind_{\\{m=n\\}}-\\ind_{\\{m=n+1\\}},\n \\qquad (m,n)\\in\\mathbb N^2.\n\\]\n证明\n\\[\n \\int_{\\mathbb N^2}|f|\\,d(\\nu\\otimes\\nu)=\\infty,\n\\]\n而下列两个带符号的累次积分\n\\[\n \\int_{\\mathbb N}\\!\\left[\\int_{\\mathbb N}f(m,n)\\,\\nu(dn)\\right]\\nu(dm),\n \\qquad\n \\int_{\\mathbb N}\\!\\left[\\int_{\\mathbb N}f(m,n)\\,\\nu(dm)\\right]\\nu(dn)\n\\]\n均存在，但不相等。",
+    "answer": "固定 $n$，只有 $m=n$ 处的 $+1$ 和 $m=n+1$ 处的 $-1$ 有贡献。由 Tonelli 定理，\n\\[\n \\sum_{n=1}^\\infty\\sum_{m=1}^\\infty |f(m,n)|\n =\\sum_{n=1}^\\infty(1+1)=\\infty.\n\\]\n\n\\textbf{先对 $n$ 求和。}固定 $m$，负项要求 $n=m-1\\ge1$，第一行没有该项，故\n\\[\n \\sum_{n=1}^\\infty f(m,n)=1-\\ind_{\\{m\\ge2\\}},\n \\qquad\n \\sum_{m=1}^\\infty\\sum_{n=1}^\\infty f(m,n)=1 .\n\\]\n\n\\textbf{先对 $m$ 求和。}每列均包含两项，故\n\\[\n \\sum_{m=1}^\\infty f(m,n)=1-1=0,\n \\qquad\n \\sum_{n=1}^\\infty\\sum_{m=1}^\\infty f(m,n)=0 .\n\\]\n两个累次积分的内和均只有有限个非零项，外和也均收敛，故都存在。正负部的二重积分均无穷大，带符号的乘积积分无定义，不能由 Fubini 定理推出相等。"
+  },
+  {
+    "id": "A5.19",
+    "title": "计数测度与 σ 有限性",
+    "problem": "令 $S=T=(0,1)$。给 $S$ 配备 Borel σ 代数和 Lebesgue 测度 $\\mu_1$，给 $T$ 配备幂集和计数测度 $\\mu_2$。令\n\\[\n f(x,y)=\\ind_{\\{x=y\\}}.\n\\]\n\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 分别计算\n\\[\n \\int_S\\left[\\int_T f(x,y)\\mu_2(dy)\\right]\\mu_1(dx),\n \\qquad\n \\int_T\\left[\\int_S f(x,y)\\mu_1(dx)\\right]\\mu_2(dy).\n\\]\n\n\\item 两者是否相等？哪些测度是 σ 有限的？准确说明为何不能用通常的 σ 有限版 Tonelli 定理断言两者相等。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 第二个空间配备幂集，故两个坐标映射到 Borel 区间均可测。对角线为 $\\{0\\}$ 在 $(x,y)\\mapsto x-y$ 下的原像。固定 $x$，$y$ 截面是单点，计数测度为一，故\n\\[\n \\int_S\\!\\left[\\int_T f(x,y)\\,\\mu_2(dy)\\right]\\mu_1(dx)\n =\\int_S \\mu_2(\\{x\\})\\,\\mu_1(dx)=1 .\n\\]\n固定 $y$，$x$ 截面是单点，Lebesgue 测度为零，故\n\\[\n \\int_T\\!\\left[\\int_S f(x,y)\\,\\mu_1(dx)\\right]\\mu_2(dy)\n =\\int_T\\mu_1(\\{y\\})\\,\\mu_2(dy)=0 .\n\\]\n最后一个被积函数恒为零，即便空间测度无穷，积分仍为零。\n\n\\textbf{(b)} 这里 Lebesgue 测度有限。若 $\\mu_2(T_n)<\\infty$，则 $T_n$ 为有限集。可数个这样的 $T_n$ 的并仍可数，无法覆盖 $T$。故 $\\mu_2$ 不具有 $\\sigma$ 有限性，缺少通常的 Tonelli 定理所需条件。"
+  },
+  {
+    "id": "A5.14",
+    "title": "固定一个独立变量的取值",
+    "problem": "设 $X,Y$ 为相互独立的实随机变量，$h:\\R^2\\to[0,\\infty]$ 为 Borel 可测函数。定义\n\\[\n g(x)=\\E[h(x,Y)].\n\\]\n验证计算 $g(X)$ 所需的可测性，并证明\n\\[\n \\E[g(X)]=\\E[h(X,Y)]\n\\]\n允许取非负扩展实数值。",
+    "answer": "\\textbf{可测性。}令 $\\mu=\\Law(X)$，$\\nu=\\Law(Y)$。对 Borel 集 $E\\subseteq\\R^2$ 记 $E_x=\\{y:(x,y)\\in E\\}$。该截面是 $y\\mapsto(x,y)$ 下的原像，故为 Borel 集。对矩形有\n\\[\n \\nu((A\\times B)_x)=\\ind_A(x)\\nu(B).\n\\]\n使 $x\\mapsto\\nu(E_x)$ 可测的集合 $E$ 构成 $\\lambda$ 系。它包含 $\\R^2$，对两两不交的 $E_j$，所需封闭性由下式得到\n\\[\n \\nu((E^c)_x)=1-\\nu(E_x),\\qquad\n \\nu\\Bigl(\\Bigl(\\bigcup_j E_j\\Bigr)_x\\Bigr)=\\sum_j\\nu((E_j)_x).\n\\]\n矩形构成生成 Borel σ 代数的 $\\pi$ 系，故结论对每个 Borel 集的示性函数成立。由线性性推广到非负简单函数 $h_n$。取 $h_n\\uparrow h$，单调收敛定理给出\n\\[\n g_n(x)=\\int h_n(x,y)\\,\\nu(dy)\\uparrow\n \\int h(x,y)\\,\\nu(dy)=g(x).\n\\]\n因而 $g$ 是 Borel 可测函数，$g(X)$ 是取值于 $[0,\\infty]$ 的随机变量。\n\n\\textbf{对固定的输入再取平均。}由独立性，联合分布为 $\\mu\\otimes\\nu$。被积函数非负，由 Tonelli 定理得\n\\[\n \\begin{aligned}\n \\E[g(X)]&=\\int_{\\R}\\left[\\int_\\R h(x,y)\\,\\nu(dy)\\right]\\mu(dx)\\\\\n &=\\int_{\\R^2}h\\,d(\\mu\\otimes\\nu)=\\E[h(X,Y)].\n \\end{aligned}\n\\]\n两边允许同时为 $+\\infty$。"
+  },
+  {
+    "id": "A5.11",
+    "title": "独立性与限制在事件上的期望",
+    "problem": "设 $X,Y$ 独立且 $X\\in L^1$。证明对每个 Borel 集 $B\\subseteq\\R$ 都有\n\\[\n \\E[X\\ind_{\\{Y\\in B\\}}]=\\E X\\,\\Pp(Y\\in B).\n\\]\n原题假设 $\\E X$“存在”。若这也包括扩展期望，请用正负部推广结论，并在所限制的事件为零概率事件时约定 $0\\cdot\\infty=0$。",
+    "answer": "令 $\\mu=\\Law(X)$，$\\nu=\\Law(Y)$。由独立性得 $\\Law(X,Y)=\\mu\\otimes\\nu$。事件只限制第二个坐标。对 $X\\in L^1$，由 $|X\\ind_{\\{Y\\in B\\}}|\\le |X|$ 可应用 Fubini 定理，故\n\\[\n\\begin{aligned}\n \\E[X\\ind_{\\{Y\\in B\\}}]\n &=\\int_{\\R}x\\left[\\int_{\\R}\\ind_B(y)\\,\\nu(dy)\\right]\\mu(dx)\\\\\n &=\\int_{\\R}x\\nu(B)\\,\\mu(dx)=\\Pp(Y\\in B)\\E X.\n\\end{aligned}\n\\]\n\n\\textbf{扩展期望。}写成 $X=X^+-X^-$，令 $q=\\nu(B)$。对 $q>0$ 分别使用 Tonelli 定理得\n\\[\n \\E[X^+\\ind_{\\{Y\\in B\\}}]=q\\E X^+,\\qquad\n \\E[X^-\\ind_{\\{Y\\in B\\}}]=q\\E X^- .\n\\]\n扩展期望存在意味着 $\\E X^+$ 和 $\\E X^-$ 至少有一个有限，因此限制后的期望可以相减，得到 $q\\E X$。当 $q=0$ 时，两个受限变量均几乎处处为零，符合约定。"
+  },
+  {
+    "id": "A5.16",
+    "title": "用连续函数检验独立性及其在极限下的保持",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对有限端点 $a\\le b$，构造连续函数 $f_n:\\R\\to[0,1]$，使得在每个 $x$ 处均有 $f_n(x)\\to\\ind_{(a,b]}(x)$。注意端点取值，若 $a=b$，目标函数为零。\n\\item 证明实随机变量 $X_1,X_2$ 相互独立当且仅当对每一对非负连续函数均有\n\\[\n \\E[f_1(X_1)f_2(X_2)]=\\E f_1(X_1)\\,\\E f_2(X_2)\n\\]\n必要时按扩展意义理解非负期望。\n\\item 假设对每个 $n$，$\\xi_n$ 与 $\\eta_n$ 独立，且逐点有 $\\xi_n\\to\\xi$，$\\eta_n\\to\\eta$。证明 $\\xi$ 与 $\\eta$ 独立。若两种收敛均为几乎处处收敛，证明结论仍成立。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对 $a<b$ 令 $r(u)=\\min(1,\\max(0,u))$，取\n\\[\n f_n(x)=r(n(x-a))\\,r(1+n(b-x)).\n\\]\n两个连续因子均取值于 $[0,1]$，逐点极限分别为 $\\ind_{\\{x>a\\}}$ 和 $\\ind_{\\{x\\le b\\}}$。第一因子在 $a$ 处为零，第二因子在 $b$ 处为一，故乘积趋于 $\\ind_{(a,b]}$。若 $a=b$，取 $f_n\\equiv0$。\n\n\\textbf{(b)} 设边缘分布为 $\\mu_1,\\mu_2$，由独立性及 Tonelli 定理得\n\\[\n\\begin{aligned}\n \\E[f_1(X_1)f_2(X_2)]\n &=\\int f_1(x)\\left[\\int f_2(y)\\,\\mu_2(dy)\\right]\\mu_1(dx)\\\\\n &=\\E f_1(X_1)\\,\\E f_2(X_2).\n\\end{aligned}\n\\]\n若一个期望为零，对应因子几乎处处为零，即使另一个期望无穷也得零。反之，对有界半开区间 $I,J$，取 (a) 中的函数 $u_n,v_n$。对两边用有界收敛定理得\n\\[\n\\begin{aligned}\n \\Pp(X_1\\in I,X_2\\in J)\n &=\\lim_n\\E[u_n(X_1)v_n(X_2)]\\\\\n &=\\lim_n\\E u_n(X_1)\\,\\E v_n(X_2)\\\\\n &=\\mu_1(I)\\mu_2(J).\n\\end{aligned}\n\\]\n这些矩形连同 $\\varnothing$ 和 $\\R^2$ 构成生成所需 σ 代数的 $\\pi$ 系。由概率测度唯一性，联合分布为乘积测度。\n\n\\textbf{(c)} 对有界连续非负函数 $u,v$，由连续性及有界收敛定理得\n\\[\n\\begin{aligned}\n \\E[u(\\xi)v(\\eta)]&=\\lim_n\\E[u(\\xi_n)v(\\eta_n)]\\\\\n &=\\lim_n\\E u(\\xi_n)\\,\\E v(\\eta_n)=\\E u(\\xi)\\,\\E v(\\eta).\n\\end{aligned}\n\\]\n由 (b) 逆向证明只需有界检验函数，故极限独立。几乎处处收敛时证明相同。"
+  },
+  {
+    "id": "A5.23",
+    "title": "由坐标映射刻画乘积 σ 代数",
+    "problem": "设 $(S,\\mathcal M)$ 和 $(T,\\mathcal N)$ 为可测空间。定义坐标映射\n\\[\n \\pi_1(s,t)=s,\\qquad \\pi_2(s,t)=t.\n\\]\n证明 $\\mathcal M\\otimes\\mathcal N$ 是 $S\\times T$ 上使两个坐标映射到各自可测空间均可测的最小 σ 代数。",
+    "answer": "设 $\\mathcal P=\\mathcal M\\otimes\\mathcal N$。坐标映射可测即目标空间中每个可测集的原像均属于定义域的 σ 代数。对任意 $A\\in\\mathcal M$，$B\\in\\mathcal N$，有\n\\[\n \\pi_1^{-1}(A)=A\\times T\\in\\mathcal P,\\qquad\n \\pi_2^{-1}(B)=S\\times B\\in\\mathcal P\n\\]\n故 $\\mathcal P$ 使两个映射均可测。任取有此性质的 $\\sigma$ 代数 $\\mathcal H$，它包含上述柱集，对有限交封闭，故\n\\[\n A\\times B=\\pi_1^{-1}(A)\\cap\\pi_2^{-1}(B)\\in\\mathcal H.\n\\]\n因此 $\\mathcal P=\\sigma(\\{A\\times B:A\\in\\mathcal M,\\ B\\in\\mathcal N\\})\\subseteq\\mathcal H$，即证最小性。"
+  },
+  {
+    "id": "A5.12",
+    "title": "可测截面与不可测对角线",
+    "problem": "设 $S$ 不可数，$\\mathcal D$ 由其可数子集及余可数子集组成。定义\n\\[\n \\Delta=\\{(x,x):x\\in S\\}\\subset S^2.\n\\]\n证明 $\\Delta\\notin\\mathcal D\\otimes\\mathcal D$，尽管每个截面 $\\{y:(x,y)\\in\\Delta\\}$ 和 $\\{x:(x,y)\\in\\Delta\\}$ 都属于 $\\mathcal D$。",
+    "answer": "\\textbf{乘积可测集的共同性质。}若 $A$ 可数或余可数，则其示性函数在某个可数集外为常数。对 $E\\subset S^2$，考虑类似条件\n\\[\n \\ind_E(x,y)=c\\quad(x,y\\in S\\setminus C)\n\\]\n其中存在可数集 $C$ 和常数 $c\\in\\{0,1\\}$。令 $\\mathcal H$ 为满足此条件的所有集合组成的类。全空间满足条件，取补将 $c$ 换成 $1-c$。若 $E_j$ 对应 $C_j,c_j$，则 $C=\\bigcup_j C_j$ 可数且\n\\[\n \\ind_{\\bigcup_j E_j}(x,y)=\\sup_j c_j\n \\qquad (x,y\\in S\\setminus C).\n\\]\n因而 $\\mathcal H$ 是 $\\sigma$ 代数。对 $A,B\\in\\mathcal D$，分别在 $A,A^c$ 和 $B,B^c$ 中选出可数者作为例外集。在它们的并之外，$\\ind_{A\\times B}(x,y)=\\ind_A(x)\\ind_B(y)$ 的两个因子均为常数。故 $\\mathcal D\\otimes\\mathcal D\\subseteq\\mathcal H$。\n\n\\textbf{检验对角线。}给定任意可数集 $C$，由不可数性可选不同的 $x,y\\notin C$。于是\n\\[\n \\ind_\\Delta(x,x)=1,\\qquad \\ind_\\Delta(x,y)=0.\n\\]\n所以 $\\Delta\\notin\\mathcal H$，排除了对角线属于乘积 σ 代数的可能。其在任一点 $x$ 处的横纵截面均为单点集 $\\{x\\}\\in\\mathcal D$。"
+  },
+  {
+    "id": "A5.17",
+    "title": "无共同跳点时的分部积分",
+    "problem": "设 $F,G$ 为在 $(a,b]$ 内没有共同间断点的分布函数，其中 $a<b$ 有限。证明\n\\[\n \\int_{(a,b]}G(x)F(dx)\n =F(b)G(b)-F(a)G(a)-\\int_{(a,b]}F(x)G(dx).\n\\]\n说明共同跳点如何使公式失效。若 $F,G$ 绝对连续且有密度，尝试通过对 $b$ 求导来证明，并说明求导在几乎处处意义下如何理解。",
+    "answer": "\\textbf{用比较概率表示积分。}取独立的 $U,V$，分布函数为 $F,G$。对另一个坐标积分得\n\\[\n\\begin{aligned}\n I&=\\int_{(a,b]}G(x)F(dx)=\\Pp(a<U\\le b,\\ V\\le U),\\\\\n J&=\\int_{(a,b]}F(x)G(dx)=\\Pp(a<V\\le b,\\ U\\le V).\n\\end{aligned}\n\\]\n两事件之并为 $\\{a<\\max(U,V)\\le b\\}$。由独立性得 $\\Pp(\\max(U,V)\\le t)=F(t)G(t)$。交集对应取值相等。记 $\\Delta F(x)=F(x)-F(x-)$，对 $G$ 同样定义。按 $U$ 的取值作条件分解得\n\\[\n \\Pp(a<U=V\\le b)\n =\\int_{(a,b]}\\Delta G(x)F(dx)\n =\\sum_{a<x\\le b}\\Delta F(x)\\Delta G(x),\n\\]\n这里用到 $G$ 至多有可数个跳点。由容斥原理，\n\\[\n I=F(b)G(b)-F(a)G(a)-J\n +\\sum_{a<x\\le b}\\Delta F(x)\\Delta G(x).\n\\]\n在题设条件下求和项为零。若二者在 $(a,b]$ 内同一点都有单位质量，则 $I=J=1$，而乘积增量仅为一，出现重复计数。\n\n\\textbf{密度法。}视上端点 $t$ 为变量，两积分及 $F(t)G(t)$ 都绝对连续。设密度为 $f,g$，对几乎所有 $t\\in(a,b)$ 有\n\\[\n I'(t)=G(t)f(t),\\quad J'(t)=F(t)g(t),\\quad\n (FG)'(t)=I'(t)+J'(t).\n\\]\n从 $a$ 积分到 $b$，再用 $I(a)=J(a)=0$。绝对连续性保证可由几乎处处导数的积分恢复函数增量。"
+  },
+  {
+    "id": "A5.18",
+    "title": "边与坐标轴不平行的矩形",
+    "problem": "设 $\\lambda$ 是 $(0,1]$ 上的 Lebesgue 测度，$A\\subset(0,1]^2$ 是各边均不平行于坐标轴的矩形。证明其乘积测度等于欧氏面积。\n\\[\n (\\lambda\\otimes\\lambda)(A)=\\text{Euclidean area of }A.\n\\]",
+    "answer": "\\textbf{作竖截面。}矩形是 Borel 集。令 $A_x=\\{y:(x,y)\\in A\\}$，$\\ell(x)=\\lambda(A_x)$，空截面长度记作零。对非负示性函数用 Tonelli 定理得\n\\[\n (\\lambda\\otimes\\lambda)(A)\n =\\int_0^1\\left[\\int_0^1\\ind_A(x,y)\\,dy\\right]dx\n =\\int_0^1\\ell(x)\\,dx .\n\\]\n按顶点不同的横坐标分割。任意相邻分割点 $u<v$ 之间，非空竖截面的上下界始终由同两条直边给出，高度差是仿射函数。记 $p=\\ell(u+)$，$q=\\ell(v-)$，得\n\\[\n \\ell(x)=p+\\frac{q-p}{v-u}(x-u),\\qquad u<x<v .\n\\]\n因而\n\\[\n \\int_u^v\\ell(x)\\,dx\n =p(v-u)+\\frac{q-p}{2}(v-u)\n =\\frac{p+q}{2}(v-u).\n\\]\n这就是相应梯形条带的欧氏面积，一端高度为零时为三角形。竖直分割线的乘积测度为零。斜边是否包含只影响截面端点。对条带面积求和即得结论。"
+  },
+  {
+    "id": "A5.22",
+    "title": "尾积分、矩与尾概率衰减及逆命题的反例",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对非负随机变量 $X$，在 σ 有限空间上用 Tonelli 定理证明\n\\[\n \\E X=\\int_0^\\infty\\Pp(X>t)\\,dt.\n\\]\n等式两边允许取值 $+\\infty$。\n\\item 对每个 $\\alpha>0$，证明\n\\[\n \\E X^\\alpha=\\alpha\\int_0^\\infty t^{\\alpha-1}\\Pp(X>t)\\,dt.\n\\]\n\n\\item 设常数 $\\delta>0$、$0<\\beta<1$ 和 $0\\le C<\\infty$ 满足\n\\[\n \\Pp(X>n\\delta)\\le C\\beta^n\\qquad(n\\ge1).\n\\]\n证明对每个 $\\alpha>0$ 都有 $\\E X^\\alpha<\\infty$。\n\\item 若对某个 $\\delta>0$ 有 $\\E X^\\delta<\\infty$，证明\n\\[\n t^\\delta\\Pp(X>t)\\longrightarrow0\\qquad(t\\to\\infty).\n\\]\n\n\\item 设对某个正常数 $c$，非负随机变量 $X$ 的尾概率满足\n\\[\n \\Pp(X>t)=\\frac{c}{t\\log t},\\qquad t\\ge17.\n\\]\n假设常数及 $17$ 以下的分布选取得当，使上式确为合法的尾概率。证明 $\\E X=\\infty$，尽管 $t\\Pp(X>t)\\to0$。\n\\item 若 $\\E X^2<\\infty$，证明对每个 $\\eta>0$ 都有\n\\[\n t\\Pp(|X|>\\eta\\sqrt t)\\longrightarrow0.\n\\]\n\n\\end{enumerate}",
+    "answer": "\\textbf{(a)–(b)} 对 $x\\ge0$ 和 $\\alpha>0$，\n\\[\n x^\\alpha=\\int_0^x\\alpha t^{\\alpha-1}dt\n =\\int_0^\\infty\\alpha t^{\\alpha-1}\\ind_{\\{x>t\\}}\\,dt .\n\\]\n将 $x$ 换成 $X(\\omega)$。被积函数在概率空间与配备 Lebesgue 测度的正半轴的乘积上非负可测，两测度均为 $\\sigma$ 有限，故由 Tonelli 定理得\n\\[\n\\begin{aligned}\n \\E X^\\alpha\n &=\\int_0^\\infty\\alpha t^{\\alpha-1}\\E[\\ind_{\\{X>t\\}}]\\,dt\\\\\n &=\\alpha\\int_0^\\infty t^{\\alpha-1}\\Pp(X>t)\\,dt.\n\\end{aligned}\n\\]\n取 $\\alpha=1$ 即得均值公式，积分发散时也成立。\n\n\\textbf{(c)} 记 $q(t)=\\Pp(X>t)$。在 $[0,\\delta)$ 上用 $q\\le1$，在 $[n\\delta,(n+1)\\delta)$ 上由单调性得 $q(t)\\le q(n\\delta)\\le C\\beta^n$。因此\n\\[\n\\begin{aligned}\n \\E X^\\alpha\n &\\le \\delta^\\alpha+C\\sum_{n\\ge1}\\beta^n\n \\int_{n\\delta}^{(n+1)\\delta}\\alpha t^{\\alpha-1}dt\\\\\n &=\\delta^\\alpha+C\\delta^\\alpha\\sum_{n\\ge1}\n \\beta^n[(n+1)^\\alpha-n^\\alpha].\n\\end{aligned}\n\\]\n各项由 $\\beta^n(n+1)^\\alpha$ 控制，后者相邻项之比趋于 $\\beta<1$。\n\n\\textbf{(d)} 在 $\\{X>t\\}$ 上有 $t^\\delta\\le X^\\delta$，故\n\\[\n 0\\le t^\\delta q(t)\\le\\E[X^\\delta\\ind_{\\{X>t\\}}]\\longrightarrow0.\n\\]\n被积函数几乎处处趋零且 $X^\\delta\\in L^1$，故可用控制收敛定理。\n\n\\textbf{(e)} 当 $t\\ge17$ 时有 $tq(t)=c/\\log t\\to0$。然而对每个 $R>17$，由 (a) 得\n\\[\n \\E X\\ge\\int_{17}^R\\frac{c}{t\\log t}\\,dt\n =c(\\log\\log R-\\log\\log17)\\longrightarrow\\infty.\n\\]\n可见单凭该逐点尾概率估计不能保证可积性。\n\n\\textbf{(f)} 对 $|X|$ 应用 (d)，取指数二及 $s=\\eta\\sqrt t$，得\n\\[\n t\\Pp(|X|>\\eta\\sqrt t)\n =\\eta^{-2}s^2\\Pp(|X|>s)\\longrightarrow0 .\n\\]"
+  },
+  {
+    "id": "A6.13",
+    "title": "有限二阶矩下最大值的可忽略性",
+    "problem": "设实随机变量 $X_n$ 同分布且 $\\E X_1^2<\\infty$。证明对每个 $\\varepsilon>0$ 都有\n\\[\n n\\Pp(|X_1|\\ge\\varepsilon\\sqrt n)\\to0,\n \\qquad \\max_{k\\le n}|X_k|/\\sqrt n\\pto0.\n\\]\n无需假设独立。",
+    "answer": "固定 $\\varepsilon>0$，令 $A_n=\\{|X_1|\\ge\\varepsilon\\sqrt n\\}$。在 $A_n$ 上有 $X_1^2\\ge\\varepsilon^2 n$。先乘示性函数再取期望，得\n\\[\n n\\Pp(A_n)\\le\\varepsilon^{-2}\\E[X_1^2\\ind_{A_n}]\n \\longrightarrow 0 .\n\\]\n这里几乎处处有 $\\ind_{A_n}\\to0$，且 $X_1^2$ 可积，故可用控制收敛定理。若直接换成完整二阶矩则只能得到常数界。\n\n最大值超过阈值，必有某个观测值超过阈值。因此\n\\[\n\\begin{aligned}\n \\Pp\\!\\left(\\max_{k\\le n}|X_k|\\ge\\varepsilon\\sqrt n\\right)\n &\\le\\sum_{k=1}^n \\Pp(|X_k|\\ge\\varepsilon\\sqrt n)\\\\\n &=n\\Pp(A_n)\\longrightarrow0.\n\\end{aligned}\n\\]\n这就证明了所求的依概率收敛。最后一个等号只用到同分布性，并集上界无需独立性。"
+  },
+  {
+    "id": "A6.11",
+    "title": "最大值与尾部矩",
+    "problem": "设 $X_i$ 为独立同分布的非负随机变量，令 $M_n=\\max_{i\\le n}X_i$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $\\Pp(M_n>x)\\le n\\Pp(X_1>x)$。\n\\item 若 $\\E X_1^p<\\infty$，$p>0$，证明 $M_n/n^{1/p}\\pto0$。\n\\item 证明 $M_n/n\\pto0$ 当且仅当 $n\\Pp(X_1>n)\\to0$。\n\n\\setcounter{enumi}{4}\n\\item 现在设 $X_i$ 为任意非负随机变量。对 $\\delta>0$，证明\n\\[\\E[M_n\\ind_{\\{M_n\\ge\\delta\\}}]\\le\\sum_{i=1}^n\\E[X_i\\ind_{\\{X_i\\ge\\delta\\}}].\\]\n若 $(X_i)$ 一致可积，推出 $\\E M_n/n\\to0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 记 $q(t)=\\Pp(X_1>t)$。由并集上界得\n\\[\n \\Pp(M_n>x)=\\Pp\\!\\left(\\bigcup_{i=1}^n\\{X_i>x\\}\\right)\n \\le\\sum_{i=1}^n\\Pp(X_i>x)=nq(x).\n\\]\n\n\\textbf{(b)} 令 $t_n=\\varepsilon n^{1/p}$，于是 $t_n^p=\\varepsilon^p n$。在尾事件上 $X_1^p\\ge t_n^p$，故\n\\[\n\\begin{aligned}\n \\Pp(M_n>t_n)&\\le nq(t_n)\\\\\n &\\le\\varepsilon^{-p}\\E[X_1^p\\ind_{\\{X_1>t_n\\}}]\\longrightarrow0.\n\\end{aligned}\n\\]\n由于 $X_1^p$ 可积且 $t_n\\to\\infty$，可用控制收敛定理。\n\n\\textbf{(c) 必要性。}若 $M_n/n\\pto0$，则 $\\Pp(M_n\\le n)\\to1$。由独立性，\n\\[\n \\Pp(M_n\\le n)=(1-q(n))^n\\le e^{-nq(n)}\\le1 .\n\\]\n夹逼后取对数得 $nq(n)\\to0$。\n\n\\textbf{充分性。}固定 $\\varepsilon>0$，令 $m=\\lfloor\\varepsilon n\\rfloor$。最终有 $m\\ge1$，且 $n/m\\to1/\\varepsilon$。由 $q$ 的单调性及 (a) 得\n\\[\n \\Pp(M_n>\\varepsilon n)\\le nq(\\varepsilon n)\n \\le\\frac nm\\,m q(m)\\longrightarrow0.\n\\]\n\n\\textbf{(e)} 当 $M_n\\ge\\delta$ 时，下式右端有一项等于 $M_n$，其余项均非负，故\n\\[\n M_n\\ind_{\\{M_n\\ge\\delta\\}}\n \\le\\sum_{i=1}^n X_i\\ind_{\\{X_i\\ge\\delta\\}} .\n\\]\n取期望即得第一条结论。在 $\\{M_n<\\delta\\}$ 上用 $M_n\\le\\delta$。合并后除以 $n$ 得\n\\[\n \\frac{\\E M_n}{n}\n \\le\\frac{\\delta}{n}+\\sup_i\\E[X_i\\ind_{\\{X_i\\ge\\delta\\}}].\n\\]\n固定 $\\delta$，令 $n\\to\\infty$，第一项趋零。再令 $\\delta\\to\\infty$，由一致可积性知第二项趋零。"
+  },
+  {
+    "id": "A5.15",
+    "title": "尾部截断与倒数",
+    "problem": "设 $X$ 满足 $\\Pp(0\\le X<\\infty)=1$。约定倒数与限制事件示性函数的乘积在示性函数为零处均取零，包括 $X=0$。证明以下结论。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item $n\\E[X^{-1}\\ind_{\\{X>n\\}}]\\to0$。\n\\item $n^{-1}\\E[X^{-1}\\ind_{\\{X>1/n\\}}]\\to0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 将常数移入期望。对有限的 $x>0$，\n\\[\n 0\\le u_n(x)=\\frac n x\\ind_{\\{x>n\\}}\\le1 .\n\\]\n对每个固定的 $x$，一旦 $n\\ge x$，就有 $u_n(x)=0$。按约定 $u_n(0)=0$，故几乎处处有 $u_n(X)\\to0$。\n\n\\textbf{(b)} 当倒数项有贡献时，截断保证 $nx>1$。故对 $x>0$，\n\\[\n 0\\le v_n(x)=\\frac1{nx}\\ind_{\\{x>1/n\\}}\\le1.\n\\]\n对每个固定的 $x>0$，最终有 $v_n(x)=1/(nx)\\to0$，且 $v_n(0)=0$。共同上界 $1$ 在概率空间上可积，故由控制收敛定理得到两个极限\n\\[\n\\begin{gathered}\n n\\E[X^{-1}\\ind_{\\{X>n\\}}]=\\E u_n(X)\\to0,\\\\\n n^{-1}\\E[X^{-1}\\ind_{\\{X>1/n\\}}]=\\E v_n(X)\\to0 .\n\\end{gathered}\n\\]\n无需对 $X$ 作负阶矩假设。"
+  },
+  {
+    "id": "A5.9",
+    "title": "分布函数平移增量的积分",
+    "problem": "设 $F$ 是分布函数，$a\\in\\R$。用 Lebesgue 积分证明\n\\[\n \\int_\\R [F(x+a)-F(x)]\\,dx=a.\n\\]\n说明积分有定义，包括 $a<0$ 的情形。",
+    "answer": "\\textbf{正平移。}取 $X$ 的分布函数为 $F$。对 $a>0$，先将两项合成一个概率。每个样本点对应的 $x$ 构成有界区间，\n\\[\n F(x+a)-F(x)=\\Pp(x<X\\le x+a)\n =\\E[\\ind_{\\{X-a\\le x<X\\}}].\n\\]\n示性函数非负，由 Tonelli 定理得\n\\[\n\\begin{aligned}\n I(a)&=\\int_\\R [F(x+a)-F(x)]\\,dx\\\\\n &=\\E\\left[\\int_{\\R}\\ind_{[X-a,X)}(x)\\,dx\\right]\\\\\n &=\\E[X-(X-a)]=a.\n\\end{aligned}\n\\]\n期望内的差恒为 $a$，即便 $X$ 没有有限均值也成立。\n\n\\textbf{负平移。}令 $b=-a>0$，换元 $u=x-b$，得\n\\[\n I(a)=-\\int_\\R[F(u+b)-F(u)]\\,du=-b=a.\n\\]\n当 $a=0$ 时被积函数恒为零。由 $F$ 的单调性，各情形下被积函数符号固定，故绝对值的积分为 $|a|$。"
+  },
+  {
+    "id": "A5.35",
+    "title": "随机区间的期望长度",
+    "problem": "设 $X,Y\\in L^1$。证明\n\\[\n \\E Y-\\E X=\\int_\\R[\\Pp(X<t\\le Y)-\\Pp(Y<t\\le X)]\\,dt.\n\\]\n再证明 $(X,Y]$ 的期望长度为 $\\int_\\R\\Pp(X<t\\le Y)\\,dt$，其中当 $Y\\le X$ 时将该区间视为空集。",
+    "answer": "对每对实际取值，反向区间视为空集，故 $(X,Y]$ 的长度为\n\\[\n (Y-X)_+=\\int_\\R\\ind_{\\{X<t\\le Y\\}}\\,dt.\n\\]\n示性函数联合可测且非负。对它和交换端点后的区间应用 Tonelli 定理得\n\\[\n\\begin{aligned}\n \\E[(Y-X)_+]&=\\int_\\R\\Pp(X<t\\le Y)\\,dt,\\\\\n \\E[(X-Y)_+]&=\\int_\\R\\Pp(Y<t\\le X)\\,dt.\n\\end{aligned}\n\\]\n两个长度均由可积的 $|X|+|Y|$ 控制，故期望可相减。由 $Y-X=(Y-X)_+-(X-Y)_+$，\n\\[\n \\E Y-\\E X\n =\\int_\\R[\\Pp(X<t\\le Y)-\\Pp(Y<t\\le X)]\\,dt .\n\\]\n无需假设 $X,Y$ 独立或有固定的大小关系。"
+  },
+  {
+    "id": "A5.5",
+    "title": "分布函数的平均值与取值相等的概率",
+    "problem": "积分中的 $F(dx)$ 表示分布函数 $F$ 对应的概率测度。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 若 $F$ 连续，证明 $\\int_\\R F(x)F(dx)=1/2$。由此推出，若 $X_1,X_2$ 独立同分布且分布函数为 $F$，则 $\\Pp(X_1\\le X_2)=1/2$ 且 $\\E F(X_1)=1/2$。\n\\item 去掉连续性假设，证明\n\\[\n \\E F(X_1)=\\frac12+\\frac12\\sum_a\\Pp(X_1=a)^2,\n\\]\n其中对 $F$ 的所有原子求和。\n\\item 若 $X,Y$ 的分布函数 $F,G$ 没有共同间断点，证明 $\\E F(Y)+\\E G(X)=1$。用具有相应边缘分布的独立随机变量之间的大小比较概率解释该式。本问不假设原来的两个随机变量独立。\n\\item 若原来的 $X,Y$ 独立，允许有共同跳点，证明\n\\[\n \\E F(Y)+\\E G(X)=1+\\Pp(X=Y).\n\\]\n\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 取分布函数为 $F$ 的独立同分布副本 $X_1,X_2$。对乘积分布用 Tonelli 定理得\n\\[\n\\begin{aligned}\n \\Pp(X_1\\le X_2)\n &=\\int_\\R\\left[\\int_\\R\\ind_{\\{x\\le y\\}}F(dx)\\right]F(dy)\\\\\n &=\\int_\\R F(y)F(dy)=\\E F(X_1).\n\\end{aligned}\n\\]\n由对称性，两个非严格比较事件等概率。其并为全空间，交为取值相等事件，故\n\\[\n 2\\Pp(X_1\\le X_2)=1+\\Pp(X_1=X_2).\n\\]\n若 $F$ 连续，则每个单点质量为零。对 $\\Pp(X_1=y)=0$ 关于 $F(dy)$ 积分得取值相等的概率为零，故首式三个量均为 $1/2$。\n\n\\textbf{(b)} 记 $y$ 处的质量为 $p_y=F(y)-F(y-)$。由于质量至少为 $1/k$ 的点至多有 $k$ 个，故只有可数多个 $p_y$ 可能为正。因此\n\\[\n\\begin{gathered}\n \\Pp(X_1=X_2)=\\int_\\R p_y F(dy)=\\sum_{a:p_a>0}p_a^2,\\\\\n \\E F(X_1)=\\frac{1+\\sum_a p_a^2}{2}.\n\\end{gathered}\n\\]\n\n\\textbf{(c)–(d)} 取独立的 $U,V$，分布函数为 $F,G$。两个期望只涉及各自的边缘分布，故\n\\[\n\\begin{aligned}\n \\E F(Y)+\\E G(X)&=\\Pp(U\\le V)+\\Pp(V\\le U)\\\\\n &=1+\\Pp(U=V)\\\\\n &=1+\\sum_a\\Delta F(a)\\Delta G(a).\n\\end{aligned}\n\\]\n若没有共同跳点，则乘积之和为零，与原变量的依赖关系无关。若 $X,Y$ 本身独立，取 $U=X,V=Y$，即使有共同跳点也得 $1+\\Pp(X=Y)$。"
+  },
+  {
+    "id": "A5.3",
+    "title": "等待下一次破纪录的时间",
+    "problem": "设 $(X_j)_{j\\ge1}$ 独立同分布，且分布连续。若 $X_j>\\max_{i<j}X_i$，称下标 $j\\ge2$ 为纪录时刻。定义\n\\[\n L_1=\\inf\\{j\\ge2:j\\text{ is a record}\\},\\qquad\\inf\\varnothing=\\infty.\n\\]\n证明 $\\E L_1=\\infty$。",
+    "answer": "对 $n\\ge1$，时刻一之后的首次破纪录发生在 $n$ 之后，当且仅当截至时刻 $n$ 的后续观测值均未超过 $X_1$。因此\n\\[\n \\{L_1>n\\}=\\{X_1=\\max_{1\\le j\\le n}X_j\\}.\n\\]\n由独立性及连续性，当 $i\\ne j$ 时有 $\\Pp(X_i=X_j)=0$。最大值下标几乎处处唯一，由交换性知每个下标成为最大值下标的概率相同，故\n\\[\n 1=\\sum_{i=1}^n\\Pp\\!\\left(X_i=\\max_{j\\le n}X_j\\right)\n =n\\Pp(L_1>n).\n\\]\n对正整数等待时间，示性函数 $\\ind_{\\{L_1>n\\}}$ 计数的是下标 $0,\\ldots,L_1-1$。即使计数可能无穷，仍可用 Tonelli 定理得\n\\[\n \\E L_1=\\E\\sum_{n=0}^\\infty\\ind_{\\{L_1>n\\}}\n =1+\\sum_{n=1}^\\infty \\frac1n=\\infty.\n\\]\n然而 $\\Pp(L_1=\\infty)=\\lim_n\\Pp(L_1>n)=0$。因此等待时间几乎处处有限，但均值无穷大。"
+  },
+  {
+    "id": "A5.26",
+    "title": "成功概率可求和的 Bernoulli 变量族",
+    "problem": "设 $X_n$ 为未必独立的 Bernoulli 随机变量，且 $\\Pp(X_n=1)=p_n$。证明 $\\sum_np_n<\\infty$ 推出 $\\sum_n\\E X_n<\\infty$ 以及几乎处处有 $X_n\\to0$。",
+    "answer": "令 $S_N=\\sum_{n=1}^N X_n$，$S=\\lim_N S_N$。每个 Bernoulli 变量的均值为 $\\E X_n=0(1-p_n)+1p_n=p_n$。由 $0\\le S_N\\uparrow S$ 及单调收敛定理，\n\\[\n \\E S=\\lim_N\\E S_N=\\lim_N\\sum_{n=1}^N p_n\n =\\sum_{n=1}^\\infty\\E X_n<\\infty.\n\\]\n对每个 $K>0$，由 Markov 不等式得\n\\[\n \\Pp(S=\\infty)\\le\\Pp(S\\ge K)\\le\\frac{\\E S}{K}\n \\longrightarrow0\\qquad(K\\to\\infty).\n\\]\n计数有限即只有有限个一。因此除去零测集后，存在某下标使此后所有 $X_n$ 都等于零，即 $X_n\\asto0$。证明只用到边缘均值及非负性。"
+  },
+  {
+    "id": "A5.27",
+    "title": "尾部快速变化与所有正阶矩的存在性",
+    "problem": "若一个分布在任意大的自变量处仍有正的上尾概率，且对每个满足 $x\\ne1$ 的 $x>0$ 均有\n\\[\n \\frac{1-F(tx)}{1-F(t)}\\longrightarrow\n \\begin{cases}\\infty,&0<x<1,\\\\0,&x>1,\\end{cases}\n \\qquad t\\to\\infty.\n\\]\n则称其尾部快速变化。对非退化正态分布以及在 $t>0$ 上密度正比于 $t^{r-1}e^{-ct}$ 的 Gamma 分布验证此性质，其中 $r,c>0$。再证明尾部快速变化的非负随机变量对所有 $m>0$ 均满足 $\\E X^m<\\infty$。",
+    "answer": "\\textbf{比较不同尺度的密度。}记 $\\bar F=1-F$。固定 $x>0$，$\\bar F(tx)$ 和 $\\bar F(t)$ 均趋零。题中两种光滑密度 $f$ 对充分大的 $t$ 均满足 $f(t)>0$。由洛必达法则，若下式极限存在（包括 $+\\infty$），它就是尾概率比的极限\n\\[\n \\frac{(d/dt)\\bar F(tx)}{(d/dt)\\bar F(t)}\n =x\\frac{f(tx)}{f(t)}\n\\]\n对均值 $\\mu$、方差 $\\sigma^2>0$ 的正态分布，取对数以找出 $t$ 的最高次项，\n\\[\n \\log\\left(x\\frac{f(tx)}{f(t)}\\right)\n =\\log x+\\frac{(1-x^2)t^2+2\\mu(x-1)t}{2\\sigma^2}.\n\\]\n当 $0<x<1$ 时二次项趋于 $+\\infty$，当 $x>1$ 时趋于 $-\\infty$，对应的比值分别趋于 $+\\infty$ 和 $0$。对 Gamma 分布，归一化常数相消，得\n\\[\n x\\frac{f(tx)}{f(t)}=x^r e^{ct(1-x)}\n \\longrightarrow\\begin{cases}\n +\\infty,&0<x<1,\\\\\n 0,&x>1.\n \\end{cases}\n\\]\n\n\\textbf{控制所有正阶矩。}固定 $m>0$。只需在尺度 $x=2$ 使用快速变化性，选 $T>0$ 使所有 $t\\ge T$ 均满足 $\\bar F(2t)\\le2^{-(m+1)}\\bar F(t)$。迭代得 $\\bar F(2^jT)\\le 2^{-(m+1)j}\\bar F(T)$。由单调性，各二进区间上的积分满足\n\\[\n\\begin{aligned}\n \\int_{2^jT}^{2^{j+1}T} mt^{m-1}\\bar F(t)\\,dt\n &\\le (2^{j+1}T)^m\\bar F(2^jT)\\\\\n &\\le 2^m T^m\\bar F(T)\\,2^{-j}.\n\\end{aligned}\n\\]\n对非负的 $X$，在尾积分公式中将各段相加，至 $T$ 为止用 $\\bar F\\le1$ 估计，得到\n\\[\n \\E X^m\\le T^m+2^m T^m\\bar F(T)\\sum_{j=0}^\\infty 2^{-j}<\\infty .\n\\]"
+  },
+  {
+    "id": "A5.20",
+    "title": "指数倾斜与矩母函数的定义域",
+    "problem": "设 $X$ 的分布函数为 $F$，定义\n\\[\n \\phi(\\lambda)=\\E e^{\\lambda X},\\quad\n \\Lambda=\\{\\lambda\\in\\R:\\phi(\\lambda)<\\infty\\},\\quad\n \\lambda_\\infty=\\sup\\Lambda.\n\\]\n\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $\\phi(\\lambda)=\\int_\\R e^{\\lambda x}F(dx)$。\n\\item 证明 $\\phi$ 在 $\\Lambda$ 的内部为正且连续。使用控制收敛定理并说明控制函数为何可用。\n\\item 分别给出 $\\lambda_\\infty\\in\\Lambda$ 和 $\\lambda_\\infty\\notin\\Lambda$ 的例子。讨论端点是否属于实数集 $\\Lambda$ 时，选取有限端点。\n\\item 对 $\\lambda\\in\\Lambda$，定义倾斜后的概率测度\n\\[\n F_\\lambda(B)=\\frac1{\\phi(\\lambda)}\\int_B e^{\\lambda x}F(dx).\n\\]\n若 $F$ 有密度 $f$，求 $F_\\lambda$ 的密度 $f_\\lambda$。\n\\item 若对某个有限区间 $I$ 有 $F(I)=0$，证明 $F_\\lambda(I)=0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对 $X$ 的非负 Borel 函数使用按分布积分的公式，由指数函数严格为正得\n\\[\n \\phi(\\lambda)=\\E e^{\\lambda X}\n =\\int_\\R e^{\\lambda x}F(dx)>0\n\\]\n在 $\\Lambda$ 之外允许取无穷大。\n\n\\textbf{(b)} 固定内点 $\\lambda_0$，选 $u,v\\in\\Lambda$ 使 $u<\\lambda_0<v$。当 $u\\le\\lambda\\le v$ 时，哪个指数项较大取决于 $x$ 的符号，\n\\[\n e^{\\lambda x}\\le H(x)=\n \\begin{cases}\n e^{ux},&x<0,\\\\\n e^{vx},&x\\ge0.\n \\end{cases}\n\\]\n此时 $\\int H\\,dF\\le\\phi(u)+\\phi(v)<\\infty$。对每个 $\\lambda_n\\to\\lambda_0$，上界最终适用，且 $e^{\\lambda_n x}\\to e^{\\lambda_0x}$。由控制收敛定理得 $\\phi(\\lambda_n)\\to\\phi(\\lambda_0)$。\n\n\\textbf{(c)} 单位指数分布给出\n\\[\n \\phi(\\lambda)=\\int_0^\\infty e^{-(1-\\lambda)x}\\,dx\n =\\begin{cases}(1-\\lambda)^{-1},&\\lambda<1,\\\\\n +\\infty,&\\lambda\\ge1.\n \\end{cases}\n\\]\n故不包含 $\\lambda_\\infty=1$。再取 $f(x)=c e^{-x}(1+x)^{-2}\\ind_{\\{x\\ge0\\}}$，选择 $c>0$ 使积分为一，则\n\\[\n \\phi(\\lambda)=c\\int_0^\\infty\\frac{e^{(\\lambda-1)x}}{(1+x)^2}\\,dx,\n \\qquad \\phi(1)=c .\n\\]\n当 $\\lambda\\le1$ 时积分不超过在一处的值，当 $\\lambda>1$ 时被积函数趋于无穷。因此 $\\Lambda=(-\\infty,1]$。\n\n\\textbf{(d)–(e)} 若 $F(dx)=f(x)\\,dx$，代入定义得\n\\[\n f_\\lambda(x)=\\frac{e^{\\lambda x}f(x)}{\\phi(\\lambda)},\\qquad\n \\int_\\R f_\\lambda(x)\\,dx=\\frac{\\phi(\\lambda)}{\\phi(\\lambda)}=1.\n\\]\n即使不存在 Lebesgue 密度，$F_\\lambda$ 关于 $F$ 仍绝对连续。若 $F(I)=0$，则 $\\int_I e^{\\lambda x}F(dx)=0$，除以正且有限的 $\\phi(\\lambda)$ 即得 $F_\\lambda(I)=0$。"
+  },
+  {
+    "id": "A5.21",
+    "title": "概率母函数的逐项求导",
+    "problem": "设 $p_k\\ge0$ 且 $\\sum_{k\\ge0}p_k=1$，对 $0\\le s\\le1$ 令 $P(s)=\\sum_{k\\ge0}p_ks^k$。用控制收敛定理证明\n\\[\n P'(s)=\\sum_{k\\ge1}kp_ks^{k-1},\\qquad0<s<1,\n\\]\n并处理 $0$ 处的右导数。原题还包括端点 $s=1$，此处应讨论左导数，其值可能为 $+\\infty$。导数有限要求 $\\sum kp_k<\\infty$。证明这一端点结论，不预设均值有限。",
+    "answer": "\\textbf{内点。}固定 $0<s<1$，取 $s<r<1$。当 $h\\ne0$ 充分小使 $s+h\\in[0,r]$ 时，将绝对收敛的级数相减，常数项相消，得\n\\[\n \\frac{P(s+h)-P(s)}h\n =\\sum_{k\\ge1}p_k\\,\\frac{(s+h)^k-s^k}{h}.\n\\]\n由中值定理，$k$ 次幂的差商绝对值不超过 $kr^{k-1}$。此上界关于给定概率质量函数可积，因为\n\\[\n \\sum_{k\\ge1}p_k kr^{k-1}\n \\le\\sum_{k\\ge1}kr^{k-1}=\\frac1{(1-r)^2}.\n\\]\n最后一个等式也可由两个几何级数相乘得到。逐项差商趋于 $ks^{k-1}$，故由控制收敛定理得 $P'(s)=\\sum_{k\\ge1} kp_k s^{k-1}$。\n\n\\textbf{零点的右导数。}当 $0<h<1$ 时，满足 $k\\ge2$ 的各项有\n\\[\n 0\\le\\frac{P(h)-P(0)}{h}-p_1\n =\\sum_{k\\ge2}p_k h^{k-1}\\le h .\n\\]\n故 $P'_+(0)=p_1$。\n\n\\textbf{一处的左导数。}先写成有限几何和再取极限，\n\\[\n\\begin{aligned}\n \\frac{P(1)-P(s)}{1-s}\n &=\\sum_{k\\ge1}p_k\\frac{1-s^k}{1-s}\\\\\n &=\\sum_{k\\ge1}p_k\\sum_{j=0}^{k-1}s^j\n \\uparrow \\sum_{k\\ge1}k p_k\\qquad(s\\uparrow1).\n\\end{aligned}\n\\]\n每个内和单调增至 $k$，由单调收敛定理允许极限为无穷。导数有限当且仅当均值有限。"
+  },
+  {
+    "id": "A5.24",
+    "title": "中心化近似与不可积的极限",
+    "problem": "设 $X_1,X_2$ 为独立标准正态随机变量。定义\n\\[\n Y_n=\\frac{X_1}{1/n+|X_2|},\\qquad Y=\\frac{X_1}{|X_2|}.\n\\]\n用 Fubini 定理验证 $Y_n$ 可积且 $\\E Y_n=0$。验证几乎处处有 $Y_n\\to Y$，但 $Y$ 的期望不存在。",
+    "answer": "用 $\\varphi$ 表示标准正态密度。固定 $n$，分母至少为 $1/n$，故\n\\[\n \\E|Y_n|\\le n\\E|X_1|=n\\sqrt{2/\\pi}<\\infty .\n\\]\n现在可对乘积分布应用 Fubini 定理。固定 $y$，分母不随 $x$ 变化，故\n\\[\n \\E Y_n\n =\\int_{\\R}\\frac{\\varphi(y)}{1/n+|y|}\n \\left[\\int_{\\R}x\\varphi(x)\\,dx\\right]dy=0 .\n\\]\n由对称性内积分为零。在概率为一的事件 $\\{X_2\\ne0\\}$ 上，分母趋于 $|X_2|>0$，故 $Y_n\\asto Y$。\n\n\\textbf{分别检查极限的正负部。}倒数有不可积奇点，因为\n\\[\n \\E|X_2|^{-1}=2\\int_0^\\infty\\frac{\\varphi(y)}y\\,dy\n \\ge2\\varphi(1)\\int_0^1\\frac{dy}y=\\infty .\n\\]\n对任一符号，几乎处处有 $Y^\\pm=X_1^\\pm/|X_2|$。由 $\\E X_1^\\pm=\\int_0^\\infty x\\varphi(x)\\,dx=\\varphi(0)>0$ 和 Tonelli 定理得\n\\[\n \\E Y^+=\\E Y^-=\\varphi(0)\\,\\E|X_2|^{-1}=+\\infty .\n\\]\n正负部均发散，故 $\\E Y$ 无定义。在极限处用对称性抵消会造成两个无穷大相减。"
+  },
+  {
+    "id": "A5.31",
+    "title": "中位数、均值与最优线性预测",
+    "problem": "若实数 $m$ 满足 $\\Pp(X\\ge m)\\ge1/2$ 和 $\\Pp(X\\le m)\\ge1/2$，则称其为 $X$ 的中位数。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明每个实随机变量都有中位数。\n\\item 中位数一定唯一吗？说明理由。\n\\item 判断原题的说法是否成立。若 $I$ 为闭区间且 $\\Pp(X\\in I)\\ge1/2$，则每个中位数都属于 $I$。必要时给出反例，再检验更强的条件 $\\Pp(X\\in I)>1/2$ 是否足够。\n\\item 若 $X$ 的方差有限，证明\n\\[\n |m-\\E X|\\le\\sqrt{2\\Var(X)}.\n\\]\n\n\\item 若 $X\\in L^1$，证明每个中位数都使绝对误差损失最小，即\n\\[\n \\E|X-m|\\le\\E|X-a|\\qquad(a\\in\\R).\n\\]\n\n\\item 若 $X\\in L^2$ 且 $\\mu=\\E X$，证明\n\\[\n \\E|X-\\mu|^2\\le\\E|X-a|^2\\qquad(a\\in\\R).\n\\]\n\n\\item 对 $X_1,\\ldots,X_n,X_{n+1}\\in L^2$，求使下式最小的线性预测量 $\\sum_{i=1}^na_iX_i$\n\\[\n \\E\\!\\left(\\sum_{i=1}^na_iX_i-X_{n+1}\\right)^2.\n\\]\n不要假设系数矩阵可逆。区分预测量作为 $L^2$ 随机变量的唯一性与其系数向量的唯一性。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对分布函数 $F$，取 $m=\\inf\\{x:F(x)\\ge1/2\\}$。由 $F$ 在 $\\pm\\infty$ 处的极限知 $m$ 有限。对 $h>0$，由单调性及下确界定义得 $F(m-h)<1/2\\le F(m+h)$。令 $h\\downarrow0$ 并用右连续性，得到\n\\[\n \\Pp(X\\le m)=F(m)\\ge\\tfrac12,\\qquad\n \\Pp(X\\ge m)=1-F(m-)\\ge\\tfrac12 .\n\\]\n\n\\textbf{(b)–(c)} 若 $X$ 在零和一处各赋质量 $1/2$，则每个 $m\\in[0,1]$ 都是中位数。区间 $[0,1/2]$ 的概率为 $1/2$，却不包含中位数 $1$。若 $\\Pp(X\\in I)>1/2$，且 $m$ 位于 $I$ 左侧，则 $\\Pp(X\\le m)\\le1-\\Pp(X\\in I)<1/2$。若 $m$ 位于右侧，则 $\\Pp(X\\ge m)$ 满足同样的界。因此更强的条件能保证区间包含所有中位数。\n\n\\textbf{(d)} 令 $\\mu=\\E X$。若 $m\\ge\\mu$ 则用 $B=\\{X\\ge m\\}$，否则用 $B=\\{X\\le m\\}$。在 $B$ 上有 $|X-\\mu|\\ge|m-\\mu|$，故\n\\[\n \\Var(X)\\ge\\E[(X-\\mu)^2\\ind_B]\n \\ge(m-\\mu)^2\\Pp(B)\\ge\\tfrac12(m-\\mu)^2.\n\\]\n开平方即得所求界。\n\n\\textbf{(e)} 对 $a>m$，在 $\\{X\\le m\\}$ 上 $D=|X-a|-|X-m|$ 等于 $a-m$。其余部分由反三角不等式得 $D\\ge-(a-m)$。对 $a<m$ 交换左右方向，得两式\n\\[\n \\E D\\ge\n \\begin{cases}\n (a-m)(2\\Pp(X\\le m)-1),&a>m,\\\\\n (m-a)(2\\Pp(X\\ge m)-1),&a<m.\n \\end{cases}\n\\]\n由中位数条件，二者均非负。因 $X\\in L^1$，两期望损失都有限。\n\n\\textbf{(f)} 记 $X-a=(X-\\mu)+(\\mu-a)$。由于 $\\E(X-\\mu)=0$，\n\\[\n\\begin{aligned}\n \\E(X-a)^2&=\\Var(X)+2(\\mu-a)\\E(X-\\mu)+(\\mu-a)^2\\\\\n &=\\Var(X)+(\\mu-a)^2 .\n\\end{aligned}\n\\]\n最小值在 $a=\\mu$ 处取得。\n\n\\textbf{(g)} 令 $U=(X_1,\\ldots,X_n)^\\top$，$Y=X_{n+1}$，$G=\\E[UU^\\top]$ 和 $b=\\E[UY]$。由 Cauchy–Schwarz 不等式，各乘积均可积。展开并求导得\n\\[\n L(a)=\\E Y^2-2a^\\top b+a^\\top Ga,\\qquad\n \\nabla L(a)=2(Ga-b).\n\\]\n即使 $G$ 奇异，正规方程 $Ga_*=b$ 仍有解。事实上，对 $v\\in\\ker G$，\n\\[\n \\E[(v^\\top U)^2]=v^\\top Gv=0\n \\ \\Longrightarrow\\ v^\\top U=0\\text{ a.s.}\n \\ \\Longrightarrow\\ v^\\top b=0 .\n\\]\n由 $G$ 的对称性得 $b\\in(\\ker G)^\\perp=\\operatorname{range}(G)$。对任意解有 $\\E[U(Y-a_*^\\top U)]=b-Ga_*=0$，故残差与输入的每个线性组合正交。在 $a_*$ 处展开得\n\\[\n L(a)-L(a_*)=(a-a_*)^\\top G(a-a_*)\n =\\E[((a-a_*)^\\top U)^2]\\ge0 .\n\\]\n最小化向量组成 $a_*+\\ker G$，它为单点集当且仅当 $G$ 可逆。等号要求几乎处处有 $(a-a_*)^\\top U=0$，故作为 $L^2$ 中的随机变量，预测量唯一。"
+  },
+  {
+    "id": "A6.18",
+    "title": "不相关随机变量之和的中心化",
+    "problem": "设 $X_i\\in L^2$ 满足 $\\operatorname{Cov}(X_i,X_j)=0$（$i\\ne j$）及 $\\sup_i\\Var(X_i)\\le c<\\infty$。对 $\\alpha>1/2$，证明修正后的结论\n\\[\n \\frac{\\sum_{i=1}^n(X_i-\\E X_i)}{n^\\alpha}\\longrightarrow0\n \\quad\\text{in }L^2.\n\\]\n原题遗漏了中心化。",
+    "answer": "令 $Y_i=X_i-\\E X_i$。中心化使协方差条件变为正交性，因为当 $i\\ne j$ 时有 $\\E(Y_iY_j)=\\Cov(X_i,X_j)=0$。展开范数平方得\n\\[\n\\begin{aligned}\n\\left\\|n^{-\\alpha}\\sum_{i=1}^nY_i\\right\\|_2^2\n&=n^{-2\\alpha}\\left(\\sum_{i=1}^n\\E Y_i^2\n +2\\sum_{i<j\\le n}\\E(Y_iY_j)\\right)\\\\\n&=n^{-2\\alpha}\\sum_{i=1}^n\\Var(X_i)\n\\le c\\,n^{1-2\\alpha}.\n\\end{aligned}\n\\]\n由 $1-2\\alpha<0$ 知该式趋零。\n\n\\textbf{为何要中心化？}对每个 $i$ 取 $X_i=1$。各方差和协方差均为零，但未中心化的和除以 $n^\\alpha$ 后等于 $n^{1-\\alpha}$。当 $1/2<\\alpha\\le1$ 时该量不趋零。"
+  },
+  {
+    "id": "A6.22",
+    "title": "用均值控制方差的弱大数定律",
+    "problem": "设 $X_i$ 为相互独立的非负随机变量，$\\mu_i=\\E X_i<\\infty$ 且 $\\sigma_i^2=\\Var(X_i)<\\infty$。假设 $\\sum_i\\mu_i=\\infty$，且存在常数 $c>0$ 使 $\\sigma_i^2\\le c\\mu_i$。对 $S_n=\\sum_{i=1}^nX_i$，证明 $S_n/\\E S_n\\pto1$。",
+    "answer": "令 $m_n=\\E S_n=\\sum_{i=1}^n\\mu_i$。它趋于无穷，故 $n$ 充分大时可作分母。独立性消去协方差项，\n\\[\n\\Var(S_n)=\\sum_{i=1}^n\\sigma_i^2\n\\le c\\sum_{i=1}^n\\mu_i=c m_n .\n\\]\n相对误差超过 $\\varepsilon$ 即绝对误差超过 $\\varepsilon m_n$。由 Chebyshev 不等式，\n\\[\n\\begin{aligned}\n\\Pp\\left(\\left|\\frac{S_n}{m_n}-1\\right|>\\varepsilon\\right)\n&=\\Pp(|S_n-m_n|>\\varepsilon m_n)\\\\\n&\\le\\frac{\\Var(S_n)}{\\varepsilon^2m_n^2}\n\\le\\frac{c}{\\varepsilon^2m_n}\\to0 .\n\\end{aligned}\n\\]\n同一方差估计还给出 $\\E|S_n/m_n-1|^2\\le c/m_n\\to0$。"
+  },
+  {
+    "id": "D3",
+    "title": "用截断法证明 $L^1$ 大数定律",
+    "problem": "设 $(X_n)_{n\\ge1}$ 为独立同分布的可积实随机变量，$\\mu=\\E X_1$，$S_n=\\sum_{j=1}^nX_j$。证明\n\\[\n \\E|S_n/n-\\mu|\\longrightarrow0.\n\\]\n特别地，样本均值依概率收敛并构成一致可积族。",
+    "answer": "固定 $M>0$，记 $Y_j=X_j\\ind_{\\{|X_j|\\le M\\}}$，$T_n=\\sum_{j=1}^nY_j$，$\\mu_M=\\E Y_1$ 和 $r_M=\\E[|X_1|\\ind_{\\{|X_1|>M\\}}]$。有界变量 $Y_j$ 仍独立同分布。由独立性及 Cauchy–Schwarz 不等式，\n\\[\n\\begin{aligned}\n\\E\\left|\\frac{T_n}n-\\mu_M\\right|^2\n&=\\frac1{n^2}\\sum_{j=1}^n\\Var(Y_j)\n=\\frac{\\Var(Y_1)}n\\le\\frac{M^2}n,\\\\\n\\E\\left|\\frac{T_n}n-\\mu_M\\right|&\\le M/\\sqrt n.\n\\end{aligned}\n\\]\n有限方差论证只用于截断后的变量。被舍去的随机项和均值的偏移各至多贡献 $r_M$，\n\\[\n\\frac1n\\E|S_n-T_n|\\le\\frac1n\\sum_{j=1}^n\\E|X_j-Y_j|=r_M,\n\\qquad |\\mu_M-\\mu|\\le r_M .\n\\]\n插入截断后的平均值及其均值得\n\\[\n\\begin{aligned}\n\\E|S_n/n-\\mu|&\\le n^{-1}\\E|S_n-T_n|\n+\\E|T_n/n-\\mu_M|+|\\mu_M-\\mu|\\\\\n&\\le2r_M+M/\\sqrt n .\n\\end{aligned}\n\\]\n对 $n$ 取上极限，只剩 $2r_M$。再以 $|X_1|$ 为控制函数，由控制收敛定理令 $M\\to\\infty$。对 $\\varepsilon>0$，由 Markov 不等式，误差概率不超过 $\\E|S_n/n-\\mu|/\\varepsilon\\to0$。由 T13 的必要性，取 $p=1$ 即知平均值一致可积。"
+  },
+  {
+    "id": "A7.8",
+    "title": "可积独立同分布样本均值的 $L^1$ 收敛",
+    "problem": "设 $X_i$ 独立同分布且可积，$S_n=\\sum_{i=1}^nX_i$。证明 $S_n/n\\to\\E X_1$ 在 $L^1$ 中成立。",
+    "answer": "令 $Z_n=S_n/n$，$\\mu=\\E X_1$。由可积独立同分布变量的弱大数定律得 $Z_n\\pto\\mu$。为用 Vitali 定理，对 $M>0$ 将每个加项分成有界部分与尾部。逐路径有\n\\[\n|Z_n|\\le \\frac1n\\sum_{i=1}^n|X_i|\n\\le M+\\frac1n\\sum_{i=1}^n |X_i|\\ind_{\\{|X_i|>M\\}} .\n\\]\n当 $|Z_n|>2M$ 时有 $|Z_n|-M>|Z_n|/2$。将有界项移到左边并积分得\n\\[\n\\begin{aligned}\n\\E[|Z_n|\\ind_{\\{|Z_n|>2M\\}}]\n&\\le\\frac2n\\sum_{i=1}^n\\E[|X_i|\\ind_{\\{|X_i|>M\\}}]\\\\\n&=2\\E[|X_1|\\ind_{\\{|X_1|>M\\}}]\\to0 .\n\\end{aligned}\n\\]\n由同分布性，右侧与 $n$ 无关，并由可积性趋零。故 $(Z_n)$ 一致可积，由 Vitali 定理得 $\\E|Z_n-\\mu|\\to0$。独立性用在弱大数定律中。"
+  },
+  {
+    "id": "A6.2",
+    "title": "经验方差的相合性",
+    "problem": "设 $X_i$ 独立同分布，满足 $\\E X_1=\\mu$ 和 $\\Var(X_1)=\\sigma^2<\\infty$。令 $\\overline X_n=n^{-1}\\sum_{i=1}^nX_i$。证明\n\\[\n \\frac1n\\sum_{i=1}^n(X_i-\\overline X_n)^2\\pto\\sigma^2.\n\\]",
+    "answer": "样本均值也是随机变量，先展开再用弱大数定律。由 $\\sum_{i=1}^n X_i=n\\overline X_n$，\n\\[\n\\begin{aligned}\n\\frac1n\\sum_{i=1}^n(X_i-\\overline X_n)^2\n&=\\frac1n\\sum_{i=1}^n X_i^2\n-2\\overline X_n\\left(\\frac1n\\sum_{i=1}^nX_i\\right)+\\overline X_n^2\\\\\n&=\\frac1n\\sum_{i=1}^n X_i^2-\\overline X_n^2 .\n\\end{aligned}\n\\]\n由于 $X_1$ 和 $X_1^2$ 均可积，由独立同分布情形的弱大数定律及平方函数的连续性，\n\\[\n\\frac1n\\sum_{i=1}^nX_i^2\\pto\\E X_1^2=\\sigma^2+\\mu^2,\n\\qquad \\overline X_n^2\\pto\\mu^2 .\n\\]\n相减得极限 $\\sigma^2$。对 $X_i^2$ 应用可积情形的弱大数定律只需 $\\E X_i^2<\\infty$。"
+  },
+  {
+    "id": "A7.2",
+    "title": "经验方差的相合性",
+    "problem": "设 $X_i$ 独立同分布，均值为 $\\mu$，有限方差为 $\\sigma^2$，令 $\\overline X_n=n^{-1}\\sum_{i=1}^nX_i$。证明 $n^{-1}\\sum_{i=1}^n(X_i-\\overline X_n)^2\\pto\\sigma^2$。",
+    "answer": "以真实均值为中心。记 $Y_i=X_i-\\mu$，$\\overline Y_n=\\overline X_n-\\mu$，则 $X_i-\\overline X_n=Y_i-\\overline Y_n$ 且\n\\[\n\\begin{aligned}\n\\frac1n\\sum_{i=1}^n(Y_i-\\overline Y_n)^2\n&=\\frac1n\\sum_{i=1}^nY_i^2\n-2\\overline Y_n^2+\\overline Y_n^2\\\\\n&=\\frac1n\\sum_{i=1}^nY_i^2-\\overline Y_n^2 .\n\\end{aligned}\n\\]\n第一项由可积独立同分布变量的弱大数定律依概率趋于 $\\E Y_1^2=\\sigma^2$。第二项非负，期望等于样本均值的方差。由独立性及 Markov 不等式，\n\\[\n\\E\\overline Y_n^2=\\frac1{n^2}\\sum_{i=1}^n\\sigma^2=\\frac{\\sigma^2}{n},\n\\qquad\n\\Pp(\\overline Y_n^2>\\varepsilon)\\le\\frac{\\sigma^2}{n\\varepsilon}\\to0 .\n\\]\n因此两者之差依概率收敛到 $\\sigma^2-0=\\sigma^2$。"
+  },
+  {
+    "id": "A7.25",
+    "title": "行内独立三角阵的截断弱大数定律",
+    "problem": "设 $X_{n,k}$，$1\\le k\\le n$，每行内相互独立，行间不作假设。设 $b_n>0$。假定\n\\[\\sum_{k=1}^n\\Pp(|X_{n,k}|>b_n)\\to0,\\qquad\\frac1{b_n^2}\\sum_{k=1}^n\\E[X_{n,k}^2\\ind_{\\{|X_{n,k}|\\le b_n\\}}]\\to0.\\]\n定义 $S_n=\\sum_{k=1}^nX_{n,k}$ 和 $a_n=\\sum_{k=1}^n\\E[X_{n,k}\\ind_{\\{|X_{n,k}|\\le b_n\\}}]$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $(S_n-a_n)/b_n\\pto0$。不假设截断前的矩存在。\n\\item 若行内变量同分布，写出简化后的条件。\n\\item 将结论用于满足 $\\Pp(X_i=2^j)=2^{-j}$，$j\\ge1$ 的独立同分布随机变量，证明\n\\[\\frac{\\sum_{i=1}^nX_i}{n\\log_2 n}\\pto1,\\qquad \\log_2 n=\\frac{\\log n}{\\log2}.\\]\n\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 令 $Y_{n,k}=X_{n,k}\\ind_{\\{|X_{n,k}|\\le b_n\\}}$，$T_n=\\sum_{k=1}^nY_{n,k}$，则 $\\E T_n=a_n$。和发生变化必须至少有一项被截去，故\n\\[\n\\Pp(S_n\\ne T_n)\\le\\sum_{k=1}^n\\Pp(|X_{n,k}|>b_n)\\to0.\n\\]\n每行内有界的 $Y_{n,k}$ 相互独立。由 Chebyshev 不等式和第二个假设，\n\\[\n\\Pp(|T_n-a_n|>\\varepsilon b_n)\n\\le\\frac{\\sum_k\\Var(Y_{n,k})}{\\varepsilon^2b_n^2}\n\\le\\frac{\\sum_k\\E Y_{n,k}^2}{\\varepsilon^2b_n^2}\\to0.\n\\]\n在 $S_n=T_n$ 上两误差相同，故\n\\[\n\\Pp(|S_n-a_n|>\\varepsilon b_n)\n\\le \\Pp(S_n\\ne T_n)+\\Pp(|T_n-a_n|>\\varepsilon b_n)\\to0.\n\\]\n\n\\textbf{(b)} 行内同分布时 $a_n=n\\E Y_{n,1}$。每个和都有 $n$ 个相等的项，故只需\n\\[\nn\\Pp(|X_{n,1}|>b_n)\\to0,\\qquad\n\\frac{n}{b_n^2}\\E Y_{n,1}^2\\to0.\n\\]\n\n\\textbf{(c)} 由于 $\\E X_1=\\sum_{j\\ge1}2^j2^{-j}=\\infty$，使用截断均值。对 $n\\ge2$，令 $b_n=n\\log_2 n$，$m=\\lfloor\\log_2 b_n\\rfloor$。恰好保留 $1\\le j\\le m$ 这些层。由 $2^m\\le b_n<2^{m+1}$，\n\\[\n\\begin{aligned}\n\\Pp(X_1>b_n)&=\\sum_{j=m+1}^\\infty2^{-j}=2^{-m}<2/b_n,\\\\\n\\E Y_{n,1}&=\\sum_{j=1}^m2^j2^{-j}=m,\\\\\n\\E Y_{n,1}^2&=\\sum_{j=1}^m2^{2j}2^{-j}=2^{m+1}-2\\le2b_n .\n\\end{aligned}\n\\]\n因而 (b) 中两个表达式均不超过 $2n/b_n=2/\\log_2 n\\to0$。中心化项满足\n\\[\n\\frac{a_n}{b_n}=\\frac{m}{\\log_2 n}\n=1+\\frac{\\log_2\\log_2 n+O(1)}{\\log_2 n}\\to1 .\n\\]\n由 (a) 得 $(S_n-a_n)/b_n\\pto0$。加回 $a_n/b_n$ 得 $S_n/b_n\\pto1$。"
+  },
+  {
+    "id": "A7.28",
+    "title": "不相关与弱相关随机变量的平均值",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 假设 $\\E X_i=\\mu$，$\\sup_i\\Var(X_i)\\le C<\\infty$，且在 $i\\ne j$ 时有 $\\operatorname{Cov}(X_i,X_j)=0$。证明 $n^{-1}\\sum_{i=1}^nX_i\\to\\mu$ 在 $L^2$ 中及依概率意义下均成立。\n\\item 保留方差一致有界的假设，设 $\\E X_i=0$，并假设对 $i>j$ 有 $\\E(X_iX_j)\\le\\rho(i-j)$，其中 $\\rho(h)\\to0$。证明 $n^{-1}\\sum_{i=1}^nX_i\\pto0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 记 $\\overline X_n=n^{-1}\\sum_{i=1}^nX_i$，其均值为 $\\mu$。交叉协方差均为零，所以\n\\[\n\\E|\\overline X_n-\\mu|^2\n=\\frac1{n^2}\\sum_{i=1}^n\\Var(X_i)\\le\\frac Cn\\to0.\n\\]\n这就证明了 $L^2$ 收敛。由 Chebyshev 不等式，各误差概率不超过 $C/(n\\varepsilon^2)\\to0$。\n\n\\textbf{(b)} 此时均值为零。保留交叉项，按间距 $h=i-j$ 对下标对分组。对每个 $1\\le h<n$，$j$ 从 $1$ 取到 $n-h$。因此\n\\[\n\\begin{aligned}\n\\E\\overline X_n^2\n&=\\frac1{n^2}\\sum_{i=1}^n\\E X_i^2+\n\\frac2{n^2}\\sum_{h=1}^{n-1}\\sum_{j=1}^{n-h}\\E(X_{j+h}X_j)\\\\\n&\\le\\frac Cn+\\frac2{n^2}\\sum_{h=1}^{n-1}(n-h)|\\rho(h)|\\\\\n&\\le\\frac Cn+\\frac2n\\sum_{h=1}^{n-1}|\\rho(h)|.\n\\end{aligned}\n\\]\n给定 $\\eta>0$，取 $H$ 使 $h>H$ 时有 $|\\rho(h)|\\le\\eta$。最后的和除以 $n$ 后至多为 $n^{-1}\\sum_{h=1}^H|\\rho(h)|+\\eta$，故趋零。因此 $\\Pp(|\\overline X_n|>\\varepsilon)\\le\\E\\overline X_n^2/\\varepsilon^2\\to0$。"
+  },
+  {
+    "id": "A7.39",
+    "title": "概率各异的独立事件的弱大数定律",
+    "problem": "若事件 $A_i$ 相互独立，证明\n\\[\n \\frac1n\\sum_{i=1}^n\\ind_{A_i}\n -\\frac1n\\sum_{i=1}^n\\Pp(A_i)\\pto0.\n\\]\n这些事件的概率无需相等，也无需收敛。",
+    "answer": "令 $p_i=\\Pp(A_i)$，$Y_i=\\ind_{A_i}-p_i$ 和 $Z_n=n^{-1}\\sum_{i=1}^nY_i$。每个 $Y_i$ 的均值为零，且\n\\[\n\\Var(Y_i)=\\E\\ind_{A_i}^2-p_i^2\n=p_i(1-p_i)=\\tfrac14-(p_i-\\tfrac12)^2\\le\\tfrac14 .\n\\]\n由示性函数独立，所有交叉协方差均为零。故\n\\[\n\\Var(Z_n)=\\frac1{n^2}\\sum_{i=1}^n\\Var(Y_i)\\le\\frac1{4n},\n\\qquad\n\\Pp(|Z_n|>\\varepsilon)\\le\\frac1{4n\\varepsilon^2}\\to0.\n\\]\n即得所求收敛。各示性函数分别减去自己的均值，所以允许 $p_i$ 任意变化。"
+  },
+  {
+    "id": "A7.3",
+    "title": "空盒比例的弱大数定律",
+    "problem": "将 $r=r_n$ 个球相互独立地等概率投入 $n$ 个盒子。令 $N_n$ 表示空盒数。证明指定盒子为空的概率为 $(1-1/n)^r$，从而 $\\E N_n=n(1-1/n)^r$。若 $r_n/n\\to c\\in[0,\\infty)$，证明 $\\E N_n/n\\to e^{-c}$ 和 $N_n/n\\pto e^{-c}$。",
+    "answer": "令 $I_j$ 为盒子 $j$ 为空的示性函数。各球独立且以概率 $1-1/n$ 避开该盒，故\n\\[\np_n=\\E I_j=(1-1/n)^r,\\qquad\n\\E N_n=\\sum_{j=1}^n\\E I_j=np_n .\n\\]\n由 $r/n\\to c$ 展开对数得\n\\[\n\\log p_n=r\\log(1-1/n)=-r/n+O(r/n^2)\\to-c,\n\\]\n所以 $\\E(N_n/n)=p_n\\to e^{-c}$。\n\n\\textbf{控制波动。}空盒示性函数涉及同一批球。对 $i\\ne j$，每个球必须同时避开两个盒子。由于 $1-2/n\\le(1-1/n)^2$，对 $n\\ge3$ 有\n\\[\n\\Cov(I_i,I_j)=(1-2/n)^r-p_n^2\\le0.\n\\]\n求上界时可删去这些项，\n\\[\n\\begin{aligned}\n\\Var(N_n/n)\n&=\\frac1{n^2}\\left(\\sum_{j=1}^n\\Var(I_j)+2\\sum_{i<j}\\Cov(I_i,I_j)\\right)\\\\\n&\\le\\frac{p_n(1-p_n)}n\\le\\frac1{4n}.\n\\end{aligned}\n\\]\n由 Chebyshev 不等式得 $N_n/n-p_n\\pto0$。加上 $p_n$ 的确定性极限得 $N_n/n\\pto e^{-c}$。"
+  },
+  {
+    "id": "A7.4",
+    "title": "由可积情形的弱大数定律得到 Monte Carlo 积分",
+    "problem": "设 $g:[0,1]\\to\\R$ 可测且 Lebesgue 可积，$U_i$ 独立同分布且服从 $(0,1)$ 上的均匀分布，令 $X_i=g(U_i)$。说明 $n^{-1}\\sum_{i=1}^nX_i$ 如何收敛到 $\\int_0^1g(u)\\,du$。讨论怎样保证所需的数值精度，并写明增加的矩条件。",
+    "answer": "\\textbf{求均值。}由可测性和输入的独立均匀分布，$X_i=g(U_i)$ 独立同分布。若 $g$ 为 Lebesgue 可测函数，可取几乎处处相等的 Borel 版本，所得输出几乎处处相同。由均匀性，\n\\[\n\\E|X_i|=\\int_0^1|g(u)|\\,du<\\infty,\\qquad\n\\mu=\\E X_i=\\int_0^1g(u)\\,du.\n\\]\n由独立同分布变量的强大数定律得 $\\overline X_n=n^{-1}\\sum_{i=1}^nX_i\\asto\\mu$，从而 $\\overline X_n\\pto\\mu$。\n\n\\textbf{精度保证。}若已知 $\\Var(X_1)$ 的有限上界 $V$，由独立性得 $\\Var(\\overline X_n)=\\Var(X_1)/n$。对 $\\varepsilon>0$ 和 $0<\\alpha<1$，Chebyshev 不等式给出\n\\[\n\\Pp(|\\overline X_n-\\mu|\\ge\\varepsilon)\n\\le\\frac{V}{n\\varepsilon^2}\\le\\alpha\n\\quad\\text{if}\\quad n\\ge\\frac{V}{\\alpha\\varepsilon^2}.\n\\]\n仅有可积性不能给出通用样本量。固定 $n$，取 $g_b(u)=b^{-1}\\ind_{(0,b)}(u)$，其中 $0<b<1$。其均值为一，但 $n$ 次抽样可能全都错过支集，\n\\[\n\\Pp(|\\overline X_n-1|\\ge1)\\ge\\Pp(\\overline X_n=0)\n=(1-b)^n\\to1\\quad(b\\downarrow0).\n\\]\n故即使绝对积分固定为一，同一个 $n$ 仍可能不够。"
+  },
+  {
+    "id": "A7.21",
+    "title": "用指数分布的样本均值逼近连续函数",
+    "problem": "对每个 $\\theta>0$，设 $X_i(\\theta)$ 为均值为 $\\theta$ 的独立同分布指数随机变量。设 $u:[0,\\infty)\\to[0,\\infty)$ 有界连续。证明\n\\[\n \\int_0^\\infty u(y)e^{-ny/\\theta}\n \\frac{(ny/\\theta)^{n-1}}{(n-1)!}\\frac n\\theta\\,dy\n \\longrightarrow u(\\theta).\n\\]\n再证明当 $\\theta$ 在任意紧区间 $[a,b]\\subset(0,\\infty)$ 中变化时，收敛是一致的。若将 $\\theta=0$ 处的值定义为 $u(0)$，避开该点无定义的密度公式，证明一致收敛还可推广至 $[0,b]$。",
+    "answer": "\\textbf{求密度。}对 $\\theta>0$ 令 $S_k=\\sum_{i=1}^k X_i(\\theta)$，$Y_n=S_n/n$。从指数密度出发，用卷积给出 $s>0$ 的归纳步骤\n\\[\nf_{S_{k+1}}(s)=\\frac{e^{-s/\\theta}}{\\theta^{k+1}(k-1)!}\n\\int_0^s t^{k-1}\\,dt\n=\\frac{s^ke^{-s/\\theta}}{\\theta^{k+1}k!}.\n\\]\n作换元 $s=ny$。当 $y>0$ 时，由下式可知所求积分 $I_n(\\theta)$ 等于 $\\E u(Y_n)$，\n\\[\nf_{Y_n}(y)=n f_{S_n}(ny)\n=e^{-ny/\\theta}\\frac{(ny/\\theta)^{n-1}}{(n-1)!}\\frac n\\theta .\n\\]\n在 $\\theta=0$ 处取 $Y_n=0$，得 $I_n(0)=u(0)$。由独立性，对所有 $\\theta\\ge0$ 有 $\\E Y_n=\\theta$ 和 $\\Var(Y_n)=\\theta^2/n$。\n\n\\textbf{一致估计。}对 $0<\\delta<1$，用 $\\omega(\\delta)$ 表示 $u$ 在 $[0,b+1]$ 上距离不超过 $\\delta$ 的点对间的最大振幅。在 $|Y_n-\\theta|<\\delta$ 上两个自变量均在该区间内，在补集上用 $2\\|u\\|_\\infty$。由 Chebyshev 不等式，\n\\[\n\\begin{aligned}\n|I_n(\\theta)-u(\\theta)|\n&\\le\\omega(\\delta)+2\\|u\\|_\\infty\\Pp(|Y_n-\\theta|\\ge\\delta)\\\\\n&\\le\\omega(\\delta)+\\frac{2\\|u\\|_\\infty b^2}{n\\delta^2}.\n\\end{aligned}\n\\]\n对 $[0,b]$ 取上确界，先令 $n\\to\\infty$，再由 $[0,b+1]$ 上的一致连续性令 $\\delta\\downarrow0$。选取 $b\\ge\\theta$ 即可涵盖任意 $[a,b]$ 和任意固定正数 $\\theta$。"
+  },
+  {
+    "id": "A7.22",
+    "title": "用 Poisson 弱大数定律反演 Laplace 变换",
+    "problem": "设 $X\\ge0$ 的分布函数为 $F$。定义其 Laplace 变换为 $\\widehat F(\\lambda)=\\E e^{-\\lambda X}$，$\\lambda>0$。按下列步骤证明该变换唯一确定 $F$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对每个整数 $k\\ge0$ 及 $\\lambda>0$，证明\n\\[\n \\widehat F^{(k)}(\\lambda)\n =\\int_{[0,\\infty)}(-1)^kx^ke^{-\\lambda x}\\,F(dx).\n\\]\n\n\\item 若 $\\xi_i(\\theta)$ 是均值为 $\\theta>0$ 的独立同分布 Poisson 随机变量，证明下列弱大数定律极限\n\\[\n \\Pp\\!\\left(\\frac1n\\sum_{i=1}^n\\xi_i(\\theta)\\le x\\right)\n =\\sum_{j=0}^{\\lfloor nx\\rfloor}e^{-n\\theta}\\frac{(n\\theta)^j}{j!}\n \\longrightarrow\n \\begin{cases}1,&x>\\theta,\\\\0,&x<\\theta.\\end{cases}\n\\]\n\n\\item 对 $F$ 的每个连续点 $x\\ge0$，推出\n\\[\n \\sum_{j=0}^{\\lfloor nx\\rfloor}\\frac{(-1)^jn^j}{j!}\\widehat F^{(j)}(n)\n \\longrightarrow F(x).\n\\]\n\n\\end{enumerate}\n勘误：Poisson 因子的指数应为 $-n\\theta$。",
+    "answer": "\\textbf{(a)} 令 $g_k(\\lambda,t)=(-t)^ke^{-\\lambda t}$，其中 $g_0=e^{-\\lambda t}$。对 $0<|h|<\\lambda/2$，由中值定理\n\\[\n\\left|\\frac{g_k(\\lambda+h,t)-g_k(\\lambda,t)}h\\right|\n\\le t^{k+1}e^{-\\lambda t/2}.\n\\]\n该函数在 $t\\ge0$ 时有界，故关于概率分布 $F$ 可积。从 $k=0$ 开始，每次求导均用控制收敛定理，得 $\\widehat F^{(k)}(\\lambda)=\\int g_k(\\lambda,t)\\,F(dt)$。\n\n\\textbf{(b)} 记 $\\bar\\xi_n=n^{-1}\\sum_i\\xi_i(\\theta)$，即前 $n$ 项之和。独立 Poisson 变量之和 $n\\bar\\xi_n$ 仍服从 Poisson 分布，均值为 $n\\theta$。于是\n\\[\np_n(\\theta)=\\Pp(\\bar\\xi_n\\le x)\n=\\sum_{j=0}^{\\lfloor nx\\rfloor}e^{-n\\theta}\\frac{(n\\theta)^j}{j!}.\n\\]\n平均值的均值为 $\\theta$，方差为 $\\theta/n$。对 $x\\ne\\theta$，由 Chebyshev 不等式得\n\\[\n|p_n(\\theta)-\\ind_{\\{\\theta<x\\}}|\n\\le\\Pp(|\\bar\\xi_n-\\theta|\\ge|x-\\theta|)\n\\le\\frac{\\theta}{n(x-\\theta)^2}\\to0.\n\\]\n\n\\textbf{(c)} 固定 $x\\ge0$。代入 (a) 时两个符号因子 $(-1)^j$ 相消。将有限和移入积分得\n\\[\n\\sum_{j=0}^{\\lfloor nx\\rfloor}\\frac{(-1)^jn^j}{j!}\\widehat F^{(j)}(n)\n=\\int p_n(t)\\,F(dt)\\to\\int\\ind_{\\{t<x\\}}\\,F(dt)=F(x).\n\\]\n这是因为 $p_n(0)=1$ 且 $0\\le p_n\\le1$。由 (b) 可得除 $\\{x\\}$ 以外的极限，因 $x$ 处连续，例外集为零测集，可用控制收敛定理。变换相同的两个分布在所有共同连续点相同。各分布函数只有可数个跳点，故共同连续点稠密。令这样的点递减到任意 $x$，利用右连续性即得处处相等。"
+  },
+  {
+    "id": "A7.23",
+    "title": "高维立方体的大部分体积集中在薄球壳内",
+    "problem": "设 $X_i$ 独立同分布且服从 $(-1,1)$ 上的均匀分布。计算 $\\E X_1^2$ 并证明 $n^{-1}\\sum_{i=1}^nX_i^2\\pto1/3$。对 $x\\in\\R^n$，定义 $\\|x\\|_2=(\\sum_i x_i^2)^{1/2}$，$I_n=(-1,1)^n$ 和\n\\[\n B_{n,\\delta}=\\{x\\in\\R^n:|\\|x\\|_2/\\sqrt n-1/\\sqrt3|<\\delta\\},\\quad\\delta>0.\n\\]\n用 $\\lambda_n$ 表示 $n$ 维 Lebesgue 测度，证明 $2^{-n}\\lambda_n(B_{n,\\delta}\\cap I_n)\\to1$。",
+    "answer": "\\textbf{控制半径平方。}对均匀密度积分得\n\\[\n\\E X_1^2=\\frac12\\int_{-1}^1 t^2\\,dt=\\frac13,\\qquad\n\\E X_1^4=\\frac12\\int_{-1}^1 t^4\\,dt=\\frac15.\n\\]\n因此 $\\Var(X_1^2)=1/5-1/9=4/45$。对 $W_n=n^{-1}\\sum_{i=1}^n X_i^2$，由独立性及 Chebyshev 不等式，\n\\[\n\\Pp(|W_n-1/3|\\ge\\eta)\\le\\frac{4}{45n\\eta^2}\\to0\n\\quad(\\eta>0).\n\\]\n $X^{(n)}=(X_1,\\ldots,X_n)$ 的标准化半径为 $\\sqrt{W_n}$。将差式有理化以从半径平方过渡到半径，\n\\[\n\\left|\\sqrt{W_n}-\\frac1{\\sqrt3}\\right|\n=\\frac{|W_n-1/3|}{\\sqrt{W_n}+1/\\sqrt3}\n\\le\\sqrt3\\,|W_n-1/3|.\n\\]\n在上式中取 $\\eta=\\delta/\\sqrt3$ 得 $\\Pp(X^{(n)}\\notin B_{n,\\delta})\\le 4/(15n\\delta^2)\\to0$。\n\n\\textbf{换回体积。}由独立性，联合密度为 $2^{-n}\\ind_{I_n}$。因此\n\\[\n\\begin{aligned}\n\\Pp(X^{(n)}\\in B_{n,\\delta})\n&=\\int_{B_{n,\\delta}}2^{-n}\\ind_{I_n}(x)\\,\\lambda_n(dx)\\\\\n&=2^{-n}\\lambda_n(B_{n,\\delta}\\cap I_n)\\to1 .\n\\end{aligned}\n\\]"
+  },
+  {
+    "id": "A7.24",
+    "title": "圣彼得堡问题的弱大数定律",
+    "problem": "设 $X_i$ 独立同分布且 $\\Pp(X_1=2^j)=2^{-j}$，$j\\ge1$。计算 $\\E X_1$。对 $S_n=\\sum_{i=1}^nX_i$，证明\n\\[\n \\frac{S_n}{n\\log_2 n}\\pto1,\n \\qquad \\textbf{where }\\log_2n=\\frac{\\log n}{\\log2}.\n\\]",
+    "answer": "\\textbf{选择截断点。}每层对均值贡献一，\n\\[\n\\E X_1=\\sum_{j=1}^\\infty 2^j2^{-j}=\\infty .\n\\]\n故保留前 $m$ 层的均值为 $m$。为使每项约保留 $\\log_2 n$ 层且更大观测值出现的概率小，对 $n\\ge2$ 取 $b=n\\log_2 n$ 和 $m=\\lfloor\\log_2 b\\rfloor$。则 $2^m\\le b<2^{m+1}$。令 $Y_i=X_i\\ind_{\\{X_i\\le b\\}}$，$T_n=\\sum_{i=1}^nY_i$，由并集上界得\n\\[\n\\Pp(S_n\\ne T_n)\\le n\\sum_{j>m}2^{-j}\n=n2^{-m}<2n/b\\to0.\n\\]\n\n\\textbf{控制保留项。}对前 $m$ 层求和，\n\\[\n\\E Y_i=\\sum_{j=1}^m1=m,\\qquad\n\\E Y_i^2=\\sum_{j=1}^m2^j=2^{m+1}-2\\le 2b .\n\\]\n由独立性，\n\\[\n\\begin{aligned}\n\\mu_n=\\E(T_n/b)&=\\frac{m}{\\log_2 n}\n=1+\\frac{\\log_2\\log_2 n+O(1)}{\\log_2 n}\\to1,\\\\\n\\Var(T_n/b)&\\le\\frac{n\\E Y_1^2}{b^2}\\le\\frac{2n}b\\to0 .\n\\end{aligned}\n\\]\n当 $|\\mu_n-1|<\\varepsilon/2$ 时，出现误差意味着有项被截去，或偏离 $\\mu_n$ 至少 $\\varepsilon/2$。由 Chebyshev 不等式得\n\\[\n\\Pp(|S_n/b-1|\\ge\\varepsilon)\n\\le\\Pp(S_n\\ne T_n)+4\\Var(T_n/b)/\\varepsilon^2\\to0 .\n\\]"
+  },
+  {
+    "id": "A7.27",
+    "title": "多项分布、Bernstein 多项式与指数函数逼近",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 设 $u$ 在 $T=\\{(x,y):x,y\\ge0,\\ x+y\\le1\\}$ 上连续。证明下式在 $T$ 上一致成立\n\\[\\sum_{\\substack{j,k\\ge0\\\\j+k\\le n}}u(j/n,k/n)\\frac{n!}{j!k!(n-j-k)!}x^jy^k(1-x-y)^{n-j-k}\\longrightarrow u(x,y).\\]\n\n\\item 若 $u:[0,\\infty)\\to\\R$ 连续且在无穷远处有有限极限，证明它可由有限和 $\\sum_{j=0}^Nc_je^{-jx}$ 一致逼近，其中系数 $c_j$ 为实数。\n\\end{enumerate}\n勘误：单纯形的定义应使用 $x+y\\le1$，指数函数的指数应为负。",
+    "answer": "\\textbf{(a)} 在 $z=(x,y)\\in T$ 处取 $(J,K,n-J-K)$ 服从试验次数为 $n$、概率为 $(x,y,1-x-y)$ 的多项分布。和中各权重为 $\\Pp(J=j,K=k)$，边界处约定 $0^0=1$。故对 $Z_n=(J/n,K/n)$，所给和等于 $B_nu(z)=\\E u(Z_n)$。两个计数的边缘分布都是二项分布，所以 $\\E Z_n=z$ 且\n\\[\n\\E\\|Z_n-z\\|_2^2\n=\\Var(J/n)+\\Var(K/n)\n=\\frac{x(1-x)+y(1-y)}n\\le\\frac1{2n}.\n\\]\n欧氏范数平方不含交叉项。记 $\\omega(\\delta)$ 为 $T$ 中距离不超过 $\\delta$ 的两点处 $u$ 的最大差值。由紧致性，当 $\\delta\\downarrow0$ 时 $\\omega(\\delta)\\to0$。以距离 $\\delta$ 为界分段，对误差平方用 Markov 不等式，\n\\[\n\\begin{aligned}\n|B_nu(z)-u(z)|\n&\\le\\omega(\\delta)+2\\|u\\|_\\infty\\Pp(\\|Z_n-z\\|_2\\ge\\delta)\\\\\n&\\le\\omega(\\delta)+\\frac{\\|u\\|_\\infty}{n\\delta^2}.\n\\end{aligned}\n\\]\n该上界对每个 $z$ 成立。先令 $n\\to\\infty$，再令 $\\delta\\downarrow0$。\n\n\\textbf{(b)} 当 $0<t\\le1$ 时令 $v(t)=u(-\\log t)$，另令 $v(0)=\\lim_{x\\to\\infty}u(x)$。由极限存在知零点处连续。对 $(x,y)\\mapsto v(x)$ 应用 (a)，取 $y=0$ 得实系数多项式 $P(t)=\\sum_{j=0}^Nc_jt^j$，其在 $[0,1]$ 上的一致误差小于 $\\varepsilon$。代入 $t=e^{-x}$，得\n\\[\n\\sup_{x\\ge0}\\left|u(x)-\\sum_{j=0}^Nc_je^{-jx}\\right|\n=\\sup_{0<t\\le1}|v(t)-P(t)|<\\varepsilon .\n\\]"
+  },
+  {
+    "id": "A7.29",
+    "title": "有限均值下非标准尺度的弱大数定律",
+    "problem": "对 $k\\ge1$，定义 $p_k=[2^kk(k+1)]^{-1}$ 和 $p_0=1-\\sum_{k\\ge1}p_k$。设 $X_i$ 独立同分布且\n\\[\\Pp(X_i=2^k-1)=p_k\\quad(k\\ge1),\\qquad\\Pp(X_i=-1)=p_0.\\]\n验证这是概率分布，且 $\\sum_{k\\ge1}2^kp_k=1$ 和 $\\E X_i=0$ 成立。令 $S_n=\\sum_{i=1}^nX_i$，证明\n\\[\\frac{S_n}{n/\\log_2 n}\\pto-1,\\qquad\\textbf{where }\\log_2 n=\\frac{\\log n}{\\log2}.\\]",
+    "answer": "\\textbf{验证分布。}当 $k\\ge1$ 时有 $2^{-k}\\le1/2$，故\n\\[\n\\sum_{k\\ge1}2^kp_k=\\sum_{k\\ge1}\\left(\\frac1k-\\frac1{k+1}\\right)=1,\n\\qquad\n\\sum_{k\\ge1}p_k\\le\\tfrac12 .\n\\]\n于是用 $p_0\\ge1/2$ 补足总概率。令 $Y_i=X_i+1\\ge0$，则 $\\E Y_i=1$，$\\E|X_i|\\le2$ 且 $\\E X_i=0$。\n\n\\textbf{计算均值偏移。}令 $L=\\log_2 n$，$b=n/L$ 和 $m=\\lfloor\\log_2 b\\rfloor=L-\\log_2 L+O(1)\\sim L$，定义 $Z_i=Y_i\\ind_{\\{Y_i\\le b\\}}$，$T_n=\\sum_{i=1}^n Z_i$。由 $2^m\\le b<2^{m+1}$，\n\\[\n\\Pp(S_n\\ne T_n-n)\\le n\\sum_{k>m}p_k\n\\le\\frac{n2^{-m}}{(m+1)^2}<\\frac{2L}{(m+1)^2}\\to0.\n\\]\n由望远镜求和可知，每项截掉的均值为 $1/(m+1)$。因此\n\\[\n\\E Z_i=\\sum_{k=1}^m 2^kp_k=1-\\frac1{m+1},\n\\qquad\n\\E\\left(\\frac{T_n-n}b\\right)=-\\frac L{m+1}\\to-1.\n\\]\n\n\\textbf{控制波动。}在 $r=\\lfloor m/2\\rfloor$ 处分割。对 $k>r$，有 $k(k+1)>m^2/4$，故\n\\[\n\\begin{aligned}\n\\E Z_i^2&=\\sum_{k=1}^m\\frac{2^k}{k(k+1)}\n\\le \\frac12\\sum_{k=1}^r2^k+\\frac4{m^2}\\sum_{k=r+1}^m2^k\\\\\n&\\le\\sqrt b+8b/m^2 .\n\\end{aligned}\n\\]\n由独立性，\n\\[\n\\Var((T_n-n)/b)\\le n\\E Z_1^2/b^2\n\\le L^{3/2}/\\sqrt n+8L/m^2\\to0.\n\\]\n由 Chebyshev 不等式得 $(T_n-n)/b\\pto-1$。至少有一项被截去的概率趋零，故 $S_n/b$ 具有同一依概率极限。"
+  },
+  {
+    "id": "A7.30",
+    "title": "集齐优惠券所需时间在均值尺度上的集中性",
+    "problem": "对每个整数 $n\\ge2$，从 $\\{1,\\ldots,n\\}$ 中独立均匀抽取样本 $X_1,X_2,\\ldots$。定义\n\\[\n T_n=\\inf\\{m:\\{X_1,\\ldots,X_m\\}=\\{1,\\ldots,n\\}\\}.\n\\]\n证明 $T_n/(n\\log n)\\pto1$。",
+    "answer": "\\textbf{分解等待时间。}令 $\\tau_k$ 为首次集齐 $k$ 个不同取值的时刻，$\\tau_0=0$。当还有 $j$ 个取值未出现时，下一个新值的等待时间为 $G_j=\\tau_{n-j+1}-\\tau_{n-j}$，故 $T_n=\\sum_{j=1}^nG_j$。在该阶段开始时，给定此前达到当前收集状态的任意有限历史。由独立性，在下一次成功之前，每次抽中未见取值的概率均为 $j/n$。对 $r\\ge1$ 和 $j<n$，\n\\[\n\\Pp(G_j=r\\mid\\text{past})=(1-j/n)^{r-1}j/n.\n\\]\n另有 $G_n=1$。每阶段几乎处处结束，且条件分布只依赖 $j$，故 $G_j$ 是相互独立、取正整数值的几何随机变量。\n\n\\textbf{比较均值与尺度。}记 $H_n=\\sum_{j=1}^n1/j$，由几何分布的均值、方差公式得\n\\[\n\\begin{aligned}\n\\E T_n&=\\sum_{j=1}^n n/j=nH_n,\\\\\n\\Var(T_n)&=\\sum_{j=1}^n\\frac{1-j/n}{(j/n)^2}\n\\le n^2\\sum_{j=1}^n j^{-2}<2n^2 .\n\\end{aligned}\n\\]\n末式在 $j\\ge2$ 时用了 $1/j^2\\le1/(j(j-1))$。由积分比较得 $\\log n\\le H_n\\le1+\\log n$，故 $H_n/\\log n\\to1$。由 Chebyshev 不等式，\n\\[\n\\Pp\\left(\\left|\\frac{T_n}{n\\log n}-\\frac{H_n}{\\log n}\\right|>\\varepsilon\\right)\n\\le\\frac2{\\varepsilon^2(\\log n)^2}\\to0 .\n\\]\n加回确定性均值得 $T_n/(n\\log n)\\pto1$。"
+  },
+  {
+    "id": "T11",
+    "title": "用分位数构造 Skorokhod 表示",
+    "problem": "设 $F_n,F$ 是 $\\mathbb R$ 上的分布函数，且 $F_n\\Rightarrow F$。记 $Q_n(u)=\\inf\\{x:F_n(x)\\ge u\\}$，并对 $0<u<1$ 类似定义 $Q$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明在 $Q$ 位于 $(0,1)$ 内的每个连续点处都有 $Q_n(u)\\to Q(u)$。\n\\item 在同一概率空间上构造具有这些分布且几乎处处收敛的随机变量。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 对任意分布函数 $H$ 和 $0<u<1$，其有限分位数 $Q_H(u)$ 满足\n\\[\n Q_H(u)\\le x\\quad\\Longleftrightarrow\\quad u\\le H(x).\n\\]\n反向由取下确界得到。正向中，每个 $x+1/m$ 都超过该下确界，由单调性得 $H(x+1/m)\\ge u$，再用右连续性即可。固定 $Q$ 的连续点 $u$，令 $q=Q(u)$。由于分布函数收敛未必保持等号，需在 $u$ 两侧取得严格不等式。给定 $\\varepsilon>0$，由连续性可取 $v\\in(u,1)$ 使 $Q(v)<q+\\varepsilon$。选 $F$ 的连续点 $a,b$ 满足\n\\[\n q-\\varepsilon<a<q\\le Q(v)<b<q+\\varepsilon.\n\\]\n这是可行的，因为分布函数至多有可数个跳点。由分位数的逆关系得 $F(a)<u$ 和 $F(b)\\ge v>u$。因此对充分大的 $n$，\n\\[\n F_n(a)<u<F_n(b)\n \\quad\\Longrightarrow\\quad\n q-\\varepsilon<a<Q_n(u)\\le b<q+\\varepsilon.\n\\]\n从而 $Q_n(u)\\to Q(u)$。\n\n\\textbf{(b)} 对所有 $n$ 使用同一个 $U\\sim\\mathrm{Unif}(0,1)$，令 $Y_n=Q_n(U)$ 和 $Y=Q(U)$。分位数函数单调因而可测，且\n\\[\n \\Pp(Y_n\\le x)=\\Pp(U\\le F_n(x))=F_n(x),\\qquad\n \\Pp(Y\\le x)=F(x).\n\\]\n间断点集 $D_Q$ 可数。由 (a)，\n\\[\n \\Pp(Y_n\\to Y)\\ge \\Pp(U\\notin D_Q)=1.\n\\]\n这种构造保留边缘分布，以同一个输入确定新的联合分布。"
+  },
+  {
+    "id": "T12",
+    "title": "耦合与弱极限",
+    "problem": "设实随机变量满足 $X_n\\Rightarrow X$。设 $h:\\mathbb R\\to\\mathbb R$ 可测，且几乎必然在 $X$ 处连续。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 用同一空间上的表示证明 $h(X_n)\\Rightarrow h(X)$。\n\\item 推导 $\\mathbb R$ 中闭集和开集概率的弱收敛界。反过来，证明对每个有界连续检验函数的积分均收敛可推出弱收敛。\n\\item 在同一空间上取 $X_n=(-1)^n Z$ 和 $X=Z$，其中 $Z$ 服从标准正态分布。说明为何有弱收敛却没有依概率收敛，并指出表示定理允许改变什么。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 用 T11 构造 $Y_n\\asto Y$ 使 $\\Law(Y_n)=\\Law(X_n)$ 且 $\\Law(Y)=\\Law(X)$。若 $D_h$ 为间断点集，则 $\\Pp(Y\\in D_h)=0$。在概率为一的事件 $\\{Y_n\\to Y\\}\\cap\\{Y\\notin D_h\\}$ 上有 $h(Y_n)\\to h(Y)$。对每个有界连续函数 $g$，由 $\\|g\\|_\\infty$ 控制，可用控制收敛定理得\n\\[\n \\begin{aligned}\n \\E g(h(X_n))&=\\E g(h(Y_n))\\\\\n &\\longrightarrow \\E g(h(Y))=\\E g(h(X)).\n \\end{aligned}\n\\]\n故 $h(X_n)\\dto h(X)$。\n\n\\textbf{(b)} 若 $Y\\notin C$ 且 $C$ 闭，则 $Y$ 有一个与 $C$ 不交的开邻域，故最终 $Y_n\\notin C$。因此几乎处处有 $\\limsup_n\\ind_C(Y_n)\\le\\ind_C(Y)$。以一为上界用反向 Fatou 引理，并取补，对每个开集 $G$ 可得\n\\[\n \\begin{aligned}\n \\limsup_n\\Pp(X_n\\in C)\n &\\le \\E[\\limsup_n\\ind_C(Y_n)]\\le \\Pp(X\\in C),\\\\\n \\liminf_n\\Pp(X_n\\in G)\n &=1-\\limsup_n\\Pp(X_n\\in G^c)\\ge\\Pp(X\\in G)\n \\end{aligned}\n\\]\n\n\\textbf{逆命题。}记分布函数为 $F_n,F$。对 $\\delta>0$，取连续的分段线性函数 $r_a(t)=\\min(1,\\max(0,(a-t)/\\delta))$。由夹逼关系\n\\[\n \\ind_{(-\\infty,x-\\delta]}\\le r_x\n \\le\\ind_{(-\\infty,x]}\\le r_{x+\\delta}\n \\le\\ind_{(-\\infty,x+\\delta]}\n\\]\n可分别对两侧函数的积分取极限，得\n\\[\n F(x-\\delta)\\le\\liminf_n F_n(x)\n \\le\\limsup_n F_n(x)\\le F(x+\\delta).\n\\]\n对 $F$ 的每个连续点 $x$，令 $\\delta\\downarrow0$ 得 $F_n(x)\\to F(x)$。\n\n\\textbf{(c)} 由对称性，$\\Law((-1)^n Z)=\\Law(Z)$。然而对 $\\varepsilon>0$，\n\\[\n \\Pp(|X_n-X|>\\varepsilon)=\n \\begin{cases}\n 0,&n\\text{ even},\\\\\n \\Pp(|Z|>\\varepsilon/2)>0,&n\\text{ odd}.\n \\end{cases}\n\\]\n故 $X_n\\dto X$，但不依概率收敛。满足 $Y_n=Y=Z$ 的副本具有相同边缘分布，而对每个 $n$ 误差都为零。误差依赖联合分布。"
+  },
+  {
+    "id": "A8.18",
+    "title": "连续分布作为离散分布列的极限",
+    "problem": "构造 $\\R$ 上的一列离散概率分布，使其弱收敛到一个有密度的分布。须验证弱收敛，不能只画出概率质量的分布。",
+    "answer": "将同一个 $U\\sim\\mathrm{Unif}(0,1)$ 向下取整到最近网格点，令 $X_n=\\lfloor nU\\rfloor/n$。对 $k=0,\\ldots,n-1$，\n\\[\n \\Pp(X_n=k/n)=\\Pp(k/n\\le U<(k+1)/n)=1/n.\n\\]\n故每个分布均离散。由向下取整的界得 $0\\le U-X_n<1/n$，故 $X_n\\asto U$。对每个有界连续函数 $g$，由控制收敛定理得\n\\[\n \\frac1n\\sum_{k=0}^{n-1}g(k/n)\n =\\E g(X_n)\\longrightarrow\\E g(U)=\\int_0^1g(u)\\,du.\n\\]\n这就证明了弱收敛到密度为 $\\ind_{(0,1)}$ 的分布。"
+  },
+  {
+    "id": "A8.4",
+    "title": "涉及离散分布的五个收敛判据",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 设 $X_n$，$n\\ge0$，取值于 $\\{0,1,2,\\ldots\\}$。证明 $X_n\\dto X_0$ 当且仅当对每个整数 $k\\ge0$ 都有 $\\Pp(X_n=k)\\to\\Pp(X_0=k)$。\n\\item 设随机向量 $X_n,X$ 取值于 $\\mathbb Z^d$，其中 $d\\ge1$。证明 $X_n\\dto X$ 当且仅当\n\\[\n \\sum_{z\\in\\mathbb Z^d}|\\Pp(X_n=z)-\\Pp(X=z)|\\longrightarrow0.\n\\]\n\n\\item 对事件 $A_n$，$n\\ge0$，证明 $\\ind_{A_n}\\dto\\ind_{A_0}$ 当且仅当 $\\Pp(A_n)\\to\\Pp(A_0)$。\n\\item 记 $\\delta_x$ 为集中在 $x$ 处的概率测度。对实数 $x_n$，证明 $\\delta_{x_n}\\Rightarrow\\delta_{x_0}$ 当且仅当 $x_n\\to x_0$。\n\\item 设 $X_n$ 分别以概率 $1/2,1/2$ 取 $1-1/n$ 或 $1+1/n$，且几乎处处有 $X=1$。证明 $X_n\\dto X$。对 $f_n(x)=\\Pp(X_n=x)$ 和 $f(x)=\\Pp(X=x)$，证明每个固定的 $x$ 处都有 $f_n(x)\\to0$，尽管 $f(1)=1$。\n\\end{enumerate}\n勘误：第 (e) 问修正了原题关于概率质量函数的说法。",
+    "answer": "\\textbf{(a)} 记分布函数为 $F_n$。两个半整数均为 $F_0$ 的连续点，由弱收敛得\n\\[\n \\Pp(X_n=k)=F_n(k+1/2)-F_n(k-1/2)\\to\\Pp(X_0=k).\n\\]\n反之，对 $x\\ge0$，$F_n(x)=\\sum_{k=0}^{\\lfloor x\\rfloor}\\Pp(X_n=k)$ 为有限和，逐项收敛到 $F_0(x)$。各分布函数在 $x<0$ 时均为零。\n\n\\textbf{(b)} 令 $p_n(z)=\\Pp(X_n=z)$，$p(z)=\\Pp(X=z)$。以 $z$ 为中心、半径为 $1/3$ 的球内仅有一个格点，边界没有格点。由弱收敛得 $p_n(z)\\to p(z)$。利用 $|a-b|=a+b-2\\min(a,b)$，以可求和的 $p(z)$ 控制每个最小值得\n\\[\n \\sum_z|p_n(z)-p(z)|\n =2-2\\sum_z\\min(p_n(z),p(z))\\longrightarrow 2-2=0.\n\\]\n反之，对任意有界连续函数 $g$，\n\\[\n |\\E g(X_n)-\\E g(X)|\\le \\|g\\|_\\infty \\sum_z|p_n(z)-p(z)|\\to0.\n\\]\n\n\\textbf{(c)} 一处的质量为 $\\Pp(A_n)$，零处为 $1-\\Pp(A_n)$。由 (a) 所需条件恰为 $\\Pp(A_n)\\to\\Pp(A_0)$。\n\n\\textbf{(d)} 若 $x_n\\to x_0$，则对任意有界连续函数 $g$ 均有 $\\int g\\,d\\delta_{x_n}=g(x_n)\\to g(x_0)$。反之，取 $g(x)=\\min(1,|x-x_0|)$。由弱收敛必有 $g(x_n)\\to g(x_0)=0$，故 $|x_n-x_0|\\to0$。\n\n\\textbf{(e)} 由几乎处处有 $|X_n-1|=1/n$ 得 $X_n\\pto1$，故 $X_n\\dto1$。固定任意 $x$，\n\\[\n f_n(x)=\\tfrac12\\ind_{\\{|x-1|=1/n\\}}\\longrightarrow0.\n\\]\n示性函数中的等式至多对一个 $n$ 成立。特别地，对所有 $n$ 都有 $f_n(1)=0$，而 $f(1)=1$。极限分布在单点集 $\\{1\\}$ 的边界上赋予正质量。"
+  },
+  {
+    "id": "A8.32",
+    "title": "集中于两个端点的极限分布",
+    "problem": "设几乎处处有 $0\\le X_n\\le1$，且 $p\\in[0,1]$。假设对每个 $x\\in(0,1)$ 都有 $\\Pp(X_n\\le x)\\to1-p$。证明 $X_n\\dto B$，其中 $B$ 服从 Bernoulli$(p)$ 分布。检验候选极限分布函数的所有连续点，包括 $(0,1)$ 以外的点。",
+    "answer": "Bernoulli 分布函数在零和一处的跳跃量分别为 $1-p$ 和 $p$，跳跃量为零时该点连续。具体为\n\\[\n F_B(x)=\n \\begin{cases}\n 0,&x<0,\\\\\n 1-p,&0\\le x<1,\\\\\n 1,&x\\ge1.\n \\end{cases}\n\\]\n由取值范围知，$x<0$ 时有 $F_n(x)=0$，$x\\ge1$ 时有 $F_n(x)=1$，也包括 $p=0$ 时的端点一。题设覆盖 $(0,1)$。只在 $p=1$ 时还需检查零点，此时由单调性\n\\[\n 0\\le F_n(0)\\le F_n(1/2)\\longrightarrow 1-p=0.\n\\]\n至此已检查全部连续点，故 $X_n\\dto B$。"
+  },
+  {
+    "id": "A8.33",
+    "title": "连续分布函数的一致连续性",
+    "problem": "证明 $\\R$ 上每个连续分布函数都在整个实轴上一致连续。",
+    "answer": "固定 $\\varepsilon>0$。由分布函数在两端的极限可选 $R>0$ 使\n\\[\n F(-R)<\\varepsilon,\\qquad 1-F(R)<\\varepsilon.\n\\]\n由紧区间 $[-R-1,R+1]$ 上的连续性，可选统一的 $0<\\delta<1$ 使振幅不超过 $\\varepsilon$。取满足 $y-x<\\delta$ 的 $x\\le y$。若两点都在该区间内，直接用紧区间估计。否则由于区间两端各额外延伸了一个单位，两点必在同一侧尾部。由单调性得\n\\[\n 0\\le F(y)-F(x)\\le\n \\begin{cases}\n F(-R),&x<-R-1,\\ \\text{so }y<-R,\\\\\n 1-F(R),&y>R+1,\\ \\text{so }x>R.\n \\end{cases}\n\\]\n因此 $\\delta$ 对全实轴适用。"
+  },
+  {
+    "id": "A8.5",
+    "title": "从逐点收敛到一致收敛",
+    "problem": "\\begin{enumerate}[label=(\\alph*)]\n\n\\item 设 $u_n:\\R\\to\\R$ 单调不减，对每个 $x$ 有 $u_n(x)\\to u_0(x)$，其中 $u_0$ 连续。证明对每个有限的 $a<b$ 都有\n\\[\n \\sup_{x\\in[a,b]}|u_n(x)-u_0(x)|\\longrightarrow0.\n\\]\n\n\\item 设 $F_n$，$n\\ge0$，均为正常的分布函数，$F_n\\Rightarrow F_0$ 且 $F_0$ 连续。证明 $\\sup_{x\\in\\R}|F_n(x)-F_0(x)|\\to0$。\n\\item 设 $Y_1,Y_2,\\ldots$ 独立同分布且分布函数 $F$ 连续，定义经验分布函数\n\\[\n \\widehat F_n(x)=\\frac1n\\sum_{j=1}^n\\ind_{\\{Y_j\\le x\\}}.\n\\]\n利用附加的连续性条件，证明几乎处处有 $\\sup_x|\\widehat F_n(x)-F(x)|\\to0$。\n\\end{enumerate}",
+    "answer": "\\textbf{(a)} 逐点极限 $u_0$ 单调不减。由其在 $[a,b]$ 上的一致连续性，存在分割 $a=x_0<\\cdots<x_m=b$ 使 $u_0(x_{i+1})-u_0(x_i)<\\varepsilon$。令 $e_n=\\max_i|u_n(x_i)-u_0(x_i)|$。由分割有限得 $e_n\\to0$。对 $x_i\\le x\\le x_{i+1}$，\n\\[\n \\begin{aligned}\n u_n(x)-u_0(x)&\\le u_n(x_{i+1})-u_0(x_i)<e_n+\\varepsilon,\\\\\n u_0(x)-u_n(x)&\\le u_0(x_{i+1})-u_n(x_i)<e_n+\\varepsilon.\n \\end{aligned}\n\\]\n先取上确界，再取上极限，最后令 $\\varepsilon\\downarrow0$。\n\n\\textbf{(b)} 取 $a,b$ 使 $F_0(a)<\\varepsilon$ 且 $1-F_0(b)<\\varepsilon$。由 $F_0$ 连续可知处处逐点收敛。对充分大的 $n$，\n\\[\n |F_n(x)-F_0(x)|\\le\n \\begin{cases}\n \\max(F_n(a),F_0(a))<2\\varepsilon,&x<a,\\\\\n \\max(1-F_n(b),1-F_0(b))<2\\varepsilon,&x>b.\n \\end{cases}\n\\]\n再由 (a) 控制中间的紧区间，即得 $\\R$ 上的一致收敛。\n\n\\textbf{(c)} 对每个有理数 $q$，相应示性函数独立同分布，均值为 $F(q)$。由强大数定律和可数性，\n\\[\n \\Pp\\left(\\bigcap_{q\\in\\mathbb Q}\n \\{\\widehat F_n(q)\\to F(q)\\}\\right)=1.\n\\]\n在该事件上，对任意实数 $x$，选两侧的有理数 $q<x<r$。由单调性，\n\\[\n F(q)\\le\\liminf_n\\widehat F_n(x)\n \\le\\limsup_n\\widehat F_n(x)\\le F(r).\n\\]\n令 $q\\uparrow x$ 和 $r\\downarrow x$。由连续性，在同一事件上对每个实数 $x$ 均收敛。最后逐路径应用 (b)。"
+  },
+  {
+    "id": "D6",
+    "title": "弱收敛到连续分布函数时的一致收敛",
+    "problem": "设 $F$ 是 $\\R$ 上连续的分布函数，满足 $F(-\\infty)=0$、$F(+\\infty)=1$。设分布函数列 $(F_n)$ 弱收敛于 $F$，在此即指 $F_n(x)\\to F(x)$ 对每个实数 $x$ 成立。证明下列结论。\n\\begin{enumerate}\n\n\\item $F$ 在 $\\R$ 上一致连续。\n\\item $\\sup_{x\\in\\R}|F_n(x)-F(x)|\\to0$。\n\\item 区间 $(a,b]$ 的概率一致收敛，即\\[\n \\sup_{a<b}\\bigl|(F_n(b)-F_n(a))-(F(b)-F(a))\\bigr|\\to0.\n\\]\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a)} 取 $R>0$ 使 $\\max(F(-R),1-F(R))<\\varepsilon$。由 $[-R-1,R+1]$ 上的一致连续性，取 $\\delta<1$ 使误差小于 $\\varepsilon$。若 $|x-y|<\\delta$ 且有一点在区间外，则两点必在同一侧尾部，从而\\[\n |F(x)-F(y)|\\le \\max\\{F(-R),1-F(R)\\}<\\varepsilon.\n\\]结合紧区间上的结论即得一致连续性。\n\n\\textbf{(b)} 取分割 $-R=x_0<\\cdots<x_m=R$，使网格宽度小于 $\\delta$。由有限个分点处的收敛性，当 $n$ 足够大时各分点误差均小于 $\\varepsilon$。若 $x_i\\le x\\le x_{i+1}$，则\\[\n F(x_i)-\\varepsilon\\le F_n(x_i)\\le F_n(x)\n \\le F_n(x_{i+1})\\le F(x_{i+1})+\\varepsilon.\n\\]由 $F(x_{i+1})-F(x_i)<\\varepsilon$，误差至多为 $2\\varepsilon$。网格之外两个分布函数距同一端点值（零或一）均不超过 $2\\varepsilon$。故 $d_n=\\sup_x|F_n(x)-F(x)|\\to0$。\n\n\\textbf{(c)} 记 $\\Delta_n=F_n-F$。对任一区间 $(a,b]$，两概率之差满足\\[\n |\\Delta_n(b)-\\Delta_n(a)|\\le|\\Delta_n(b)|+|\\Delta_n(a)|\\le2d_n.\n\\]对 $a<b$ 取上确界仍不超过这个趋于零的界。"
+  },
+  {
+    "id": "A8.9",
+    "title": "用紧支撑连续函数判别弱收敛",
+    "problem": "设 $X_n$（$n\\ge0$）为实随机变量。证明\\[\n X_n\\dto X_0\n \\quad\\Longleftrightarrow\\quad\n \\E g(X_n)\\longrightarrow\\E g(X_0)\n \\quad\\text{for every }g\\in C_c(\\R).\n\\]其中 $C_c(\\R)$ 表示在某个紧集之外为零的连续实函数全体。",
+    "answer": "若 $X_n\\dto X_0$，因紧支撑连续函数有界，所述收敛立即成立。反之，给定 $\\varepsilon>0$，取 $R$ 使 $\\Pp(|X_0|>R)<\\varepsilon$。构造连续截断函数\\[\n \\chi(x)=\\max(0,\\min(1,R+1-|x|)).\n\\]它在 $[-R,R]$ 上为一，在 $[-R-1,R+1]$ 外为零。将假设用于 $\\chi$ 得\\[\n \\E[1-\\chi(X_n)]\\to \\E[1-\\chi(X_0)]\n \\le\\Pp(|X_0|>R)<\\varepsilon.\n\\]任取有界连续函数 $g$，乘积 $g\\chi$ 属于 $C_c(\\R)$。分解 $g=g\\chi+g(1-\\chi)$ 得\\[\n \\begin{aligned}\n |\\E g(X_n)-\\E g(X_0)|\n &\\le |\\E[(g\\chi)(X_n)]-\\E[(g\\chi)(X_0)]|\\\\\n &\\quad+\\|g\\|_\\infty\\sum_{j\\in\\{0,n\\}}\\E[1-\\chi(X_j)].\n \\end{aligned}\n\\]第一项趋于零，第二项的极限至多为 $2\\varepsilon\\|g\\|_\\infty$。令 $\\varepsilon\\downarrow0$，即得有界连续函数判别准则。"
+  },
+  {
+    "id": "A8.11",
+    "title": "刻画弱收敛的度量",
+    "problem": "给定分布函数 $F,G$，定义其 Lévy 距离为\\[\n d(F,G)=\\inf\\{\\varepsilon>0:\n F(x-\\varepsilon)-\\varepsilon\\le G(x)\n \\le F(x+\\varepsilon)+\\varepsilon\\text{ for all }x\\in\\R\\}.\n\\]证明 $d$ 是分布函数空间上的度量。再证明，对分布函数 $F_n$（$n\\ge0$），$F_n\\Rightarrow F_0$ 当且仅当 $d(F_n,F_0)\\to0$。",
+    "answer": "\\textbf{度量性质。}称同时满足定义中两个不等式的容差为可行容差。容差取一总是可行的，距离非负且 $d(F,F)=0$。若 $a$ 对 $(F,G)$ 可行，分别在 $x-a$ 处用上界、在 $x+a$ 处用下界，得\\[\n G(x-a)-a\\le F(x)\\le G(x+a)+a.\n\\]故距离对称。若 $d(F,G)=0$，由容差的单调性，每个 $a>0$ 都可行。由右连续性得 $G(x)\\le F(x+a)+a\\to F(x)$，再用对称性得相等。若 $a,b$ 分别对 $(F,G)$ 和 $(G,H)$ 可行，复合两组界得\\[\n \\begin{aligned}\n H(x)&\\le G(x+b)+b\\le F(x+a+b)+a+b,\\\\\n H(x)&\\ge G(x-b)-b\\ge F(x-a-b)-a-b.\n \\end{aligned}\n\\]因此 $d(F,H)\\le a+b$。取下确界即得三角不等式。\n\n\\textbf{由距离收敛推弱收敛。}若 $d(F_n,F_0)\\to0$，则对每个 $\\varepsilon>0$，容差 $\\varepsilon$ 最终可行。在任意连续点 $x$（对应分布函数 $F_0$）处，\\[\n \\begin{aligned}\n F_0(x-\\varepsilon)-\\varepsilon&\\le\\liminf_n F_n(x),\\\\\n \\limsup_n F_n(x)&\\le F_0(x+\\varepsilon)+\\varepsilon.\n \\end{aligned}\n\\]令 $\\varepsilon\\downarrow0$ 即得分布函数判别准则。\n\n\\textbf{由弱收敛推距离收敛。}在 $F_0$ 的连续点中选有限网格，使网格宽度小于 $\\varepsilon$，端点 $a,b$ 满足 $F_0(a),1-F_0(b)<\\varepsilon$。间断点至多可数，故连续点稠密。最终各分点误差均小于 $\\varepsilon$。对相邻分点 $s\\le x\\le t$，有\\[\n \\begin{aligned}\n F_0(x-\\varepsilon)-\\varepsilon&\\le F_0(s)-\\varepsilon\\le F_n(s)\\le F_n(x),\\\\\n F_n(x)&\\le F_n(t)\\le F_0(t)+\\varepsilon\\le F_0(x+\\varepsilon)+\\varepsilon.\n \\end{aligned}\n\\]当 $x<a$ 时两分布函数均不超过 $2\\varepsilon$，当 $x>b$ 时二者均不小于 $1-2\\varepsilon$。因此容差 $2\\varepsilon$ 在 $n$ 足够大时处处可行。令 $\\varepsilon\\downarrow0$ 即得。"
+  },
+  {
+    "id": "A8.12",
+    "title": "振荡密度与弱收敛",
+    "problem": "对每个整数 $n\\ge1$，设 $X_n$ 的密度为\\[\n f_n(x)=(1-\\cos(2\\pi nx))\\ind_{[0,1]}(x).\n\\]证明其分布弱收敛于 $[0,1]$ 上的均匀分布，但密度列未必逐点收敛。给出一个不收敛的点。",
+    "answer": "由 $1-\\cos t\\ge0$，只需验证总质量。对 $0\\le x\\le1$，有\\[\n F_n(x)=\\int_0^x(1-\\cos(2\\pi nt))\\,dt\n =x-\\frac{\\sin(2\\pi nx)}{2\\pi n}.\n\\]特别地，$F_n(1)=1$。在该区间外，$F_n$ 与均匀分布函数 $F$ 完全一致。因此\\[\n \\sup_x|F_n(x)-F(x)|\\le\\frac1{2\\pi n}\\longrightarrow0.\n\\]积分抵消了振荡，但固定点上的两个子列仍可分离，因为\\[\n f_n(1/2)=1-\\cos(\\pi n)=1-(-1)^n=\n \\begin{cases}0,&n\\text{ even},\\\\2,&n\\text{ odd}.\\end{cases}\n\\]"
+  },
+  {
+    "id": "A8.28",
+    "title": "用二进制数位构造密度",
+    "problem": "对 $x\\in(0,1)$，取二进制展开 $x=\\sum_{j\\ge1}d_j(x)2^{-j}$，其中 $d_j(x)\\in\\{0,1\\}$。对有两种展开的二进有理数，按统一约定选取一种。定义\\[\n f_n(x)=\n \\begin{cases}2,&d_n(x)=0,\\\\0,&d_n(x)=1,\\end{cases}\n \\quad 0<x<1,\n \\qquad f_n(x)=0\\text{ outside }(0,1).\n\\]证明 $\\int_0^1f_n(x)\\,dx=1$，从而每个函数都是概率密度。证明在 $(0,1)$ 上，密度列仅在一个勒贝格零测集上收敛。若 $X_n$ 的密度为 $f_n$，证明 $X_n\\dto U$，其中 $U\\sim\\mathrm{Unif}(0,1)$。\n\n\\emph{勘误。}第二段的高度应为 $0$。原题印作 $1$，将使总质量等于 $3/2$。",
+    "answer": "令 $h=2^{-n}$。除二进有理端点外，第 $n$ 位数字在相邻的长度为 $h$ 的区间上交替取零和一。每对区间上的密度高度为二和零，故\\[\n \\int_0^1 f_n(x)\\,dx=2^{n-1}(2h+0h)=1.\n\\]原题中二和一的组合将给出 $2^{n-1}(3h)=3/2$。由于取值属于 $\\{0,2\\}$，收敛要求数位最终恒定。尾部全零意味着二进制展开有限，尾部全一则尾项之和为 $\\sum_{j>N}2^{-j}=2^{-N}$。两者均对应二进有理数，构成可数零测集。每个完整区间对给 $F_n$ 贡献的概率恰等于其长度。写成 $x=2kh+r$，其中 $0\\le r<2h$，考虑 $0\\le x<1$。仅最后不完整的一对产生误差，故\\[\n F_n(x)-x=2\\min(r,h)-r=\n \\begin{cases}r,&0\\le r\\le h,\\\\2h-r,&h<r<2h.\\end{cases}\n\\]于是 $\\sup_x|F_n(x)-F_U(x)|\\le h=2^{-n}\\to0$，两端尾部的分布函数也相同。故 $X_n\\dto U$。"
+  },
+  {
+    "id": "A8.35",
+    "title": "等度连续的检验函数族",
+    "problem": "设 $F_n\\Rightarrow F_0$ 表示 $\\R$ 上概率分布的弱收敛，$\\{u_t:t>0\\}$ 为等度连续的实函数族，且 $\\sup_{t>0,x\\in\\R}|u_t(x)|\\le M<\\infty$。等度连续指对任意 $x$ 和 $\\varepsilon>0$，存在 $x$ 的一个邻域，使其中每个点均满足 $|u_t(y)-u_t(x)|<\\varepsilon$，且对所有 $t$ 同时成立。证明\\[\n \\sup_{t>0}\\left|\\int u_t\\,dF_n-\\int u_t\\,dF_0\\right|\\longrightarrow0.\n\\]\n\n\\emph{勘误。}应要求 $|u_t|$ 一致有界。",
+    "answer": "由 Skorokhod 表示定理，取 $Y_n\\sim F_n$ 满足 $Y_n\\asto Y_0$。为同时控制所有检验函数，定义\\[\n H(x,y)=\\sup_{t>0}|u_t(x)-u_t(y)|,\\qquad 0\\le H\\le2M.\n\\]对每个 $c$，集合 $\\{H>c\\}$ 是按 $t>0$ 取遍开集 $\\{|u_t(x)-u_t(y)|>c\\}$ 的并。任意个开集的并仍开，故 $H$ 为 Borel 可测函数。在每个满足 $Y_n\\to Y_0$ 的样本点上，由 $Y_0$ 处的等度连续性，同一邻域可以控制所有 $t$。故 $H(Y_n,Y_0)\\to0$ 几乎处处成立。对任意 $t$，有\\[\n \\left|\\int u_t\\,dF_n-\\int u_t\\,dF_0\\right|\n \\le \\E|u_t(Y_n)-u_t(Y_0)|\\le \\E H(Y_n,Y_0).\n\\]左侧取上确界。右侧具有常数控制界 $2M$，由控制收敛定理趋于零。"
+  },
+  {
+    "id": "D5",
+    "title": "证明连续映射定理",
+    "problem": "设 $d,k$ 为正整数，$\\mu_n,\\mu$ 是 $\\R^d$ 上的 Borel 概率测度，且 $\\mu_n\\Rightarrow\\mu$。设 $f:\\R^d\\to\\R^k$ 为 Borel 可测映射，记其不连续点集为 $D_f$。假设 $\\mu(D_f)=0$。证明\\[\n f_*\\mu_n\\Rightarrow f_*\\mu.\n\\]这里推前测度由 $f_*\\mu(B)=\\mu(f^{-1}(B))$ 定义，对每个 Borel 集 $B\\subset\\R^k$ 均成立。",
+    "answer": "固定闭集 $F\\subseteq\\R^k$，其原像 $A=f^{-1}(F)$ 是 Borel 集。为对闭集 $\\overline A$ 应用 Portmanteau 定理，先估计取闭包所增加的质量。若 $x\\in\\overline A\\setminus D_f$，取 $x_j\\in A$ 满足 $x_j\\to x$。由 $x$ 处的连续性得 $f(x_j)\\to f(x)$。各 $f(x_j)\\in F$，且 $F$ 闭，故 $f(x)\\in F$。于是\\[\n \\overline A\\setminus A\\subseteq D_f,\\qquad\n \\mu(\\overline A)=\\mu(A)+\\mu(\\overline A\\setminus A)=\\mu(A).\n\\]在定义域中应用闭集上界，再转回值域得\\[\n \\begin{aligned}\n \\limsup_n(f_*\\mu_n)(F)\n &=\\limsup_n\\mu_n(A)\\\\\n &\\le\\limsup_n\\mu_n(\\overline A)\\le\\mu(\\overline A)\\\\\n &=\\mu(A)=(f_*\\mu)(F).\n \\end{aligned}\n\\]这对每个闭集 $F$ 都成立，故由值域上的 Portmanteau 定理可知 $f_*\\mu_n\\Rightarrow f_*\\mu$。"
+  },
+  {
+    "id": "A8.19",
+    "title": "映射随序列变化的连续映射定理",
+    "problem": "设 $X_n\\dto X_0$，且 $g_n:\\R\\to\\R$（$n\\ge0$）可测。定义\\[\n D=\\{x:\\text{there is }x_n\\to x\\text{ with }g_n(x_n)\\not\\to g_0(x)\\}.\n\\]假设 $D$ 可测且 $\\Pp(X_0\\in D)=0$。证明 $g_n(X_n)\\dto g_0(X_0)$。",
+    "answer": "由 Skorokhod 表示定理，取 $Y_n$ 使 $\\Law(Y_n)=\\Law(X_n)$ 对所有 $n\\ge0$ 成立，且 $Y_n\\asto Y_0$。定义事件\\[\n B=\\{Y_n\\to Y_0\\}\\cap\\{Y_0\\notin D\\}.\n\\]其补集的概率至多为 $\\Pp(Y_n\\not\\to Y_0)+\\Pp(X_0\\in D)=0$。任取 $\\omega\\in B$，令 $x=Y_0(\\omega)$、$x_n=Y_n(\\omega)$。由 $D$ 定义的否定得\\[\n x\\notin D\\quad\\Longrightarrow\\quad\n g_n(x_n)\\to g_0(x)\\ \\text{for every sequence }x_n\\to x.\n\\]于是 $g_n(Y_n)\\asto g_0(Y_0)$。对任意有界连续函数 $h$，由控制收敛定理得\\[\n \\begin{aligned}\n \\E h(g_n(X_n))&=\\E h(g_n(Y_n))\\\\\n &\\longrightarrow\\E h(g_0(Y_0))=\\E h(g_0(X_0)).\n \\end{aligned}\n\\]即使自变量和映射均随 $n$ 变化，所求依分布收敛仍成立。"
+  },
+  {
+    "id": "D4",
+    "title": "乘积分布的弱收敛",
+    "problem": "设 $\\mu_n,\\mu$ 是 $\\R^d$ 上的 Borel 概率测度，$\\nu_n,\\nu$ 是 $\\R^k$ 上的 Borel 概率测度。假设有弱收敛 $\\mu_n\\Rightarrow\\mu$ 和 $\\nu_n\\Rightarrow\\nu$。证明\\[\n \\mu_n\\otimes\\nu_n\\Rightarrow\\mu\\otimes\\nu.\n\\]乘积测度满足 $(\\mu\\otimes\\nu)(A\\times B)=\\mu(A)\\nu(B)$，其中 $A,B$ 为 Borel 集。",
+    "answer": "分别对两个欧氏空间用 Skorokhod 表示定理，得到 $X_n\\asto X$，其所在空间为 $(\\Omega_1,P_1)$，分布为 $\\mu_n,\\mu$；以及 $Y_n\\asto Y$，其所在空间为 $(\\Omega_2,P_2)$，分布为 $\\nu_n,\\nu$。在概率测度为 $P_1\\otimes P_2$ 的乘积空间上，令 $X_n$ 仅依赖 $\\omega_1$，$Y_n$ 仅依赖 $\\omega_2$。对矩形有\\[\n \\begin{aligned}\n \\Pp(X_n\\in A,Y_n\\in B)\n &=P_1(X_n\\in A)P_2(Y_n\\in B)\\\\\n &=\\mu_n(A)\\nu_n(B).\n \\end{aligned}\n\\]矩形族唯一确定分布，故该随机向量具有所需的乘积分布。同理可处理 $(X,Y)$。两个概率为一的收敛事件的笛卡尔积仍有概率一，因此 $(X_n,Y_n)\\asto(X,Y)$。对有界连续函数 $h$，由控制收敛定理得\\[\n \\begin{aligned}\n \\int h\\,d(\\mu_n\\otimes\\nu_n)&=\\E h(X_n,Y_n)\\\\\n &\\longrightarrow \\E h(X,Y)=\\int h\\,d(\\mu\\otimes\\nu).\n \\end{aligned}\n\\]这里用乘积空间保证了题设所需的独立性。"
+  },
+  {
+    "id": "A9.33",
+    "title": "系数收敛的仿射变换",
+    "problem": "设 $X_n\\dto X$，实常数列 $a_n,b_n$ 满足 $a_n\\to a$、$b_n\\to b$。直接用特征函数证明 $a_nX_n+b_n\\dto aX+b$。",
+    "answer": "记 $\\phi_n(s)=\\E e^{isX_n}$、$\\phi(s)=\\E e^{isX}$。固定 $t$，所求特征函数为\\[\n \\E e^{it(a_nX_n+b_n)}=e^{itb_n}\\phi_n(a_nt).\n\\]弱收敛只直接控制 $\\phi_n(at)\\to\\phi(at)$ 在固定参数 $at$ 处的值。为处理变化的参数，取 $M$ 满足 $\\Pp(|X|\\ge M)<\\varepsilon$。由闭集上界得 $\\limsup_n\\Pp(|X_n|>M)\\le\\varepsilon$。利用 $|e^{iu}-e^{iv}|\\le\\min(2,|u-v|)$，并在 $|X_n|=M$ 处分割，得\\[\n \\begin{aligned}\n |\\phi_n(a_nt)-\\phi_n(at)|\n &\\le \\E\\min(2,|t||a_n-a||X_n|)\\\\\n &\\le |t|M|a_n-a|+2\\Pp(|X_n|>M).\n \\end{aligned}\n\\]上极限至多为 $2\\varepsilon$。令 $\\varepsilon\\downarrow0$，再加上固定参数处的误差，即得\\[\n e^{itb_n}\\phi_n(a_nt)\\longrightarrow e^{itb}\\phi(at)\n =\\E e^{it(aX+b)}.\n\\]由连续性定理得结论，也涵盖 $a=0$ 的情形。"
+  },
+  {
+    "id": "A8.14",
+    "title": "高维球面上随机点的一个坐标",
+    "problem": "对每个 $n\\ge1$，设 $X_n$ 在球面 $\\{x\\in\\R^n:\\sum_{j=1}^nx_j^2=n\\}$ 上均匀分布。证明其第一坐标依分布收敛于 $\\Nlaw(0,1)$。",
+    "answer": "令 $Z_1,Z_2,\\ldots$ 为独立标准正态随机变量，记 $Z^{(n)}=(Z_1,\\ldots,Z_n)$。其联合密度为\\[\n (2\\pi)^{-n/2}\\exp(-\\|z\\|^2/2).\n\\]在极坐标下，径向因子 $r^{n-1}e^{-r^2/2}$ 与方向无关，故方向在单位球面上均匀分布。乘以 $\\sqrt n$ 得\\[\n X_n\\ \\stackrel{d}{=}\\ \\sqrt n\\,\\frac{Z^{(n)}}{\\|Z^{(n)}\\|},\n \\qquad X_{n,1}\\ \\stackrel{d}{=}\\ \n \\frac{Z_1}{\\sqrt{n^{-1}\\sum_{j=1}^n Z_j^2}}.\n\\]当 $n=1$ 时，均匀性即 $Z_1$ 的符号等概率取正负。由于 $\\E Z_j^2=1$，由强大数定律及连续性得\\[\n \\sqrt{n^{-1}\\sum_{j=1}^n Z_j^2}\\asto1,\\qquad\n \\frac{Z_1}{\\sqrt{n^{-1}\\sum_{j=1}^n Z_j^2}}\\asto Z_1.\n\\]这组同分布副本几乎处处收敛，故原变量满足 $X_{n,1}\\dto\\Nlaw(0,1)$。"
+  },
+  {
+    "id": "A8.31",
+    "title": "矩有界时均值和方差的收敛",
+    "problem": "设 $X_n\\dto X_0$，且存在 $\\delta>0$ 使得\\[\n \\sup_{n\\ge1}\\E|X_n|^{2+\\delta}<\\infty.\n\\]证明 $\\E|X_0|^2<\\infty$、$\\E X_n\\to\\E X_0$ 以及 $\\Var(X_n)\\to\\Var(X_0)$。",
+    "answer": "多项式通常无界，仅凭弱收敛不能将极限移入期望。令 $p=2+\\delta$、$C=\\sup_{n\\ge1}\\E|X_n|^p$，先用有界连续函数 $|x|^p\\wedge M$ 检验。固定 $M$，则\\[\n \\E(|X_0|^p\\wedge M)=\\lim_n\\E(|X_n|^p\\wedge M)\\le C.\n\\]由单调收敛定理得 $\\E|X_0|^p\\le C$，从而 $\\E|X_0|^2\\le1+C$。对 $j=1,2$ 和 $K>0$，在尾部使用 $j-p<0$ 得\\[\n \\begin{aligned}\n \\E[|X_n|^j\\ind_{\\{|X_n|>K\\}}]\n &\\le K^{j-p}\\E|X_n|^p\\\\\n &\\le CK^{j-p}\\quad(n\\ge0).\n \\end{aligned}\n\\]在 $\\pm K$ 处用 $c_K(x)=\\max(-K,\\min(K,x))$ 截断。函数 $c_K^j$ 有界连续，误差至多为 $|x|^j\\ind_{\\{|x|>K\\}}$，故\\[\n \\begin{aligned}\n |\\E X_n^j-\\E X_0^j|\n &\\le |\\E c_K(X_n)^j-\\E c_K(X_0)^j|+2CK^{j-p}.\n \\end{aligned}\n\\]先令 $n\\to\\infty$ 并保持 $K$ 固定，再令 $K\\to\\infty$。一、二阶矩均收敛，故\\[\n \\Var(X_n)=\\E X_n^2-(\\E X_n)^2\n \\longrightarrow \\E X_0^2-(\\E X_0)^2=\\Var(X_0).\n\\]"
+  },
+  {
+    "id": "A8.30",
+    "title": "用均值和标准差替换一般的中心与尺度",
+    "problem": "设 $a_n>0$、$b_n\\in\\R$，令 $Z_n=(X_n-b_n)/a_n$。假设 $Z_n\\dto Y$，其中 $Y$ 服从总质量为一的非退化分布，且存在 $\\delta>0$ 使得\\[\n \\sup_n\\E|Z_n|^{2+\\delta}<\\infty.\n\\]证明 $Y$ 的均值有限，方差有限且为正，并证明\\[\n \\frac{X_n-\\E X_n}{\\sqrt{\\Var(X_n)}}\n \\dto\\frac{Y-\\E Y}{\\sqrt{\\Var(Y)}}.\n\\]还需说明当 $n$ 充分大时分母为正。",
+    "answer": "令 $p=2+\\delta$、$C=\\sup_n\\E|Z_n|^p$。用 $|z|^p\\wedge K$ 检验弱收敛，再由单调收敛定理得 $\\E|Y|^p\\le C$。对 $j=1,2$ 和每个 $W$（取自 $Y,Z_1,Z_2,\\ldots$），有\\[\n \\E[|W|^j\\ind_{\\{|W|>K\\}}]\\le CK^{j-p}\\longrightarrow0.\n\\]对有界连续函数 $(\\max(-K,\\min(K,z)))^j$ 应用弱收敛，并在两端使用上述尾界，得 $\\E Z_n^j\\to\\E Y^j$。于是\\[\n m_n=\\E Z_n\\to m=\\E Y,\\qquad\n s_n^2=\\E Z_n^2-m_n^2\\to s^2=\\Var(Y).\n\\]若 $s^2=0$，则由 $\\E(Y-m)^2=0$ 可知 $Y=m$ 几乎处处成立，与非退化性矛盾。故 $s^2>0$ 且最终 $s_n^2>s^2/2$。由 $X_n=b_n+a_n Z_n$ 和 $a_n>0$ 得 $\\E X_n=b_n+a_nm_n$ 和 $\\sqrt{\\Var(X_n)}=a_ns_n$。约去确定性尺度，再结合 $s_n\\to s>0$ 应用 Slutsky 定理，得\\[\n \\frac{X_n-\\E X_n}{\\sqrt{\\Var(X_n)}}\n =\\frac{a_n(Z_n-m_n)}{a_ns_n}\n =\\frac{Z_n-m_n}{s_n}\\dto\\frac{Y-m}{s}.\n\\]"
+  },
+  {
+    "id": "A8.36",
+    "title": "弱收敛分布列的重新加权",
+    "problem": "设概率分布满足 $F_n\\Rightarrow F_0$，且 $g:\\R\\to[0,\\infty)$ 连续，$\\int g\\,dF_n=1$ 对所有 $n\\ge0$ 成立。定义概率分布\\[\n G_n(A)=\\int_Ag(x)\\,F_n(dx),\\qquad A\\in\\mathcal B(\\R).\n\\]证明 $G_n\\Rightarrow G_0$。",
+    "answer": "固定有界连续函数 $h$。要处理可能无界的乘积 $hg$，记 $I_n(f)=\\int f\\,dF_n$、$g_K=\\min(g,K)$。由于 $g_K$ 和 $hg_K$ 对每个固定的 $K$ 都有界连续，故\\[\n I_n(g_K)\\to I_0(g_K),\\qquad I_n(hg_K)\\to I_0(hg_K).\n\\]由 $g-g_K\\ge0$ 和 $I_n(g)=1$，截断损失的质量恰为\\[\n |I_n(hg)-I_n(hg_K)|\n \\le\\|h\\|_\\infty I_n(g-g_K)\n =\\|h\\|_\\infty(1-I_n(g_K)).\n\\]分别在 $F_n$ 和 $F_0$ 下应用这一估计。固定 $K$ 时，中间的截断积分之差趋于零。因此\\[\n \\limsup_n|I_n(hg)-I_0(hg)|\n \\le2\\|h\\|_\\infty(1-I_0(g_K)).\n\\]当 $K\\uparrow\\infty$ 时，由单调收敛定理得 $I_0(g_K)\\uparrow I_0(g)=1$。故 $\\int h\\,dG_n=I_n(hg)\\to I_0(hg)=\\int h\\,dG_0$，弱收敛得证。"
+  },
+  {
+    "id": "A8.13",
+    "title": "常见分布族内的弱收敛",
+    "problem": "设 $N_n\\sim\\Nlaw(m_n,v_n)$（$n\\ge0$），其中 $m_n\\in\\R$、$v_n\\ge0$，方差为零时理解为单点分布。证明 $N_n\\dto N_0$ 当且仅当 $m_n\\to m_0$ 且 $v_n\\to v_0$。对以下两族分布（均以 $n\\ge0$ 为指标），同样给出依分布收敛与参数收敛之间的等价关系。第一族为 $P_n\\sim\\mathrm{Poisson}(\\lambda_n)$，其中 $\\lambda_n\\ge0$，目标为泊松分布 $P_0$。第二族为指数随机变量 $E_n$，均值为 $b_n>0$，目标为均值为正的指数随机变量 $E_0$。",
+    "answer": "\\textbf{正态分布。}记 $\\phi_n(t)=\\exp(itm_n-v_nt^2/2)$。弱收敛蕴含特征函数逐点收敛。先取模消去未知均值，得\\[\n |\\phi_n(1)|=e^{-v_n/2}\\to e^{-v_0/2}>0\n \\quad\\Longrightarrow\\quad v_n\\to v_0.\n\\]对每个 $t$，可还原出单点分布的特征函数\\[\n e^{itm_n}=\\phi_n(t)e^{v_nt^2/2}\\to \\phi_0(t)e^{v_0t^2/2}=e^{itm_0}.\n\\]由连续性定理得 $\\delta_{m_n}\\Rightarrow\\delta_{m_0}$。用 $\\min(1,|x-m_0|)$ 检验得 $m_n\\to m_0$。反之，若参数收敛，则 $m_n+\\sqrt{v_n}Z\\asto m_0+\\sqrt{v_0}Z$，这里各项共用一个标准正态变量 $Z$，即使 $v_0=0$ 也成立。由边缘分布即得所求弱极限。\n\n\\textbf{泊松分布。}点 $1/2$ 是所有泊松分布函数的连续点。因此\\[\n e^{-\\lambda_n}=\\Pp(P_n\\le1/2)\\to e^{-\\lambda_0}\n \\quad\\Longrightarrow\\quad\\lambda_n\\to\\lambda_0.\n\\]反之，各概率质量 $e^{-\\lambda_n}\\lambda_n^k/k!$ 收敛到相应目标值。对 $k=0$，即使底数为零也将该幂视为一。在任一有限阈值处，分布函数是有限项概率质量之和。\n\n\\textbf{指数分布。}在一处的生存概率唯一确定正均值，故\\[\n \\Pp(E_n>1)=e^{-1/b_n}\\to e^{-1/b_0}\n \\quad\\Longrightarrow\\quad b_n\\to b_0.\n\\]反之，$1-e^{-x/b_n}\\to1-e^{-x/b_0}$ 对 $x\\ge0$ 成立，各分布函数在 $x<0$ 时均为零。故三族中参数收敛均等价于弱收敛。"
+  },
+  {
+    "id": "A8.20",
+    "title": "几何等待时间的指数极限",
+    "problem": "对 $0<p<1$，令 $V_p$ 表示独立伯努利 $(p)$ 试验中首次成功的试验序号，即\\[\n \\Pp(V_p\\ge n)=(1-p)^{n-1},\\qquad n\\ge1.\n\\]证明 $pV_p\\dto E$ 在 $p\\downarrow0$ 时成立，其中 $E$ 的密度为 $e^{-x}\\ind_{(0,\\infty)}(x)$。",
+    "answer": "固定 $x>0$，令 $k=\\lfloor x/p\\rfloor$。因 $V_p$ 从第一次试验开始计数，\\[\n \\Pp(pV_p>x)=\\Pp(V_p\\ge k+1)=(1-p)^k.\n\\]指数趋于无穷，底数趋于一。取对数并利用 $x-p<pk\\le x$ 得\\[\n \\log\\Pp(pV_p>x)\n =(pk)\\frac{\\log(1-p)}{p}\\longrightarrow x(-1)=-x.\n\\]取指数得极限 $e^{-x}$。对 $x\\le0$，生存概率恒为一。极限分布函数等于 $1-e^{-x}$（在 $x>0$ 上），其余处为零，处处连续，密度为 $e^{-x}\\ind_{(0,\\infty)}(x)$。故 $pV_p\\dto E$。"
+  },
+  {
+    "id": "A8.21",
+    "title": "首次出现重复结果的时刻",
+    "problem": "给定整数 $m\\ge1$，设 $Y_1,Y_2,\\ldots$ 相互独立，均匀分布于 $\\{1,\\ldots,m\\}$。令 $V_m=\\inf\\{n\\ge2:Y_n\\in\\{Y_1,\\ldots,Y_{n-1}\\}\\}$。验证\\[\n \\Pp(V_m>n)=\\prod_{j=2}^{n}\\left(1-\\frac{j-1}{m}\\right)\n \\quad(1\\le n\\le m+1),\n\\]约定空积为一。证明 $V_m/\\sqrt m\\dto V$，其中 $\\Pp(V>x)=e^{-x^2/2}$ 对 $x>0$ 成立。",
+    "answer": "事件 $V_m>j-1$ 表示前 $j-1$ 次结果互异，尚余 $m-j+1$ 个值未出现。由独立性，对 $2\\le j\\le m+1$ 有\\[\n \\Pp(V_m>j\\mid V_m>j-1)=\\frac{m-j+1}{m}.\n\\]从 $\\Pp(V_m>1)=1$ 开始逐次相乘条件概率得\\[\n \\Pp(V_m>n)=\\prod_{k=1}^{n-1}(1-k/m).\n\\]空积为一，在 $k=m$ 处的因子为零。固定 $x>0$，令 $n=\\lfloor x\\sqrt m\\rfloor$。则 $n/\\sqrt m\\to x$ 且 $n/m\\to0$。最终乘积中的每个 $u=k/m$ 均属于 $[0,1/2]$，在该区间上有\\[\n 0\\le-\\log(1-u)-u=\\int_0^u\\frac{t}{1-t}\\,dt\\le u^2.\n\\]误差之和至多为 $\\sum_{k<n} k^2/m^2\\le n^3/m^2\\to0$。于是\\[\n \\begin{aligned}\n \\log\\Pp(V_m/\\sqrt m>x)\n &=\\sum_{k=1}^{n-1}\\log(1-k/m)\\\\\n &=-\\frac{n(n-1)}{2m}+o(1)\\longrightarrow -x^2/2.\n \\end{aligned}\n\\]取指数即得所求尾概率 $e^{-x^2/2}$（$x>0$）。当 $x\\le0$ 时尾概率为一，二者确定了连续的极限分布函数。"
+  },
+  {
+    "id": "A9.4",
+    "title": "独立均匀随机变量的林德伯格条件",
+    "problem": "设 $U_k$ 相互独立，分别均匀分布于 $[-a_k,a_k]$，其中 $a_k\\ge0$ 为不全为零的常数。约定 $a_k=0$ 时 $U_k=0$。令\\[\n S_n=\\sum_{k=1}^nU_k,\n \\qquad B_n^2=\\Var(S_n)=\\frac13\\sum_{k=1}^na_k^2.\n\\]\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 假设 $\\sup_ka_k<\\infty$ 且 $\\sum_{k\\ge1}a_k^2=\\infty$。证明林德伯格条件\\[\n \\frac1{B_n^2}\\sum_{k=1}^n\n \\E\\bigl[U_k^2\\ind_{\\{|U_k|>\\varepsilon B_n\\}}\\bigr]\\to0\n \\quad\\text{for every }\\varepsilon>0,\n\\]并推出 $S_n/B_n\\dto\\Nlaw(0,1)$。\n\\item 若 $0<\\sum_{k\\ge1}a_k^2<\\infty$，证明林德伯格条件不成立。\n\\end{enumerate}\n仅对分母为正的充分大的 $n$ 作标准化。",
+    "answer": "对 $a_k>0$，由对称性得 $\\E U_k=0$，积分得\\[\n \\E U_k^2=\\frac1{2a_k}\\int_{-a_k}^{a_k}u^2\\,du\n =\\frac{a_k^2}{3}.\n\\]当 $a_k=0$ 时上述矩公式仍成立。由独立性得 $B_n^2=\\sum_{k\\le n}a_k^2/3$。记 $L_n(\\varepsilon)$ 为归一化的林德伯格和。\n\n\\textbf{(a)} 此时 $B_n\\to\\infty$。固定 $\\varepsilon>0$，取充分大的 $n$ 使 $M=\\sup_k a_k<\\varepsilon B_n$。该界对所有 $k\\le n$ 同时成立，故\\[\n |U_k|\\le a_k\\le M<\\varepsilon B_n\n \\quad\\Longrightarrow\\quad L_n(\\varepsilon)=0.\n\\]独立中心化项 $U_k/B_n$ 的总方差为一。由林德伯格定理得 $S_n/B_n\\dto\\Nlaw(0,1)$。\n\n\\textbf{(b)} 记 $B=\\lim_nB_n\\in(0,\\infty)$。固定一个 $j$ 满足 $a_j>0$，取 $\\varepsilon=a_j/(2B)$。则 $\\varepsilon B_n\\le a_j/2$。对 $n\\ge j$，仅第 $j$ 项就给出\\[\n \\begin{aligned}\n L_n(\\varepsilon)\n &\\ge \\frac{\\E[U_j^2\\ind_{\\{|U_j|>a_j/2\\}}]}{B^2}\\\\\n &=\\frac{1}{a_jB^2}\\int_{a_j/2}^{a_j}u^2\\,du\n =\\frac{7a_j^2}{24B^2}>0.\n \\end{aligned}\n\\]林德伯格条件要求每个正截断水平下都趋于零，故此条件不成立。"
+  },
+  {
+    "id": "A9.19",
+    "title": "均值各异的指数随机变量",
+    "problem": "设 $E_k$ 为相互独立的指数随机变量，均值分别为 $\\mu_k>0$，定义 $B_n^2=\\sum_{k=1}^n\\mu_k^2$。在条件\\[\n \\max_{1\\le k\\le n}\\frac{\\mu_k^2}{B_n^2}\\longrightarrow0,\n\\]下证明 $B_n^{-1}\\sum_{k=1}^n(E_k-\\mu_k)\\dto\\Nlaw(0,1)$。\n\n\\emph{勘误。}已按方差的量级修正原题中的小量条件。",
+    "answer": "令 $W_k=E_k/\\mu_k$。则 $\\Pp(W_k>x)=e^{-x}$ 对 $x\\ge0$ 成立。故 $\\E W_k=1$、$\\E W_k^2=2$ 和 $c=\\int_0^\\infty|w-1|^3 e^{-w}\\,dw<\\infty$。缩放后得\\[\n \\Var(E_k)=\\mu_k^2,\\qquad \\E|E_k-\\mu_k|^3=c\\mu_k^3.\n\\]总方差为 $B_n^2$。将 $\\mu_k$ 的三次幂拆开，取出一个因子用最大值控制，留下两个因子组成总方差，得\\[\n \\begin{aligned}\n \\frac{\\sum_{k\\le n}\\E|E_k-\\mu_k|^3}{B_n^3}\n &\\le c\\,\\frac{\\max_{k\\le n}\\mu_k}{B_n}\n       \\frac{\\sum_{k\\le n}\\mu_k^2}{B_n^2}\\\\\n &=c\\sqrt{\\max_{k\\le n}\\mu_k^2/B_n^2}\\longrightarrow0.\n \\end{aligned}\n\\]这正是三阶李雅普诺夫条件，由此得独立中心化项的中心极限定理。\n\n\\textbf{尺度为何重要。}若 $\\mu_k=1/k$，原题的均值占比 $1/\\sum_{k\\le n}k^{-1}$ 趋于零，但 $B_n^2\\to B^2=\\sum_{k\\ge1}k^{-2}<\\infty$。为直接验证失败，令 $T_n=\\sum_{k\\le n}(E_k-\\mu_k)/B_n$、$x_k=\\mu_k^2/B_n^2$。积分得 $\\E e^{itE_k}=(1-it\\mu_k)^{-1}$。中心化只改变相位，故\\[\n \\begin{aligned}\n \\log|\\E e^{iT_n}|\n &=-\\tfrac12\\sum_{k\\le n}\\log(1+x_k)\\\\\n &\\ge-\\tfrac12+\\tfrac12[x_1-\\log(1+x_1)].\n \\end{aligned}\n\\]其中 $\\log(1+x_k)\\le x_k$ 对 $k\\ge2$ 成立，且 $\\sum x_k=1$。由于 $x_1\\to1/B^2>0$，极限下界严格大于标准正态特征函数模的对数 $-1/2$。故原条件不足以推出正态极限。"
+  },
+  {
+    "id": "A9.17",
+    "title": "林德伯格条件成立而所有李雅普诺夫条件均失效",
+    "problem": "\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 构造实随机变量 $Y$，使 $\\E Y=0$、$0<\\E Y^2<\\infty$，但 $\\E|Y|^{2+\\delta}=\\infty$ 对每个 $\\delta>0$ 均成立。请给出具体的概率密度，不能只描述尾部性态。\n\\item 设 $Y_1,Y_2,\\ldots$ 独立同分布且具有上述分布，令 $\\sigma^2=\\Var(Y_1)$、$B_n=\\sigma\\sqrt n$。证明林德伯格条件成立，但对每个 $\\delta>0$ 都有\\[\n B_n^{-(2+\\delta)}\\sum_{k=1}^n\\E|Y_k|^{2+\\delta}\\not\\longrightarrow0.\n\\]\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a)} 需要使 $y^2f(y)$ 可积，而任何更高的正次幂矩都发散。取\\[\n f(y)=\n \\begin{cases}\n \\dfrac{c}{|y|^3\\log^2|y|},&|y|\\ge e,\\\\\n 0,&|y|<e,\n \\end{cases}\n \\qquad\n c^{-1}=2\\int_e^\\infty\\frac{dx}{x^3\\log^2 x}.\n\\]归一化积分为正且不超过 $2\\int_e^\\infty x^{-3}\\,dx$。代入 $u=\\log x$ 得\\[\n \\begin{aligned}\n \\E Y^2&=2c\\int_e^\\infty\\frac{dx}{x\\log^2 x}\n =2c\\int_1^\\infty u^{-2}\\,du=2c,\\\\\n \\E|Y|^{2+\\delta}&=2c\\int_1^\\infty e^{\\delta u}u^{-2}\\,du=\\infty.\n \\end{aligned}\n\\]对每个 $\\delta>0$，最后一个被积函数最终大于一。二阶矩有限保证可积，由对称性得 $\\E Y=0$。\n\n\\textbf{(b)} 由于 $B_n^2=n\\sigma^2$ 且 $\\sigma^2=2c$，对固定的 $\\varepsilon>0$，当 $\\varepsilon B_n\\ge e$ 时有\\[\n \\begin{aligned}\n L_n(\\varepsilon)\n &=\\frac{\\E[Y^2\\ind_{\\{|Y|>\\varepsilon B_n\\}}]}{\\sigma^2}\\\\\n &=\\int_{\\varepsilon B_n}^\\infty\\frac{dx}{x\\log^2 x}\n =\\frac1{\\log(\\varepsilon B_n)}\\longrightarrow0.\n \\end{aligned}\n\\]但 $n\\E|Y|^{2+\\delta}/B_n^{2+\\delta}=\\infty$ 对每个 $n$ 和 $\\delta>0$ 均成立。\n\n对任意中心化三角阵，由逐点估计 $\\ind_{\\{|y|>\\varepsilon B_n\\}}\\le |y|^\\delta/(\\varepsilon B_n)^\\delta$ 得\\[\n L_n(\\varepsilon)\\le\\varepsilon^{-\\delta}\n \\frac{\\sum_{k\\le n}\\E|Y_k|^{2+\\delta}}{B_n^{2+\\delta}}.\n\\]故李雅普诺夫条件蕴含林德伯格条件。上述密度说明反向推论不成立。"
+  },
+  {
+    "id": "A9.34",
+    "title": "不满足林德伯格条件的正态和",
+    "problem": "设 $X_k$ 相互独立且 $X_k\\sim\\Nlaw(0,\\sigma_k^2)$，令 $S_n=\\sum_{k=1}^nX_k$、$s_n^2=\\sum_{k=1}^n\\sigma_k^2$。选取一列正的方差，使得\\[\n \\max_{1\\le k\\le n}\\frac{\\sigma_k^2}{s_n^2}\\not\\longrightarrow0.\n\\]验证 $S_n/s_n$ 对每个 $n$ 都严格服从标准正态分布，尽管林德伯格条件不成立。解释这与充分性定理为何不矛盾。",
+    "answer": "取 $\\sigma_k^2=2^k$。末项最大，且\\[\n s_n^2=2^{n+1}-2,\\qquad\n \\max_{k\\le n}\\frac{\\sigma_k^2}{s_n^2}\n =\\frac{2^n}{2^{n+1}-2}\\longrightarrow\\tfrac12.\n\\]由独立性，标准化和的特征函数分解为\\[\n \\E e^{it S_n/s_n}\n =\\prod_{k\\le n}\\exp\\!\\left(-\\frac{t^2\\sigma_k^2}{2s_n^2}\\right)\n =e^{-t^2/2}.\n\\]故对每个 $n$ 都恰好服从标准正态分布。记 $L_n(\\varepsilon)$ 为归一化林德伯格和。末项方差中低于截断水平的部分至多为 $\\varepsilon^2s_n^2$，余下部分计入该和，故\\[\n \\begin{aligned}\n \\frac{\\sigma_n^2}{s_n^2}\n &\\le\\varepsilon^2+\n \\frac{\\E[X_n^2\\ind_{\\{|X_n|>\\varepsilon s_n\\}}]}{s_n^2}\\\\\n &\\le\\varepsilon^2+L_n(\\varepsilon).\n \\end{aligned}\n\\]令 $\\varepsilon=1/2$ 得 $\\liminf_nL_n(1/2)\\ge1/2-1/4=1/4$。林德伯格条件是正态极限的充分条件。逆命题还要求最大方差占比趋于零，此处不满足。"
+  },
+  {
+    "id": "A9.3",
+    "title": "正态极限的方差与方差的极限不同",
+    "problem": "设 $X_k$ 相互独立，$X_1$ 等概率取正一或负一，对 $k\\ge2$ 假设\\[\n \\Pp(X_k=1)=\\Pp(X_k=-1)=\\tfrac12(1-k^{-2}),\n \\qquad\n \\Pp(X_k=k)=\\Pp(X_k=-k)=\\frac1{2k^2}.\n\\]令 $S_n=\\sum_{k=1}^nX_k$。用截断法或耦合法证明\\[\n S_n/\\sqrt n\\dto\\Nlaw(0,1),\n \\qquad \\Var(S_n/\\sqrt n)\\longrightarrow2.\n\\]",
+    "answer": "令 $R_k=\\operatorname{sgn}(X_k)$。由对称性和独立性，它们是独立同分布的等概率正负号，均值为零、方差为一。只有绝对值异常大时才有非零误差，且\\[\n \\sum_{k\\ge1}\\Pp(X_k\\ne R_k)=\\sum_{k\\ge2}k^{-2}<\\infty.\n\\]由 Borel–Cantelli 引理，$C_n=\\sum_{k\\le n}(X_k-R_k)$ 几乎处处最终等于有限随机常数。故 $C_n/\\sqrt n\\asto0$。对符号序列用中心极限定理，再用 Slutsky 定理得\\[\n \\frac{S_n}{\\sqrt n}=\\frac{\\sum_{k\\le n}R_k}{\\sqrt n}\n +\\frac{C_n}{\\sqrt n}\\dto\\Nlaw(0,1).\n\\]另一方面，$\\E X_k=0$，且对 $k\\ge2$ 有\\[\n \\E X_k^2=(1-k^{-2})\\cdot1+k^{-2}\\cdot k^2=2-k^{-2}.\n\\]当 $k=1$ 时该式也等于一。独立变量的方差相加得\\[\n \\Var(S_n/\\sqrt n)=2-\\frac1n\\sum_{k=1}^n k^{-2}\\longrightarrow2.\n\\]稀有跳跃经归一化后逐条路径消失，却在 $k\\ge2$ 时给每个二阶矩增加一。若标准化和的平方一致可积，其期望应趋于一，故此处不一致可积。"
+  },
+  {
+    "id": "A9.11",
+    "title": "标准化部分和不存在依概率极限",
+    "problem": "设 $X_1,X_2,\\ldots$ 独立同分布，均值为零，方差为一，记 $S_n=\\sum_{k=1}^nX_k$。由中心极限定理有 $S_n/\\sqrt n\\dto\\Nlaw(0,1)$。证明 $S_n/\\sqrt n$ 不可能依概率收敛到原概率空间上的任何随机变量。",
+    "answer": "比较长度相同且互不相交的两个区段。假设 $T_n=S_n/\\sqrt n\\pto T$，则 $T_n\\dto T$，由中心极限定理及极限分布的唯一性得 $T\\sim\\Nlaw(0,1)$。另有 $T_{2n}\\pto T$。记 $V_n=(S_{2n}-S_n)/\\sqrt n$。第二段由 $n$ 个独立同分布项构成，与第一段同分布，故\\[\n \\Law(V_n)=\\Law(T_n),\\qquad V_n\\dto\\Nlaw(0,1).\n\\]但在原概率空间上还有 $V_n=\\sqrt2\\,T_{2n}-T_n$。由三角不等式得\\[\n |V_n-(\\sqrt2-1)T|\n \\le\\sqrt2\\,|T_{2n}-T|+|T_n-T|\\pto0.\n\\]这将给出另一个极限分布\\[\n V_n\\dto(\\sqrt2-1)T\\sim\\Nlaw(0,(\\sqrt2-1)^2).\n\\]因 $(\\sqrt2-1)^2\\ne1$，两个极限分布不同，故 $T_n$ 不可能在原空间上依概率收敛。这里相减时用到了两列依概率收敛到同一个 $T$ 的假设。"
+  },
+  {
+    "id": "A9.1",
+    "title": "三角阵的中心极限定理",
+    "problem": "对每个 $n\\ge1$，设 $X_{1,n},\\ldots,X_{n,n}$ 相互独立且 $\\E X_{k,n}=0$。令 $S_n=\\sum_{k=1}^nX_{k,n}$，假设 $\\Var(S_n)=1$，且对每个 $\\varepsilon>0$ 均有\\[\n \\sum_{k=1}^n\\E\\bigl[X_{k,n}^2\\ind_{\\{|X_{k,n}|>\\varepsilon\\}}\\bigr]\n \\longrightarrow0.\n\\]仿照林德伯格–费勒定理的充分性证明，证得 $S_n\\dto\\Nlaw(0,1)$。",
+    "answer": "\\textbf{控制最大方差。}令 $v_{kn}=\\E X_{k,n}^2$，用 $L_n(\\varepsilon)$ 表示题设的和。由独立性和中心化得 $\\sum_k v_{kn}=1$。在 $\\varepsilon$ 处分割每个二阶矩，得\\[\n v_{kn}\\le\\varepsilon^2+\\E[X_{k,n}^2\\ind_{\\{|X_{k,n}|>\\varepsilon\\}}]\n \\le\\varepsilon^2+L_n(\\varepsilon).\n\\]取最大值再取上极限，所得上界为 $\\varepsilon^2$，对每个 $\\varepsilon>0$ 都成立。故 $\\max_k v_{kn}\\to0$。\n\n\\textbf{展开各因子。}固定 $t\\in\\R$。由中心化消去一次项，写成\\[\n R(u)=e^{iu}-1-iu+u^2/2,\\qquad\n \\E e^{itX_{k,n}}=1-\\tfrac12t^2v_{kn}+r_{kn},\n\\]其中 $r_{kn}=\\E R(tX_{k,n})$。由泰勒公式得 $|R(u)|\\le|u|^3/6$ 和 $|e^{iu}-1-iu|\\le u^2/2$，故也有 $|R(u)|\\le u^2$。截断水平以下用三次界，以上用二次界，得\\[\n \\begin{aligned}\n \\sum_k|r_{kn}|\n &\\le \\frac{|t|^3}{6}\\sum_k\\E[|X_{k,n}|^3\\ind_{\\{|X_{k,n}|\\le\\varepsilon\\}}]\n      +t^2L_n(\\varepsilon)\\\\\n &\\le |t|^3\\varepsilon/6+t^2L_n(\\varepsilon).\n \\end{aligned}\n\\]先令 $n\\to\\infty$，再令 $\\varepsilon\\downarrow0$，无需假设三阶矩存在便得 $\\sum_k|r_{kn}|\\to0$。\n\n\\textbf{将乘积化为和。}令 $z_{kn}=-t^2v_{kn}/2+r_{kn}$。由方差界和余项估计得\\[\n \\begin{gathered}\n \\max_k|z_{kn}|\\to0,\\qquad \\sum_kz_{kn}\\to-t^2/2,\\\\\n \\sum_k|z_{kn}|^2\\le\\max_k|z_{kn}|\n \\left(t^2/2+\\sum_k|r_{kn}|\\right)\\to0.\n \\end{gathered}\n\\]最终所有 $|z_{kn}|<1/2$，故 $\\log(1+z)=z+O(|z|^2)$ 对这些因子一致成立。由行内独立性得\\[\n \\E e^{itS_n}\n =\\prod_k(1+z_{kn})\n =\\exp\\left(\\sum_kz_{kn}+o(1)\\right)\\to e^{-t^2/2}.\n\\]由特征函数连续性定理得 $S_n\\dto\\Nlaw(0,1)$。"
+  },
+  {
+    "id": "A9.7",
+    "title": "无限方差分布的正态吸引域",
+    "problem": "设 $X_1,X_2,\\ldots$ 独立同分布，密度为\\[\n f(x)=|x|^{-3}\\ind_{\\{|x|>1\\}},\n \\qquad S_n=\\sum_{k=1}^nX_k.\n\\]\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 验证 $f$ 是概率密度，且 $\\E X_1=0$、$\\E X_1^2=\\infty$。\n\\item 证明即使如此仍有\\[\n \\frac{S_n}{\\sqrt{n\\log n}}\\dto\\Nlaw(0,1).\n\\]\n\\item 定义截断二阶矩函数 $U(t)=\\E[X_1^2\\ind_{\\{|X_1|\\le t\\}}]$，其中 $t>0$。对每个固定的 $x>0$，验证\\[\n \\frac{U(tx)}{U(t)}\\longrightarrow1\\qquad(t\\to\\infty).\n\\]\n\\end{enumerate}\n\n\n\\emph{勘误。}解答在每一行内采用同一个截断水平，以修正原证明。",
+    "answer": "\\textbf{(a)} 两侧尾部贡献相同，直接积分得\\[\n \\begin{gathered}\n \\int_{\\R}f(x)\\,dx=2\\int_1^\\infty x^{-3}\\,dx=1,\\\\\n \\E|X_1|=2\\int_1^\\infty x^{-2}\\,dx=2,\\qquad\n \\E X_1^2=2\\int_1^\\infty x^{-1}\\,dx=\\infty.\n \\end{gathered}\n\\]一阶绝对矩有限，由对称性得 $\\E X_1=0$。\n\n\\textbf{(b)} 对 $t\\ge1$，尾概率为 $2\\int_t^\\infty x^{-3}\\,dx=t^{-2}$。若用截断水平 $\\sqrt k$，删项概率 $1/k$ 不可求和。改取 $b_n=\\sqrt{n\\log n}$ 作为所有 $k\\le n$ 的共同截断水平，其中 $n\\ge2$。令 $Y_{k,n}=X_k\\ind_{\\{|X_k|\\le b_n\\}}$、$T_n=\\sum_{k\\le n}Y_{k,n}$。由并集上界得\\[\n \\Pp(T_n\\ne S_n)\\le n\\Pp(|X_1|>b_n)=\\frac{1}{\\log n}\\to0.\n\\]截断后各项由对称性知均值为零，并且行内独立。其矩为\\[\n \\begin{aligned}\n B_n^2=\\Var(T_n)&=2n\\int_1^{b_n}\\frac{dx}{x}\n =n(\\log n+\\log\\log n),\\\\\n \\E|Y_{k,n}|^3&=2\\int_1^{b_n}1\\,dx=2(b_n-1).\n \\end{aligned}\n\\]所以 $B_n^2/b_n^2\\to1$。三阶李雅普诺夫比值满足\\[\n \\frac{2n(b_n-1)}{B_n^3}\\sim\\frac{2n}{b_n^2}=\\frac2{\\log n}\\to0.\n\\]故 $T_n/B_n\\dto\\Nlaw(0,1)$。由于 $\\Pp(|S_n-T_n|>\\varepsilon b_n)\\le\\Pp(S_n\\ne T_n)\\to0$，由 Slutsky 定理得\\[\n \\frac{S_n}{b_n}=\\frac{B_n}{b_n}\\frac{T_n}{B_n}\n +\\frac{S_n-T_n}{b_n}\\dto\\Nlaw(0,1).\n\\]\n\n\\textbf{(c)} 对 $t>1$，有 $U(t)=2\\int_1^t x^{-1}\\,dx=2\\log t$。固定 $x>0$。最终 $t$ 和 $tx$ 均大于一，且\\[\n \\frac{U(tx)}{U(t)}=\\frac{\\log t+\\log x}{\\log t}\\longrightarrow1.\n\\]"
+  },
+  {
+    "id": "A9.12",
+    "title": "对称随机变量的截断中心极限定理",
+    "problem": "设 $X_k$ 相互独立且分布对称，即 $X_k$ 与 $-X_k$ 同分布。令 $a_n>0$，假设对每个 $t>0$ 都有\\[\n \\sum_{k=1}^n\\Pp(|X_k|>ta_n)\\longrightarrow0,\n \\qquad\n \\frac1{a_n^2}\\sum_{k=1}^n\n \\E[X_k^2\\ind_{\\{|X_k|\\le ta_n\\}}]\\longrightarrow1.\n\\]证明 $a_n^{-1}\\sum_{k=1}^nX_k\\dto\\Nlaw(0,1)$，即使未截断的随机变量未必有有限二阶矩。",
+    "answer": "用 $V_n(t)$ 表示截断水平为 $ta_n$ 时归一化的二阶矩之和。令\\[\n Y_{k,n}=\\frac{X_k}{a_n}\\ind_{\\{|X_k|\\le a_n\\}},\n \\qquad T_n=\\sum_{k\\le n}Y_{k,n}.\n\\]截断后有界且对称，故 $\\E Y_{k,n}=0$，即使 $\\E X_k$ 不存在也成立。由行内独立性得 $B_n^2=\\Var(T_n)=V_n(1)\\to1$。固定 $0<u<1$，截断变量的尾部二阶矩对应区间 $ua_n<|X_k|\\le a_n$。因此\\[\n \\begin{aligned}\n H_n(u)&=\\sum_{k\\le n}\\E[Y_{k,n}^2\\ind_{\\{|Y_{k,n}|>u\\}}]\\\\\n &=V_n(1)-V_n(u)\\longrightarrow1-1=0.\n \\end{aligned}\n\\]对 $u\\ge1$，该量为零。由于最终 $B_n\\ge1/2$，由 $H_n$ 的单调性即得归一化林德伯格条件\\[\n 0\\le B_n^{-2}H_n(\\varepsilon B_n)\\le4H_n(\\varepsilon/2)\\to0.\n\\]由林德伯格定理得 $T_n/B_n\\dto\\Nlaw(0,1)$，又由 $B_n\\to1$ 知 $T_n$ 具有相同的极限。最后\\[\n \\Pp\\left(\\frac1{a_n}\\sum_{k\\le n}X_k\\ne T_n\\right)\n \\le\\sum_{k\\le n}\\Pp(|X_k|>a_n)\\longrightarrow0.\n\\]两者之差依概率趋于零，故由 Slutsky 定理可将正态极限转回原来的和。"
+  },
+  {
+    "id": "A9.35",
+    "title": "没有有限矩的扰动",
+    "problem": "设 $X_k$ 相互独立，均值为零且方差有限，令 $s_n^2=\\sum_{k=1}^n\\Var(X_k)\\to\\infty$。假设林德伯格条件成立，从而 $s_n^{-1}\\sum_{k=1}^nX_k\\dto\\Nlaw(0,1)$。另取与上述整列变量独立的一列随机变量 $\\xi_k$，它们相互独立、分布对称且满足\\[\n \\Pp(\\xi_k=0)=1-k^{-2},\\qquad\n \\Pp(|\\xi_k|>x)=\\frac1{k^2x}\\quad(x>1).\n\\]判断 $\\xi_k$ 的期望是否存在、二阶矩是否有限。证明\\[\n \\frac1{s_n}\\sum_{k=1}^n(X_k+\\xi_k)\\dto\\Nlaw(0,1).\n\\]仅对分母为正的充分大的 $n$ 作标准化。",
+    "answer": "\\textbf{矩。}对 $x>1$，由对称性，正负两侧各占题设尾概率的一半。由非负变量的尾积分公式得\\[\n \\E\\xi_k^+=\\E\\xi_k^-\n \\ge\\int_1^\\infty\\frac{dx}{2k^2x}=\\infty.\n\\]正负部期望均为无穷，故 $\\E\\xi_k$ 无定义。用二阶矩尾积分公式得\\[\n \\E\\xi_k^2=\\int_0^\\infty 2x\\Pp(|\\xi_k|>x)\\,dx\n \\ge\\int_1^\\infty\\frac{2}{k^2}\\,dx=\\infty.\n\\]\n\n\\textbf{样本路径上的影响。}非零扰动的概率可求和，\\[\n \\sum_{k\\ge1}\\Pp(\\xi_k\\ne0)=\\sum_{k\\ge1}k^{-2}<\\infty.\n\\]由 Borel–Cantelli 引理，几乎处处只有有限多个 $\\xi_k$ 非零。因此 $\\sum_{k\\le n}\\xi_k$ 最终等于有限随机常数，除以 $s_n\\to\\infty$ 后几乎处处趋于零。由 Slutsky 定理和已知的中心极限定理得\\[\n \\frac{\\sum_{k\\le n}(X_k+\\xi_k)}{s_n}\n =\\frac{\\sum_{k\\le n}X_k}{s_n}+\\frac{\\sum_{k\\le n}\\xi_k}{s_n}\n \\dto\\Nlaw(0,1).\n\\]尺度 $s_n$ 仅由原序列 $X_k$ 确定。"
+  },
+  {
+    "id": "A8.7",
+    "title": "样本均值的平方与指数变换",
+    "problem": "设 $X_1,X_2,\\ldots$ 独立同分布，满足 $\\E X_1=\\mu$、$\\Var(X_1)=\\sigma^2<\\infty$。记 $\\overline X_n=n^{-1}\\sum_{j=1}^nX_j$，令 $Z\\sim\\Nlaw(0,1)$。证明\\[\n \\sqrt n(\\overline X_n^2-\\mu^2)\\dto2\\mu\\sigma Z,\n \\qquad\n \\sqrt n(e^{\\overline X_n}-e^\\mu)\\dto\\sigma e^\\mu Z.\n\\]解释当 $\\mu=0$ 时第一条结论的含义。导数为零时，不能由一阶展开推出非退化极限。",
+    "answer": "记 $T_n=\\sqrt n(\\overline X_n-\\mu)$。由中心极限定理得 $T_n\\dto\\sigma Z$，由弱大数定律得 $\\overline X_n\\pto\\mu$。若 $\\sigma=0$，因 $X_j=\\mu$ 几乎处处成立，两结论直接成立。\n\n\\textbf{平方。}将平方差分解，利用 $\\overline X_n+\\mu\\pto2\\mu$ 及 Slutsky 定理得\\[\n \\sqrt n(\\overline X_n^2-\\mu^2)\n =T_n(\\overline X_n+\\mu)\\dto2\\mu\\sigma Z\n\\]当 $\\mu=0$ 时，常数极限零也意味着依概率收敛。换一个尺度即可看出二次项\\[\n n\\overline X_n^2=T_n^2\\dto\\sigma^2Z^2,\n\\]当 $\\sigma>0$ 时极限非退化。\n\n\\textbf{指数。}沿 $\\mu$ 到 $x$ 的线段对导数积分，得到恒等式\\[\n e^x-e^\\mu=(x-\\mu)H(x),\\qquad\n H(x)=\\int_0^1 e^{\\mu+t(x-\\mu)}\\,dt.\n\\]由 $\\mu$ 处连续性得 $H(\\overline X_n)\\pto H(\\mu)=e^\\mu$。故\\[\n \\sqrt n(e^{\\overline X_n}-e^\\mu)\n =T_nH(\\overline X_n)\\dto\\sigma e^\\mu Z.\n\\]两个极限都是把中心极限定理中的波动项乘以一个收敛到常数的因子。"
+  },
+  {
+    "id": "A8.1",
+    "title": "二项样本比例与对数几率",
+    "problem": "设 $S_n\\sim\\mathrm{Binomial}(n,\\theta)$，其中 $0<\\theta<1$，定义 $\\widehat\\theta_n=S_n/n$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 写出将 $S_n$ 中心化并按标准差归一化后的中心极限定理，以及 $\\widehat\\theta_n$ 对应的中心极限定理。\n\\item 令 $g(u)=\\log(u/(1-u))$，其中 $0<u<1$。用 Delta 方法求 $g(\\widehat\\theta_n)$ 作为 $g(\\theta)$ 的估计量时所需的中心、尺度和极限方差。在 $\\{\\widehat\\theta_n\\in\\{0,1\\}\\}$ 上将该统计量任意定义为有限值，并证明落在端点的概率趋于零。\n\\end{enumerate}\n\\emph{勘误。}对数几率部分要求 $0<\\theta<1$。",
+    "answer": "\\textbf{(a)} 将二项随机变量表示成 $n$ 个独立同分布伯努利变量之和，每项均值为 $\\theta$，方差为 $v=\\theta(1-\\theta)>0$。故 $\\E S_n=n\\theta$ 且 $\\Var(S_n)=nv$。由中心极限定理及尺度变换得\\[\n \\begin{aligned}\n \\frac{S_n-n\\theta}{\\sqrt{nv}}&\\dto\\Nlaw(0,1),\\\\\n \\sqrt n(\\widehat\\theta_n-\\theta)\n &=\\sqrt v\\,\\frac{S_n-n\\theta}{\\sqrt{nv}}\\dto\\Nlaw(0,v).\n \\end{aligned}\n\\]\n\n\\textbf{(b)} 在两个端点均令统计量为零。该约定仅影响概率如下的事件\\[\n \\Pp(S_n=0)+\\Pp(S_n=n)=(1-\\theta)^n+\\theta^n\\to0.\n\\]因此改为其他有限值也不影响极限。对内点 $u$，$g(u)=\\log u-\\log(1-u)$ 的导数为\\[\n g'(\\theta)=\\frac1\\theta+\\frac1{1-\\theta}=\\frac1v.\n\\]由弱大数定律得 $\\widehat\\theta_n\\pto\\theta$。函数 $g$ 在 $\\theta$ 处的差商（当估计量等于中心时取 $g'(\\theta)$，此时估计量为 $\\theta$）依概率趋于 $1/v$。乘以 (a) 中的波动项即得 Delta 方法的极限\\[\n \\sqrt n\\left(g(\\widehat\\theta_n)-\\log\\frac{\\theta}{1-\\theta}\\right)\n \\dto\\Nlaw\\left(0,v[g'(\\theta)]^2\\right)=\\Nlaw(0,1/v).\n\\]以 $g(\\theta)$ 为中心，按 $\\sqrt{nv}$ 缩放可得标准正态极限。"
+  },
+  {
+    "id": "A8.23",
+    "title": "用 Delta 方法推导五个相互关联的极限",
+    "problem": "设 $X_1,X_2,\\ldots$ 独立同分布，满足 $\\E X_1=\\mu$、$\\Var(X_1)=\\sigma^2<\\infty$，定义 $\\overline X_n=n^{-1}\\sum_{j=1}^nX_j$。令 $Z\\sim\\Nlaw(0,1)$。证明下列归一化结论。\n\\begin{enumerate}[label=(\\roman*)]\n\n\\item $\\sqrt n(\\overline X_n^2-\\mu^2)\\dto2\\mu\\sigma Z$。\n\\item $\\sqrt n(e^{\\overline X_n}-e^\\mu)\\dto\\sigma e^\\mu Z$。\n\\item 若 $\\mu>0$，则 $\\sqrt n(\\log\\overline X_n-\\log\\mu)\\dto(\\sigma/\\mu)Z$。在 $\\{\\overline X_n\\le0\\}$ 上给统计量指定有限值，并说明该修改为何可以忽略。\n\\end{enumerate}\n以下两问另假设 $\\sigma>0$、$\\E X_1^4<\\infty$，并定义\\[\n S_n^2=\\frac1n\\sum_{j=1}^n(X_j-\\overline X_n)^2,\n \\qquad\n \\kappa_4=\\E[(X_1-\\mu)^4],\n \\qquad \\tau^2=\\kappa_4-\\sigma^4.\n\\]其中 $S_n=\\sqrt{S_n^2}$、$\\tau\\ge0$。证明\n\\begin{enumerate}[label=(\\roman*),start=4]\n\n\\item $\\sqrt n(\\log S_n^2-\\log\\sigma^2)\\dto(\\tau/\\sigma^2)Z$。\n\\item $\\sqrt n(S_n-\\sigma)\\dto(\\tau/(2\\sigma))Z$。还需给出按 $\\sqrt n$ 缩放的中心化统计量（对应于 $S_n^2$）的极限，以及原统计量未经缩放的弱极限。\n\\end{enumerate}\n在 $S_n^2=0$ 时将对数统计量定义为有限值，并证明该事件的概率趋于零。\n\n\\emph{勘误。}已修正 Delta 方法中的系数、涉及四阶矩的方差公式及对数的定义域。",
+    "answer": "\\textbf{(i)–(iii) 从样本均值出发。}弱大数定律和中心极限定理给出 $\\overline X_n\\pto\\mu$ 以及 $T_n=\\sqrt n(\\overline X_n-\\mu)\\dto\\sigma Z$。若 $g$ 在 $\\mu$ 处可微，将缩放后的变化量分解为\\[\n \\sqrt n\\{g(\\overline X_n)-g(\\mu)\\}\n =T_n\\frac{g(\\overline X_n)-g(\\mu)}{\\overline X_n-\\mu}.\n\\]分母为零时取 $g'(\\mu)$。差商依概率趋于 $g'(\\mu)$，由 Slutsky 定理，只需将中心极限定理的极限乘以该导数。分别用于 $x^2$、$e^x$ 和 $\\log x$ 得\\[\n\\begin{aligned}\n \\sqrt n(\\overline X_n^2-\\mu^2)\n &=T_n(\\overline X_n+\\mu)\\dto2\\mu\\sigma Z,\\\\\n \\sqrt n(e^{\\overline X_n}-e^\\mu)&\\dto e^\\mu\\sigma Z,\\\\\n \\sqrt n(\\log\\overline X_n-\\log\\mu)&\\dto(\\sigma/\\mu)Z.\n\\end{aligned}\n\\]最后一行要求 $\\mu>0$。样本均值非正时将对数定义为零，所影响事件的概率至多为 $\\Pp(|\\overline X_n-\\mu|\\ge\\mu)\\to0$。\n\n\\textbf{(iv)–(v) 改用离均差平方。}令 $Y_j=(X_j-\\mu)^2$。则 $\\E Y_j=\\sigma^2$ 且 $\\Var(Y_j)=\\E Y_j^2-(\\E Y_j)^2=\\kappa_4-\\sigma^4=\\tau^2$。记 $d_n=\\overline X_n-\\mu$，展开中心化平方得\\[\n\\begin{aligned}\n S_n^2&=\\frac1n\\sum_{j=1}^n[(X_j-\\mu)-d_n]^2\\\\\n &=\\overline Y_n-2d_n(\\overline X_n-\\mu)+d_n^2\n =\\overline Y_n-d_n^2 .\n\\end{aligned}\n\\]从而\\[\n \\sqrt n(S_n^2-\\sigma^2)\n =\\frac1{\\sqrt n}\\sum_{j=1}^n(Y_j-\\sigma^2)\n -\\frac{T_n^2}{\\sqrt n}\\dto\\tau Z.\n\\]由四阶矩假设，该和满足中心极限定理。由于 $T_n^2$ 紧，最后一项依概率趋于零。对 $Y_j$ 用弱大数定律也得 $S_n^2\\pto\\sigma^2$，故未缩放时的极限分布是集中在 $\\sigma^2$ 的单点分布。由于 $\\sigma>0$，有 $\\Pp(S_n^2=0)\\le\\Pp(|S_n^2-\\sigma^2|\\ge\\sigma^2)\\to0$。在此事件上令对数为零。对数的导数取 $1/\\sigma^2$，再将平方根差有理化，得\\[\n\\begin{aligned}\n \\sqrt n(\\log S_n^2-\\log\\sigma^2)&\\dto\\frac{\\tau}{\\sigma^2}Z,\\\\\n \\sqrt n(S_n-\\sigma)&=\\frac{\\sqrt n(S_n^2-\\sigma^2)}{S_n+\\sigma}\n \\dto\\frac{\\tau}{2\\sigma}Z.\n\\end{aligned}\n\\]若 $\\tau=0$，则 $Y_j=\\sigma^2$ 几乎处处成立，两种变换的极限均为零。"
+  },
+  {
+    "id": "A8.3",
+    "title": "均匀样本的几何平均数",
+    "problem": "设 $U_1,U_2,\\ldots$ 独立同分布，均服从 $(0,1)$ 上的均匀分布，定义\\[\n G_n=\\prod_{j=1}^nU_j^{1/n}.\n\\]\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 证明 $G_n$ 几乎处处收敛，并求其极限。\n\\item 求确定性的中心与尺度，使相应统计量依分布收敛于非退化分布，并指出该极限分布。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 将乘积化为和。}令 $Y_j=-\\log U_j$。这些变量独立同分布且非负。对 $t\\ge0$，有\\[\n \\Pp(Y_j>t)=\\Pp(U_j<e^{-t})=e^{-t}.\n\\]故 $Y_j$ 服从单位指数分布，均值与方差均为一。由强大数定律和指数函数的连续性得\\[\n \\log G_n=\\frac1n\\sum_{j=1}^n\\log U_j=-\\overline Y_n\\asto-1,\n \\qquad G_n\\asto e^{-1}\n\\]\n\n\\textbf{(b) 传递波动。}由中心极限定理得 $\\sqrt n(\\overline Y_n-1)\\dto Z$，其中 $Z\\sim\\Nlaw(0,1)$。考虑 $g(y)=e^{-y}$ 在 $1$ 处的差商，若 $\\overline Y_n=1$ 则取该处导数。于是\\[\n \\frac{e^{-\\overline Y_n}-e^{-1}}{\\overline Y_n-1}\n \\pto g'(1)=-e^{-1}.\n\\]乘以 $\\sqrt n(\\overline Y_n-1)$ 再用 Slutsky 定理得\\[\n \\sqrt n(G_n-e^{-1})\\dto -e^{-1}Z\\sim\\Nlaw(0,e^{-2}).\n\\]等价地，按 $e\\sqrt n$ 缩放可得标准正态极限。"
+  },
+  {
+    "id": "A8.22",
+    "title": "均匀样本中位数的渐近分布",
+    "problem": "设 $U_1,\\ldots,U_{2n+1}$ 相互独立，均服从 $(0,1)$ 上的均匀分布。令 $M_n=U_{n+1,2n+1}$ 为居中的次序统计量。求 $2\\sqrt{2n}(M_n-1/2)$ 的弱极限。",
+    "answer": "\\textbf{统计不超过阈值的样本数。}固定 $x\\in\\R$，令 $u_n=1/2+x/(2\\sqrt{2n})$，它最终落在 $(0,1)$ 内。对 $B_n=\\sum_{j=1}^{2n+1}\\ind_{\\{U_j\\le u_n\\}}$，中位数不超过 $u_n$ 当且仅当至少有 $n+1$ 个观测值不超过该阈值。故\\[\n \\{2\\sqrt{2n}(M_n-1/2)\\le x\\}\n =\\{M_n\\le u_n\\}=\\{B_n\\ge n+1\\}.\n\\]计数服从参数为 $2n+1,u_n$ 的二项分布，其均值与方差为\\[\n\\begin{aligned}\n m_n&=n+\\tfrac12+\\frac{(2n+1)x}{2\\sqrt{2n}},\\\\\n s_n^2&=(2n+1)\\left(\\frac14-\\frac{x^2}{8n}\\right)\\sim\\frac{2n}{4}.\n\\end{aligned}\n\\]各中心化伯努利项的绝对值不超过一。任给 $\\varepsilon>0$，最终有 $\\varepsilon s_n>1$，故林德伯格和为零。因此 $(B_n-m_n)/s_n\\dto\\Nlaw(0,1)$。\n\n\\textbf{计算标准化阈值。}由于 $s_n\\sim\\sqrt{2n}/2$，有\\[\n \\frac{n-m_n}{s_n}\n =-\\frac{1}{2s_n}-\\frac{(2n+1)x}{2\\sqrt{2n}\\,s_n}\n \\longrightarrow-x.\n\\]对 $\\{B_n\\le n\\}$ 取补集并利用标准正态分布函数的连续性，得\\[\n \\Pp(M_n\\le u_n)\n =1-\\Pp\\!\\left(\\frac{B_n-m_n}{s_n}\\le\\frac{n-m_n}{s_n}\\right)\n \\to1-\\Phi(-x)=\\Phi(x).\n\\]故弱极限为标准正态分布。"
+  },
+  {
+    "id": "A9.10",
+    "title": "参数趋于无穷的泊松随机变量",
+    "problem": "设 $Y_s\\sim\\mathrm{Poisson}(s)$，其中 $s>0$，即 $\\Pp(Y_s=k)=e^{-s}s^k/k!$。求其特征函数并证明\\[\n \\frac{Y_s-s}{\\sqrt s}\\dto\\Nlaw(0,1)\\qquad(s\\to\\infty).\n\\]实随机变量 $Y$ 的特征函数记为 $\\phi_Y(t)=\\E e^{itY}$，其中 $t\\in\\R$。",
+    "answer": "\\textbf{求和。}对实数 $t$，定义中的级数绝对收敛，求和可得\\[\n\\begin{aligned}\n \\phi_{Y_s}(t)\n &=\\sum_{k=0}^\\infty e^{itk}e^{-s}\\frac{s^k}{k!}\\\\\n &=e^{-s}\\sum_{k=0}^\\infty\\frac{(s e^{it})^k}{k!}\n =\\exp\\{s(e^{it}-1)\\}.\n\\end{aligned}\n\\]\n\n\\textbf{先中心化再展开。}对 $W_s=(Y_s-s)/\\sqrt s$，有\\[\n\\begin{aligned}\n \\phi_{W_s}(t)\n &=e^{-it\\sqrt s}\\phi_{Y_s}(t/\\sqrt s)\\\\\n &=\\exp\\left\\{s\\left(e^{it/\\sqrt s}-1-\\frac{it}{\\sqrt s}\\right)\\right\\}.\n\\end{aligned}\n\\]固定 $t$，在零点作泰勒展开得\\[\n e^{it/\\sqrt s}=1+\\frac{it}{\\sqrt s}-\\frac{t^2}{2s}+O(s^{-3/2}).\n\\]指数中的常数项与一次项抵消，只剩 $-t^2/2+O(s^{-1/2})$。因此 $\\phi_{W_s}(t)\\to e^{-t^2/2}$，即标准正态特征函数。由连续性定理得 $W_s\\dto\\Nlaw(0,1)$，这里 $s\\to\\infty$ 可取实数。"
+  },
+  {
+    "id": "A9.15",
+    "title": "伽马分布的弱极限与全变差极限",
+    "problem": "\n\\begin{enumerate}[label=(\\roman*)]\n\n\\item 设 $E_1,E_2,\\ldots$ 独立同分布且均服从单位指数分布。证明 $(\\sum_{j=1}^nE_j-n)/\\sqrt n\\dto\\Nlaw(0,1)$。\n\\item 设 $G_a$ 具有伽马密度\\[\n f_a(x)=\\frac{x^{a-1}e^{-x}}{\\Gamma(a)}\\ind_{(0,\\infty)}(x),\\qquad a>0,\n\\]其中 $\\Gamma(a)=\\int_0^\\infty x^{a-1}e^{-x}\\,dx$。用特征函数证明 $(G_a-a)/\\sqrt a\\dto\\Nlaw(0,1)$ 在 $a\\to\\infty$ 时成立。\n\\item 对 $Z\\sim\\Nlaw(0,1)$，证明更强的结论\\[\n \\sup_{B\\in\\mathcal B(\\R)}\n \\left|\\Pp\\left(\\frac{G_a-a}{\\sqrt a}\\in B\\right)-\\Pp(Z\\in B)\\right|\n \\longrightarrow0.\n\\]\n\\end{enumerate}\n",
+    "answer": "\\textbf{(i) 整数形状参数。}对单位指数随机变量，$\\E E_j=\\Gamma(2)=1$ 且 $\\E E_j^2=\\Gamma(3)=2$，故方差为 $2-1^2=1$。由独立同分布中心极限定理得\\[\n \\frac{\\sum_{j=1}^n E_j-n}{\\sqrt n}\n =\\frac1{\\sqrt n}\\sum_{j=1}^n(E_j-1)\\dto\\Nlaw(0,1).\n\\]\n\n\\textbf{(ii) 任意正形状参数。}令 $\\phi_a(u)=\\E e^{iuG_a}$。由 $\\E G_a=\\Gamma(a+1)/\\Gamma(a)=a$，可用控制收敛定理在积分号下求导。将 $x^a e^{-(1-iu)x}$ 的导数从零积分到无穷大，两端的边界项均为零，故\\[\n\\begin{aligned}\n 0&=a\\phi_a(u)-(1-iu)\\E[G_a e^{iuG_a}],\\\\\n \\phi_a'(u)&=\\frac{ia}{1-iu}\\phi_a(u).\n\\end{aligned}\n\\]结合 $\\phi_a(0)=1$，解得 $(1-iu)^{-a}$，其中连续对数满足 $\\log 1=0$。对 $W_a=(G_a-a)/\\sqrt a$，有\\[\n \\phi_{W_a}(t)=\\exp\\{-it\\sqrt a-a\\log(1-it/\\sqrt a)\\}.\n\\]固定 $t$，展开式 $\\log(1-z)=-z-z^2/2+O(|z|^3)$ 用于 $z=it/\\sqrt a$。因此\\[\n -a\\log(1-it/\\sqrt a)=it\\sqrt a-t^2/2+O(a^{-1/2}).\n\\]一次项抵消，得 $\\phi_{W_a}(t)\\to e^{-t^2/2}$。由连续性定理即得弱极限。\n\n\\textbf{(iii) 比较密度。}固定 $x$，当形状参数足够大时有 $x>-\\sqrt a$，此时，换元得\\[\n\\begin{aligned}\n h_a(x)&=\\sqrt a\\, f_a(a+x\\sqrt a)\\\\\n &=\\frac{a^{a-1/2}e^{-a}}{\\Gamma(a)}\\exp\\{R_a(x)\\},\\\\\n R_a(x)&=(a-1)\\log(1+x/\\sqrt a)-x\\sqrt a .\n\\end{aligned}\n\\]由斯特林公式得 $a^{a-1/2}e^{-a}/\\Gamma(a)\\to1/\\sqrt{2\\pi}$。展开对数得\\[\n R_a(x)=-\\frac{x}{\\sqrt a}\n -\\frac{x^2}{2}\\left(1-\\frac1a\\right)+O(a^{-1/2})\n \\to-\\frac{x^2}{2}.\n\\]故 $h_a(x)\\to\\varphi(x)$，其中标准正态密度为 $\\varphi$。两密度积分均为一，故差的正负部积分相同。取 $B=\\{h_a\\ge\\varphi\\}$ 达到上确界，得\\[\n\\begin{aligned}\n \\sup_B|\\Pp(W_a\\in B)-\\Pp(Z\\in B)|\n &=\\tfrac12\\int_\\R|h_a-\\varphi|\\,dx\\\\\n &=1-\\int_\\R\\min(h_a,\\varphi)\\,dx\\longrightarrow0 .\n\\end{aligned}\n\\]末步使用控制收敛定理，因为最小值收敛于 $\\varphi$，且介于零和 $\\varphi$ 之间。"
+  },
+  {
+    "id": "A9.8",
+    "title": "从泊松部分和推导斯特林公式",
+    "problem": "设 $X_j$ 独立同分布且服从泊松 $(1)$ 分布，令 $S_n=\\sum_{j=1}^nX_j$、$W_n=(S_n-n)/\\sqrt n$。对实数 $w$，定义 $w^- =\\max(-w,0)$。依次证明下列结论。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item\n\\[\n \\E W_n^-=e^{-n}\\sum_{k=0}^n\\frac{n-k}{\\sqrt n}\\frac{n^k}{k!}\n =\\frac{n^{n+1/2}e^{-n}}{n!}.\n\\]\n\\item $W_n^-\\dto Z^-$，其中 $Z\\sim\\Nlaw(0,1)$。\n\\item 随机变量族 $\\{W_n^-\\}$ 一致可积。\n\\item $\\E W_n^-\\to\\E Z^-=1/\\sqrt{2\\pi}$。\n\\item 推出 $n!\\sim\\sqrt{2\\pi}\\,n^{n+1/2}e^{-n}$ 在 $n\\to\\infty$ 时成立，其中 $a_n\\sim b_n$ 表示 $a_n/b_n\\to1$。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 下尾求和。}由独立性得 $S_n\\sim\\mathrm{Poisson}(n)$，因为概率母函数为 $(e^{s-1})^n=e^{n(s-1)}$。记 $p_k=e^{-n}n^k/k!$、$p_{-1}=0$。对 $k\\ge1$，有 $kp_k=e^{-n}n^k/(k-1)!=np_{k-1}$。此恒等式在 $k=0$ 处也成立，故逐项相消得\\[\n\\begin{aligned}\n \\E W_n^-&=\\frac1{\\sqrt n}\\sum_{k=0}^n(n-k)p_k\\\\\n &=\\sqrt n\\sum_{k=0}^n(p_k-p_{k-1})\\\\\n &=\\sqrt n\\,p_n=\\frac{n^{n+1/2}e^{-n}}{n!}.\n\\end{aligned}\n\\]\n\n\\textbf{(b)} 各项均值与方差均为一。中心极限定理给出 $W_n\\dto Z$，再对 $w\\mapsto\\max(-w,0)$ 用连续映射定理得 $W_n^-\\dto Z^-$。\n\n\\textbf{(c)} 由于 $\\E W_n^2=\\Var(S_n)/n=1$，对任意 $K>0$ 有\\[\n \\sup_n\\E[W_n^-\\ind_{\\{W_n^->K\\}}]\n \\le\\frac1K\\sup_n\\E[(W_n^-)^2]\\le\\frac1K\\to0.\n\\]故一致可积。\n\n\\textbf{(d)} 固定 $K$，则 $w\\mapsto w^-\\wedge K$ 有界连续。对 $Z^-$ 同样可用上述尾界，因为 $\\E Z^2=1$。于是\\[\n\\begin{aligned}\n |\\E W_n^--\\E Z^-|\n &\\le \\frac2K+\n \\left|\\E[W_n^-\\wedge K]-\\E[Z^-\\wedge K]\\right|.\n\\end{aligned}\n\\]先令 $n\\to\\infty$，再令 $K\\to\\infty$。由对称性并直接积分得\\[\n \\E W_n^-\\to\\E Z^-\n =\\frac1{\\sqrt{2\\pi}}\\int_0^\\infty x e^{-x^2/2}\\,dx\n =\\frac1{\\sqrt{2\\pi}} .\n\\]\n\n\\textbf{(e)} 整理 (a) 中的等式即得\\[\n \\frac{n!}{\\sqrt{2\\pi}\\,n^{n+1/2}e^{-n}}\n =\\frac{1}{\\sqrt{2\\pi}\\,\\E W_n^-}\\longrightarrow1.\n\\]"
+  },
+  {
+    "id": "A9.18",
+    "title": "上限随参数变化的伽马积分",
+    "problem": "用中心极限定理计算\\[\n \\lim_{n\\to\\infty}\\frac1{(n-1)!}\\int_0^n e^{-x}x^{n-1}\\,dx.\n\\]",
+    "answer": "取独立的单位指数变量 $E_j$，令 $G_n=\\sum_{j=1}^nE_j$。其密度为 $f_n(x)=e^{-x}x^{n-1}/(n-1)!$，定义在 $x>0$ 上。事实上，$n=1$ 时结论成立，再由卷积递推得\\[\n f_{n+1}(x)=\\int_0^x\\frac{e^{-y}y^{n-1}}{(n-1)!}e^{-(x-y)}\\,dy\n =\\frac{e^{-x}x^n}{n!}.\n\\]所给上限恰为 $\\E G_n=n$。各项方差均为一，故 $\\Var(G_n)=n$，由中心极限定理得 $(G_n-n)/\\sqrt n\\dto\\Nlaw(0,1)$。所以\\[\n\\begin{aligned}\n \\frac1{(n-1)!}\\int_0^n e^{-x}x^{n-1}\\,dx\n &=\\Pp(G_n\\le n)\\\\\n &=\\Pp\\!\\left(\\frac{G_n-n}{\\sqrt n}\\le0\\right)\\\\\n &\\longrightarrow\\Phi(0)=\\tfrac12 .\n\\end{aligned}\n\\]正态分布函数在零点连续，故可在该点使用分布函数的收敛性。"
+  },
+  {
+    "id": "A9.46",
+    "title": "伽马分布形状参数的充分条件",
+    "problem": "设 $X_k$ 为相互独立的伽马随机变量，形状参数为 $\\alpha_k>0$，尺度参数均为一，密度为 $x^{\\alpha_k-1}e^{-x}/\\Gamma(\\alpha_k)$（$x>0$），其中 $\\Gamma(a)=\\int_0^\\infty x^{a-1}e^{-x}\\,dx$。令 $B_n^2=\\sum_{k=1}^n\\alpha_k$。给出关于 $(\\alpha_k)$ 的明确充分条件，使中心化随机变量满足林德伯格条件，从而有 $B_n^{-1}\\sum_{k=1}^n(X_k-\\alpha_k)\\dto\\Nlaw(0,1)$。",
+    "answer": "\\textbf{控制最大方差。}一组充分条件为\\[\n B_n^2=\\sum_{k\\le n}\\alpha_k\\to\\infty,\\qquad\n \\frac{\\max_{k\\le n}\\alpha_k}{B_n^2}\\to0.\n\\]例如形状参数有共同上界及严格为正的共同下界时，两条件均满足。\n\n\\textbf{计算四阶矩。}记 $a=\\alpha_k$、$Y_k=X_k-a$。在伽马积分中作代换 $u=(1-t)x$，其中 $t<1$，得 $\\E e^{tX_k}=(1-t)^{-a}$。因此当 $t\\to0$ 时，\\[\n \\log\\E e^{tY_k}=a[-t-\\log(1-t)]\n =a(t^2/2+t^3/3+t^4/4)+O(t^5).\n\\]取指数时四次项还需加上 $\\tfrac12(at^2/2)^2$。故\\[\n \\E e^{tY_k}\n =1+\\frac a2 t^2+\\frac a3 t^3+\n \\left(\\frac a4+\\frac{a^2}{8}\\right)t^4+O(t^5).\n\\]与 $\\E Y_k^j/j!$ 比较系数，得 $\\E Y_k=0$、$\\E Y_k^2=a$ 和 $\\E Y_k^4=6a+3a^2$。\n\n\\textbf{验证林德伯格条件。}在 $|Y_k|>\\varepsilon B_n$ 上有 $Y_k^2\\le Y_k^4/(\\varepsilon^2B_n^2)$。因此\\[\n\\begin{aligned}\n \\frac1{B_n^2}\\sum_{k\\le n}\n \\E[Y_k^2\\ind_{\\{|Y_k|>\\varepsilon B_n\\}}]\n &\\le\\frac{\\sum_{k\\le n}\\E Y_k^4}{\\varepsilon^2B_n^4}\\\\\n &\\le\\frac1{\\varepsilon^2}\n \\left(\\frac6{B_n^2}+3\\frac{\\max_{k\\le n}\\alpha_k}{B_n^2}\\right)\n \\to0.\n\\end{aligned}\n\\]这里用了 $\\sum_{k\\le n}\\alpha_k^2\\le(\\max_{k\\le n}\\alpha_k)B_n^2$。由独立性及总方差 $B_n^2$，应用林德伯格中心极限定理得 $\\sum_{k\\le n}Y_k/B_n\\dto\\Nlaw(0,1)$。"
+  },
+  {
+    "id": "A9.37",
+    "title": "用二项模型检验两种结果是否等可能",
+    "problem": "原资料记录了 1871 至 1900 年间出生的男孩 1,359,670 人、女孩 1,285,086 人。假设各次出生的结果为相互独立的伯努利 $(1/2)$ 随机变量，用正态近似判断所观察到的差异是否与等概率假设相容。",
+    "answer": "\\textbf{选择计数变量。}在题设模型下，出生总数固定为 $n=1{,}359{,}670+1{,}285{,}086=2{,}644{,}756$，男孩数 $B$ 服从 $\\mathrm{Binomial}(n,1/2)$。故\\[\n \\E B=\\frac n2=1{,}322{,}378,\\qquad\n \\sqrt{\\Var(B)}=\\frac{\\sqrt n}{2}\\approx813.14.\n\\]两类人数之差为 $B-(n-B)=2B-n$。因此人数相差 $74{,}584$，相当于 $B$ 比其均值多出 $37{,}292$。标准化偏差为\\[\n z=\\frac{37{,}292}{\\sqrt n/2}\n =\\frac{74{,}584}{\\sqrt n}\\approx45.86.\n\\]\n\n\\textbf{双侧检验。}记 $\\Phi$ 为标准正态分布函数。由正态近似得\\[\n \\Pp(|B-n/2|\\ge37{,}292)\\approx2[1-\\Phi(z)]=2\\Phi(-z),\n\\]这一数值几乎为零。在如此远的尾部，正态近似的相对精度有限。另用切比雪夫不等式验证，得\\[\n \\Pp(|B-n/2|\\ge37{,}292)\n \\le\\frac{n/4}{37{,}292^2}=\\frac1{z^2}<0.00048 .\n\\]观察结果与独立等概率模型严重不符。"
+  },
+  {
+    "id": "A9.44",
+    "title": "多次轮盘赌后的累计收益",
+    "problem": "设 $X_1,X_2,\\ldots$ 为各局相互独立的收益，满足 $\\Pp(X_k=1)=18/38$ 和 $\\Pp(X_k=-1)=20/38$。令 $S_n=\\sum_{k=1}^nX_k$。求累计收益非负的概率 $\\Pp(S_n\\ge0)$ 的正态近似。",
+    "answer": "\\textbf{均值与波动。}每局有 $X_k^2=1$，且\\[\n \\mu=\\frac{18-20}{38}=-\\frac1{19},\\qquad\n \\sigma^2=\\E X_k^2-\\mu^2=1-\\frac1{361}=\\frac{360}{361}.\n\\]由独立性得 $\\E S_n=-n/19$ 和 $\\Var(S_n)=360n/361$。记标准正态分布函数为 $\\Phi$，由中心极限定理得到近似\\[\n\\begin{aligned}\n \\Pp(S_n\\ge0)\n &=\\Pp\\left(\\frac{S_n+n/19}{\\sqrt{360n}/19}\n \\ge\\frac{n/19}{\\sqrt{360n}/19}\\right)\\\\\n &\\approx1-\\Phi\\left(\\sqrt{n/360}\\right).\n\\end{aligned}\n\\]\n\n\\textbf{连续性修正。}若 $W$ 为获胜局数，则 $S_n=2W-n$ 的格距为二。若 $n$ 为偶数，分界点在 $-2$ 和 $0$ 的中点。若 $n$ 为奇数，分界点在 $-1$ 和 $1$ 的中点。因此修正后的近似为\\[\n 1-\\Phi\\left(\\frac{n+19b_n}{\\sqrt{360n}}\\right),\\qquad\n b_n=\\begin{cases}-1,&n\\text{ even},\\\\0,&n\\text{ odd}.\\end{cases}\n\\]标准化阈值随 $n$ 增长，仅凭中心极限定理无法保证该尾概率的相对误差很小。"
+  },
+  {
+    "id": "A9.16",
+    "title": "标准正态分布的一个刻画",
+    "problem": "\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 若 $X,Y$ 是相互独立的标准正态随机变量，证明 $(X+Y)/\\sqrt2$ 与 $X$、$Y$ 同分布。\n\\item 反之，设 $X,Y$ 独立同分布，均值为零、方差为一，且 $(X+Y)/\\sqrt2$ 也服从这一共同分布。证明该分布必为 $\\Nlaw(0,1)$。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a)} 标准正态分布满足 $\\phi_X(t)=\\phi_Y(t)=e^{-t^2/2}$。由独立性，\\[\n \\phi_{(X+Y)/\\sqrt2}(t)\n =\\phi_X(t/\\sqrt2)\\phi_Y(t/\\sqrt2)\n =e^{-t^2/4}e^{-t^2/4}=e^{-t^2/2}.\n\\]由特征函数唯一性得同分布。\n\n\\textbf{(b)} 记 $\\nu$ 为共同分布，取服从该分布的独立同分布副本 $X_j$。令 $T_m=2^{-m/2}\\sum_{j=1}^{2^m}X_j$。将下一层的和分成等长两段，得\\[\n\\begin{aligned}\n U_m&=2^{-m/2}\\sum_{j=2^m+1}^{2^{m+1}}X_j,\\\\\n T_{m+1}&=\\frac{T_m+U_m}{\\sqrt2}.\n\\end{aligned}\n\\]两段互不相交，故 $T_m$ 与 $U_m$ 独立同分布。从 $T_0=X_1$ 出发，由题设归纳可得 $\\Law(T_m)=\\nu$ 对每个 $m$ 成立。由 $\\E X_j=0$ 及 $\\Var(X_j)=1$，沿样本量 $2^m$ 应用中心极限定理得\\[\n T_m=\\frac{\\sum_{j=1}^{2^m}(X_j-0)}{\\sqrt{2^m}}\n \\dto\\Nlaw(0,1).\n\\]这一常值分布列也弱收敛于 $\\nu$。由弱极限唯一性得 $\\nu=\\Nlaw(0,1)$。"
+  },
+  {
+    "id": "A9.39",
+    "title": "由部分和反演得到计数过程的中心极限定理",
+    "problem": "设 $X_k$ 为独立同分布的非负随机变量，满足 $\\E X_1=\\mu>0$ 和 $\\Var(X_1)=\\sigma^2\\in(0,\\infty)$。定义 $S_0=0$、$S_n=\\sum_{k=1}^nX_k$ 及 $N(t)=\\sup\\{n\\ge0:S_n\\le t\\}$。推导\\[\n \\frac{N(t)-t/\\mu}{\\sigma\\mu^{-3/2}\\sqrt t}\\dto\\Nlaw(0,1)\n \\qquad(t\\to\\infty).\n\\]",
+    "answer": "\\textbf{在整数指标上反演事件。}强大数定律给出 $S_n/n\\asto\\mu>0$，故 $S_n\\to\\infty$ 几乎处处成立，$N(t)$ 几乎处处有限。固定 $x\\in\\R$，令 $c=\\sigma\\mu^{-3/2}$，取\\[\n m=\\left\\lfloor t/\\mu+xc\\sqrt t\\right\\rfloor+1.\n\\]当 $t$ 充分大时，$m\\ge1$。因 $N(t)$ 取整数值且部分和单调不减，故\\[\n \\left\\{\\frac{N(t)-t/\\mu}{c\\sqrt t}\\le x\\right\\}\n =\\{N(t)<m\\}=\\{S_m>t\\}.\n\\]末项用严格不等号，因为恰在 $t$ 到达也计入次数。即使增量可以为零，等价关系也成立。\n\n\\textbf{变换阈值。}取整误差有界，故 $m=t/\\mu+xc\\sqrt t+O(1)$ 且 $m/t\\to1/\\mu$。于是\\[\n \\begin{aligned}\n z_t&=\\frac{t-m\\mu}{\\sigma\\sqrt m}\n =\\frac{-x\\mu c+O(t^{-1/2})}{\\sigma\\sqrt{m/t}}\\\\\n &\\longrightarrow-\\frac{x\\mu^{3/2}c}{\\sigma}=-x .\n \\end{aligned}\n\\]这解释了系数 $\\sigma\\mu^{-3/2}$ 的来源。指标 $m$ 是确定的且趋于无穷。沿此指标应用中心极限定理，再利用标准正态分布函数的连续性得\\[\n \\begin{aligned}\n \\Pp(S_m>t)\n &=1-\\Pp\\left(\\frac{S_m-m\\mu}{\\sigma\\sqrt m}\\le z_t\\right)\\\\\n &\\longrightarrow 1-\\Phi(-x)=\\Phi(x).\n \\end{aligned}\n\\]分布函数极限对每个 $x$ 成立，即得所述正态极限。"
+  },
+  {
+    "id": "T10",
+    "title": "根据最大值作预测",
+    "problem": "设 $X,Y$ 相互独立，具有共同的密度 $f$ 和分布函数 $F$，且 $\\E|X|<\\infty$。只能观测到 $V=\\max(X,Y)$。求 $\\E[X\\mid V]$ 的一个版本，并用定义中的积分恒等式验证。解释两种可能情形各自的权重。若两变量均在 $(0,1)$ 上均匀分布，求出具体结果。",
+    "answer": "\\textbf{选取可观测的检验事件。}要找形如 $g(V)$ 的条件期望，其中 $V=X\\vee Y$。选用事件 $\\{V\\le z\\}$，因为它等于 $\\{X\\le z\\}\\cap\\{Y\\le z\\}$。由独立性，记 $H(z)=\\int_{-\\infty}^z u f(u)\\,du$，则\\[\n\\begin{aligned}\nF_V(z)&=F(z)^2,\\qquad f_V(z)=2F(z)f(z)\\ \\text{a.e.},\\\\\n\\E[X\\ind_{\\{V\\le z\\}}]\n &=\\E[X\\ind_{\\{X\\le z\\}}]\\Pp(Y\\le z)=H(z)F(z).\n\\end{aligned}\n\\]\n\n\\textbf{求解定义中的等式。}对每个 $z$，需满足\\[\n\\int_{-\\infty}^z g(v)\\,2F(v)f(v)\\,dv=H(z)F(z).\n\\]利用 $H'(v)=vf(v)$ 对等式两边求导，所得关系几乎处处成立。在 $f_V(v)>0$ 处除以密度得\\[\n\\begin{aligned}\n2g(v)F(v)f(v)&=vf(v)F(v)+H(v)f(v),\\\\\ng(v)&=\\frac12v+\\frac12\\frac{H(v)}{F(v)}.\n\\end{aligned}\n\\]当 $F(v)>0$ 时用此公式，其余处取零。由 $|H(v)|\\le\\E|X|$ 得\\[\n\\int |g(v)| f_V(v)\\,dv\n\\le\\int |v|f(v)\\,dv+\\E|X|\\int f(v)\\,dv<\\infty.\n\\]即使在 $f_V=0$ 处，导数恒等式也几乎处处成立。由于 $HF$ 在 $-\\infty$ 处为零，积分还原便得所需等式。半直线族唯一确定两个有限符号测度，故所有 Borel 集上的检验都成立。\n\n\\textbf{解释两种情形。}两变量可交换且几乎必不相等，故每个分支权重为 $1/2$，这里给定 $V$。在 $X>Y$ 上，$X=V$。在 $Y>X$ 上给定 $V=v$ 时，$X$ 的条件密度为 $f(x)\\ind_{\\{x<v\\}}/F(v)$，均值为 $H(v)/F(v)$。特别地，\\[\n\\E[X\\ind_{\\{Y>X\\}}\\mid V]\n=\\Pp(Y>X\\mid V)\\frac{H(V)}{F(V)}\n=\\frac{H(V)}{2F(V)}.\n\\]带指示函数的条件期望已经计入分支权重。均匀分布情形有 $H(v)=v^2/2$ 和 $F(v)=v$，适用于 $(0,1)$。将两分支均值加权得\\[\n \\E[X\\mid V]=\\tfrac12 V+\\tfrac12\\frac{V^2/2}{V}\n =\\tfrac12 V+\\tfrac14 V=\\tfrac34 V.\n\\]"
+  },
+  {
+    "id": "T9",
+    "title": "提出无界可测因子",
+    "problem": "设 $X\\in L^1$，$V$ 为有限的 $\\C$ 可测随机变量，且 $VX\\in L^1$。证明 $V\\E[X\\mid\\C]$ 可积且几乎处处等于 $\\E[VX\\mid\\C]$。对 $\\mathcal H\\subseteq\\C$，证明塔式性质的两个等式。给出有限样本空间上的例子，说明去掉嵌套条件后塔式性质可能失效。",
+    "answer": "\\textbf{从指示函数开始。}记 $M=\\E[X\\mid\\C]$。对 $V=\\ind_A$ 和 $A,B\\in\\C$，有\\[\n \\E[\\ind_B VX]=\\E[\\ind_{A\\cap B}X]\n =\\E[\\ind_{A\\cap B}M]=\\E[\\ind_B VM].\n\\]由线性性可推广至简单因子。再由简单函数的一致逼近及 $X,M$ 的可积性，得到对任意有界的 $\\C$ 可测因子 $V$ 也成立。\n\n\\textbf{去掉截断前先验证可积性。}令 $V_n=V\\ind_{\\{|V|\\le n\\}}$。由 $|V_n|\\uparrow |V|$ 和 $|M|\\le \\E[|X|\\mid\\C]$，应用有界因子规则及普通单调收敛定理得\\[\n\\begin{aligned}\n\\E|VM|&\\le\\E[|V|\\,\\E[|X|\\mid\\C]]=\\lim_n\\E[|V_n|\\,\\E[|X|\\mid\\C]]\\\\\n &=\\lim_n\\E|V_nX|=\\E|VX|<\\infty.\n\\end{aligned}\n\\]对每个 $B\\in\\C$，分别用 $|VX|$ 和 $|VM|$ 作控制变量，应用控制收敛定理得\\[\n\\E[\\ind_B VX]=\\lim_n\\E[\\ind_B V_nX]\n=\\lim_n\\E[\\ind_B V_nM]=\\E[\\ind_B VM].\n\\]由于 $VM$ 是 $\\C$ 可测的，由唯一性得 $\\E[VX\\mid\\C]=V\\E[X\\mid\\C]$ 几乎处处成立。\n\n\\textbf{塔式性质。}设 $\\mathcal H\\subseteq\\C$。对 $B\\in\\mathcal H$，同一事件也是合法的 $\\C$ 检验事件，故\\[\n\\begin{gathered}\n\\E[\\ind_B \\E[X\\mid\\C]]=\\E[\\ind_B X]=\\E[\\ind_B\\E[X\\mid\\mathcal H]],\\\\\n\\text{hence }\\E\\big[\\E[X\\mid\\C]\\mid\\mathcal H\\big]=\\E[X\\mid\\mathcal H].\n\\end{gathered}\n\\]反过来，$\\E[X\\mid\\mathcal H]$ 已经是 $\\C$ 可测的，故 $\\E\\big[\\E[X\\mid\\mathcal H]\\mid\\C\\big]=\\E[X\\mid\\mathcal H]$。\n\n\\textbf{为何需要嵌套。}取两个独立且等概率取零或一的变量 $U,W$，令 $X=U$、$\\mathcal H=\\sigma(U)$ 和 $\\C=\\sigma(W)$。由独立性得 $\\E[X\\mid\\C]=1/2$，从而 $\\E\\big[\\E[X\\mid\\C]\\mid\\mathcal H\\big]=1/2$，但 $\\E[X\\mid\\mathcal H]=U$。两个 σ 代数互不包含。"
+  },
+  {
+    "id": "T8",
+    "title": "正交投影、方差与零预测误差",
+    "problem": "设 $Y\\in L^2$，$X=\\E[Y\\mid\\C]$。证明 $Y-X$ 与 $L^2(\\C)$ 正交。由此推出唯一的最小均方误差预测量及全方差公式。若另有 $\\E[Y^2\\mid\\C]=X^2$，证明 $X=Y$ 几乎处处成立。指出最后一步具体用了什么性质，并判断一般情形下 $L^2$ 收敛能否推出几乎处处收敛。",
+    "answer": "\\textbf{正交投影。}误差 $R=Y-X$ 满足 $ \\E[R\\mid\\C]=0$。先由条件詹森不等式保证下述平方误差可积。\\[\nX^2=(\\E[Y\\mid\\C])^2\\le\\E[Y^2\\mid\\C]\n\\quad\\Longrightarrow\\quad \\E X^2\\le\\E Y^2<\\infty.\n\\]对有界的 $\\C$ 可测变量 $V$，提出已知因子得\\[\n \\E[RV]=\\E[V\\E[Y-X\\mid\\C]]=\\E[V(X-X)]=0.\n\\]若 $V\\in L^2(\\C)$ 无界，令 $V_n=V\\ind_{\\{|V|\\le n\\}}$。由控制收敛定理得 $\\|V-V_n\\|_2^2=\\E[V^2\\ind_{\\{|V|>n\\}}]\\to0$。于是由柯西–施瓦茨不等式得\\[\n|\\E[RV]|=|\\E[R(V-V_n)]|\n\\le\\|R\\|_2\\|V-V_n\\|_2\\longrightarrow0.\n\\]这就证明了 $R\\perp L^2(\\C)$。\n\n\\textbf{最小化。}对任何 $W\\in L^2(\\C)$，分解 $Y-W=R+(X-W)$。因 $X-W\\in L^2(\\C)$，由正交性知交叉项为零。\\[\n\\begin{aligned}\n\\E[(Y-W)^2]\n &=\\E[R^2]+2\\E[R(X-W)]+\\E[(X-W)^2]\\\\\n &=\\E[(Y-X)^2]+\\E[(X-W)^2].\n\\end{aligned}\n\\]额外损失恰为 $\\E[(X-W)^2]\\ge0$，它为零当且仅当 $W=X$ 几乎处处成立。取 $W=\\E Y=\\E X$ 得\\[\n\\begin{aligned}\n\\Var(Y)&=\\E[(Y-X)^2]+\\E[(X-\\E X)^2]\\\\\n&=\\E[\\Var(Y\\mid\\C)]+\\Var(\\E[Y\\mid\\C]),\n\\end{aligned}\n\\]其中 $\\Var(Y\\mid\\C)=\\E[(Y-X)^2\\mid\\C]$，并用了塔式性质。\n\n\\textbf{条件二阶矩等于 $X^2$ 时。}由柯西–施瓦茨不等式知 $XY$ 可积，且 $X$ 在给定 $\\C$ 时已知。故\\[\n\\begin{aligned}\n\\E[(Y-X)^2\\mid\\C]&=\\E[Y^2\\mid\\C]-2\\E[XY\\mid\\C]+\\E[X^2\\mid\\C]\\\\\n&=\\E[Y^2\\mid\\C]-2X\\,\\E[Y\\mid\\C]+X^2\\\\\n&=X^2-2X^2+X^2=0.\n\\end{aligned}\n\\]再由塔式性质取期望得\\[\n \\E[(Y-X)^2]=\\E\\!\\left[\\E[(Y-X)^2\\mid\\C]\\right]=\\E[0]=0.\n\\]\n\n\\textbf{非负函数的零积分性质。}若非负变量 $Z$ 满足 $\\E Z=0$，则几乎处处为零，因为\\[\n\\Pp(Z\\ge1/n)\\le n\\E Z=0,\\qquad\n\\{Z>0\\}=\\bigcup_{n\\ge1}\\{Z\\ge1/n\\}.\n\\]用于 $Z=(Y-X)^2$ 即得 $X=Y$ 几乎处处成立。这里用的是单个误差的积分恰为零。反观 T14 中的二进区间指示函数，$\\E Z_n^2=2^{-k}\\to0$ 在第 $k$ 层成立，但每条样本路径仍无穷多次取到零和一。"
+  },
+  {
+    "id": "T6",
+    "title": "条件单调收敛定理与双向法图不等式",
+    "problem": "固定子 $\\sigma$ 代数 $\\C$，允许非负随机变量的条件期望取值 $+\\infty$。若 $0\\le X_n\\uparrow X$ 几乎处处成立，证明 $\\E[X_n\\mid\\C]\\uparrow \\E[X\\mid\\C]$ 几乎处处成立，即使 $\\E X=\\infty$ 也如此。由此对 $Y_n\\ge0$ 推出条件法图不等式。对具有共同可积上界的序列 $W_n$，陈述并证明反向不等式。",
+    "answer": "\\textbf{从普通单调收敛定理出发。}对每个 $n$，由单调性得 $\\E[X_n\\mid\\C]\\le \\E[X_{n+1}\\mid\\C]$ 几乎处处成立。去掉可数个例外零测集的并，则 $M=\\liminf_n \\E[X_n\\mid\\C]$ 为 $\\C$ 可测，几乎处处等于递增极限。为确定 $M$，对每个 $B\\in\\C$ 作检验。\\[\n\\begin{aligned}\n\\E[\\ind_B M]\n &=\\lim_n \\E[\\ind_B \\E[X_n\\mid\\C]] &&\\text{by MCT}\\\\\n &=\\lim_n \\E[\\ind_B X_n] &&\\text{by definition}\\\\\n &=\\E[\\ind_B X] &&\\text{by MCT}.\n\\end{aligned}\n\\]由非负条件期望的唯一性得 $\\E[X_n\\mid\\C]\\uparrow \\E[X\\mid\\C]$ 几乎处处成立。全程无需将两个无穷量相减。\n\n\\textbf{法图不等式。}序列 $Y_n$ 未必单调，但尾部下确界单调。令 $V_n=\\inf_{k\\ge n}Y_k$，则\\[\n0\\le V_n\\uparrow\\liminf_n Y_n,\\qquad\nV_n\\le Y_k\\quad(k\\ge n).\n\\]固定 $n$，对可数多个 $k\\ge n$ 可同时使用保序性，得 $\\E[V_n\\mid\\C]\\le\\inf_{k\\ge n}\\E[Y_k\\mid\\C]$。对 $V_n$ 应用条件单调收敛定理得\\[\n\\begin{aligned}\n\\E[\\liminf_n Y_n\\mid\\C]&=\\lim_n \\E[V_n\\mid\\C]\\\\\n&\\le \\lim_n\\inf_{k\\ge n}\\E[Y_k\\mid\\C]\\\\\n&=\\liminf_n\\E[Y_n\\mid\\C].\n\\end{aligned}\n\\]\n\n\\textbf{反向法图不等式。}当 $W_n\\le H\\in L^1$ 时，对 $H-W_n\\ge0$ 应用前述不等式。\\[\n\\begin{aligned}\n\\E[H\\mid\\C]-\\E[\\limsup_n W_n\\mid\\C]\n &=\\E[\\liminf_n(H-W_n)\\mid\\C]\\\\\n &\\le\\liminf_n(\\E[H\\mid\\C]-\\E[W_n\\mid\\C])\\\\\n &=\\E[H\\mid\\C]-\\limsup_n \\E[W_n\\mid\\C].\n\\end{aligned}\n\\]因 $\\E[H\\mid\\C]$ 几乎处处有限，消去该项得 $\\limsup_n \\E[W_n\\mid\\C]\\le \\E[\\limsup_n W_n\\mid\\C]$，其中允许 $-\\infty$。类似地，减去共同可积下界可得正向法图不等式。"
+  },
+  {
+    "id": "T7",
+    "title": "条件控制收敛定理及其假设",
+    "problem": "假设 $X_n\\to X$ 几乎处处成立，且 $|X_n|\\le H$ 对每个 $n$ 均成立，其中 $H\\in L^1$。证明 $\\E[X_n\\mid\\C]\\to\\E[X\\mid\\C]$ 几乎处处成立，且在 $L^1$ 中成立。能否用 $\\sup_n\\E|X_n|<\\infty$ 代替可积控制条件？若输入仅在 $L^1$ 中收敛，哪条结论始终成立？",
+    "answer": "\\textbf{几乎处处收敛。}极限满足 $|X|\\le H$ 几乎处处成立，故 $X,X_n$ 可积且 $\\E[H\\mid\\C]<\\infty$ 几乎处处成立。为从两侧控制 $\\E[X_n\\mid\\C]$，考虑两个非负序列 $H+X_n$ 与 $H-X_n$。条件法图不等式给出\\[\n\\begin{aligned}\n\\E[H\\mid\\C]+\\E[X\\mid\\C]&\\le\\liminf_n\\big(\\E[H\\mid\\C]+\\E[X_n\\mid\\C]\\big)\\\\\n&=\\E[H\\mid\\C]+\\liminf_n \\E[X_n\\mid\\C],\\\\\n\\E[H\\mid\\C]-\\E[X\\mid\\C]&\\le\\liminf_n\\big(\\E[H\\mid\\C]-\\E[X_n\\mid\\C]\\big)\\\\\n&=\\E[H\\mid\\C]-\\limsup_n \\E[X_n\\mid\\C].\n\\end{aligned}\n\\]消去公共项后，负号使第二个不等式反向。故\\[\n\\begin{aligned}\n\\E[X\\mid\\C]&\\le\\liminf_n \\E[X_n\\mid\\C]\\\\\n&\\le\\limsup_n \\E[X_n\\mid\\C]\\le \\E[X\\mid\\C].\n\\end{aligned}\n\\]三处不等式都只能取等，故 $\\E[X_n\\mid\\C]\\to \\E[X\\mid\\C]$ 几乎处处成立。可积控制变量保证了消去公共项的合法性。\n\n\\textbf{平均收敛。}对绝对值用条件詹森不等式，再用塔式性质，得\\[\n\\begin{aligned}\n\\E|\\E[X_n\\mid\\C]-\\E[X\\mid\\C]|\n&=\\E|\\E[X_n-X\\mid\\C]|\\\\\n&\\le \\E[\\E[|X_n-X|\\mid\\C]]=\\E|X_n-X|\\longrightarrow0.\n\\end{aligned}\n\\]仅最后的极限用到普通控制收敛定理，其中 $|X_n-X|\\le2H$。若输入已在 $L^1$ 中收敛，仅靠该不等式便能推出 $L^1$ 收敛。\n\n\\textbf{一阶矩有界为何不够。}在单位区间取均匀分布及平凡 σ 代数，令 $X_n=n\\ind_{(0,1/n)}$，则\\[\n \\begin{gathered}\nX_n\\asto0,\\qquad \\E|X_n|=1,\\\\\n\\E[X_n\\mid\\C]=\\E X_n=1\\ne \\E[0\\mid\\C].\n\\end{gathered}\n\\]两条结论都不成立。反过来，对全部信息 $\\A$ 有 $\\E[X_n\\mid\\A]=X_n$。第 $k$ 层的二进区间指示函数的 $L^1$ 误差为 $2^{-k}\\to0$，但每个点在每个正层级都经历零和一。故仅有 $L^1$ 收敛不能推出几乎处处收敛。"
+  },
+  {
+    "id": "T4",
+    "title": "条件詹森不等式与压缩性",
+    "problem": "固定子 $\\sigma$ 代数 $\\C$。对有限值凸函数 $\\phi$（定义在 $\\R$ 上），若 $X,\\phi(X)\\in L^1$，证明 $\\phi(\\E[X\\mid\\C])\\le \\E[\\phi(X)\\mid\\C]$。推出 $\\|\\E[X\\mid\\C]-\\E[Y\\mid\\C]\\|_p\\le\\|X-Y\\|_p$，其中 $1\\le p<\\infty$ 且 $X,Y\\in L^p$。当 $0<p<1$ 时，即使输入可积，相应的矩不等式是否仍成立？",
+    "answer": "\\textbf{将凸性化为线性。}在每个有理点处取支撑直线 $\\ell_r(t)=\\phi(r)+a_r(t-r)$，支撑点为 $r$，直线位于 $\\phi$ 下方。因 $\\phi$ 在 $\\R$ 上取有限值，故连续。在任意 $t$ 附近，支撑斜率可用连接固定外点的割线斜率上下控制。取有理数 $r\\to t$ 即得\\[\n\\ell_r(t)\\longrightarrow\\phi(t),\\qquad\n\\phi(t)=\\sup_{r\\in\\mathbb Q}\\ell_r(t).\n\\]对每个 $r$，由条件期望的单调性和线性性得\\[\n\\begin{aligned}\n\\E[\\phi(X)\\mid\\C]&\\ge\\E[\\ell_r(X)\\mid\\C]\\\\\n&=\\phi(r)+a_r(\\E[X\\mid\\C]-r)\\\\\n&=\\ell_r(\\E[X\\mid\\C]).\n\\end{aligned}\n\\]这些不等式仅有可数个。去掉相应零测集的并后取上确界，得 $\\E[\\phi(X)\\mid\\C]\\ge\\phi(\\E[X\\mid\\C])$ 几乎处处成立。\n\n\\textbf{压缩性。}对 $1\\le p<\\infty$，$\\phi(t)=|t|^p$ 为凸函数，且 $X-Y\\in L^p\\subset L^1$。对两变量之差使用上述结论，再由塔式性质取期望得\\[\n\\begin{aligned}\n|\\E[X\\mid\\C]-\\E[Y\\mid\\C]|^p&=|\\E[X-Y\\mid\\C]|^p\\le \\E[|X-Y|^p\\mid\\C],\\\\\n\\|\\E[X\\mid\\C]-\\E[Y\\mid\\C]\\|_p^p&\\le \\E[\\E[|X-Y|^p\\mid\\C]]=\\|X-Y\\|_p^p.\n\\end{aligned}\n\\]开 $p$ 次方即得。\n\n\\textbf{指数小于一时。}在单位区间上取均匀分布，令 $X_n=n\\ind_{(0,1/n)}$ 并取平凡 σ 代数。每个 $X_n$ 可积，但对 $0<p<1$，有\\[\n\\E[X_n\\mid\\C]=\\E X_n=n/n=1,\\qquad\n\\E|X_n|^p=n^p/n=n^{p-1}\\to0.\n\\]若取 $Y=0$，则须有 $1\\le n^{p-1}$ 对所有 $n$ 成立，这在 $n>1$ 时不成立。"
+  },
+  {
+    "id": "T5",
+    "title": "预测误差有多大",
+    "problem": "设 $M=\\E[X\\mid\\C]$，其中 $X\\in L^p$，$1\\le p<\\infty$。证明条件矩估计\\[\n\\E[|X-M|^p\\mid\\C]\\le 2^p\\E[|X|^p\\mid\\C].\n\\]当把常数 $2^p$ 替换为最优通用常数时，求 $p=2$ 情形下该常数的值，并给出取等的例子。再将第一条不等式应用于用普通均值作中心的情形。",
+    "answer": "\\textbf{先估计和，再取条件期望。}令 $M=\\E[X\\mid\\C]$。由中点凸性得\\[\n\\left|\\frac{x-m}{2}\\right|^p\\le\\frac{|x|^p+|m|^p}{2}\n\\quad\\Longrightarrow\\quad\n|x-m|^p\\le2^{p-1}(|x|^p+|m|^p).\n\\]因 $M$ 为 $\\C$ 可测，故 $\\E[|M|^p\\mid\\C]=|M|^p$。条件詹森不等式给出 $|M|^p\\le \\E[|X|^p\\mid\\C]$，从而\\[\n\\begin{aligned}\n\\E[|X-M|^p\\mid\\C]&\\le2^{p-1}\\{\\E[|X|^p\\mid\\C]+|M|^p\\}\\\\\n&\\le2^{p-1}\\cdot2\\E[|X|^p\\mid\\C]=2^p\\E[|X|^p\\mid\\C].\n\\end{aligned}\n\\]取平凡 σ 代数便得 $\\E|X-\\E X|^p\\le2^p\\E|X|^p$。\n\n\\textbf{当 $p=2$ 时保留交叉项。}詹森不等式给出 $M\\in L^2$，再由柯西–施瓦茨不等式得 $XM\\in L^1$。提出已知因子得\\[\n\\begin{aligned}\n\\E[(X-M)^2\\mid\\C]&=\\E[X^2\\mid\\C]-2M\\,\\E[X\\mid\\C]+M^2\\\\\n&=\\E[X^2\\mid\\C]-M^2\\le \\E[X^2\\mid\\C].\n\\end{aligned}\n\\]故可用 $1$ 代替 $4$。对等概率取正负一的 $X$ 和平凡 σ 代数，$M=0$，两边都为一。任何更小的常数均不成立。"
+  },
+  {
+    "id": "D9",
+    "title": "可数分割及其条件平均",
+    "problem": "设 $(A_i)_{i\\ge1}$ 是 $\\Omega$ 的可数可测分割，令 $\\C=\\sigma(A_i:i\\ge1)$。\n\\begin{enumerate}\n\n\\item 证明 $B\\in\\C$ 当且仅当 $B$ 是若干分割单元 $A_i$ 的并。\n\\item 证明实函数 $g$ 为 $\\C$ 可测当且仅当存在实常数 $\\lambda_i$ 使得\\[\n g=\\sum_{i\\ge1}\\lambda_i\\ind_{A_i}.\n\\]\n\\item 对 $f\\in L^1(\\Pp)$，定义各单元上的平均值\\[\n c_i=\n \\begin{cases}\n \\E(f\\ind_{A_i})/\\Pp(A_i),&\\Pp(A_i)>0,\\\\\n 0,&\\Pp(A_i)=0.\n \\end{cases}\n\\]证明 $\\sum_{i\\ge1}c_i\\ind_{A_i}$ 是 $\\E[f\\mid\\C]$ 的一个版本。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a)} 对 $J\\subseteq\\mathbb N$，记 $B_J=\\bigcup_{i\\in J}A_i$。由互不相交及覆盖性得\\[\nB_J^c=B_{\\mathbb N\\setminus J},\\qquad\n\\bigcup_m B_{J_m}=B_{\\cup_m J_m}.\n\\]故这些并集构成一个包含每个分割单元的 $\\sigma$ 代数。反之，每个并集都是可数并，故属于 $\\C$。这就证明了两者相等。\n\n\\textbf{(b)} 若 $g$ 在同一单元上取两个不同值，取严格介于两值之间的有理数 $q$，则 $\\{g\\le q\\}$ 将该单元分开，与 (a) 矛盾。记 $\\lambda_i$ 为函数在每个非空单元 $A_i$ 上的常值。反之，题中和式满足\\[\n \\{g\\in H\\}=\\bigcup_{\\{i:\\lambda_i\\in H\\}}A_i\\in\\C\n\\]其中 $H$ 为任意 Borel 集，这正是可测性。\n\n\\textbf{(c)} 令 $M=\\sum_i c_i\\ind_{A_i}$。由 (b) 得可测性。零测单元上的积分为零，故 $c_i\\Pp(A_i)=\\E[f\\ind_{A_i}]$ 在每个单元上成立。因此\\[\n\\E|M|=\\sum_i|\\E[f\\ind_{A_i}]|\n\\le\\sum_i\\E[|f|\\ind_{A_i}]=\\E|f|<\\infty.\n\\]绝对可积保证可以对带符号的项求和。对 (a) 中每个 $B_J$ 有\\[\n \\E[M\\ind_{B_J}]=\\sum_{i\\in J}c_i\\Pp(A_i)\n =\\sum_{i\\in J}\\E[f\\ind_{A_i}]=\\E[f\\ind_{B_J}].\n\\]这就验证了定义。零测单元上改取其他有限值，所得版本仍几乎处处相同。"
+  },
+  {
+    "id": "A10.10",
+    "title": "正概率原子上的条件期望",
+    "problem": "设 $X\\in L^1$，$\\C\\subseteq\\A$。称非空集合 $A\\in\\C$ 为 $\\C$ 的集合论意义下的原子，若其属于 $\\C$ 的子集仅有 $\\varnothing$ 和 $A$。假设 $\\Pp(A)>0$。证明任一 $\\C$ 可测的 $\\E[X\\mid\\C]$ 版本在 $A$ 上为常数，且该常数为\\[\n \\frac{\\E(X\\ind_A)}{\\Pp(A)}.\n\\]\\emph{勘误。}原定义误将 $A$ 写成了整个 σ 代数。",
+    "answer": "令 $M$ 为一个 $\\C$ 可测版本。对任意 $q\\in\\mathbb Q$，有\\[\n A\\cap\\{M\\le q\\}\\in\\C,\\qquad A\\cap\\{M\\le q\\}\\subseteq A.\n\\]由原子假设，此交集只能为空或整个 $A$。若 $M$ 在 $A$ 上取两个不同值，则在两值之间取有理数就能得到非空真子集，矛盾。故 $M=c$ 在 $A$ 上成立，其中 $c$ 为常数。对 $A$ 用定义中的检验等式便可确定此常数。\\[\n c\\,\\Pp(A)=\\E[M\\ind_A]=\\E[X\\ind_A]\n \\quad\\Longrightarrow\\quad c=\\frac{\\E[X\\ind_A]}{\\Pp(A)}.\n\\]除法要求 $\\Pp(A)$ 为正。"
+  },
+  {
+    "id": "D12",
+    "title": "已知当前和未来的部分和时预测一个加项",
+    "problem": "设 $X_1,X_2,\\ldots$ 独立同分布、可积且 $\\E X_1=0$。记 $S_n=\\sum_{j=1}^n X_j$ 和 $\\mathcal B_{-n}=\\sigma(S_n,S_{n+1},\\ldots)$。对每个 $n\\ge1$，证明\\[\n \\E[X_1\\mid\\mathcal B_{-n}]=S_n/n\\qquad\\text{a.s.}\n\\]",
+    "answer": "\\textbf{可观测的信息。}相邻部分和相减可恢复每个未来增量。反过来，将这些增量加到 $S_n$ 上即可恢复部分和。故\\[\n\\mathcal B_{-n}=\\sigma(S_n,X_{n+1},X_{n+2},\\ldots).\n\\]对前 $n$ 个坐标作任意置换，联合分布和这些观测量均不变。对任意有界 Borel 函数 $h$ 及有限的 $m>n$，记 $H=h(S_n,X_{n+1},\\ldots,X_m)$。交换 $1$ 和 $j\\le n$ 得\\[\n \\E[X_1H]=\\E[X_jH].\n\\]有限维柱集构成生成该 σ 代数的 $\\pi$ 系统。符号测度 $B\\mapsto\\E[(X_1-X_j)\\ind_B]$ 在此系统上为零，故在所生成的 σ 代数上也为零。由唯一性，前 $n$ 个条件均值都等于 $M=\\E[X_1\\mid\\mathcal B_{-n}]$。求和得\\[\nnM=\\sum_{j=1}^n\\E[X_j\\mid\\mathcal B_{-n}]\n=\\E[S_n\\mid\\mathcal B_{-n}]=S_n.\n\\]除以 $n$ 即得。此论证只需前 $n$ 个变量连同未来变量具有上述置换不变性，且各变量可积。"
+  },
+  {
+    "id": "A10.7",
+    "title": "给定和、下截断与上截断时的条件量",
+    "problem": "设 $X_1,X_2$ 独立且均服从单位指数分布，密度为 $e^{-x}\\ind_{\\{x>0\\}}$。固定 $t>0$。求下列条件量。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item $\\E[X_1\\mid X_1+X_2]$。\n\\item $\\Pp(X_1<3\\mid X_1+X_2)$。\n\\item $\\E[X_1\\mid X_1\\wedge t]$。\n\\item $\\E[X_1\\mid X_1\\vee t]$。\n\\end{enumerate}\n约定 $a\\wedge b=\\min(a,b)$，$a\\vee b=\\max(a,b)$。",
+    "answer": "\\textbf{(a) 给定和。}令 $S=X_1+X_2$。逆映射 $(x,s)\\mapsto(x,s-x)$ 的雅可比行列式绝对值为一。乘积密度变为\\[\n f_{X_1,S}(x,s)=e^{-x}e^{-(s-x)}\\ind_{\\{0<x<s\\}}\n =e^{-s}\\ind_{\\{0<x<s\\}}.\n\\]对 $s>0$，有 $f_S(s)=\\int_0^s e^{-s}\\,dx=se^{-s}$。相除得 $X_1\\mid S=s$ 在 $(0,s)$ 上均匀分布。故\\[\n \\E[X_1\\mid S=s]=\\frac1s\\int_0^s x\\,dx=\\frac{s}{2},\n \\qquad \\E[X_1\\mid S]=S/2.\n\\]\n\n\\textbf{(b)} 取 $(0,s)$ 与 $(0,3)$ 的交集，其长度除以 $s$ 得\\[\n \\Pp(X_1<3\\mid S=s)\n =\\frac{1}{s}\\int_0^{\\min(3,s)} dx\n =\\begin{cases}1,&0<s\\le3,\\\\3/s,&s>3.\\end{cases}\n\\]\n\n\\textbf{(c) 设置上限。}令 $U=X_1\\wedge t$、$t>0$。在 $U<t$ 上可直接确定 $X_1$ 的值。观测到 $U=t$ 时，整个事件 $\\{X_1\\ge t\\}$ 被合并为一个单元，概率为 $e^{-t}$。其条件均值为\\[\n \\frac{\\int_t^\\infty xe^{-x}\\,dx}{e^{-t}}\n =\\frac{[-(x+1)e^{-x}]_t^\\infty}{e^{-t}}=t+1.\n\\]从而\\[\n \\E[X_1\\mid U]=U\\ind_{\\{U<t\\}}+(t+1)\\ind_{\\{U=t\\}}.\n\\]这里已经除以合并单元的概率。可验证该预测量均值为 $1-(t+1)e^{-t}+(t+1)e^{-t}=1$。\n\n\\textbf{(d) 设置下限。}此时 $V=X_1\\vee t$ 揭示了 $X_1$ 在 $V>t$ 上的值。合并单元变为 $\\{X_1\\le t\\}$，其均值及预测量为\\[\n m_t=\\frac{\\int_0^t xe^{-x}\\,dx}{1-e^{-t}}\n =\\frac{1-(t+1)e^{-t}}{1-e^{-t}},\n \\qquad\n \\E[X_1\\mid V]=m_t\\ind_{\\{V=t\\}}+V\\ind_{\\{V>t\\}}.\n\\]在 (c) 和 (d) 中，任意可观测事件均可分为直接揭示的部分及合并单元的全部或空集。故上述单元均值满足定义中的积分检验。"
+  },
+  {
+    "id": "A10.6",
+    "title": "折叠均匀随机变量后能确定什么",
+    "problem": "设 $U$ 在 $(0,1)$ 上均匀分布，令 $Y=U(1-U)$。原题要求计算 $\\E[X\\mid Y]$，其中 $X$ 为正随机变量。解释为何仅凭 $U$ 的边缘分布无法对任意 $X$ 给出数值答案。为精确表述此题，取可测函数 $m$ 满足 $m(U)=\\E[X\\mid U]$，并将 $\\E[X\\mid Y]$ 用 $m$ 及方程 $u(1-u)=Y$ 的两个根表示。允许使用非负扩展值条件期望。",
+    "answer": "\\textbf{缺少什么信息？}同一个均匀变量 $U$ 可以搭配 $X=1$ 或 $X=2$，条件均值不同。所需的有关 $X$ 的信息为 $m(U)=\\E[X\\mid U]$。由于 $Y$ 是 $U$ 的函数，由塔式性质得\\[\n \\E[X\\mid Y]=\\E[\\E[X\\mid U]\\mid Y]=\\E[m(U)\\mid Y].\n\\]对 $0<y<1/4$，在两个单调分支上分别求解 $u(1-u)=y$，得\\[\n u_\\pm(y)=\\frac{1\\pm\\sqrt{1-4y}}{2},\n \\qquad\n \\left|\\frac{du_\\pm}{dy}\\right|=\\frac1{\\sqrt{1-4y}}.\n\\]每个分支的密度等于输入密度 $1$ 乘以反函数导数的绝对值。两者之和为 $f_Y(y)=2/\\sqrt{1-4y}$，故每个条件权重为 $1/2$。因此答案为\\[\n \\E[X\\mid Y]=\\tfrac12 m(u_-(Y))+\\tfrac12 m(u_+(Y)).\n\\]为验证权重，对任意非负 Borel 函数 $h$，在 $1/2$ 处分割原积分，分别换元得\\[\n \\E[h(Y)m(U)]\n =\\int_0^{1/4}h(y)\n \\frac{m(u_-(y))+m(u_+(y))}{\\sqrt{1-4y}}\\,dy .\n\\]这正是将所给预测量与 $h(y)f_Y(y)\\,dy$ 相乘后所得的积分。端点的概率为零。特别地，当 $X=U$ 时，两根之和为一，故 $1/2$。"
+  },
+  {
+    "id": "A10.5",
+    "title": "给定较晚时刻计数时的泊松计数",
+    "problem": "对 $0\\le s<t$ 和 $\\lambda>0$，设 $N(s)$ 与 $N(t)-N(s)$ 为相互独立的泊松随机变量，均值分别为 $\\lambda s$ 与 $\\lambda(t-s)$。均值为 $a$ 的泊松分布的概率质量为 $e^{-a}a^k/k!$，其中 $k\\ge0$。求 $\\E[N(s)\\mid N(t)]$。",
+    "answer": "记 $A=N(s)$ 和 $B=N(t)-N(s)$。由独立性，相乘即得联合概率质量。对 $0<s<t$，将 $k=0,\\ldots,n$ 的各项相加并利用二项式定理得\\[\n\\begin{aligned}\n\\Pp(A+B=n)&=e^{-\\lambda t}\n \\sum_{k=0}^n\\frac{(\\lambda s)^k(\\lambda(t-s))^{n-k}}{k!(n-k)!}\\\\\n &=e^{-\\lambda t}\\frac{(\\lambda t)^n}{n!}.\n\\end{aligned}\n\\]将第 $k$ 项连同指数因子一起除以上述概率，得\\[\n\\Pp(A=k\\mid A+B=n)\n=\\binom nk(s/t)^k(1-s/t)^{n-k}.\n\\]这就是试验次数为 $n$、成功概率为 $s/t$ 的二项分布。其条件均值为 $ns/t$。将 $n$ 换为实际观测的计数得 $\\E[N(s)\\mid N(t)]=(s/t)N(t)$。当 $s=0$ 时，$N(0)=0$ 几乎处处成立，公式仍适用。"
+  },
+  {
+    "id": "A10.3",
+    "title": "条件期望的对称检验恒等式",
+    "problem": "若 $X\\in L^1$，$Y$ 有界，且 $\\C\\subseteq\\A$ 为子 σ 代数，证明\\[\n \\E[Y\\E[X\\mid\\C]]=\\E[X\\E[Y\\mid\\C]].\n\\]",
+    "answer": "记 $M=\\E[X\\mid\\C]$、$N=\\E[Y\\mid\\C]$。两式共同的中间量为 $\\E[MN]$。事实上，$M$ 可积，且 $|N|\\le\\E[|Y|\\mid\\C]\\le\\|Y\\|_\\infty$。故 $YM,MN,XN$ 均可积。分别对两个乘积取条件期望得\\[\n\\begin{aligned}\n\\E[YM]&=\\E[\\E[YM\\mid\\C]]=\\E[M\\E[Y\\mid\\C]]=\\E[MN],\\\\\n\\E[XN]&=\\E[\\E[XN\\mid\\C]]=\\E[N\\E[X\\mid\\C]]=\\E[NM].\n\\end{aligned}\n\\]第一次提出因子用到 T9 中乘积可积时的规则，因为 $M$ 可能无界。第二次提出的是有界因子。两式右端相同。"
+  },
+  {
+    "id": "A10.13",
+    "title": "更细的信息降低预测误差",
+    "problem": "若 $\\mathcal B_1\\subseteq\\mathcal B_2\\subseteq\\A$ 且 $X\\in L^2$，证明\\[\n \\E\\bigl[(X-\\E[X\\mid\\mathcal B_2])^2\\bigr]\n \\le\\E\\bigl[(X-\\E[X\\mid\\mathcal B_1])^2\\bigr].\n\\]",
+    "answer": "令 $M_i=\\E[X\\mid\\mathcal B_i]$。由条件詹森不等式得 $M_i\\in L^2$。较细的信息包含两个预测量，故 $D=M_2-M_1$ 为 $\\mathcal B_2$ 可测。较大的误差可分解为\\[\n X-M_1=(X-M_2)+D .\n\\]由柯西–施瓦茨不等式知乘积 $(X-M_2)D$ 可积。对较细的 σ 代数取条件期望可见其均值为零。\\[\n\\E[(X-M_2)D]=\\E[D\\,\\E[X-M_2\\mid\\mathcal B_2]]\n=\\E[D(M_2-M_2)]=0.\n\\]因此展开平方可得改进量的精确表达式\\[\n\\E[(X-M_1)^2]-\\E[(X-M_2)^2]=\\E[(M_2-M_1)^2]\\ge0.\n\\]取等当且仅当额外信息几乎处处不改变预测量。"
+  },
+  {
+    "id": "A10.45(a)",
+    "title": "互为条件均值蕴含几乎处处相等",
+    "problem": "设 $X,Y\\in L^1$，并假设\\[\n \\E[Y\\mid X]=X,\\qquad \\E[X\\mid Y]=Y.\n\\]证明 $X=Y$ 几乎处处成立。",
+    "answer": "\\textbf{选取有界检验函数。}已知的只有一阶矩。为避免假设 $\\E X^2$ 或 $\\E Y^2$ 有限，用阈值 $q\\in\\mathbb Q$ 区分两个取值。每个假设都给出一个为零的积分。\\[\n\\begin{aligned}\n\\E[(X-Y)\\ind_{\\{X>q\\}}]\n &=\\E[(X-\\E[Y\\mid X])\\ind_{\\{X>q\\}}]=0,\\\\\n\\E[(X-Y)\\ind_{\\{Y>q\\}}]\n &=\\E[(\\E[X\\mid Y]-Y)\\ind_{\\{Y>q\\}}]=0.\n\\end{aligned}\n\\]相减后所得变量的期望为零，其符号可逐点判断。\\[\n\\begin{aligned}\nZ_q&=(X-Y)(\\ind_{\\{X>q\\}}-\\ind_{\\{Y>q\\}})\\\\\n&=|X-Y|\\ind_{\\{\\min(X,Y)\\le q<\\max(X,Y)\\}}\\ge0.\n\\end{aligned}\n\\]由非负变量的零积分性质得 $\\Pp(Z_q>0)=0$。只要 $X\\ne Y$，两个值之间就存在有理数。因此\\[\n \\Pp(X\\ne Y)=\\Pp\\Big(\\bigcup_{q\\in\\mathbb Q}\\{Z_q>0\\}\\Big)\n \\le\\sum_{q\\in\\mathbb Q}\\Pp(Z_q>0)=0 .\n\\]由可数性，所有这些检验的例外情形可归入同一零测集。"
+  },
+  {
+    "id": "A10.8",
+    "title": "非增回归函数与协方差",
+    "problem": "设 $X,Y\\in L^2$。假设 $\\E[X\\mid Y]=f(Y)$，其中 $f$ 是非增可测函数。证明 $\\operatorname{Cov}(X,Y)\\le0$。",
+    "answer": "由詹森不等式得 $f(Y)\\in L^2$，由柯西–施瓦茨不等式知下列乘积可积。取条件期望得\\[\n\\E[XY]=\\E[Y\\E[X\\mid Y]]=\\E[Yf(Y)],\n\\qquad \\E X=\\E f(Y).\n\\]因此 $\\Cov(X,Y)=\\Cov(f(Y),Y)$。令 $Y'$ 为 $Y$ 的独立同分布副本。由于 $f$ 非增，逐点有 $(f(Y)-f(Y'))(Y-Y')\\le0$。展开并对两个交叉项用独立性得\\[\n\\begin{aligned}\n0&\\ge\\E[(f(Y)-f(Y'))(Y-Y')]\\\\\n &=2\\E[f(Y)Y]-2\\E f(Y)\\,\\E Y=2\\Cov(X,Y).\n\\end{aligned}\n\\]除以二即得所需符号。"
+  },
+  {
+    "id": "A10.33",
+    "title": "中心化部分和的绝对矩单调不减",
+    "problem": "设 $(X_n)_{n\\ge1}$ 相互独立且满足 $\\E|X_n|^p<\\infty$，其中 $p\\ge1$ 固定。定义\\[\n S_n=\\sum_{i=1}^n(X_i-\\E X_i),\\qquad f(n)=\\E|S_n|^p.\n\\]证明 $f(n)$ 关于 $n$ 单调不减。",
+    "answer": "令 $\\mathcal F_n=\\sigma(X_1,\\ldots,X_n)$。由三角不等式，每个部分和都属于 $L^p$。下一个中心化增量独立于 $\\mathcal F_n$ 且均值为零，故\\[\n\\E[S_{n+1}\\mid\\mathcal F_n]\n=S_n+\\E[X_{n+1}\\mid\\mathcal F_n]-\\E X_{n+1}=S_n.\n\\]当 $p\\ge1$ 时，函数 $u\\mapsto |u|^p$ 为凸函数。先用条件詹森不等式，再取外层期望得\\[\n\\begin{aligned}\n|S_n|^p&=|\\E[S_{n+1}\\mid\\mathcal F_n]|^p\n \\le\\E[|S_{n+1}|^p\\mid\\mathcal F_n],\\\\\nf(n)&\\le\\E[\\E[|S_{n+1}|^p\\mid\\mathcal F_n]]\n =\\E|S_{n+1}|^p=f(n+1).\n\\end{aligned}\n\\]"
+  },
+  {
+    "id": "D15",
+    "title": "不同信息集下的一致可积性",
+    "problem": "设 $\\Lambda\\subset L^1(\\Omega,\\A,\\Pp)$ 一致可积。证明随机变量族\\[\n \\big\\{\\E[X\\mid\\G]: X\\in\\Lambda,\\ \\G\\subseteq\\A\\text{ a sub-}\\sigma\\text{-field}\\big\\}\n\\]一致可积，且同一个尾部截断水平适用于所有 $X$ 和 $\\G$。",
+    "answer": "\\textbf{选取与条件 σ 代数无关的截断水平。}令 $M=\\E[X\\mid\\G]$、$A=\\{|M|>K\\}\\in\\G$。由绝对值不等式和定义中的检验等式得\\[\n \\E[|M|\\ind_A]\\le\\E[\\E[|X|\\mid\\G]\\ind_A]=\\E[|X|\\ind_A].\n\\]事件 $A$ 依赖于 $M$，而已知尾界针对 $X$。在 $K/2$ 处分割即可联系两者。\\[\n\\begin{aligned}\n\\E[|X|\\ind_A]\n &\\le\\E[|X|\\ind_{\\{|X|>K/2\\}}]+\\tfrac K2\\Pp(A),\\\\\n\\tfrac K2\\Pp(A)&\\le\\tfrac12\\E[|M|\\ind_A].\n\\end{aligned}\n\\]第二行利用了 $|M|>K$ 在 $A$ 上成立。将该项移至左边并取上确界得\\[\n\\sup_{X,\\G}\\E[|M|\\ind_{\\{|M|>K\\}}]\n\\le 2\\sup_{X\\in\\Lambda}\\E[|X|\\ind_{\\{|X|>K/2\\}}]\\longrightarrow0.\n\\]右侧仅涉及原来的一致可积族，故对所有 $\\G$ 同时成立。"
+  },
+  {
+    "id": "A10.9",
+    "title": "条件期望保持 L¹ 弱收敛",
+    "problem": "若可积随机变量 $X_n$ 在 $L^1$ 中弱收敛于可积随机变量 $X$，按定义是指 $\\E(X_nY)\\to\\E(XY)$ 对每个有界随机变量 $Y$ 都成立。证明对任意固定的子 σ 代数 $\\C$，$\\E[X_n\\mid\\C]$ 在 $L^1$ 中弱收敛于 $\\E[X\\mid\\C]$。",
+    "answer": "在 $L^1$ 中检验弱收敛时，取任意固定有界变量 $Y$，它未必是 $\\C$ 可测的。将其替换为有界检验变量 $\\E[Y\\mid\\C]$，因为\\[\n |\\E[Y\\mid\\C]|\\le \\E[|Y|\\mid\\C]\\le\\|Y\\|_\\infty .\n\\]由 A10.3 的对称检验恒等式得\\[\n\\begin{aligned}\n\\E[Y(\\E[X_n\\mid\\C]-\\E[X\\mid\\C])]\n &=\\E[(\\E[Y\\mid\\C])X_n]-\\E[(\\E[Y\\mid\\C])X]\\\\\n &=\\E[(\\E[Y\\mid\\C])(X_n-X)]\\longrightarrow0.\n\\end{aligned}\n\\]最后一步恰是将题设的弱收敛用于检验变量 $\\E[Y\\mid\\C]$。因 $Y$ 任意，故 $\\E[X_n\\mid\\C]$ 在 $L^1$ 中弱收敛于 $\\E[X\\mid\\C]$。"
+  },
+  {
+    "id": "A10.18(a)",
+    "title": "二进分割平均与 L¹ 逼近",
+    "problem": "在 $[0,1)$ 上取勒贝格概率测度 $\\lambda$，令\\[\n I_{n,k}=[k2^{-n},(k+1)2^{-n}),\\quad 0\\le k<2^n,\n \\qquad\n \\mathcal B_n=\\sigma(I_{n,k}:0\\le k<2^n).\n\\]对 $f\\in L^1([0,1),\\lambda)$，写出 $\\E[f\\mid\\mathcal B_n]$ 对应的阶梯函数，证明它收敛到 $f$，收敛意义为 $L^1$ 收敛。利用这一逼近证明，对任意 $\\varepsilon>0$，存在连续函数 $g:[0,1)\\to\\R$ 满足\\[\n \\int_0^1|f(x)-g(x)|\\,dx<\\varepsilon.\n\\]",
+    "answer": "\\textbf{逐个单元取平均。}每个区间的长度为 $2^{-n}$，故由恒等式 $\\int_I \\E[f\\mid\\mathcal B_n]=\\int_I f$ 知 $I$ 上的常值必为该区间的平均值。\\[\n \\E[f\\mid\\mathcal B_n](x)=\\sum_{k=0}^{2^n-1}c_{n,k}\\ind_{I_{n,k}}(x),\n \\qquad c_{n,k}=2^n\\int_{I_{n,k}} f(u)\\,du.\n\\]\n\n\\textbf{先用二进阶梯函数逼近。}二进区间有限并构成的代数生成 Borel σ 代数。能按对称差的测度用此代数逼近的集合组成单调类。例如当 $A_j\\uparrow A$ 时，选 $j$ 使 $\\lambda(A\\setminus A_j)<\\delta/2$，再选二进区间的有限并 $B$ 使 $\\lambda(A_j\\triangle B)<\\delta/2$。则\\[\n \\lambda(A\\triangle B)\\le\\lambda(A\\setminus A_j)\n +\\lambda(A_j\\triangle B)<\\delta .\n\\]取补集可得对递减极限也封闭。由单调类定理覆盖所有 Borel 集，再由完备化覆盖勒贝格可测集。先用有限简单函数逼近 $f$，再用上述有限并逼近其各集合，因为 $\\|\\ind_A-\\ind_B\\|_1=\\lambda(A\\triangle B)$。取共同加细，得到二进阶梯函数 $s$，其层级为 $m$，满足 $\\|f-s\\|_1<\\delta$。当 $n\\ge m$ 时，$\\E[s\\mid\\mathcal B_n]=s$，故由压缩性得\\[\n \\|\\E[f\\mid\\mathcal B_n]-f\\|_1\\le\\|\\E[f-s\\mid\\mathcal B_n]\\|_1+\\|s-f\\|_1\n \\le 2\\|f-s\\|_1<2\\delta .\n\\]\n\n\\textbf{消去有限个跳跃。}固定 $n$ 使 $\\|\\E[f\\mid\\mathcal B_n]-f\\|_1<\\varepsilon/2$。在每个内部分点周围取互不相交的小区间，在两侧函数值之间作线性插值。在这些区间的并集 $U$ 外保留 $g=\\E[f\\mid\\mathcal B_n]$。记 $M=\\max_k|c_{n,k}|$，选择 $\\lambda(U)<\\varepsilon/[4(M+1)]$。于是 $g$ 连续且\\[\n \\|f-g\\|_1\\le\\|f-\\E[f\\mid\\mathcal B_n]\\|_1+2M\\lambda(U)<\\varepsilon.\n\\]"
+  },
+  {
+    "id": "A10.1",
+    "title": "换测度积分、链式法则、倒数与求和",
+    "problem": "$\\mu\\ll\\lambda$ 表示任意 $\\lambda$ 零测集也为 $\\mu$ 零测集。Radon–Nikodym 导数 $d\\mu/d\\lambda$ 是满足 $\\mu(A)=\\int_A(d\\mu/d\\lambda)d\\lambda$ 的非负可测密度。非负密度相乘时约定 $0\\cdot\\infty=0$。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 若有限测度 $\\lambda,\\mu$ 满足 $\\mu\\ll\\lambda$，证明 $\\int f\\,d\\mu=\\int f(d\\mu/d\\lambda)\\,d\\lambda$ 对每个关于 $\\mu$ 可积的 $f$ 成立。\n\\item 若有限测度满足 $\\nu\\ll\\mu\\ll\\lambda$，证明\\[\n \\frac{d\\nu}{d\\lambda}=\\frac{d\\nu}{d\\mu}\\frac{d\\mu}{d\\lambda}\n \\quad\\lambda\\text{-a.e.}\n\\]\n\\item 若有限测度 $\\mu,\\nu$ 相互绝对连续，证明 $d\\nu/d\\mu=(d\\mu/d\\nu)^{-1}$ 关于任一测度几乎处处成立。\n\\item 设 $\\mu=\\sum_{k\\ge1}\\mu_k$ 有限，每个分量满足 $\\mu_k\\ll\\lambda$，且 $\\lambda$ 为 σ 有限测度。证明 $\\mu\\ll\\lambda$ 以及\\[\n \\frac{d\\sum_{k=1}^n\\mu_k}{d\\lambda}=\\sum_{k=1}^n\\frac{d\\mu_k}{d\\lambda},\n \\qquad\n \\sum_{k=1}^n\\frac{d\\mu_k}{d\\lambda}\\longrightarrow\\frac{d\\mu}{d\\lambda}\n \\quad\\lambda\\text{-a.e.}\n\\]\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 积分公式。}令 $h=d\\mu/d\\lambda$。对集合 $A$，定义给出 $\\int\\ind_A\\,d\\mu=\\int\\ind_A h\\,d\\lambda$。由线性性，对任意非负简单函数 $s=\\sum_i a_i\\ind_{A_i}$ 有\\[\n \\int s\\,d\\mu=\\sum_i a_i\\mu(A_i)\n =\\sum_i a_i\\int_{A_i} h\\,d\\lambda=\\int sh\\,d\\lambda.\n\\]对 $f\\ge0$，选简单函数 $s_n\\uparrow f$。因为 $h\\ge0$，也有 $s_nh\\uparrow fh$，故两侧均可用单调收敛定理。对可积的有符号函数 $f$，将非负情形的公式用于 $f^+,f^-$，两个积分均有限，相减即可。\n\n\\textbf{(b) 链式法则。}令 $k=d\\nu/d\\mu$。将 (a) 用于 $\\ind_A k$，得\\[\n \\nu(A)=\\int_A k\\,d\\mu=\\int_A kh\\,d\\lambda.\n\\]因这对任意可测集 $A$ 成立，由唯一性得 $d\\nu/d\\lambda=kh$ 关于 $\\lambda$ 几乎处处成立。\n\n\\textbf{(c) 倒数。}对 $\\mu\\ll\\nu\\ll\\mu$，由 (b) 得\\[\n 1=\\frac{d\\mu}{d\\mu}\n =\\frac{d\\mu}{d\\nu}\\frac{d\\nu}{d\\mu}\\quad\\mu\\text{-a.e.}\n\\]由有限性及等价性，两个密度关于任一测度都几乎处处有限。乘积恒等式又保证二者在这些点为正，故相除得到倒数公式。例外集也是 $\\nu$ 零测集。\n\n\\textbf{(d) 求和。}每个 $\\lambda$ 零测集关于各 $\\mu_k$ 的测度为零，因而关于 $\\mu$ 也为零。令 $h_k=d\\mu_k/d\\lambda$、$s_n=\\sum_{k=1}^n h_k$。由单调收敛定理得\\[\n \\int_A s_n\\,d\\lambda=\\sum_{k=1}^n\\mu_k(A),\n \\qquad\n \\int_A\\lim_n s_n\\,d\\lambda\n =\\lim_n\\sum_{k=1}^n\\mu_k(A)=\\mu(A)\n\\]由唯一性，$s_n$ 即有限和的密度，其递增极限即 $d\\mu/d\\lambda$。可数个等式可在同一个零测集外同时成立。"
+  },
+  {
+    "id": "A10.2",
+    "title": "概率测度变换后的条件期望",
+    "problem": "设 $\\xi>0$ 几乎处处成立，且 $\\E\\xi=1$。定义 $\\Pp^*(A)=\\E(\\xi\\ind_A)$，用 $\\E^*$ 表示在 $\\Pp^*$ 下的期望。对非负随机变量 $X$，证明下列结论。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item $\\E^*X=\\E(X\\xi)$。\n\\item 对任意随机变量 $Y_1,\\ldots,Y_n$，有\\[\n \\E^*(X\\mid Y_1,\\ldots,Y_n)\n =\\frac{\\E[X\\xi\\mid Y_1,\\ldots,Y_n]}{\\E[\\xi\\mid Y_1,\\ldots,Y_n]}.\n\\]说明分母为何几乎处处为正。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 换测度。}由定义先得 $\\E^*\\ind_B=\\E[\\xi\\ind_B]$ 对每个 $B$ 成立。由线性性推广到简单函数，再取简单函数 $0\\le s_m\\uparrow X$。在两个测度下分别用普通单调收敛定理得\\[\n \\E^*X=\\lim_m\\E^*s_m=\\lim_m\\E[\\xi s_m]=\\E[\\xi X].\n\\]\n\n\\textbf{(b) 检查分母。}令 $\\C=\\sigma(Y_1,\\ldots,Y_n)$、$D=\\E[\\xi\\mid\\C]$、$N=\\E[\\xi X\\mid\\C]$。由于 $D\\ge0$ 且 $\\E D=1$，分母几乎处处有限。又 $\\{D=0\\}\\in\\C$，故\\[\n \\E[\\xi\\ind_{\\{D=0\\}}]=\\E[D\\ind_{\\{D=0\\}}]=0.\n\\]由非负变量的零积分性质及 $\\xi>0$ 几乎处处成立，必有 $\\Pp(D=0)=0$。这些例外集在 $\\Pp^*$ 下也是零测集。\n\n\\textbf{检验比值。}令 $M=N/D$ 在 $0<D<\\infty$ 上成立，其余处取零。它非负且为 $\\C$ 可测。对每个 $B\\in\\C$ 有\\[\n\\begin{aligned}\n \\E^*[\\ind_B M]&=\\E[\\xi\\ind_B M]\n =\\E[D\\ind_B M]\\\\\n &=\\E[\\ind_B N]=\\E[\\ind_B\\xi X]=\\E^*[\\ind_B X].\n\\end{aligned}\n\\]第二个等号先用有界检验变量 $\\ind_B(M\\wedge m)$ 再用单调收敛定理。因此即使非负期望为无穷，也有 $\\E^*[X\\mid\\C]=N/D$ 几乎处处成立。"
+  },
+  {
+    "id": "T3",
+    "title": "逐个事件选取的版本能否构成概率分布",
+    "problem": "设 $K(x,\\cdot)$ 和 $L(y,\\cdot)$ 是相应的条件概率核，前者给出 $Y$ 在给定 $X$ 时的分布，后者给出 $X$ 在给定 $Y$ 时的分布，其中 $X,Y$ 为实随机变量。分别从这两个核恢复联合分布函数。反过来，若概率核 $K$ 在所有左下矩形上给出正确的联合分布函数，证明它表示相应的条件分布。现设 $X$ 在 $(0,1)$ 上均匀分布，且 $Y=0$。对每个 Borel 集 $B$，令 $q_B(x)=\\ind_B(0)+\\ind_{\\{B=\\{x\\}\\}}$，其中 $0<x<1$。问 $q_B(X)$ 对每个固定的 $B$ 是否都是合法的条件概率版本？$B\\mapsto q_B(x)$ 是否为概率测度？",
+    "answer": "\\textbf{对观测坐标积分。}记边缘分布为 $\\mu_X,\\mu_Y$，令 $I_t=(-\\infty,t]$。对 $Y\\in I_t$ 的条件概率，在事件 $\\{X\\le s\\}$ 上用定义中的检验等式得\\[\n\\begin{aligned}\nF_{X,Y}(s,t)\n &=\\E[\\ind_{\\{X\\le s\\}}\\ind_{\\{Y\\le t\\}}]\\\\\n &=\\E[\\ind_{\\{X\\le s\\}}K(X,I_t)]\n =\\int_{I_s}K(x,I_t)\\,\\mu_X(dx).\n\\end{aligned}\n\\]改为给定 $Y$ 得第二个公式\\[\n F_{X,Y}(s,t)=\\int_{I_t}L(y,I_s)\\,\\mu_Y(dy).\n\\]\n\n\\textbf{恢复条件分布。}因为 $K$ 是概率核，所以 $\\nu(dx,dy)=\\mu_X(dx)K(x,dy)$ 是概率测度。由假设，$\\nu$ 与联合分布在所有左下矩形上一致。这些矩形生成 Borel σ 代数且对交封闭，由唯一性知二者在每个 $A\\times B$ 上相等。故\\[\n\\E[\\ind_{\\{X\\in A\\}}K(X,B)]\n=\\int_A K(x,B)\\,\\mu_X(dx)\n=\\Pp(X\\in A,Y\\in B).\n\\]结合可测性即确定每个 $B$ 对应的条件概率。\n\n\\textbf{例外集为何重要。}固定 $B$ 后，事件 $\\{B=\\{X\\}\\}$ 为空或只对应 $X$ 的一个取值，概率为零。因此 $q_B(X)=\\ind_B(0)$ 几乎处处成立，是 $Y=0$ 的合法版本。但先固定任意 $0<x<1$ 再选择集合，则\\[\nq_{\\{0\\}}(x)+q_{\\{x\\}}(x)=1+1=2,\\qquad\nq_{\\{0,x\\}}(x)=1.\n\\]甚至有限可加性也不成立。单个检验可以忽略各自的零测集，但所有例外单点的并为 $(0,1)$。"
+  },
+  {
+    "id": "T1",
+    "title": "额外信息能揭示什么",
+    "problem": "设 $X,Y,Z$ 为实随机变量，令 $\\C=\\sigma(Z)$、$\\mathcal H=\\sigma(Y,Z)$。证明下列三条断言等价。每个等式均指对指定的检验对象几乎处处成立。\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对所有 Borel 集 $A,B$，事件 $\\{X\\in A,Y\\in B\\}$ 在给定 $\\C$ 时的条件概率等于两个分量事件在给定 $\\C$ 时的条件概率之积。\n\\item 对任意两个有界 Borel 函数 $g,h$，有\\[\n\\E[g(X)h(Y)\\mid\\C]=\\E[g(X)\\mid\\C]\\E[h(Y)\\mid\\C].\n\\]\n\\item 对每个有界 Borel 函数 $g$，有 $\\E[g(X)\\mid\\mathcal H]=\\E[g(X)\\mid\\C]$。\n\\end{enumerate}\n第 (c) 问中的检验函数类可以推广到什么范围？",
+    "answer": "\\textbf{等价关系。}条件独立意味着 $X$ 的条件分布不会因额外观测 $Y$ 而改变，这里原本已观测 $Z$。精确的检验条件为\\[\n X\\perp\\!\\!\\!\\perp Y\\mid Z\n \\quad\\Longleftrightarrow\\quad\n \\E[g(X)\\mid Y,Z]=\\E[g(X)\\mid Z]\\quad\\text{a.s.}\n\\]右侧要对每个有界 Borel 函数 $g$ 成立。\n\n\\textbf{如何验证条件均值恒等式？}固定 $U=g(X)$。候选量 $\\E[U\\mid\\C]$ 已经是 $\\mathcal H$ 可测的，因为 $\\C\\subseteq\\mathcal H$。还缺积分恒等式\\[\n\\begin{gathered}\n\\E[U\\mid\\mathcal H]=\\E[U\\mid\\C]\\\\\n\\Updownarrow\\\\\n\\E[(U-\\E[U\\mid\\C])\\ind_D]=0\\quad(D\\in\\mathcal H).\n\\end{gathered}\n\\]若只检验 $\\C$ 中的事件，则对任意 $X,Y,Z$ 都成立，无法发现依赖关系。\n\n\\textbf{(a) 与 (b)。}先令 $g=\\sum_i a_i\\ind_{A_i}$、$h=\\sum_j b_j\\ind_{B_j}$。记 $I_i=\\ind_{\\{X\\in A_i\\}}$、$J_j=\\ind_{\\{Y\\in B_j\\}}$。(a) 中的事件分解即 $\\E[I_iJ_j\\mid\\C]=(\\E[I_i\\mid\\C])(\\E[J_j\\mid\\C])$。由线性性得\\[\n\\begin{aligned}\n\\E[g(X)h(Y)\\mid\\C]&=\\sum_{i,j}a_i b_j \\E[I_iJ_j\\mid\\C]\\\\\n&=\\Big(\\sum_i a_i \\E[I_i\\mid\\C]\\Big)\\Big(\\sum_j b_j \\E[J_j\\mid\\C]\\Big)\\\\\n&=\\E[g(X)\\mid\\C]\\E[h(Y)\\mid\\C].\n\\end{aligned}\n\\]用简单函数从下方逼近有界非负函数 $g,h$，应用条件单调收敛定理。有符号函数再分解为正负部。反之，在 (b) 中取 $g=\\ind_A,h=\\ind_B$ 即可。\n\n\\textbf{由 (b) 推 (c)。}取 $B\\in\\sigma(Y)$、$C\\in\\C$。在 (b) 中可取 $h(Y)=\\ind_B$。先对 $\\C$ 取条件期望，分解乘积，再用定义中的检验等式，得\\[\n\\begin{aligned}\n\\E[U\\ind_{B\\cap C}]\n &=\\E[\\ind_C\\, \\E[U\\ind_B\\mid\\C]]\\\\\n &=\\E[\\ind_C\\,(\\E[U\\mid\\C])\\,\\E[\\ind_B\\mid\\C]]\\\\\n &=\\E[(\\E[U\\mid\\C])\\ind_{B\\cap C}].\n\\end{aligned}\n\\]末步成立是因为 $\\ind_C \\E[U\\mid\\C]$ 有界且为 $\\C$ 可测。为从交集推广至任意事件，令 $\\nu(D)=\\E[(U-\\E[U\\mid\\C])\\ind_D]$。这个有限符号测度在所有上述交集上为零，包括 $\\Omega$。故其零值集合族对取补及可数不交并封闭，构成 $\\lambda$ 系统。上述交集构成 $\\pi$ 系统并生成 $\\mathcal H$。由 $\\pi$–$\\lambda$ 定理得 $\\nu(D)=0$ 在整个 $\\mathcal H$ 上成立。\n\n\\textbf{由 (c) 推 (b)。}此时 $h(Y)$ 在给定 $\\mathcal H$ 时已知，$\\E[U\\mid\\C]$ 在给定 $\\C$ 时已知。用塔式性质并两次提出已知因子得\\[\n\\begin{aligned}\n\\E[Uh(Y)\\mid\\C]\n&=\\E\\big[\\E[Uh(Y)\\mid\\mathcal H]\\mid\\C\\big]\\\\\n&=\\E\\big[h(Y)\\E[U\\mid\\mathcal H]\\mid\\C\\big]\\\\\n&=\\E\\big[h(Y)\\E[U\\mid\\C]\\mid\\C\\big]\\\\\n&=\\E[U\\mid\\C]\\E[h(Y)\\mid\\C].\n\\end{aligned}\n\\]\n\n\\textbf{推广。}对 $g\\ge0$，将 (c) 用于 $g_n=g\\wedge n$，再对两端取递增极限。对 $\\E|g(X)|<\\infty$，将 $g^+$ 和 $g^-$ 的两个有限条件期望相减即可。每个等式都针对所选检验函数几乎处处成立。"
+  },
+  {
+    "id": "T2",
+    "title": "一个条件均值是否足够",
+    "problem": "假设 $\\E[X\\mid Y,Z]=\\E[X\\mid Z]$，其中 $X$ 为可积实随机变量。这是否意味着 $X$ 和 $Y$ 在给定 $Z$ 时条件独立？就以下情形检验该命题。令 $Z$ 为常数，$X$ 均匀分布于 $\\{-2,-1,1,2\\}$，且 $Y=|X|$。若 $X$ 仅取两个固定值，结论如何？最后举例说明条件化可能破坏原有的独立性。",
+    "answer": "\\textbf{检验完整的条件分布。}当 $Z$ 为常数时，题设检验简化为 $\\E[X\\mid Y]=\\E X$。给定 $Y=y\\in\\{1,2\\}$ 后，两个可能值为 $y,-y$，权重相同。因此\\[\n\\E[X\\mid Y=y]=\\tfrac12 y+\\tfrac12(-y)=0=\\E X.\n\\]平方后便没有正负抵消。对有界检验函数 $g(x)=\\min(x^2,4)$，有\\[\n\\E[g(X)\\mid Y]=Y^2\\in\\{1,4\\},\\qquad\n\\E g(X)=\\frac{1+1+4+4}{4}=\\frac52.\n\\]额外观测改变了这个条件期望，违反 T1。等价地，令 $A=\\{|X|=1\\}$、$B=\\{Y=1\\}$，则 $\\Pp(A\\cap B)=1/2$，但 $\\Pp(A)\\Pp(B)=1/4$。\n\n\\textbf{仅取两值时。}设 $X\\in\\{a,b\\}$，其中 $a<b$。对任意信息 σ 代数 $\\G$，有\\[\nX=a+(b-a)\\ind_{\\{X=b\\}}\n\\quad\\Longrightarrow\\quad\n\\Pp(X=b\\mid\\G)=\\frac{\\E[X\\mid\\G]-a}{b-a}.\n\\]若分别给定 $\\G=\\sigma(Y,Z)$ 与 $\\G=\\sigma(Z)$ 时的均值相同，则两个原子的条件概率也相同。这就确定了 $\\E[g(X)\\mid\\G]$ 对每个有界函数 $g$ 都相同。由 T1 得条件独立。\n\n\\textbf{条件化可能产生依赖。}取相互独立且等概率取零或一的 $U,V$，观测 $Z=\\ind_{\\{U=V\\}}$。事件 $Z=1$ 只保留 $(0,0)$ 和 $(1,1)$ 两种情形，条件概率各为 $1/2$。因此\\[\n\\Pp(U=V=1\\mid Z=1)=\\tfrac12\n\\ne \\tfrac12\\cdot\\tfrac12\n=\\Pp(U=1\\mid Z=1)\\Pp(V=1\\mid Z=1).\n\\]"
+  },
+  {
+    "id": "D14",
+    "title": "固定可测的自变量",
+    "problem": "设 $X,Y$ 分别取值于可测空间 $(S,\\mathcal M),(T,\\mathcal N)$。假设 $X$ 为 $\\G$ 可测，且 $Y$ 独立于子 $\\sigma$ 代数 $\\G$。对任意关于乘积 σ 代数可测的有界函数 $f:S\\times T\\to\\R$，证明 $h(x)=\\int_T f(x,y)\\,\\Law(Y)(dy)$ 可测，且\\[\n \\E[f(X,Y)\\mid\\G]=h(X)\\qquad\\text{a.s.}\n\\]",
+    "answer": "\\textbf{固定已观测的自变量。}记 $\\nu=\\Law(Y)$。对矩形指示函数 $f(x,y)=\\ind_A(x)\\ind_B(y)$，候选函数 $h(x)=\\ind_A(x)\\nu(B)$ 可测。因为 $X$ 为 $\\G$ 可测，且 $Y$ 独立于 $\\G$，故\\[\n\\begin{aligned}\n \\E[f(X,Y)\\mid\\G]\n &=\\ind_A(X)\\E[\\ind_B(Y)\\mid\\G]\\\\\n &=\\ind_A(X)\\nu(B)=h(X).\n\\end{aligned}\n\\]\n\n\\textbf{同时推广两条结论。}考虑使 $h$ 可测且等式成立的所有有界函数。它们构成包含常数的向量空间。对其中一致有界的递增序列 $f_n\\uparrow f$，加上共同的常数界即可归结到非负情形。普通及条件单调收敛定理给出\\[\n h_n(x)\\uparrow\\int f(x,y)\\,\\nu(dy)=h(x),\n \\qquad\n \\E[f_n(X,Y)\\mid\\G]\\uparrow\\E[f(X,Y)\\mid\\G].\n\\]第一个极限可测。由于只涉及可数个等式，两个极限在 $X$ 处几乎处处相等。矩形指示函数对乘法封闭且生成乘积 σ 代数。由函数单调类定理，结论对任意有界乘积可测函数 $f$ 成立。"
+  },
+  {
+    "id": "A10.11",
+    "title": "独立随机变量的随机变换",
+    "problem": "设 $X,Y$ 为独立实随机变量，$\\phi:\\R^2\\to\\R$ 为 Borel 可测函数。对 Borel 集 $A$，定义\\[\n Q(x,A)=\\Pp(\\phi(x,Y)\\in A).\n\\]证明\\[\n \\Pp(\\phi(X,Y)\\in A\\mid X)=Q(X,A)\\quad\\text{a.s.}\n\\]再设 $\\phi$ 有界或非负，定义 $h(x)=\\E[\\phi(x,Y)]$，证明 $\\E[\\phi(X,Y)\\mid X]=h(X)$ 几乎处处成立。两部分均需验证所需的可测性。\n\n\\emph{勘误。}原题将定义域写作 $\\R$，但 $\\phi$ 有两个自变量，故定义域应为 $\\R^2$。",
+    "answer": "令 $\\mu=\\Law(X)$、$\\nu=\\Law(Y)$。由独立性，联合分布为 $\\mu\\otimes\\nu$。对固定的 Borel 集 $A$，映射 $(x,y)\\mapsto\\ind_A(\\phi(x,y))$ 关于乘积 σ 代数可测。故由 Tonelli 定理知\\[\n Q(x,A)=\\int\\ind_A(\\phi(x,y))\\,\\nu(dy)\n\\]关于 $x$ 可测。固定 $x$ 后，这就是 $\\phi(x,Y)$ 的分布。对每个 Borel 集 $B$，在 $\\{X\\in B\\}$ 上检验候选量得\\[\n\\begin{aligned}\n \\Pp(X\\in B,\\phi(X,Y)\\in A)\n &=\\int_B\\int\\ind_A(\\phi(x,y))\\,\\nu(dy)\\,\\mu(dx)\\\\\n &=\\E[\\ind_B(X)Q(X,A)] .\n\\end{aligned}\n\\]这就确定了条件概率。对 $\\phi\\ge0$，将上述计算中的指示函数替换为 $\\phi$ 本身。由 Tonelli 定理得 $h(x)=\\int\\phi(x,y)\\,\\nu(dy)$ 可测且\\[\n \\E[\\ind_B(X)\\phi(X,Y)]\n =\\int_B h(x)\\,\\mu(dx)=\\E[\\ind_B(X)h(X)] .\n\\]故 $\\E[\\phi(X,Y)\\mid X]=h(X)$。若 $\\phi$ 有界但可取负值，将正负部的有限结果相减即可。"
+  },
+  {
+    "id": "D10",
+    "title": "关于条件分布积分",
+    "problem": "设 $X,Y$ 分别取值于可测空间 $(S,\\mathcal M)$ 和 $(T,\\mathcal N)$。概率核 $Q(x,dy)$ 对每个 $x\\in S$ 指定一个概率测度，且 $x\\mapsto Q(x,B)$ 对每个 $B\\in\\mathcal N$ 均可测。假设 $Q$ 是 $Y$ 给定 $X$ 时的正则条件分布，即 $Q(X,B)$ 是 $\\Pp(Y\\in B\\mid X)$ 的一个版本，对每个这样的 $B$ 均成立。证明下列结论。\n\\begin{enumerate}\n\n\\item 对任意有界实函数 $f$，若它在 $S\\times T$ 上关于乘积 σ 代数可测，则映射 $x\\mapsto\\int_T f(x,y)Q(x,dy)$ 可测，且\\[\n \\E[f(X,Y)\\mid X]=\\int_T f(X,y)Q(X,dy)\\quad\\text{a.s.}\n\\]\n\\item 记 $\\mu=\\Pp_X$ 为 $X$ 的分布，则对每个 $A\\in\\mathcal M\\otimes\\mathcal N$ 有\\[\n \\Pp((X,Y)\\in A)=\\int_S\\int_T\\ind_A(x,y)Q(x,dy)\\,\\mu(dx).\n\\]\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 概率核随观测值变化。}记 $Kf(x)=\\int f(x,y)Q(x,dy)$。先取 $f(x,y)=\\ind_A(x)\\ind_B(y)$。由概率核的定义知 $Kf(x)=\\ind_A(x)Q(x,B)$ 可测。由条件分布假设得\\[\n\\begin{aligned}\n \\E[f(X,Y)\\mid X]\n &=\\ind_A(X)\\Pp(Y\\in B\\mid X)\\\\\n &=\\ind_A(X)Q(X,B)=Kf(X).\n\\end{aligned}\n\\]对满足两条结论的有界函数 $f$，其线性组合仍满足这两条结论。为验证对有界递增极限封闭，先将序列整体加上一个常数使之非负。若 $f_n\\uparrow f$，则\\[\n Kf_n(x)\\uparrow Kf(x),\\qquad\n Kf_n(X)=\\E[f_n(X,Y)\\mid X]\\uparrow\\E[f(X,Y)\\mid X].\n\\]第一条是在固定概率测度 $Q(x,\\cdot)$ 下用单调收敛定理，第二条用条件单调收敛定理。因此极限仍可测且满足恒等式。矩形指示函数族包含常数一、对乘法封闭且生成乘积 σ 代数。由函数单调类定理即得 (a)。\n\n\\textbf{(b) 恢复联合分布。}在 (a) 中取 $f=\\ind_A$，其中 $A$ 为乘积可测集，再对 $X$ 取平均。\\[\n\\begin{aligned}\n \\Pp((X,Y)\\in A)&=\\E[\\E[\\ind_A(X,Y)\\mid X]]\\\\\n &=\\E[K\\ind_A(X)]\n =\\int_S\\int_T\\ind_A(x,y)\\,Q(x,dy)\\,\\mu(dx).\n\\end{aligned}\n\\]内层测度以 $x$ 为指标，故无需独立性假设。"
+  },
+  {
+    "id": "A10.12",
+    "title": "条件尾积分公式与条件马尔可夫不等式",
+    "problem": "\n\\begin{enumerate}[label=(\\alph*)]\n\n\\item 对非负可积的 $X$ 及 $\\C\\subseteq\\A$，证明\\[\n \\E[X\\mid\\C]=\\int_0^\\infty\\Pp(X>t\\mid\\C)\\,dt\\quad\\text{a.s.}\n\\]请使用联合可测且彼此相容的条件尾概率版本，例如由实随机变量 $X$ 的正则条件分布给出的版本。\n\\item 对 $t>0$ 和 $k>0$，证明条件马尔可夫不等式\\[\n \\Pp(|X|\\ge t\\mid\\C)\\le t^{-k}\\E[|X|^k\\mid\\C]\\quad\\text{a.s.},\n\\]允许右侧为非负扩展值期望。\n\\end{enumerate}\n",
+    "answer": "\\textbf{(a) 将随机变量表示为尾积分。}对 $X\\ge0$，逐点有\\[\n X(\\omega)=\\int_0^\\infty\\ind_{\\{X(\\omega)>t\\}}\\,dt .\n\\]记 $q(\\omega,t)$ 为联合可测的条件尾概率版本。若有正则条件分布 $K$，可取 $q(\\omega,t)=\\int\\ind_{\\{x>t\\}}K(\\omega,dx)$。联合可测性保证 $M(\\omega)=\\int_0^\\infty q(\\omega,t)\\,dt$ 为 $\\C$ 可测。对每个 $B\\in\\C$，由非负性可用 Tonelli 定理，对每个固定的 $t$ 应用定义中的检验等式，得\\[\n\\begin{aligned}\n \\E[\\ind_B M]\n &=\\int_0^\\infty\\E[\\ind_B q(\\cdot,t)]\\,dt\\\\\n &=\\int_0^\\infty\\Pp(B\\cap\\{X>t\\})\\,dt\\\\\n &=\\E\\!\\left[\\ind_B\\int_0^\\infty\\ind_{\\{X>t\\}}dt\\right]\n =\\E[\\ind_B X].\n\\end{aligned}\n\\]取 $B=\\Omega$ 即证可积性，综合所有 $B$ 得 $M=\\E[X\\mid\\C]$ 几乎处处成立。\n\n\\textbf{(b) 先比较再条件化。}对 $t,k>0$，在所考虑事件上有 $|X|^k\\ge t^k$。由保序性得\\[\n t^k\\ind_{\\{|X|\\ge t\\}}\\le |X|^k\n \\quad\\Longrightarrow\\quad\n t^k\\Pp(|X|\\ge t\\mid\\C)\\le\\E[|X|^k\\mid\\C].\n\\]除以 $t^k$ 即可。这里只用了非负性，允许右端无穷大。"
+  },
+  {
+    "id": "A10.4",
+    "title": "独立的额外观测无法改善预测",
+    "problem": "设 $Y\\in L^1$，$X_1,X_2$ 为随机向量。若 $\\sigma(Y,X_1)$ 与 $\\sigma(X_2)$ 独立，证明\\[\n \\E[Y\\mid X_1,X_2]=\\E[Y\\mid X_1]\\quad\\text{a.s.}\n\\]",
+    "answer": "令 $\\mathcal H=\\sigma(X_1,X_2)$、$M=\\E[Y\\mid X_1]$。因为 $M$ 可积且 $\\sigma(X_1)\\subseteq\\mathcal H$，只需检验\\[\n \\E[Y\\ind_D]=\\E[M\\ind_D]\\qquad(D\\in\\mathcal H).\n\\]\n\n\\textbf{分开两类信息。}先取 $D=A\\cap B$、$A\\in\\sigma(X_1)$ 和 $B\\in\\sigma(X_2)$。变量 $Y\\ind_A$ 与 $M\\ind_A$ 均关于 $\\sigma(Y,X_1)$ 可测，故各自独立于 $B$。两侧各用一次这一性质得\\[\n\\begin{aligned}\n \\E[Y\\ind_A\\ind_B]&=\\E[Y\\ind_A]\\Pp(B)\\\\\n &=\\E[M\\ind_A]\\Pp(B)\\\\\n &=\\E[M\\ind_A\\ind_B].\n\\end{aligned}\n\\]中间一步用了较小 σ 代数上的检验等式。这些交集组成一个 $\\pi$ 系统，包含 $\\Omega$ 且生成 $\\mathcal H$。有限符号测度 $D\\mapsto\\E[(Y-M)\\ind_D]$ 在该系统上为零。由 $\\pi$–$\\lambda$ 定理，它在 $\\mathcal H$ 上恒为零，即得所需等式。"
+  },
+  {
+    "id": "D11",
+    "title": "用生成族检验条件独立性",
+    "problem": "设 $\\mathcal B_1,\\mathcal B_2,\\mathcal B_3$ 为子 $\\sigma$ 代数，均包含于 $\\A$。对 $i=1,3$，令 $\\mathcal H_i$ 为一族有界实值的 $\\mathcal B_i$ 可测函数，要求其包含 $1$、对乘法封闭且生成 $\\mathcal B_i$。称 $\\mathcal B_1$ 与 $\\mathcal B_3$ 在给定 $\\mathcal B_2$ 时条件独立，是指对每个 $B\\in\\mathcal B_1$ 和 $D\\in\\mathcal B_3$ 均有\\[\n \\Pp(B\\cap D\\mid\\mathcal B_2)\n =\\Pp(B\\mid\\mathcal B_2)\\Pp(D\\mid\\mathcal B_2)\\qquad\\text{a.s.}\n\\]证明这等价于下面的检验条件。对每个 $h\\in\\mathcal H_1$ 和 $k\\in\\mathcal H_3$，均有\\[\n \\E[hk\\mid\\mathcal B_2]\n =\\E[h\\mid\\mathcal B_2]\\E[k\\mid\\mathcal B_2]\\qquad\\text{a.s.}\n\\]",
+    "answer": "对有界随机变量定义分解误差\\[\n \\Delta(U,V)=\\E[UV\\mid\\mathcal B_2]-(\\E[U\\mid\\mathcal B_2])(\\E[V\\mid\\mathcal B_2]).\n\\]固定任一自变量后，该表达式对另一自变量线性。目标是逐个变量推广 $\\Delta=0$。\n\n\\textbf{从事件到函数。}取 $U=\\sum_i a_i\\ind_{B_i}$ 和 $V=\\sum_j b_j\\ind_{D_j}$，其中事件分别属于相应的 σ 代数。由条件独立性得\\[\n \\Delta(U,V)=\\sum_{i,j}a_i b_j\\Delta(\\ind_{B_i},\\ind_{D_j})=0.\n\\]用简单函数 $U_n,V_n$ 一致逼近任意两个有界可测变量。相应乘积有共同界且收敛。利用条件控制收敛定理，分别在 $\\E[U_nV_n\\mid\\mathcal B_2]$、$\\E[U_n\\mid\\mathcal B_2]$ 和 $\\E[V_n\\mid\\mathcal B_2]$ 中取极限，特别地，得到 $\\mathcal H_1,\\mathcal H_3$ 上的检验条件。\n\n\\textbf{从生成族到事件。}固定 $k\\in\\mathcal H_3$。考虑函数类\\[\n \\mathcal L_k=\\{U\\text{ bounded and }\\mathcal B_1\\text{-measurable}:\n                   \\Delta(U,k)=0\\ \\text{a.s.}\\}.\n\\]它是向量空间，包含 $\\mathcal H_1$ 和常数。若 $U_n\\uparrow U$ 一致有界，由条件控制收敛定理得\\[\n \\begin{gathered}\n\\E[U_n k\\mid\\mathcal B_2]\\to\\E[Uk\\mid\\mathcal B_2],\\\\\n\\E[U_n\\mid\\mathcal B_2]\\E[k\\mid\\mathcal B_2]\\\\\n{}\\to\\E[U\\mid\\mathcal B_2]\\E[k\\mid\\mathcal B_2].\n\\end{gathered}\n\\]因此 $\\mathcal L_k$ 对有界单调极限封闭，即使 $k$ 可变号也成立。因 $\\mathcal H_1$ 对乘法封闭且生成 $\\mathcal B_1$，由函数单调类定理可推广至所有有界的 $\\mathcal B_1$ 可测变量 $U$。现固定任一这样的 $U$。所有有界的 $\\mathcal B_3$ 可测变量 $V$ 中满足 $\\Delta(U,V)=0$ 的函数类，由第一次推广可知包含 $\\mathcal H_3$。同样的封闭性论证给出整个有界函数类。取 $U=\\ind_B,V=\\ind_D$ 得\\[\n \\Pp(B\\cap D\\mid\\mathcal B_2)\n =\\Pp(B\\mid\\mathcal B_2)\\Pp(D\\mid\\mathcal B_2).\n\\]每条断言均对指定的一对变量几乎处处成立，无需对所有变量对选取同一例外集。"
+  },
+  {
+    "id": "D13",
+    "title": "条件高斯特征函数",
+    "problem": "设 $(X,Y,Z)$ 联合服从零均值高斯分布，维数分别为 $k,\\ell,m$。假设 $C=\\E[XX^\\top]$ 可逆，令\\[\n A_1=\\E[YX^\\top]C^{-1},\\quad A_2=\\E[ZX^\\top]C^{-1},\n \\quad W_1=Y-A_1X,\\quad W_2=Z-A_2X.\n\\]对 $y\\in\\R^\\ell$ 和 $z\\in\\R^m$，证明\\[\n \\E[e^{i(y^\\top Y+z^\\top Z)}\\mid X]\n =e^{-\\Cov(y^\\top W_1,z^\\top W_2)}\n   \\E[e^{iy^\\top Y}\\mid X]\\E[e^{iz^\\top Z}\\mid X].\n\\]\\emph{说明。}为保证上式中的逆矩阵存在，题设明确要求了可逆性。",
+    "answer": "\\textbf{去掉可由 $X$ 预测的部分。}由 $A_1,A_2$ 和 $C$ 的定义得\\[\n\\begin{aligned}\n \\E[W_1X^\\top]&=\\E[YX^\\top]-A_1C=0,\\\\\n \\E[W_2X^\\top]&=\\E[ZX^\\top]-A_2C=0.\n\\end{aligned}\n\\]三元组 $(W_1,W_2,X)$ 是联合高斯向量的线性变换。分块交叉协方差为零，故 $(W_1,W_2)$ 与 $X$ 独立。但两个残差之间仍可能相关。\n\n\\textbf{给定观测向量。}令 $U=y^\\top W_1$、$V=z^\\top W_2$、$a=y^\\top A_1X$ 及 $b=z^\\top A_2X$。条件特征函数变为\\[\n \\E[e^{i(y^\\top Y+z^\\top Z)}\\mid X]\n =e^{i(a+b)}\\E[e^{i(U+V)}].\n\\]因 $U+V$ 是零均值高斯变量，其特征函数在一处取值 $\\exp(-\\Var(U+V)/2)$。展开方差就能看出修正项的来源。\\[\n\\begin{aligned}\n \\Var(U+V)&=\\Var U+2\\Cov(U,V)+\\Var V,\\\\\n \\E[e^{i(U+V)}]\n &=e^{-\\Cov(U,V)}e^{-\\Var(U)/2}e^{-\\Var(V)/2}.\n\\end{aligned}\n\\]同理，$\\E[e^{iy^\\top Y}\\mid X]=e^{ia}e^{-\\Var(U)/2}$ 且 $\\E[e^{iz^\\top Z}\\mid X]=e^{ib}e^{-\\Var(V)/2}$。代入得\\[\n \\E[e^{i(y^\\top Y+z^\\top Z)}\\mid X]\n =e^{-\\Cov(U,V)}\\E[e^{iy^\\top Y}\\mid X]\\E[e^{iz^\\top Z}\\mid X].\n\\]负号及系数一都来自协方差项与 $-1/2$ 相乘。"
+  }
+]

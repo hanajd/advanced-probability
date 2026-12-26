@@ -1,0 +1,81 @@
+'use strict';
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+const {convert:fmt,theory,macros,formulas}=require('./src/tex.cjs');
+process.chdir(__dirname);
+const read=f=>fs.readFileSync(f,'utf8'), content=name=>read('content/'+name), json=name=>JSON.parse(content(name+'.json'));
+const draft=process.argv.includes('--preview');
+const raw=(name,ext,zh=false)=>{const f=name+(zh?'.zh':'')+'.'+ext;return draft&&!fs.existsSync('content/'+f)?content(name+'.'+ext):content(f)};
+const blocks=(name,zh=false)=>raw(name,'txt',zh).trim().split(/^@@/m).slice(1).map(s=>{const [h,...rest]=s.trim().split('\n');return [h.split('|'),rest.join('\n')]});
+const pair=(en,zh)=>{const math=[...en.matchAll(/\\\[[\s\S]*?\\\]/g)].map(a=>a[0]);
+ const cn=zh.replace(/@(\d+)@/g,(_,i)=>{assert(math[i-1],zh.slice(0,70));return math[i-1]});
+ return [fmt(en),fmt(cn)]};
+const pages={}, refs=json('links'),topics=json('topics'), quizzes=[];
+const add=(id,tab,meta)=>{assert(!pages[id],id);pages[id]={id,tab,...meta}};
+const byId=(a,b)=>{assert.deepEqual(a.map(x=>x[0][0]),b.map(x=>x[0][0]));return a.map(([h,s],i)=>[h,b[i][0],s,b[i][1]])};
+const groups={A:['Continuity and measures','连续性与测度'],B:['Small events and tails','小事件与尾积分'],C:['Conditioning','条件期望与独立性'],D:['Convergence and limits','收敛与极限定理']};
+const extra={products:['Tails and applications','尾积分与应用'],lln:['Laws of large numbers','大数定律'],clt:['CLT and delta method','中心极限定理与 Delta 方法']};
+const names={...extra};
+const prefix={sprint:'p',quick:'r',homework:'hw'};
+const toHW=s=>'hw'+s.replace('.','-');
+const order=['modes','arrows','weak','lindeberg','uc','ac','measure','density','cdf','event','ui','uniform-events','vitali','conditional-ui','ce','generator','independence','dom'];
+const allCards=blocks('concept-cards');
+assert.deepEqual(allCards.map(x=>x[0][0]).sort(),[...order].sort());
+for(const id of order){
+ const [[,en,cn,g,answer,near,exercise],s]=allCards.find(x=>x[0][0]===id), a=s.split('\n');
+ assert.equal(a.length,12,id);assert(['yes','no'].includes(answer));
+ const parts=Array.from({length:6},(_,i)=>pair(a[2*i],a[2*i+1]));
+ add(id,'cards',{name:[en,cn],answer,group:order.indexOf(id)<4?'D':g,parts,see:[...near.split(','),exercise.split('#')[1]]});
+}
+const modeRows=json('modes').map(([a,b,x,y,c,d])=>[[a,b],fmt('$'+x+'$'),fmt('$'+y+'$'),[c,d]]);
+const compare=json('compare').map(([id,tex,a,b,c,d])=>[id,fmt('$'+tex+'$'),[a,b],[c,d]]);
+for(const key of ['sprint','quick','homework']){
+ for(const [[n,en,topic,bank,level,special,hw],[,cn],a,b] of byId(blocks(key),blocks(key,true))){
+  const A=a.split(/^%%$/m).map(x=>x.trim()),B=b.split(/^%%$/m).map(x=>x.trim()); assert.equal(A.length,B.length,n);
+  const id=prefix[key]+n.replace('.','-'), cards=(refs[id]||'').split(' ').filter(Boolean);
+  const see=[...cards,'g-'+topic,...bank.split(' ').map(k=>'q-'+k),...(hw?hw.split(' ').map(toHW):[])];
+  if(key!=='homework')see.push((key==='quick'?'p':'r')+(special||n));
+  add(id,key,{name:[en,cn],no:n,topic,level,warning:key==='homework'&&special||'',parts:A.map((t,i)=>pair(t,B[i])),see});
+ }
+}
+for(const [[slug,lecture,pp,level,en,h],[,,,,cn,ch],a,b] of byId(blocks('review'),blocks('review',true))){
+ names[slug]=[en,cn];
+ const format=t=>theory(t.replace(/href="#([^"]+)"/g,'href="#g-$1"').replace(/<details class="proof" open>/g,'<details class="proof">'));
+ const see=Object.values(pages).filter(x=>x.topic===slug).map(x=>x.id);
+ add('g-'+slug,'guide',{name:names[slug],level,lecture,pp,topic:slug,lead:[h,ch],body:[format(a),format(b)],see:[...see,...topics[slug].slice(0,2).map(x=>'q-'+x)]});
+}
+const getTests=zh=>raw('recall','txt',zh).trim().split('\n').map(x=>x.split('\t'));
+const qa=getTests(),qb=getTests(true);assert.equal(qa.length,qb.length);
+qa.forEach(([topic,ans,a,b],i)=>{const [t,v,c,d]=qb[i];assert.equal(t,topic);assert.equal(v,ans);quizzes.push({topic,ans,q:[theory(a),theory(c)],why:[theory(b),theory(d)]})});
+const bank=json('library'), zhBank=draft&&!fs.existsSync('content/library.zh.json')?[]:json('library.zh');
+const zhMap=Object.fromEntries(zhBank.map(o=>[o.id,o]));
+if(!draft)assert.deepEqual(zhBank.map(o=>o.id),bank.map(o=>o.id));
+const bankIds=Object.values(topics).flat();assert.deepEqual([...bankIds].sort(),bank.map(o=>o.id).sort());
+const cardOf={T1:'independence',D1:'event',D15:'conditional-ui',T13:'vitali',T14:'arrows','A8.33':'uc','A8.5':'cdf','A10.1':'measure',D6:'cdf','A6.10':'ui',T6:'dom',T7:'dom'};
+const topicCards={independence:['independence','generator'],laws:['measure','ce'],'conditional-moments':['conditional-ui'],limits:['dom','conditional-ui'],projection:['ce'],properties:['ce'],definition:['ce','measure'],integration:['density'],skorokhod:['weak','cdf','uc'],modes:['modes','arrows'],vitali:['ui','event','vitali'],moments:['ui'],products:['density'],lln:['modes'],clt:['lindeberg']};
+for(const [topic,ids] of Object.entries(topics)){
+ assert(names[topic],topic);
+ const guide=pages['g-'+topic];
+ if(guide)guide.see.unshift(...topicCards[topic]);
+ for(const [i,id] of ids.entries()){
+  const r=bank.find(x=>x.id===id),z=zhMap[id]||{};
+  if(!draft)assert(z.title&&z.problem&&z.answer,'Incomplete '+id);
+  const see=[cardOf[id],...topicCards[topic],guide?.id,i<2?'q-'+ids[1-i]:null];
+  const title=s=>fmt(s), Q=t=>fmt(['D8','A5.19'].includes(id)?t.replace(/\\\[\s*(\\int[^\n]+)\n\s*\\qquad\s*\n\s*(\\int[^\n]+)\s*\\\]/,(_,a,b)=>'\\[\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}\\]'):t);
+  add('q-'+id,'bank',{name:[title(r.title),title(z.title||r.title)],no:id,level:r.priority,topic,source:fmt(r.source),round:guide&&i<2?i+1:0,
+    parts:[[Q(r.problem),Q(z.problem||r.problem)],[fmt(r.answer),fmt(z.answer||r.answer)]],see:[...new Set(see.filter(Boolean))]});
+ }
+}
+for(const p of Object.values(pages)){
+ for(const id of p.see){const target=pages[id];assert(target,p.id+' → '+id);
+  if(!target.see.includes(p.id)&&p.tab!=='bank'&&target.tab!=='bank'&&p.tab!==target.tab)target.see.push(p.id)}
+}
+const data={pages,names,groups,quizzes,compare,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:content('diagnostic.html')};
+const katex='node_modules/katex/',dist=katex+'dist/';
+const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
+const app=['app','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
+new Function('DB',app);
+const html=read('src/frame.html').replace('/*STYLE*/',()=>fonts+'\n'+read('src/style.css')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
+assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');
+fs.writeFileSync(draft?'preview.html':'index.html',html);
+console.log(Object.keys(pages).length+' items, '+order.length+' cards, '+quizzes.length+' self-tests, '+formulas.length+' distinct expressions, '+(Buffer.byteLength(html)/1e6).toFixed(2)+' MB');
+

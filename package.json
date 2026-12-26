@@ -1,0 +1,8 @@
+{
+  "name": "advanced-probability",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A bilingual, offline study reader for advanced probability.",
+  "scripts": { "build": "node build.cjs", "check": "node check.cjs", "test": "npm run build && npm run check" },
+  "dependencies": { "katex": "0.16.25" }
+}

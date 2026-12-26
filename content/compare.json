@@ -1,0 +1,42 @@
+[
+  [
+    "uc",
+    "|x-y|",
+    "Two input points are close",
+    "两点距离小",
+    "One distance works throughout the domain.",
+    "用一个距离控制定义域里的所有点。"
+  ],
+  [
+    "ac",
+    "\\sum_i|b_i-a_i|",
+    "Short total length",
+    "区间总长度小",
+    "Control the sum of all changes.",
+    "控制各段函数变化量的绝对值之和。"
+  ],
+  [
+    "measure",
+    "\\mu(A)=0",
+    "A set has measure zero",
+    "一个集合的测度为零",
+    "Check whether the second measure also vanishes.",
+    "检验另一个测度是否也为零。"
+  ],
+  [
+    "event",
+    "P(A)<\\delta",
+    "An event is rare",
+    "事件的概率小",
+    "Use the same probability threshold for every integral.",
+    "用同一个概率阈值控制整族积分。"
+  ],
+  [
+    "ui",
+    "|X_n|>K",
+    "A variable takes large values",
+    "变量取值大",
+    "Bound the tail expectation uniformly over the family.",
+    "对整族变量统一控制尾部期望。"
+  ]
+]

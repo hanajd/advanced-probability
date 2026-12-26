@@ -1,0 +1,433 @@
+@@independence|8|20–21|Core|条件独立|什么时候增加信息也不会改变预测？
+<p class="lead">已经知道 $Z$，现在又观察到 $Y$。要判断 $Y$ 能否提供关于 $X$ 的新信息，就要比较新增信息前后，对<em>每一个</em>关于 $X$ 的有界观测量所作的预测。</p>
+<div class="key">
+<div class="scribble">第 20 页框内公式</div>
+$$X\perp\!\!\!\perp Y\mid Z \;\Longleftrightarrow\;
+\E[g(X)\mid Y,Z]=\E[g(X)\mid Z]$$
+<p>对每个有界 Borel 函数 $g$，等式都几乎处处成立。由此可推广到所有可测函数 $g$，只要 $\E|g(X)|<\infty$。对非负函数 $g$，等式在允许期望取无穷大的意义下也成立。</p>
+</div>
+<h3>只看均值为什么会漏掉依赖关系？</h3>
+<p>取 $Z$ 为常数，令 $X$ 在 $\{-2,-1,1,2\}$ 上均匀分布，观察 $Y=|X|$。先在不知道 $Y$ 的情况下分别预测 $X$ 和 $X^2$，再选择下方的观测结果。</p>
+<figure id="mean-lab" class="experiment">
+<div class="seg" role="group" aria-label="Information about X"><button data-y="0" aria-pressed="true">观测前</button><button data-y="1" aria-pressed="false">Y = 1</button><button data-y="2" aria-pressed="false">Y = 2</button></div>
+<div class="labgrid"><svg id="mass" viewBox="0 0 348 145" role="img" aria-label="Four equal probability masses before conditioning"></svg>
+<div class="numbers" aria-live="polite"><div><span>$X$ 的均值</span><strong id="mu">0</strong></div><div><span>$X^2$ 的均值</span><strong id="m2">5/2</strong></div><div><span>$|X|=1$ 的概率</span><strong id="prob">1/2</strong></div></div></div>
+<figcaption id="mean-caption">四个值都有可能出现。正负抵消，均值为零。</figcaption>
+</figure>
+<p>由对称性，$\E[X\mid Y]=0=\E X$，但 $\E[X^2\mid Y]=Y^2$ 取值为 $1$ 或 $4$，与原来的 $5/2$ 不同。即使用有界函数 $g(x)=\mathbf1_{\{|x|=1\}}$ 也能察觉这种变化。<strong>只知道一个条件均值不变，可得条件均值独立。</strong>要确定条件分布，需要考察整族检验函数。</p>
+<h3>同一命题的三种表述</h3>
+<p>记 $\C=\sigma(Z)$、$\mathcal B=\sigma(Y)$ 和 $\mathcal H=\mathcal B\vee\C=\sigma(Y,Z)$。下列条件等式对每组固定的事件或函数都几乎处处成立。</p>
+<ol class="logic"><li><b>事件分解。</b>对任意 $A\in\sigma(X)$ 和 $B\in\mathcal B$，有
+$$P(A\cap B\mid\C)=P(A\mid\C)P(B\mid\C).$$</li>
+<li><b>乘积分解。</b>对任意有界 Borel 函数 $g,h$，有
+$$\E[g(X)h(Y)\mid\C]=\E[g(X)\mid\C]\,\E[h(Y)\mid\C].$$</li>
+<li><b>增加信息。</b>对任意有界 Borel 函数 $g$，有
+$$\E[g(X)\mid\mathcal H]=\E[g(X)\mid\C].$$</li></ol>
+<div class="note"><b>如何选择证明工具？</b>若要扩大所求期望的<em>函数</em>范围，从示性函数出发，经简单函数逼近，再用单调收敛定理。若要扩大验证条件期望时所用的<em>事件</em>范围，用 $\pi$–$\lambda$ 定理。</div>
+<details class="proof" open><summary>证明 1 → 2 · 从示性函数到乘积</summary>
+<p>先取 $g=\mathbf1_D$ 和 $h=\mathbf1_E$。两者的乘积就是 $\{X\in D\}\cap\{Y\in E\}$ 的示性函数，故命题 1 正好给出所需等式。展开有限和，即可推广到非负简单函数 $g,h$。</p>
+<p>对有界非负函数，取简单函数序列 $g_n\uparrow g$ 和 $h_n\uparrow h$。两者的乘积也递增，故等式两边都可用<a href="#limits">条件单调收敛定理</a>取极限。再把任意有界实值函数分解为正部和负部。反过来，只需取示性函数。</p>
+</details>
+<details class="proof" open><summary>证明 2 → 3 · 在生成族上验证候选量</summary>
+<p>固定 $U=g(X)$，取候选量 $M=\E[U\mid\C]$。它可积，且对 $\mathcal H$ 可测，因为 $\C\subseteq\mathcal H$。只需验证 $\E[\mathbf1_D U]=\E[\mathbf1_D M]$ 对每个 $D\in\mathcal H$ 成立。</p>
+<p>先取 $D=B\cap C$，其中 $B\in\mathcal B$、$C\in\C$。这样选取可把 $\mathbf1_C$ 提到内层条件期望之外，里面恰好留下关于 $X$ 和 $Y$ 的两个检验函数的乘积。</p>
+$$\begin{aligned}
+\E[\mathbf1_C\mathbf1_B U]
+&=\E[\mathbf1_C \E[\mathbf1_B U\mid\C]]\\
+&=\E[\mathbf1_C P(B\mid\C)M]\\
+&=\E[\mathbf1_C\mathbf1_B M].
+\end{aligned}$$
+<p>中间一步用了乘积分解。最后一步利用了关于 $\C$ 的可测性，即 $\mathbf1_C M$ 已知。这些交集构成一个 $\pi$ 系统，包含 $\Omega$ 并生成 $\mathcal H$。满足检验等式的集合 $D$ 构成 $\lambda$ 系统，因为两边的有限符号积分在全集上相等，可以作差且具有可列可加性。故检验等式在整个 $\mathcal H$ 上成立，由唯一性得到命题 3。</p>
+</details>
+<details class="proof" open><summary>证明 3 → 1 · 连续两次取条件期望</summary>
+<p>取 $U=\mathbf1_A$，其中 $A\in\sigma(X)$，并固定 $B\in\mathcal B$。给定 $\mathcal H$ 后，就知道事件 $B$ 是否发生。</p>
+$$\begin{aligned}
+P(A\cap B\mid\C)
+&=\E\big[\E[\mathbf1_A\mathbf1_B\mid\mathcal H]\mid\C\big]\\
+&=\E\big[\mathbf1_B\,\E[\mathbf1_A\mid\mathcal H]\mid\C\big]\\
+&=\E\big[\mathbf1_B\,\E[\mathbf1_A\mid\C]\mid\C\big]\\
+&=P(A\mid\C)P(B\mid\C).
+\end{aligned}$$
+<p>第一行用了塔式性质，第三行正好用了假设。要将命题 3 从有界 $g$ 推广到非负 $g$，先在 $n$ 处截断，再对两边使用条件单调收敛定理。若 $g(X)$ 可积，分别处理正部和负部即可。</p>
+</details>
+<details class="proof"><summary>第 21 页 · 有限子族与条件分布函数判据</summary>
+<p>对随机变量族 $(X_i)_{i\in I}$，须检验<strong>每个有限子集</strong> $J\subset I$。任取 $A_j\in\sigma(X_j)$，条件相互独立是指</p>
+$$P\left(\bigcap_{j\in J}A_j\,\middle|\,\C\right)
+=\prod_{j\in J}P(A_j\mid\C).$$
+<p>对实随机变量，只需检验 $A_j=\{X_j\le x_j\}$。令阈值趋于正无穷，即可把全集纳入检验范围。固定其余坐标的事件。由线性性、取补以及对互不相交事件的示性函数部分和使用条件单调收敛定理，可知该坐标中满足等式的事件构成 $\lambda$ 系统。利用 $\pi$–$\lambda$ 定理从半直线推广，再逐个处理其他坐标。只检验两两独立会漏掉更高阶的依赖关系。</p>
+<p>对有界检验函数，同样用简单函数逼近即可得到等价的乘积期望公式。对非负随机变量，取递增的有界截断，并约定零乘无穷为零。因为在零因子出现的地方，该因子在每个有限截断阶段都为零，故乘积的极限也为零。</p>
+</details>
+<details class="test"><summary>自测 · 只检验随机变量本身，有时也够吗？</summary>
+<p>若 $X\in\{0,1\}$，则 $g(X)=g(0)+(g(1)-g(0))X$ 对任意有界函数 $g$ 成立。因此只需验证 $X$ 的等式，就能推出整族等式，从而得到条件独立。对一般实随机变量 $X$，上面的四点反例说明这一推理不成立。</p>
+</details>
+<details class="test"><summary>自测 · 独立的随机变量在给定信息后会变得相关吗？</summary>
+<p>取两个独立且等概率取 0 或 1 的随机变量 $X,Y$，公布其和 $Z=X+Y$。给定 $Z=1$ 时，结果 $(1,0)$ 和 $(0,1)$ 各以条件概率 $1/2$ 出现。此时事件 $X=Y=1$ 的条件概率为零，而两个条件概率之积为 $1/4$。等价地，$\E[X\mid Y,Z]=Z-Y$ 与 $\E[X\mid Z]=Z/2$ 在 $\{Z=1\}$ 上不同。</p>
+<p>反过来，令 $X=Y=Z$，两者是同一个等概率取 0 或 1 的随机变量。给定 $Z$ 后，两者的值都已知，故条件独立，而在给定信息前它们相依。</p></details>
+@@laws|8|19–17|Marked|条件分布与概率核|怎样用条件分布求期望？
+<p class="lead">第 19 页的旁注问是否应从示性函数入手。可以，因为代入示性函数后，积分公式就化成了条件概率的定义。</p>
+<h3>从两个方向还原联合分布函数</h3>
+<p>对实随机变量 $X,Y$，设 $K(x,B)=P(Y\in B\mid X=x)$ 为正则条件分布，并记 $F_{Y\mid X}(y\mid x)=K(x,(-\infty,y])$。把每个事件写成示性函数。想把哪个示性函数提出去，就先对相应的随机变量取条件期望。</p>
+$$\begin{aligned}
+F_{X,Y}(x,y)
+&=\E[\mathbf1_{\{X\le x\}}\mathbf1_{\{Y\le y\}}]\\
+&=\E[\mathbf1_{\{X\le x\}} F_{Y\mid X}(y\mid X)]\\
+&=\int_{(-\infty,x]} F_{Y\mid X}(y\mid t)\,dF_X(t)\\
+&=\int_{(-\infty,y]} F_{X\mid Y}(x\mid u)\,dF_Y(u).
+\end{aligned}$$
+<p>最后一行是对原来的乘积给定 $Y$ 取条件期望所得。上端点取闭，才能保留端点处的原子概率。</p>
+<details class="proof" open><summary>星标证明 · 从一个示性函数到二元函数</summary>
+<p><b>一元函数。</b>若 $g=\mathbf1_B$，则 $\E[g(Y)\mid X]=K(X,B)=\int g(y)K(X,dy)$。由线性性推广到简单函数。再从下方逼近非负函数 $g$，左边用条件单调收敛定理，右边在概率核对应的积分中用普通单调收敛定理。若 $\E|g(Y)|<\infty$，分别处理正负部。</p>
+<p><b>二元函数。</b>先考虑矩形 $h(x,y)=\mathbf1_D(x)\mathbf1_B(y)$，把第一个示性函数提出。所求等式的两边都等于 $\mathbf1_D(X)K(X,B)$。</p>
+$$\E[h(X,Y)\mid X]=\int h(X,y)\,K(X,dy).$$
+<p>满足此等式且右端可测的有界实值函数 $h$ 构成向量空间，包含常数函数和矩形示性函数，并对有界递增极限封闭。应用函数型单调类定理即可。对非负 $h$ 先截断，若 $\E|h(X,Y)|<\infty$，再分解正负部。把观测值记为 $x$ 时，该公式给出的版本对 $P_X$ 几乎处处的 $x$ 成立。</p>
+</details>
+<h3>从两个方向检查转移核</h3>
+<p>第 18 页讨论实随机向量所在的 Borel 空间，此时正则条件分布存在。求 $Y$ 在给定 $X$ 下的条件分布时，可用以下三步验证候选核 $K$。</p>
+<ol class="logic"><li><b>固定观测值 $x$。</b>映射 $B\mapsto K(x,B)$ 对每个 $x$ 都必须是概率测度。</li><li><b>固定事件 $B$。</b>映射 $x\mapsto K(x,B)$ 必须可测。</li><li><b>用观测事件检验。</b>对任意 Borel 集 $D,B$，有
+$$\int_D K(x,B)\,P_X(dx)=P(X\in D,Y\in B).$$</li></ol>
+<p>沿用第 18 页记号，设随机向量的分布 $P_{\mathbf X}$ 定义在 $\mathbb R^d$ 上，取子 σ 代数 $\C\subseteq\mathcal B(\mathbb R^d)$。相应地要验证 $K(c,\cdot)$ 是概率测度，$K(\cdot,B)$ 是 $\C$ 可测的，且 $\int_C K(c,B)\,P_{\mathbf X}(dc)=P_{\mathbf X}(B\cap C)$ 对每个 $C\in\C$ 成立。取各坐标均不超过给定阈值的区域，就得到条件分布函数。</p>
+<p>例如，设 $X$ 在 $[0,1]$ 上均匀分布，令 $Y=\mathbf1_{\{V\le X\}}$，其中 $V$ 是独立的均匀随机变量。则 $K(x,\cdot)=(1-x)\delta_0+x\delta_1$ 在 $[0,1]$ 上成立。两个权重之和为一，每个事件的概率都是 $x$ 的仿射函数。要验证 $P(X\in D,Y=1)=\int_D x\,dx$ 对 $D\subseteq[0,1]$ 成立，只需在 $0\le v\le x$ 上积分。再从 $P(X\in D)$ 中减去该结果即可验证 $Y=0$ 的情形。</p>
+<h3>为什么要圈出三处“几乎处处”？</h3>
+<p>对每个事件 $A$，$P(A\mid\C)=\E[\mathbf1_A\mid\C]$ 几乎处处落在 $[0,1]$ 中，且 $P(\Omega\mid\C)=1$ 几乎处处成立。对任意<em>固定的</em>互不相交事件序列 $(A_j)$，先对部分和用线性性，再用条件单调收敛定理，可得可列可加性几乎处处成立。例外零集可能随序列而变。</p>
+<details class="proof" open><summary>第 17 页 · 在每一点都出错的版本选法</summary>
+<p>在 $[0,1]$ 上取均匀分布，令 $\C$ 为整个 Borel σ 代数。一个合适的核是 $K(\omega,A)=\mathbf1_A(\omega)$。现在改令 $\widetilde K(\omega,A)=0$ 对所有单点集 $A$ 成立，其他集合上的值保持不变。</p>
+<p>对每个固定的单点集 $\{t\}$，改动只发生在 $\omega=t$ 这一零集上。因此每个固定事件对应的版本依然有效且可测。然而，对<em>每一个</em> $\omega$，检验 $\{\omega\}$ 及其补集可得</p>
+$$\begin{gathered}
+\widetilde K(\omega,\{\omega\})+\widetilde K(\omega,\{\omega\}^{c})=0,\\
+\widetilde K(\omega,\Omega)=1.
+\end{gathered}$$
+<p>因此，逐个事件选取几乎处处正确的版本，仍可能在每一点都破坏有限可加性。这里存在正则版本，即原来的 $K$。</p>
+</details>
+<details class="test"><summary>自测 · 在概率为零的观测值上可以改什么？</summary><p>可以在固定的零概率观测值上重新定义版本。为了保留概率核的性质，应在那里指定一个完整的概率测度，同时保持关于观测值的可测性。逐个事件随意赋值可能破坏可加性。</p></details>
+@@conditional-moments|8|16|Core|条件矩|取条件期望后，矩会怎样变化？
+<p class="lead">手写推导要估计减去条件均值后还剩多少误差。记 $M=\E[X\mid\C]$。先估计 $M$，再估计差值 $X-M$。</p>
+<div class="key"><div class="scribble">第 16 页旁注推导</div>
+<p>设 $1\le p<\infty$ 且 $X\in L^p$，则</p>
+$$\begin{aligned}
+\E[|X-M|^p\mid\C]
+&\le 2^{p-1}\big(\E[|X|^p\mid\C]+|M|^p\big)\\
+&\le 2^p\,\E[|X|^p\mid\C].
+\end{aligned}$$
+<p>两边取期望得 $\E|X-M|^p\le 2^p\E|X|^p$。注意第二步用的是不等式。若 $p=2$，用<a href="#projection">正交投影</a>可得更紧的界 $\E|X-M|^2\le\E X^2$。</p></div>
+<h3>这两步各用了什么？</h3>
+<p><b>条件 $C_p$ 不等式。</b>对 $p>0$，令 $C_p=\max(1,2^{p-1})$。对逐点不等式 $|x+y|^p\le C_p(|x|^p+|y|^p)$ 使用条件期望的单调性。即使指数小于一，这一步仍成立。这里 $|M|^p$ 在给定 $\C$ 后已经确定。</p>
+<p><b>条件 Jensen 不等式。</b>设 $\varphi$ 是定义在 $\mathbb R$ 上的有限值凸函数，且 $X,\varphi(X)\in L^1$，则</p>
+$$\varphi(\E[X\mid\C])\le \E[\varphi(X)\mid\C].$$
+<details class="proof"><summary>如何让 Jensen 证明中的支撑线不等式同时成立？</summary>
+<p>取支撑仿射函数 $\ell_q$，每个有理点 $q$ 各取一条。由凸性得 $\ell_q\le\varphi$，再由连续性和斜率局部有界得 $\varphi(x)=\sup_{q\in\mathbb Q}\ell_q(x)$。由于 $\E[\ell_q(X)\mid\C]=\ell_q(\E[X\mid\C])$，由单调性可知每条支撑线的取值都不超过 $\E[\varphi(X)\mid\C]$。可列个零集的并仍是零集，因此可在同一个概率为一的事件上取上确界。</p></details>
+<h3>收缩性与指数限制</h3>
+<p>取 $\varphi(t)=|t|^p$，其中 $p\ge1$，再用塔式性质。若 $X_n,X\in L^p$，则</p>
+$$\begin{aligned}
+\E|\E[X_n\mid\C]-\E[X\mid\C]|^p
+&\le \E\!\left[\E[|X_n-X|^p\mid\C]\right]\\
+&=\E|X_n-X|^p.
+\end{aligned}$$
+<p>因此，$X_n\to X$ 在 $L^p$ 中成立，便可推出 $\E[X_n\mid\C]\to \E[X\mid\C]$ 在 $L^p$ 中成立。这里包含 $p=1$ 的情形。利用一致上界也可直接得到 $L^\infty$ 中的收缩性。</p>
+<details class="test"><summary>自测 · 当 0 &lt; p &lt; 1 时，结论为什么会失效？</summary>
+<p>令 $U$ 在 $(0,1)$ 上均匀分布，取 $X_n=n\mathbf1_{\{U\le1/n\}}$，并令 $\C$ 为平凡 σ 代数。每个 $X_n$ 都可积。当 $p<1$ 时，$\E|X_n|^p=n^{p-1}\to0$，然而 $\E[X_n\mid\C]=1$。由于 $\E|X_n-1|^p\ge 1-1/n$，即使是残差估计也找不到统一的有限常数。此外，在这个指数范围内，属于 $L^p$ 也未必可积。</p></details>
+@@limits|8|15|Core|条件单调收敛与控制收敛|何时能交换极限与条件期望？
+<p class="lead">固定信息 $\C$。证明单调收敛时，利用事件检验确定极限。接着用 Fatou 引理得到单侧界，再借助控制条件得到另一侧的界。</p>
+<h3>条件单调收敛定理</h3>
+<div class="key">若 $0\le X_n\uparrow X$ 几乎处处成立，则
+$$\E[X_n\mid\C]\uparrow \E[X\mid\C]\quad\text{a.s.}$$
+<p>非负随机变量的条件期望允许取无穷大。若课程只对 $L^1$ 中的随机变量定义条件期望，这里就加上 $X\in L^1$。</p></div>
+<details class="proof" open><summary>证明 · 用每个已知事件检验候选极限</summary>
+<p>由单调性得 $\E[X_n\mid\C]\le \E[X_{n+1}\mid\C]$ 在同一个零集之外成立，因为只涉及可列次比较。令 $V=\liminf_n \E[X_n\mid\C]$，取递增极限的一个 $\C$ 可测版本。对 $A\in\C$，由普通单调收敛定理可得</p>
+$$\begin{aligned}
+\int_A V\,dP
+&=\lim_n\int_A \E[X_n\mid\C]\,dP\\
+&=\lim_n\int_A X_n\,dP
+=\int_A X\,dP .
+\end{aligned}$$
+<p>中间的等号来自条件期望的定义。由唯一性即可确定 $V$。若只取 $A=\Omega$，就只检验了总体均值，尚未验证条件期望的定义等式。</p></details>
+<h3>条件 Fatou 引理及其反向形式</h3>
+<p>分别假设存在可积下界 $L\le X_n$ 或可积上界 $X_n\le U$，则有</p>
+$$\begin{gathered}
+\E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
+\E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
+\end{gathered}$$
+<details class="proof"><summary>证明 · 哪个序列在递增？</summary>
+<p>对 $W_n=X_n-L\ge0$，尾部下确界 $V_m=\inf_{n\ge m}W_n$ 递增趋于 $\liminf W_n$。对每个 $n\ge m$，有 $\E[V_m\mid\C]\le \E[W_n\mid\C]$。先对 $n\ge m$ 取下确界，再令 $m$ 递增，在左侧使用条件单调收敛定理。最后加回 $\E[L\mid\C]$。若给出的是上界，则对 $-X_n$ 应用前一结论。</p></details>
+<h3>条件控制收敛定理</h3>
+<div class="key">假设 $X_n\to X$ 几乎处处成立，且 $|X_n|\le Y$ 对每个 $n$ 都几乎处处成立，其中 $Y\in L^1$。则
+$$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
+<details class="proof" open><summary>证明 · 先夹住上下极限，再单独验证 L¹ 收敛</summary>
+<p>分别用下界 $-Y$ 和上界 $Y$。由于 $X_n$ 的下极限和上极限几乎处处都等于 $X$，因此</p>
+$$\begin{aligned}
+\E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
+&\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
+\end{aligned}$$
+<p>要证 $L^1$ 收敛，用收缩性得 $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$，其中极限来自普通控制收敛定理，因为 $|X_n-X|\le2Y$。</p></details>
+<details class="proof"><summary>另一种证明 · 用一个随机变量控制整个尾部</summary>
+<p>令 $R_n=\sup_{k\ge n}|X_k-X|$。则 $0\le R_n\downarrow0$ 几乎处处成立，且 $R_1\le2Y$。对 $R_1-R_n$ 用条件单调收敛定理，得 $\E[R_n\mid\C]\downarrow0$ 几乎处处成立。再利用 $|\E[X_n\mid\C]-\E[X\mid\C]|\le \E[R_n\mid\C]$ 即可。这也解释了为什么处理递减序列时需要一个可积的初始上界。</p></details>
+<h3>两种假设失效的情形</h3>
+<ul><li>取平凡 σ 代数 $\C$。尖峰序列 $X_n=n\mathbf1_{\{0<U\le1/n\}}$ 中的 $U$ 服从均匀分布。该序列几乎处处趋于零，但 $\E[X_n\mid\C]=1$。一阶绝对矩一致有界，仍未必有共同的可积控制变量。</li>
+<li>若 $\C$ 包含全部信息，则 $\E[X_n\mid\C]=X_n$。有界的<a href="#modes">移动区间例子</a>依概率收敛，却不几乎处处收敛。在有可积控制变量时，依概率收敛可推出 $L^1$ 收敛，仅凭这一点仍推不出几乎处处收敛。</li></ul>
+<details class="test"><summary>自测 · 非负级数可以移入条件期望吗？</summary><p>可以。对部分和使用条件单调收敛定理。若 $W_k\ge0$，则
+$$\E\Big[\sum_{k\ge1}W_k\,\Big|\,\C\Big]=\sum_{k\ge1}\E[W_k\mid\C].$$
+若各项可正可负，一个充分条件是 $\sum_k\E|W_k|<\infty$。由普通单调收敛定理可知 $\sum_k|W_k|$ 可积且控制所有部分和，再用条件控制收敛定理即可。</p></details>
+@@projection|8|14|Core|投影与方差|为什么条件均值是最优预测？
+<p class="lead">对 $X\in L^2$，可选的预测量是所有平方可积且 $\C$ 可测的随机变量。它们构成闭子空间 $L^2(\C)$。记 $M=\E[X\mid\C]$ 和 $R=X-M$。</p>
+<figure class="geometry"><svg viewBox="0 0 370 205" role="img" aria-label="Right triangle. The distance from X to Z squared is the sum of the squared distances from X to M and M to Z.">
+<path d="M15 164H351L310 194H0Z" fill="#e3ebfa"/><path d="M24 164H349" stroke="#8496bb" stroke-width="1.5"/><path d="M59 164L254 33" stroke="#68758e" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path d="M59 164H254V33" fill="none" stroke="#294eb3" stroke-width="3"/><path d="M241 164V151H254" fill="none" stroke="#294eb3" stroke-width="1.4"/>
+<g fill="#294eb3"><circle cx="59" cy="164" r="4"/><circle cx="254" cy="164" r="4"/><circle cx="254" cy="33" r="4"/></g>
+<g class="serif"><text x="254" y="22">X</text><text x="53" y="183">Z</text><text x="247" y="183">M</text><text x="122" y="151">M − Z</text><text x="265" y="94">X − M</text><text transform="translate(114 111) rotate(-34)">X − Z</text><text x="297" y="187">L²(𝒞)</text></g></svg>
+<figcaption><strong>关键在于正交性。</strong>从 $M$ 移到任一其他可选预测量，均方误差的增加量恰好是这段位移长度的平方。</figcaption></figure>
+<h3>先证正交，再求最小值</h3>
+<p>由 Jensen 不等式得 $M\in L^2$。对 $W\in L^2(\C)$，乘积 $RW$ 由 Cauchy–Schwarz 不等式可知可积。于是</p>
+$$\E[RW]=\E[W\,\E[R\mid\C]]=0.$$
+<p>反过来，若 $M\in L^2(\C)$ 具有这一性质，取 $W=\mathbf1_A$，其中 $A\in\C$。这些检验恰好给出条件期望定义中的积分等式。这样就从两个方向证明了投影刻画。</p>
+<div class="key"><div class="scribble">第 14 页星标</div>
+<p>对任意 $Z\in L^2(\C)$，展开 $X-Z=(X-M)+(M-Z)$。取 $W=M-Z$，利用正交性可知交叉项为零。</p>
+$$\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2].$$
+<p>当且仅当 $Z=M$ 几乎处处成立时达到最小值。给定 $\C$ 时也有同样的分解，最后一项为 $(M-Z)^2$。</p></div>
+<details class="proof" open><summary>全方差公式与额外信息的价值</summary>
+<p>取常数预测量 $Z=\E X$。利用 $\E M=\E X$ 和 $\operatorname{Var}(X\mid\C)=\E[X^2\mid\C]-M^2$ 可得</p>
+$$\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\C)]+\operatorname{Var}(M).$$
+<p>设 $\C_1\subseteq\C_2$ 且 $M_i=\E[X\mid\C_i]$，在较大子空间中取 $Z=M_1$，应用同一个恒等式。</p>
+$$\begin{gathered}
+\E[(X-M_1)^2]-\E[(X-M_2)^2]\\
+{}=\E[(M_2-M_1)^2].
+\end{gathered}$$
+<p>均方误差的减少量非负，且恰在两个预测几乎处处相同时为零。这个结论比较的是平均误差，不能由此断言条件方差之间存在逐点的大小关系。</p>
+</details>
+<details class="test" open><summary>例题 · 若 E[Y | 𝒞] = X 且 E[Y² | 𝒞] = X²，为什么必有 X = Y？</summary>
+<p>假设 $Y\in L^2$。取期望得 $\E X^2=\E Y^2<\infty$，因此 $XY\in L^1$。选取关于 $\C$ 可测的 $X$ 的版本。于是</p>
+$$\begin{aligned}
+\E[(Y-X)^2\mid\C]
+&=\E[Y^2\mid\C]\\
+&\quad{}-2X\E[Y\mid\C]+X^2\\
+&=X^2-2X^2+X^2=0 .
+\end{aligned}$$
+<p>取期望得 $\E[(Y-X)^2]=0$。对 $V\ge0$，由不等式 $V\ge n^{-1}\mathbf1_{\{V\ge1/n\}}$ 可知，$\E V=0$ 蕴含 $P(V\ge1/n)=0$ 对每个 $n$ 都成立。这些事件的可列并为 $\{V>0\}$。因此 $V=(Y-X)^2=0$ 几乎处处成立。</p>
+<p><strong>等于零和趋于零有何区别？</strong>这里一个固定误差的 $L^2$ 范数等于零。若只知道一列误差的范数趋于零，仍可能没有几乎处处收敛，见<a href="#modes">移动区间例子</a>。</p></details>
+@@properties|8|13–12|Core|基本性质与平滑公式|哪些量可以提出条件期望？
+<p class="lead">先看给定的是哪个 σ 代数。已知因子可以提出，独立的变量可以按其分布积分消去。若两个 σ 代数有包含关系，可先对信息更丰富的那个取条件期望。</p>
+<h3>独立变量与已观测的参数</h3>
+<div class="key"><div class="scribble">第 13 页星标</div>
+<p>若 $X$ 与 $\C$ 独立，$Y$ 对 $\C$ 可测，且 $\varphi$ 是 Borel 函数并满足 $\E|\varphi(X,Y)|<\infty$，则</p>
+$$\begin{gathered}
+\E[\varphi(X,Y)\mid\C]=f(Y),\\
+f(y)=\int\varphi(x,y)\,P_X(dx).
+\end{gathered}$$
+<p>可将 $f$ 在绝对值积分为无穷大的点上任意定义。这些点构成的集合的 $P_Y$ 测度为零。仅与 $Y$ 独立可能还不够，因为 $\C$ 可能包含更多信息。</p></div>
+<details class="proof"><summary>证明 · 固定已经观测到的坐标</summary>
+<p>当 $\varphi(x,y)=\mathbf1_A(x)\mathbf1_B(y)$ 时，左边化为 $\mathbf1_B(Y)P(X\in A)$，因为第一个变量与 $\C$ 独立。这正好等于右边的积分。利用函数型单调类定理，从矩形示性函数推广到有界 Borel 函数，再用截断和条件单调收敛定理推广到非负函数。将非负情形的结论用于 $|\varphi|$，验证可积性后再分解正负部。</p>
+<p>例如，若 $X$ 与 $\C$ 独立，分布函数为 $F$，且 $Y$ 已知，则 $P(X\le Y\mid\C)=F(Y)$。若考虑 $X<Y$ 且分布可能有原子，就要用左极限 $F(Y-)$。</p></details>
+<h3>嵌套信息与平滑公式</h3>
+<p>若 $\C_1\subseteq\C_2$ 且 $Y\in L^1$，则</p>
+$$\begin{aligned}
+\E\big[\E[Y\mid\C_2]\mid\C_1\big]&=\E[Y\mid\C_1],\\
+\E\big[\E[Y\mid\C_1]\mid\C_2\big]&=\E[Y\mid\C_1].
+\end{aligned}$$
+<p>第一式只需用 $A\in\C_1\subseteq\C_2$ 检验。第二式成立是因为 $\E[Y\mid\C_1]$ 已经对 $\C_2$ 可测。对任意关于 $\C_2$ 可测的 $X$，若 $XY\in L^1$，则</p>
+$$\begin{aligned}
+\E[XY\mid\C_1]
+&=\E\big[\E[XY\mid\C_2]\mid\C_1\big]\\
+&=\E\big[X\,\E[Y\mid\C_2]\mid\C_1\big].
+\end{aligned}$$
+<p>若两个 σ 代数没有包含关系，这两种化简都未必成立。</p>
+<h3>基本性质及其理由</h3>
+<dl class="rules"><dt>线性性</dt><dd>$\E[aX+bY\mid\C]=a\E[X\mid\C]+b\E[Y\mid\C]$，其中各随机变量可积，$a,b$ 是固定实数。只需在 $A\in\C$ 上检验等式两边。</dd>
+<dt>保正性</dt><dd>若 $X\ge0$，而 $M=\E[X\mid\C]$ 在正概率集上取负值，就会与在 $\{M<0\}$ 上的积分检验矛盾。对差值使用保正性即可得到单调性。特别地，$|\E[X\mid\C]|\le \E[|X|\mid\C]$。</dd>
+<dt>不动点</dt><dd>若 $X$ 可积且对 $\C$ 可测，它本身就满足所有积分检验。因此 $\E[X\mid\C]=X$ 且 $\E\big[\E[X\mid\C]\mid\C\big]=\E[X\mid\C]$。</dd>
+<dt>全期望公式</dt><dd>取检验事件 $\Omega$ 即得 $\E[\E[X\mid\C]]=\E X$。对平凡 σ 代数取条件期望，得到常数 $\E X$。</dd>
+<dt>提出已知因子</dt><dd>若 $Y$ 关于 $\C$ 可测且 $X,XY\in L^1$，则 $\E[XY\mid\C]=Y \E[X\mid\C]$。特别地，$\E[XY]=\E[Y \E[X\mid\C]]$。</dd>
+<dt>独立性</dt><dd>若 $\sigma(X)$ 与 $\C$ 独立，则 $\E[g(X)\mid\C]=\E g(X)$ 对每个可积的 $g(X)$ 成立。先用示性函数检验。仅有某个均值不变是更弱的条件。</dd></dl>
+<details class="proof"><summary>证明 · 无界因子也能提出吗？</summary>
+<p>取 $Y=\mathbf1_B$，其中 $B\in\C$，在 $A\cap B$ 上用定义检验。由线性性推广到简单函数因子，再用有界逼近并对定义中的积分应用控制收敛定理，推广到有界因子。对一般的 $Y$，令 $Y_n=Y\mathbf1_{\{|Y|\le n\}}$。把有界情形的结论用于 $|Y_n|,|X|$，再用普通单调收敛定理可得</p>
+$$\begin{aligned}
+\E|Y\,\E[X\mid\C]|&\le\E\big[|Y|\,\E[|X|\mid\C]\big]\\
+&=\E|YX|<\infty.
+\end{aligned}$$
+<p>现在可在 $\int_A Y_n X\,dP=\int_A Y_n \E[X\mid\C]\,dP$ 两边用控制收敛定理取极限。这样就证明了公式，无须预先假设候选结果可积。</p></details>
+<details class="test"><summary>自测 · 设 X、Y 为两个独立标准正态变量，S = X + Y，求 E[XY | S]</summary><p>令 $D=X-Y$。由线性变换可知 $(S,D)$ 联合正态。两者的协方差为 $\operatorname{Var}X-\operatorname{Var}Y=0$，故相互独立。由于 $\E D^2=2$，有</p>$$\E[XY\mid S]=\tfrac14\E[S^2-D^2\mid S]=\frac{S^2-2}{4}.$$
+<p>缺少联合正态性时，仅凭不相关还无法推出独立。</p></details>
+@@definition|8|11–2|Marked|求解与验证条件均值|怎样求出未知函数？
+<p class="lead">若观测量是实向量 $Y$，写成 $\E[X\mid Y]=g(Y)$。第 10 页画线的等式确定了 $g$，方法是要求它在每个可观测事件上的积分都与 $X$ 在该事件上的积分相等。</p>
+<div class="key"><div class="scribble">第 10 页公式（2）</div>
+$$\int_B g(y)\,P_Y(dy)=\E[X\mathbf1_{\{Y\in B\}}].$$
+<p>左边是关于观测量分布的积分。对有密度的部分可考虑求导，遇到有正概率的单点则要单独作事件检验。</p></div>
+<h3>星标例题 · 观测最大值</h3>
+<p>设 $X,Y$ 独立同分布且可积，密度为 $f$，分布函数为 $F$，令 $V=X\vee Y$。要求 $\E[X\mid V]=g(V)$。选取 $B=(-\infty,z]$，因为事件 $V\le z$ 可拆成两个相互独立的限制条件。</p>
+<details class="proof" open><summary>从事件检验推导答案</summary>
+<p>首先 $P(V\le z)=F(z)^2$，所以 $f_V(z)=2F(z)f(z)$ 几乎处处成立。令 $H(z)=\int_{-\infty}^z u f(u)\,du$。由独立性得</p>
+$$\begin{aligned}
+\int_{-\infty}^z g(v)\,2F(v)f(v)\,dv
+&=\E[X\mathbf1_{\{X\le z\}}\mathbf1_{\{Y\le z\}}]\\
+&=H(z)F(z).
+\end{aligned}$$
+<p>两边在几乎处处求导。由于 $H'(z)=zf(z)$，在 $f_V(z)>0$ 的地方可以除以该密度，得到</p>
+$$g(z)=\frac z2+\frac{H(z)}{2F(z)}.$$
+<p>在此范围以外可任意赋值。两个权重各为一半，一项对应 $X$ 取得最大值，另一项对应它小于该最大值。若两者都在 $(0,1)$ 上均匀分布，答案为 $3V/4$。检验其均值得 $(3/4)(2/3)=1/2$，符合预期。</p></details>
+<details class="test"><summary>自测 · 观测指数随机变量，观测上限为 a &gt; 0</summary>
+<p>设 $X\sim\operatorname{Exp}(1)$，令 $V=\min(X,a)$。观测值低于 $a$ 时，就知道 $X=V$。原子事件 $V=a$ 只告诉我们 $X\ge a$。该事件的概率为 $e^{-a}$，因此</p>
+$$\begin{gathered}
+g(a)=\frac{\int_a^\infty xe^{-x}\,dx}{e^{-a}}=a+1,\\
+\E[X\mid V]=V+\mathbf1_{\{V=a\}}.
+\end{gathered}$$
+<p>如果只处理密度，就会完全漏掉这个原子的贡献。先验证 $\E V=1-e^{-a}$，再加上原子事件的概率。</p></details>
+<h3>怎样才算证明了条件期望公式？</h3>
+<p>对 $X\in L^1$，候选量 $M$ 必须可积、关于 $\C$ 可测，并满足</p>
+$$\int_A M\,dP=\int_A X\,dP\qquad(A\in\C).$$
+<p>为证明存在性，考察符号测度 $A\mapsto\int_A X\,dP$，它定义在 $\C$ 上，且关于 $P|_{\C}$ 绝对连续，因此可用 Radon–Nikodym 定理。验证时，只需检验一个生成该 σ 代数的 $\pi$ 系统，并让它包含 $\Omega$，理由见 $\pi$–$\lambda$ 定理在<a href="#independence">等价性证明</a>中的应用。也可让半直线递增趋于全集，以验证总量相等。</p>
+<details class="proof" open><summary>第 7 页 · 为什么只能保证几乎处处唯一？</summary>
+<p>若 $M,N$ 都通过检验，则 $A=\{M>N\}$ 是已知事件。于是 $\E[(M-N)\mathbf1_A]=0$。这个非负被积函数必定几乎处处为零，故 $P(A)=0$。再交换 $M,N$ 的角色即可。改变可测零集上的值不会影响检验。</p></details>
+<h3>回到第 2 页标出的直观解释</h3>
+<p>对有限或可列划分 $(A_i)$，观测信息能区分各个分块。在每个概率为正的分块中，用 $X$ 在该块内的平均值代替它。</p>
+$$\E[X\mid\sigma(A_i:i\ge1)]
+=\sum_{i:P(A_i)>0}\mathbf1_{A_i}\frac{\E[X\mathbf1_{A_i}]}{P(A_i)}.$$
+<p>在零概率分块上取零。若存在联合密度，给定观测值 $f_Y(y)>0$ 时，相应的版本为 $g(y)=\int x f_{X,Y}(x,y)\,dx/f_Y(y)$，这里要求绝对值积分有限。事件平均值 $\E[X\mid A]$ 在 $P(A)>0$ 时是一个数。随机变量 $\E[X\mid\C]$ 则把不同观测值对应的预测组合在一起。</p>
+@@integration|7|11–6|Bridge|对概率核积分|为什么可以写成累次积分？
+<p class="lead">乘积空间上的结论解释了第 19 页使用的公式。边缘分布和条件分布共同规定了如何分别对两个坐标积分。</p>
+<p>令 $K(x,B)=P(Y\in B\mid X=x)$，由矩形上的恒等式得 $P(X\in A,Y\in B)=\int_A K(x,B)\,P_X(dx)$。因此，对非负或绝对可积的 Borel 函数 $h$，有</p>
+$$\E h(X,Y)=\int\left(\int h(x,y)K(x,dy)\right)P_X(dx).$$
+<p>先检验矩形示性函数，借助函数型单调类定理推广到有界可测函数，再用单调收敛定理处理非负情形，可积时分解正负部。要证明条件期望形式，对每个可观测事件改用 $\mathbf1_A(x)h(x,y)$ 重复上述步骤。正是最后这个检验说明内层积分给出了条件期望。</p>
+<details class="test"><summary>自测 · 何时内层积分只用边缘分布就够了？</summary><p>若 $X,Y$ 独立，可取 $K(x,dy)=P_Y(dy)$。一般情况下，核需随观测值而定。例如 $Y=X$ 时，核为 $\delta_x$，所以 $\E[(X-Y)^2\mid X]=0$。若换成边缘分布，就相当于错误地用另一次独立抽样的结果来求平均。</p></details>
+@@skorokhod|6|3–11|Core|Skorokhod 表示定理|能把弱收敛变成逐路径收敛吗？
+<p class="lead">可以，前提是允许重新构造各自分布不变的随机变量。构造的关键在于可以改变它们之间的依赖关系。</p>
+<div class="key"><div class="scribble">实值随机变量的表示 · 讲义 6 第 1–2 页</div>
+<p>假设 $X_n\xrightarrow{d}X_0$。可在同一概率空间上构造副本，满足</p>
+$$X_n^*\overset{d}=X_n\quad(n\ge0),\qquad X_n^*\to X_0^*\quad\text{a.s.}$$
+<p>每个边缘分布保持不变。整个序列的联合分布可以改变，包括每个 $X_n$ 与 $X_0$ 的配对方式。</p></div>
+<h3>从一个来回振荡的序列出发</h3>
+<p>令 $N\sim N(0,1)$，$X_n=(-1)^nN$，$X_0=N$。每个边缘分布都是标准正态分布。奇数项满足 $P(|X_n-X_0|>1)=P(2|N|>1)>0$，故原序列不依概率收敛到 $X_0$。在新空间上令 $X_n^*=\Phi^{-1}(U)$ 对所有 $n\ge0$ 成立，这里只用<em>同一个</em>均匀随机变量 $U$。这样所有副本都相同。</p>
+<h3>第一步 · 给每个分布输入同一个均匀随机变量</h3>
+<p>设 $F_n$ 是 $X_n$ 的分布函数，$Q_n=F_n^{\leftarrow}$ 是其广义逆。对 $0<t<1$，定义</p>
+$$\begin{gathered}
+Q_n(t)=\inf\{x:F_n(x)\ge t\},\\
+Q_n(t)\le x\ \Longleftrightarrow\ t\le F_n(x).
+\end{gathered}$$
+<p>该集合非空且有下界。由右连续性得 $F_n(Q_n(t))\ge t$，再由单调性得上述等价关系。有跳跃时，$F_n(Q_n(t))$ 可能大于 $t$。现在取 $U(t)=t$，定义在配有 Lebesgue 概率测度的 $((0,1),\mathcal B((0,1)),\lambda)$ 上。于是</p>
+$$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
+<figure class="experiment" id="quant-lab">
+<div class="labtitle">分位数函数的跳跃点如何移动？</div>
+<p>令 $P(X_n=0)=1/2-1/(n+2)$，把剩余概率放在 $1$ 上。极限分布给 $0$ 和 $1$ 分配相同的概率。</p>
+<div class="sliders"><label>均匀输入 <output id="tout">0.42</output><input id="uniform" type="range" min="1" max="99" value="42" aria-label="Uniform input in hundredths"></label><label>下标 <output id="nout">5</output><input id="qindex" type="range" min="1" max="80" value="5" aria-label="Index n"></label></div>
+<svg id="quant" viewBox="0 0 530 138" role="img" aria-label="Quantile values for the nth and limiting Bernoulli laws"></svg>
+<figcaption id="quant-caption" aria-live="polite"></figcaption>
+<div class="tiny-action"><button id="boundary">试试 t = 0.50</button><button id="regular">试试 t = 0.42</button></div>
+</figure>
+<details class="proof" open><summary>第二步 · Baby Vervaat 引理，分别证明上下界</summary>
+<p>固定连续点 $t\in(0,1)$，这里讨论的是 $Q_0$ 的连续点，记 $q=Q_0(t)$。弱收敛告诉我们 $F_n$ 在 <em>$F_0$</em> 的连续点处如何收敛。现在要把这些信息转化为对 <em>$Q_n$</em> 的估计。</p>
+<p><b>下界。</b>取 $x\in(q-\varepsilon,q)$，使 $F_0$ 在该点连续。这样的点是稠密的。因为 $x<q$，所以 $F_0(x)<t$，从某项起就有 $F_n(x)<t$，进而 $Q_n(t)>x$。令 $\varepsilon\downarrow0$ 得 $\liminf_n Q_n(t)\ge q$。</p>
+<p><b>上界。</b>略大于 $q$ 的点可能仍在平坦段上，满足 $F_0(y)=t$。为了得到严格不等式，取 $t<s<1$，再取连续点 $y$，要求 $F_0$ 在该点连续，且该点位于 $(Q_0(s),Q_0(s)+\varepsilon)$ 内。于是 $F_0(y)\ge s>t$，故从某项起 $F_n(y)>t$。因此</p>
+$$\limsup_n Q_n(t)\le y<Q_0(s)+\varepsilon.$$
+<p>先令 $\varepsilon\downarrow0$，此时固定 $s$，再令 $s\downarrow t$。由 $Q_0$ 在 $t$ 处连续，得到与下界一致的上界。因此 $Q_n(t)\to Q_0(t)$。</p></details>
+<h3>第三步 · 为什么是几乎处处收敛？</h3>
+<p>因为 $Q_0$ 单调不减，至多只有可列个不连续点。均匀随机变量 $U$ 落在这些点上的概率为零。因此 $X_n^*=Q_n(U)\to Q_0(U)=X_0^*$ 几乎处处成立。上例中，$Q_n(1/2)=1$ 对每个 $n$ 都成立，而 $Q_0(1/2)=0$。只需一个例外输入，就能否定处处收敛。</p>
+<h3>哪些结论可以带回原概率空间？</h3>
+<details class="proof" open><summary>连续映射与 Portmanteau 判据</summary>
+<p>若 $g$ 连续，或 Borel 函数 $g$ 以概率一在 $X_0$ 处连续，则 $g(X_n^*)\to g(X_0^*)$ 几乎处处成立。由于各自的分布不变，可得 $g(X_n)\xrightarrow d g(X_0)$。若 $g$ 有界连续，对副本使用控制收敛定理得</p>
+$$\E g(X_n)=\E g(X_n^*)\longrightarrow \E g(X_0^*)=\E g(X_0).$$
+<p><b>反向证明。</b>若所有有界连续函数 $g$ 的期望都收敛，用两个连续的分段线性函数夹住 $\mathbf1_{(-\infty,x]}$。下方函数在 $[x-\delta,x]$ 上由一降至零，上方函数在 $[x,x+\delta]$ 上由一降至零。固定这两个函数后取极限得</p>
+$$\begin{gathered}
+F_0(x-\delta)\le\liminf_n F_n(x),\\
+\limsup_n F_n(x)\le F_0(x+\delta).
+\end{gathered}$$
+<p>令 $\delta\downarrow0$，并只考虑 $F_0$ 的连续点，即证弱收敛。对不连续点的限制不能忽略。若 $X_n=1/n$ 且 $g=\mathbf1_{\{0\}}$，则 $g(X_n)=0$，而 $g(0)=1$。</p>
+</details>
+<details class="proof"><summary>无界检验函数、矩收敛与 Slutsky 定理</summary>
+<p><b>无界函数 $g$。</b>若 $g$ 连续且 $\{g(X_n)\}$ 一致可积，副本的尾积分与原变量相同。对副本用 <a href="#vitali">Vitali 定理</a>，取 $p=1$，即可得到期望收敛。限制在 $(a,b]$ 上，若 $a,b$ 都是极限分布函数的连续点，则有界检验函数 $g(x)\mathbf1_{(a,b]}(x)$ 在 $g$ 连续的条件下，以概率一在极限变量取值处连续，故限制在该区间内的积分也收敛。</p>
+<p><b>矩。</b>设 $p>0$ 且 $X_n\in L^p$。在弱收敛的前提下，</p>
+$$\{|X_n|^p\}\text{ is UI}\ \Longleftrightarrow\
+\E|X_n|^p\longrightarrow\E|X_0|^p<\infty.$$
+<p>对副本使用 $L^p$ 收敛定理，再把关于矩和尾积分的结论带回原空间。误差 $\E|X_n-X_0|^p$ 取决于原来的联合分布。在振荡正态序列的例子中，奇数项的这个误差始终为同一个正数。</p>
+<p><b>Slutsky 定理。</b>若 $Y_n\xrightarrow P c$，其中 $c$ 为常数，则由连续映射定理得 $(X_n,c)\xrightarrow d(X_0,c)$，且相应随机向量与 $(X_n,Y_n)$ 的距离依概率趋于零。给定有界连续检验函数，利用弱收敛把 $X_n$ 限制在足够大的紧区间内，把 $Y_n$ 限制在 $c$ 的邻域内。在该区域内用一致连续性控制函数值之差，区域外的贡献可任意小。由此得到联合收敛，进而得到通常的和、积、商的极限。取商要求 $c\ne0$，在分母为零的事件上可作任意固定约定。</p></details>
+<details class="test"><summary>自测 · 分别做两次 Skorokhod 构造，可以直接求和吗？</summary><p>分别构造两个边缘分布，未必保留每对变量内部的依赖关系。设 $S$ 等概率取正负一，则 $(S,S)$ 和 $(S,-S)$ 的两个边缘分布分别相同，但它们的和分别为 $2S$ 和 $0$。应使用联合收敛，或在一个极限为常数时用 Slutsky 定理。</p></details>
+@@vitali|5|11–8|Core|一致可积与 Lᵖ 收敛|依概率收敛何时能够控制矩？
+<p class="lead">已知 $X_n\xrightarrow P X$，就知道大误差出现的概率很小。一致可积性进一步控制了这些误差对期望的贡献。</p>
+<div class="key"><div class="scribble">Lᵖ 收敛定理</div>
+<p>设 $0<p<\infty$，$X_n\in L^p$，且 $X$ 为取有限实值的随机变量。已知 $X_n\xrightarrow P X$ 时，以下条件等价。</p>
+<ul><li>$\E|X_n-X|^p\to0$。</li><li>$\{|X_n|^p\}$ 一致可积（UI）。</li><li>$\E|X_n|^p\to\E|X|^p<\infty$。</li><li>$|X_n|^p$ 的积分关于事件一致绝对连续。</li></ul></div>
+<p>对一族可积随机变量 $(W_n)$，一致可积是指</p>
+$$\lim_{K\to\infty}\sup_n\E[|W_n|\mathbf1_{\{|W_n|>K\}}]=0.$$
+<p>等价地，$\sup_n\E|W_n|<\infty$，且对任意 $\eta>0$，都能找到同一个 $\delta>0$，使得对所有 $n$ 和事件 $A$，只要 $P(A)<\delta$，就有 $\sup_n\E[|W_n|\mathbf1_A]<\eta$。单独看第二个条件，就是一致绝对连续性。</p>
+<details class="proof" open><summary>证明 · 分成误差小和事件概率小两部分</summary>
+<p>假设 $|X_n|^p$ 一致可积。取一个几乎处处收敛的子列，用 Fatou 引理得 $\E|X|^p\le\sup_n\E|X_n|^p<\infty$。固定 $t>0$，令 $A_n=\{|X_n-X|>t\}$，把 $C_p$ 不等式用在 $A_n$ 上。</p>
+$$\begin{aligned}
+\E|X_n-X|^p
+&\le t^p+\E[|X_n-X|^p\mathbf1_{A_n}]\\
+&\le t^p+C_p\E[|X_n|^p\mathbf1_{A_n}]\\
+&\qquad{}+C_p\E[|X|^p\mathbf1_{A_n}].
+\end{aligned}$$
+<p>由于 $P(A_n)\to0$，两个带事件限制的项都趋于零。第一项由一致可积性统一控制，第二项由可积性控制。先对 $n$ 取上极限，再令 $t\downarrow0$。</p></details>
+<details class="proof"><summary>证明 · 串起其余三个条件</summary>
+<p><b>从误差到矩。</b>当 $p\ge1$ 时，用反三角不等式 $|\|X_n\|_p-\|X\|_p|\le\|X_n-X\|_p$。当 $0<p<1$ 时，用 $\big||a|^p-|b|^p\big|\le|a-b|^p$。</p>
+<p><b>从矩到一致可积。</b>令 $W_n=|X_n|^p$，$W=|X|^p$。则 $W_n\to W$ 依概率成立。由子列判据和控制收敛定理，有界截断 $W_n\wedge K$ 依均值收敛于 $W\wedge K$。对固定的 $K$，可得</p>
+$$\E[(W_n-K)^+]\longrightarrow\E[(W-K)^+].$$
+<p>先把 $K$ 取得足够大，使极限足够小，再进一步增大 $K$，兼顾开头有限项。最后使用 $W_n\mathbf1_{\{W_n>2K\}}\le2(W_n-K)^+$。</p>
+<p><b>一致可积与小概率事件。</b>将 $\E[|W_n|\mathbf1_A]$ 在高度 $K$ 处分开，低于截断高度的部分用 $K P(A)$ 控制。在 $A=\Omega$ 上作同样的分解，可得一阶绝对矩一致有界。反过来，由这个有界性和 Markov 不等式可知 $P(|W_n|>K)$ 一致地趋于零，再由一致绝对连续性控制尾积分。</p>
+<p><b>为什么这里单靠小概率事件上的控制就够了？</b>依概率收敛到有限的 $X$ 可推出 $\sup_n P(|X_n|>b)\to0$。具体地，对靠后的项用 $P(|X|>b-1)+P(|X_n-X|>1)$ 估计，再单独处理开头有限项。把小概率事件上的控制用于 $\{|X_n|^p>K\}$，即可直接得到一致可积性。</p></details>
+<details class="test"><summary>自测 · 哪种界确实能加强收敛？</summary><p>仅有 $\sup_n\E|X_n|^p<\infty$ 可能不够，下一节的尖峰就是反例。若有 $\sup_n\E|X_n|^q\le M$ 且 $q>p$，则足够，因为</p>
+$$\E[|X_n|^p\mathbf1_{\{|X_n|>b\}}]\le b^{p-q}M.$$
+<p>若所有 $p$ 次幂有共同的可积上界，也足够。只需对该上界的尾部应用普通控制收敛定理。</p></details>
+@@modes|5|8–2|Core|收敛方式与反例|哪些推论可以反过来？
+<p class="lead">先问结论衡量的是什么。单条路径、误差超出阈值的概率、误差大小和随机变量的分布，是四个不同的对象。</p>
+<div class="key center">在概率空间上，若 $0<p<q<\infty$，则
+$$\begin{array}{ccccc}
+L^q &\Longrightarrow& L^p & &\\
+& &\Downarrow&&\\
+\text{a.s.}&\Longrightarrow&\text{probability}&\Longrightarrow&\text{law}
+\end{array}$$
+<p>依分布收敛也称依律收敛。只有这种收敛方式无需把随机变量放在同一空间上就能比较它们的分布。若极限是常数，依分布收敛就能推出依概率收敛。</p></div>
+<h3>四种定义与正向推论</h3>
+<dl class="rules"><dt>几乎处处收敛</dt><dd>$P(\{\omega:X_n(\omega)\to X(\omega)\})=1$。等价地，$P(\bigcup_{k\ge n}\{|X_k-X|>\varepsilon\})\to0$ 对每个 $\varepsilon>0$ 都成立。这控制了以后<em>任意一项</em>出现大误差的可能性。取可列个阈值 $1/m$，就能得到同一个概率为一的集合。</dd>
+<dt>依概率收敛</dt><dd>$P(|X_n-X|>\varepsilon)\to0$ 对每个 $\varepsilon>0$ 都成立。单个误差事件包含于上面的尾部并集中，故几乎处处收敛蕴含依概率收敛。</dd>
+<dt>$L^p$ 收敛</dt><dd>$\E|X_n-X|^p\to0$。由 Markov 不等式，误差超过阈值的概率至多为 $\varepsilon^{-p}\E|X_n-X|^p$。对 $t^{q/p}$ 用 Jensen 不等式得 $(\E|V|^p)^{1/p}\le(\E|V|^q)^{1/q}$。</dd>
+<dt>依分布收敛</dt><dd>$F_n(x)\to F(x)$ 在每个连续点 $x$ 处成立，这里连续性是指 $F$ 的连续性。记 $r_n=P(|X_n-X|>\varepsilon)$，把 $F_n(x)$ 夹在 $F(x-\varepsilon)-r_n$ 和 $F(x+\varepsilon)+r_n$ 之间。先令 $n\to\infty$，再令 $\varepsilon\downarrow0$。</dd></dl>
+<p>若极限是常数 $c$ 且 $X_n\xrightarrow{d}c$，则 $P(|X_n-c|>\varepsilon)$ 不超过 $F_n(c-\varepsilon)+1-F_n(c+\varepsilon)$。两个端点都是极限分布函数的连续点，故此上界趋于零。</p>
+<h3>根据要破坏的结论构造反例</h3>
+<p>在 $(0,1]$ 上取均匀概率，把区间等分成 $m$ 格。从左到右列出每格的示性函数，先取 $m=1$，再取 $m=2$，依此类推。固定一个观测值 $u$，每一行恰有一格包含它。</p>
+<figure class="experiment" id="moving-lab">
+<div class="labtitle">移动区间 · 跨行追踪一条路径</div>
+<div class="sliders"><label>固定点 u <output id="uout">0.37</output><input type="range" id="point" min="1" max="100" value="37" aria-label="Fixed point in hundredths"></label><label>项号 n <output id="iout">13</output><input type="range" id="term" min="1" max="78" value="13" aria-label="Term n in moving interval sequence"></label></div>
+<svg id="moving" viewBox="0 0 540 162" role="img" aria-label="Active interval and values at a fixed point in four consecutive rows"></svg>
+<div class="tiny-action"><button id="hit">下次覆盖 u</button><button id="step">下一项</button><button id="restart">重新开始</button></div>
+<figcaption id="moving-caption" aria-live="polite"></figcaption>
+</figure>
+<p>写成 $n=m(m-1)/2+j$，其中 $1\le j\le m$，令 $X_n=\mathbf1_{\{(j-1)/m<U\le j/m\}}$。则 $\E|X_n|^p=1/m\to0$ 对每个有限的 $p>0$ 都成立。每条路径上，一和零都会各出现无穷多次。因此以下两个推论都不成立，即 $L^p\Rightarrow\mathrm{a.s.}$ 和依概率收敛 $\Rightarrow\mathrm{a.s.}$。</p>
+<div class="cases"><h4>收窄的尖峰 · 几乎处处收敛和依概率收敛都未必推出 $L^p$ 收敛</h4>
+<p>设 $U$ 在 $(0,1)$ 上均匀分布，令 $X_n=n^{1/p}\mathbf1_{\{U\le1/n\}}$。每个固定的 $U>0$ 最终都会离开尖峰的支撑集。然而 $\E|X_n|^p=1$ 对所有 $n$ 都成立。这些 $p$ 次幂不一致可积，因为当 $n>K$ 时，超过 $K$ 的尾部期望等于一。</p>
+<h4>调整尖峰高度 · $L^p$ 收敛未必推出 $L^q$ 收敛</h4>
+<p>当 $q>p$ 时取 $X_n=n^{1/q}\mathbf1_{\{U\le1/n\}}$。则 $\E|X_n|^p=n^{p/q-1}\to0$，但 $\E|X_n|^q=1$。取 $p=1,q=2$ 就能区分一阶矩与二阶矩的表现。</p>
+<h4>正负交替 · 分布相同未必依概率收敛</h4>
+<p>取 $X_n=(-1)^nN$，$X=N$，见<a href="#skorokhod">耦合例子</a>。分布函数完全相同，但奇数项的绝对误差与 $2|N|$ 同分布。因此依分布收敛不能推出向该极限的任何一种更强收敛。</p></div>
+<details class="proof"><summary>子列判据 · 依概率收敛的等价刻画</summary>
+<p>$X_n\xrightarrow P X$ 当且仅当每个子列都含有几乎处处收敛到 $X$ 的子子列。在任意给定的子列中依次选取下标 $n_k$，使 $P(|X_{n_k}-X|>2^{-k})<2^{-k}$。由第一 Borel–Cantelli 引理即得几乎处处收敛。若依概率收敛不成立，就能抽出一个子列，使误差超过某个固定阈值的概率有固定正下界 $\delta>0$。从该子列中再怎样抽取，都不可能几乎处处收敛到 $X$。</p>
+<p>要保证整个序列几乎处处收敛，$\sum_n\E|X_n-X|^p<\infty$ 就足够。对每个阈值 $1/m$ 使用 Markov 不等式和 Borel–Cantelli 引理，再对所得可列个概率为一的事件取交。</p></details>
+<details class="test"><summary>自测 · 有一个几乎处处收敛的子列，就能推出依概率收敛吗？</summary><p>不能。取 $X_{2k}=0$，$X_{2k+1}=1$。偶数项子列收敛到零，但奇数项的任何子列都不可能收敛到零。判据中的<em>每个</em>不能省略。</p></details>
+@@moments|4|17–19|Core|矩不等式|怎样根据目标选择不等式？
+<p class="lead">先看需要估计的表达式。前面的条件矩估计、投影证明和收敛论证都用到了这些工具。</p>
+<h3>从矩得到尾概率上界</h3>
+<p><b>Markov 不等式。</b>对 $a,p>0$，利用 $a^p\mathbf1_{\{|X|\ge a\}}\le|X|^p$。对该逐点不等式取期望或条件期望可得</p>
+$$\begin{gathered}
+P(|X|\ge a)\le a^{-p}\E|X|^p,\\
+P(|X|\ge a\mid\C)\le a^{-p}\E[|X|^p\mid\C] .
+\end{gathered}$$
+<p><b>Chebyshev 不等式。</b>取 $p=2$，将上式用于 $X-\E X$。此时分子为 $\operatorname{Var}X$。在条件情形下，以 $\E[X\mid\C]$ 为中心，分子就变成条件方差。</p>
+<h3>估计和的幂</h3>
+<p><b>$C_p$ 不等式。</b>对 $p>0$，有</p>
+$$\begin{gathered}|x+y|^p\le C_p(|x|^p+|y|^p),\\ C_p=\begin{cases}
+2^{p-1},&p\ge1,\\1,&0<p<1.
+\end{cases}\end{gathered}$$
+<p>当 $p\ge1$ 时，对 $|x|$ 和 $|y|$ 的平均值使用凸性。当 $0<p<1$ 时，令 $u=|x|/(|x|+|y|)$，这里假设分母为正。由 $u^p+(1-u)^p\ge1$ 得到次可加性。对随机变量，只需取期望或条件期望即可使用这个界。</p>
+<h3>比较不同阶的矩，或控制乘积</h3>
+<p><b>Jensen 不等式。</b>设 $\varphi$ 为凸函数，且 $X,\varphi(X)$ 可积，则 $\varphi(\E X)\le\E\varphi(X)$。取过横坐标 $\E X$ 处的支撑线即可证明。当 $0<r<s$ 时，取 $W=|X|^r$，并令 $\varphi(u)=u^{s/r}$ 定义在 $u\ge0$ 上，得到<b>矩的比较不等式</b></p>
+$$(\E|X|^r)^{1/r}\le(\E|X|^s)^{1/s}.$$
+<p><b>Hölder 不等式。</b>若 $1<p,q<\infty$ 且 $1/p+1/q=1$，则</p>
+$$\E|XY|\le\|X\|_p\|Y\|_q.$$
+<p>将 $|X|,|Y|$ 分别除以各自有限且为正的范数，先用 Young 不等式 $ab\le a^p/p+b^q/q$，再积分。若范数为零，相应随机变量几乎处处为零。当 $p=q=2$ 时就得到 Cauchy–Schwarz 不等式，它保证投影证明中的交叉项可积。</p>
+<details class="proof"><summary>条件 Hölder 与 Cauchy–Schwarz 不等式 · 分母为零怎么办？</summary>
+<p>令 $A=(\E[|X|^p\mid\C])^{1/p}$，$B=(\E[|Y|^q\mid\C])^{1/q}$，其中 $X\in L^p$，$Y\in L^q$。先分别除以 $A+\varepsilon$ 和 $B+\varepsilon$，再用 Young 不等式。取条件期望，提出已知的倒数因子，利用 $A^p/(A+\varepsilon)^p\le1$ 和对 $B$ 的同类不等式，得 $\E[|XY|\mid\C]\le(A+\varepsilon)(B+\varepsilon)$。令 $\varepsilon\downarrow0$，具体沿着 $1/n$ 取极限，即得 $\E[|XY|\mid\C]\le AB$，从而也涵盖原分母为零的情形。</p></details>
+<h3>保留最优常数的三角不等式</h3>
+<p><b>Minkowski 不等式。</b>对 $1\le p<\infty$，有 $\|X+Y\|_p\le\|X\|_p+\|Y\|_p$。当 $p=1$ 时，对三角不等式积分即可。当 $p>1$ 时，先用 $C_p$ 不等式保证 $S=X+Y\in L^p$。再用 Hölder 不等式，取 $q=p/(p-1)$，得到</p>
+$$\begin{aligned}
+\E|S|^p&\le\E[(|X|+|Y|)|S|^{p-1}]\\
+&\le(\|X\|_p+\|Y\|_p)\|S\|_p^{p-1}.
+\end{aligned}$$
+<p>若 $\|S\|_p>0$，两边同除以相应的幂即可。否则结论自然成立。用条件 Hölder 不等式重复上述论证，就得到条件形式。</p>
+<div class="note"><b>指数小于一。</b>当 $0<p<1$ 时，$d(X,Y)=\E|X-Y|^p$ 在按几乎处处相等划分的等价类上构成度量。把两个输入同时乘以 $a$，距离就乘以 $|a|^p$。它不对应一个范数，但收敛判据 $\E|X_n-X|^p\to0$ 依然适用。</div>
+<details class="test"><summary>自测 · 一道计算串起三个估计</summary><p>假设 $\sup_n\E|X_n|^2\le4$ 且 $P(A_n)\le n^{-2}$。由 Cauchy–Schwarz 不等式得 $\E[|X_n|\mathbf1_{A_n}]\le2/n$。由条件期望的 $L^1$ 收缩性得 $\E|\E[X_n\mathbf1_{A_n}\mid\C]|\le2/n$。再用 Markov 不等式得</p>
+$$P(|\E[X_n\mathbf1_{A_n}\mid\C]|>\varepsilon)\le\frac{2}{n\varepsilon}.$$
+<p>固定 $\varepsilon$，即证依概率收敛。这个调和级数型上界不可求和。若改为 $P(A_n)\le n^{-4}$，上界变成 $2/(n^2\varepsilon)$，在阈值 $1/m$ 处用 Borel–Cantelli 引理即可得到几乎处处收敛。</p></details>

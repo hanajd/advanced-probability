@@ -1,0 +1,226 @@
+@@5.1|有界变换与尾概率
+任给随机变量 $X$ 和 $a>0$，证明对任意 $r>0$，
+\[
+\begin{aligned}
+\E\!\left(\frac{|X|^r}{1+|X|^r}\right)-\frac{a^r}{1+a^r}
+&\le P(|X|\ge a)\\
+&\le \frac{1+a^r}{a^r}\E\!\left(\frac{|X|^r}{1+|X|^r}\right).
+\end{aligned}
+\]
+%%
+\textbf{先用示性函数表示尾事件。} 令 $A=\{|X|\ge a\}$，$h(t)=t^r/(1+t^r)$（$t\ge0$），$c=h(a)>0$。因为 $h$ 单调递增且不超过 1，在 $A$ 上 $h(|X|)\ge c$，在 $A^c$ 上 $h(|X|)\le c$。故有逐点估计
+\[
+c\ind_A\le h(|X|)\le \ind_A+c\ind_{A^c}.
+\]
+\textbf{两端取期望。} 左端用来控制概率的上界，右端给出下界。
+\[
+\begin{aligned}
+cP(A)&\le \E h(|X|),\\
+\E h(|X|)&\le P(A)+cP(A^c)\le P(A)+c.
+\end{aligned}
+\]
+移项即得 $\E h(|X|)-c\le P(A)\le \E h(|X|)/c$。即使 $\E |X|^r=\infty$，有界变换仍可积。
+@@5.2|对所有事件的一致收敛
+设 $\{X_n,n\ge1\}$ 为 $(\Omega,\A,P)$ 上一列可积随机变量。证明 $X_n\xrightarrow{L^1} X$ 当且仅当下式对所有 $A\in\A$ 一致成立，
+\[
+\E[X_n I_A]\longrightarrow \E[X I_A].
+\]
+%%
+\textbf{把“一致”写成上确界。} 在通常的可积目标 $X$ 下，令 $Z_n=X_n-X$，记
+\[
+d_n=\sup_{A\in\A}\left|\int_A Z_n\,dP\right|.
+\]
+右侧条件就是 $d_n\to0$。题中的期望按有限实数理解，特别是取 $A=\Omega$ 时 $\E X$ 有限。
+
+\textbf{正向。} 对每个 $A$，
+\[
+\left|\int_A Z_n\,dP\right|\le\int_A |Z_n|\,dP\le \E|Z_n|.
+\]
+右端与 $A$ 无关，故 $d_n\le\|Z_n\|_1$。
+
+\textbf{反向。} 取 $A_n^+=\{Z_n>0\}$ 和 $A_n^-=\{Z_n<0\}$。在这两个事件上分别积分，可以避免正负抵消。
+\[
+\begin{aligned}
+\E|Z_n|
+&=\int_{A_n^+}Z_n\,dP-\int_{A_n^-}Z_n\,dP\\
+&\le d_n+d_n=2d_n.
+\end{aligned}
+\]
+故 $d_n\to0$ 推出 $\E|X_n-X|\to0$。一致性允许事件随 $n$ 改变。若两候选量均对检验用的 $\sigma$-域可测，同样的正负集法还能证明条件期望的唯一性。
+@@6.1|常值伯努利序列
+设 $X,Y$ 独立同分布，均服从 $\operatorname{Bern}(p)$，即
+\[
+P(X=1)=p=1-P(X=0),\qquad 0<p<1.
+\]
+令 $X_n=Y$，$n\ge1$。证明
+\begin{enumerate}[label=(\roman*)]
+\item 当 $n\to\infty$ 时，$X_n\dto X$。
+\item $\{X_n\}$ 不依概率收敛。
+\end{enumerate}
+%%
+\textbf{(i) 看边缘分布。} 对每个实数 $t$，由 $Y$ 与 $X$ 同分布，
+\[
+P(X_n\le t)=P(Y\le t)=P(X\le t).
+\]
+因此在目标分布函数的所有连续点都收敛。
+
+\textbf{(ii) 先明确极限是谁。} 按原题字面，结论错误。每个 $X_n$ 都等于 $Y$，故几乎处处且依概率收敛到 $Y$。自然的修正是证明它不依概率收敛到指定的 $X$。
+
+取 $0<\varepsilon<1$，差的绝对值超过 $\varepsilon$ 当且仅当两次取值不同。由独立性，
+\[
+\begin{aligned}
+P(|X_n-X|>\varepsilon)
+&=P(Y=1,X=0)+P(Y=0,X=1)\\
+&=2p(1-p)>0.
+\end{aligned}
+\]
+这个正数与 $n$ 无关。同分布无法保证原空间中两个变量取值相近。
+@@6.2|稀有尖峰与三种收敛
+设随机变量列 $\{X_n,n\ge1\}$ 满足
+\[
+P(X_n=n)=\frac1n,\qquad P(X_n=0)=1-\frac1n.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item 是否依分布收敛？
+\item 是否依概率收敛？
+\item 是否几乎处处收敛？
+\end{enumerate}
+成立的结论请证明，否则给出反例。
+%%
+\textbf{(i) 和 (ii)。} 固定 $\varepsilon>0$，当 $n>\varepsilon$ 时，
+\[
+P(|X_n|>\varepsilon)=P(X_n=n)=1/n\longrightarrow0.
+\]
+故 $X_n\pto0$，进而 $X_n\dto0$。这里只用到每一项的分布。
+
+\textbf{(iii) 给出两种满足题设的联合构造。} 先取同一个 $U\sim U(0,1)$，令 $X_n=n\ind_{\{U\le1/n\}}$。尖峰概率为 $1/n$。对每个 $U>0$，最终 $1/n<U$，此后 $X_n=0$。故几乎处处收敛。
+
+再取相互独立的均匀变量 $U_n$，令 $X_n=n\ind_{\{U_n\le1/n\}}$。尖峰事件 $A_n$ 独立，且
+\[
+\sum_n P(A_n)=\sum_n\frac1n=\infty.
+\]
+由第二 Borel–Cantelli 引理，尖峰几乎必然发生无穷多次。对 $A_n^c$ 同理，零也出现无穷多次。故几乎处处不收敛。题设的边缘分布允许两种结论。
+
+\textbf{推广。} 两种构造均有 $\E X_n=1$，且只要 $n>K$，就有 $\E[X_n\ind_{\{X_n>K\}}]=1$。因此这族变量不一致可积，也不在 $L^1$ 中趋于零。
+@@6.3|连续极限分布与独立副本
+设 $X_n\dto X\sim F$，且 $F$ 连续。
+\begin{enumerate}[label=(\roman*)]
+\item 举例说明 $X_n$ 不一定依概率收敛到 $X$。
+\item 如果对每个 $n\ge1$，$X_n$ 与 $X$ 独立，证明 $X_n$ 不依概率收敛到 $X$。
+\end{enumerate}
+%%
+\textbf{(i) 取独立副本。} 设 $X,Y$ 独立且均服从 $U(0,1)$，令 $X_n=Y$。虽然同分布，但对所有 $n$，
+\[
+P(|X_n-X|>1/2)\ge P(Y\le1/4,\ X>3/4)=1/16.
+\]
+\textbf{(ii) 在极限分布上选两个相隔的区间。} 由 $F$ 的连续性及两端极限，存在 $a<b$ 使得 $F(a)=1/4$、$F(b)=3/4$。当 $X_n\le a$ 且 $X>b$ 时，必有 $|X_n-X|>b-a$。记 $F_n$ 为 $X_n$ 的分布函数。由独立性和 $a$ 点的分布收敛，
+\[
+\begin{aligned}
+P(|X_n-X|>b-a)
+&\ge P(X_n\le a,\ X>b)\\
+&=F_n(a)[1-F(b)]\longrightarrow 1/16.
+\end{aligned}
+\]
+故左侧下极限严格为正。证明只需要每个 $X_n$ 与目标 $X$ 独立。Skorokhod 表示可以重新配对，不会与这个结论矛盾。
+@@7.1|Lindeberg 条件的两个推论
+设 $\{X_n,n\ge1\}$ 相互独立，$\E X_n=a_n$，$\Var X_n=\sigma_n^2<\infty$，记 $B_n^2=\sum_{k=1}^n\sigma_k^2$。对每个 $\varepsilon>0$，假设 Lindeberg 条件成立，
+@1@
+证明
+\begin{enumerate}[label=(\roman*)]
+\item 当 $n\to\infty$，$\displaystyle\max_{1\le k\le n}\left|\frac{X_k-a_k}{B_n}\right|\pto0$。
+\item $\displaystyle\lim_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}=0$。
+\end{enumerate}
+%%
+\textbf{统一记号。} 令 $Z_k=X_k-a_k$，以下取 $B_n>0$，以保证分式有定义。记
+@1@
+条件即对每个固定的 $\varepsilon>0$，$L_n(\varepsilon)\to0$。
+
+\textbf{(i) 最大项超过阈值意味着至少一项超过阈值。} 先用并界，再利用尾事件上 $1\le Z_k^2/(\varepsilon^2 B_n^2)$。
+@2@
+\textbf{(ii) 先分解单项方差。} 在小值部分 $Z_k^2/B_n^2<\varepsilon^2$，剩下的一项不超过全部非负尾项之和。
+@3@
+这个上界与 $k$ 无关。先对 $k\le n$ 取最大，再取 $\limsup_n$，最后令 $\varepsilon\downarrow0$。由非负性得到结论。这两个估计本身不需要独立性，应用独立和的 CLT 时才用到它。
+@@7.2|从 Lyapunov 推出 Lindeberg
+沿用第 1 题的设定。若存在 $\delta>0$ 使得
+@1@
+原题还写有对每个 $n$，$\E X_n^{2+\delta}<\infty$。证明 (0.1) 蕴含 Lindeberg 条件。
+%%
+\textbf{先看幂的含义。} 原题的附加条件未写绝对值。当 $X_n$ 可以取负值且幂为一般实数时，该幂可能没有实数意义。证明按 (0.1) 中的绝对中心矩进行。
+
+\textbf{用高阶矩控制尾部。} 固定 $\varepsilon>0$，记 $Z_k=X_k-a_k$。在 $\{|Z_k|\ge\varepsilon B_n\}$ 上，$(|Z_k|/(\varepsilon B_n))^\delta\ge1$，故在整个空间都有
+@1@
+\textbf{按要求标准化。} 取期望，对 $k$ 求和并除以 $B_n^2$，
+@2@
+因 $\varepsilon^{-\delta}$ 与 $n$ 无关，且 $\varepsilon>0$ 任意，故结论成立。
+@@7.3|独立均匀变量之和的标准化
+设 $\{X_n,n\ge1\}$ 独立，$X_n\sim U(-\sqrt n,\sqrt n)$。令 $S_n=\sum_{k=1}X_k$。用第 2 题证明
+@1@
+%%
+\textbf{核对原文。} 原题求和上限缺失，以下取 $S_n=\sum_{k=1}^n X_k$。原题把分母印成方差，这时结论不成立。先算原式，再给出正确的标准化。
+
+\textbf{计算方差量级。} 对称性给出 $\E X_k=0$。对任意 $r>0$，
+@1@
+取 $r=2$，由独立性，
+@2@
+\textbf{按原式计算。} 原分母的平方为 $B_n^4$，所以
+@3@
+因此原式在 $L^2$ 中趋于零，进而依概率和依分布趋于零。
+
+\textbf{按第 2 题证明修正后的结论。} 取 $\delta=2$，四阶矩为 $k^2/5$。Lyapunov 比值为
+@4@
+由第 2 题得到 Lindeberg 条件，再用独立和的中心极限定理，
+@5@
+@@8.1|尾积分公式
+对任意非负随机变量 $X$ 和 $p>0$，用 Fubini 定理证明
+@1@
+%%
+\textbf{先将幂写成积分。} 记 $F(x)=P(X\le x)$，对每个样本点，
+@1@
+因示性函数把积分区间限制在 $(0,X(\omega))$，积分结果恰为 $X(\omega)^p$。若 $0<p<1$，可先把下限取为正数再令它趋于零，零点处的奇性可积。
+
+\textbf{交换积分。} 被积函数非负可测，故可用非负版 Fubini 定理，即 Tonelli 定理。即使右侧无穷也成立。
+@2@
+严格尾概率 $P(X>x)$ 在原子处仍等于 $1-F(x)$。
+@@8.2|由尾概率估计控制二阶矩
+设 $X,Y$ 非负，对任意 $t>0$ 有
+@1@
+用第 1 题和 Hölder 不等式证明
+@2@
+%%
+\textbf{先保证后续除法合法。} 若 $\E X^2=\infty$，按扩展非负实数理解结论成立。否则，取有限的 $M>0$，令 $Y_M=Y\wedge M$，此时已知 $\E Y_M^2<\infty$。
+
+\textbf{在尾积分中代入题设。} 当 $0<t<M$ 时，$\{Y_M>t\}=\{Y>t\}$。当 $t\ge M$ 时，截断后的尾概率为零。因此
+@1@
+交换次序用 Tonelli，内层积分是 $(0,Y)\cap(0,M)$ 的长度。
+
+\textbf{取 Hölder 的两个指数都为 2。} 即 Cauchy–Schwarz 不等式，
+@2@
+若 $\|Y_M\|_2=0$ 则结论成立，否则约去有限正数再平方。两种情形均得 $\E Y_M^2\le4\E X^2$。
+
+\textbf{去掉截断。} 因 $Y_M^2\uparrow Y^2$，由 MCT 得 $\E Y^2=\lim_{M\to\infty}\E Y_M^2\le4\E X^2$。若开始就约去 $\|Y\|_2$，会预先假定待证的有限性。
+@@9.1|已知和，求其中一项的条件期望
+$X,Y$ 独立同分布，均服从 $U(-1,1)$。计算 $\E[X\mid X+Y]$。
+%%
+\textbf{先看能观察到什么。} 令 $S=X+Y$，$\C=\sigma(S)$。条件期望必须是 $S$ 的函数。两个加数在联合分布中的地位相同，可以先猜 $S/2$。
+
+\textbf{用定义中的积分验证对称性。} 任取 Borel 集 $B$，事件 $A=\{S\in B\}$ 在交换 $X,Y$ 后保持不变。由于 $(X,Y)$ 与 $(Y,X)$ 同分布，
+@1@
+因此对每个这样的 $A$，
+@2@
+这些事件恰好构成 $\sigma(S)$。又 $S/2$ 可积且 $\sigma(S)$-可测，由定义与几乎处处唯一性，
+@3@
+整个推导只用到可积性和可交换性，无须求均匀分布的条件密度。
+@@9.2|条件一阶矩与二阶矩
+设 $X,Y$ 在 $(\Omega,\A,P)$ 上可积且 $\E(Y^2)<\infty$。令 $\C$ 为 $\A$ 的子 $\sigma$-域。若
+@1@
+证明 $X=Y$ 几乎处处成立。
+%%
+\textbf{先检查乘积可积。} 由第一条等式选取 $X=\E[Y\mid\C]$ 的 $\C$-可测版本。对第二条等式取期望，用塔式性质，
+@1@
+故 $X,Y\in L^2$，由 Cauchy–Schwarz 有 $\E|XY|\le\|X\|_2\|Y\|_2<\infty$。这时可以将 $X$ 提出条件期望。
+
+\textbf{展开条件均方误差。} 两个已知的矩正好可以代入平方展开式，
+@2@
+\textbf{从条件等式到几乎处处相等。} 记 $W=(Y-X)^2$。取期望得 $\E W=\E\{\E[W\mid\C]\}=0$。用非负随机变量零期望性质。具体地，对每个正整数 $m$，
+@3@
+可数个零概率事件之并仍为零概率事件，故 $W=0$ a.s.，即 $\boxed{X=Y\text{ a.s.}}$。本题中这一对变量的均方误差恰为零。若仅知一个序列满足 $\E[(Y_n-X)^2]\to0$，不能直接推出几乎处处收敛。

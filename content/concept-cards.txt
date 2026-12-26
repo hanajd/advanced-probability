@@ -1,0 +1,234 @@
+@@uc|Uniform continuity|一致连续|A|no|ac,cdf|Practice#q-A8.33
+One distance works everywhere
+同一个距离，管住所有点
+On a set $D$, for every $\varepsilon>0$ choose one $\delta>0$. For every $x,y\in D$,\[|x-y|<\delta\ \Longrightarrow\ |f(x)-f(y)|<\varepsilon.\]
+在定义域 $D$ 上，任给 $\varepsilon>0$，先选一个 $\delta>0$，再对任意 $x,y\in D$ 检验@1@
+If $|x_n-y_n|\to0$, use that same $\delta$ even when both points move. Thus $|f(x_n)-f(y_n)|\to0$. Every continuous function on a compact interval is uniformly continuous. A continuous CDF also has this property on all of $\R$ because it has finite limits at both ends.
+若 $|x_n-y_n|\to0$，即使两个点都在移动，也能用同一个 $\delta$ 推得 $|f(x_n)-f(y_n)|\to0$。闭有界区间上的连续函数自动一致连续。连续分布函数在两端分别趋于 0、1，因此在整个 $\R$ 上也一致连续。
+For ordinary continuity at $x$, $\delta$ may depend on $x$. This matters when $x$ moves.
+普通连续允许 $\delta$ 随基点 $x$ 改变。考试里若基点也在动，就要留意这个区别。
+On $\R$, can you use continuity of $f(x)=x^2$ alone to conclude $f(n+1/n)-f(n)\to0$?
+在 $\R$ 上，仅凭 $f(x)=x^2$ 连续，能否推出 $f(n+1/n)-f(n)\to0$？
+The input gap is $1/n$, but the output gap is $2+1/n^2$. This also disproves uniform continuity of $x^2$ on $\R$.
+输入距离为 $1/n$，输出差却是 $2+1/n^2$。这也证明了 $x^2$ 在整条实轴上不一致连续。
+@@ac|Absolute continuity of a function|函数的绝对连续性|A|yes|uc,density|Practice#q-A8.33
+Control the total change on many intervals
+许多小区间的总变化量
+For $f$ on $[a,b]$, for every $\varepsilon>0$ some $\delta>0$ works for every finite family of pairwise disjoint intervals $(a_i,b_i)$ in $[a,b]$,\[\sum_i(b_i-a_i)<\delta\ \Longrightarrow\ \sum_i|f(b_i)-f(a_i)|<\varepsilon.\]
+在 $[a,b]$ 上，任给 $\varepsilon>0$，可取 $\delta>0$，使任意有限个两两不交的子区间 $(a_i,b_i)$ 都满足@1@
+Taking one interval gives uniform continuity. If a derivative appears, absolute continuity lets you recover all increments by integrating it. Here $f'$ exists a.e. and belongs to $L^1$.\[f(y)-f(x)=\int_x^y f'(t)\,dt.\]
+只取一个区间就得到一致连续。题里出现导数时，绝对连续保证 $f'$ 几乎处处存在、可积，且能用积分还原全部增量。@1@
+Uniform continuity controls one pair at a time. The Cantor function is uniformly continuous on $[0,1]$ but has derivative zero a.e. and total increase one.
+一致连续一次只控制一对点。Cantor 函数在 $[0,1]$ 上一致连续，导数几乎处处为零，但总增量为 1。
+If $f$ is absolutely continuous on $[0,1]$ and $f'=0$ a.e., must $f$ be constant?
+若 $f$ 在 $[0,1]$ 上绝对连续且 $f'=0$ 几乎处处成立，能否断言 $f$ 是常数？
+Every increment equals an integral of the zero function up to a null set. Mere continuity would leave the Cantor example possible.
+任意两点间的增量都等于导数的积分，所以为零。若只给连续性，Cantor 函数就是反例。
+@@measure|Absolute continuity of measures|测度的绝对连续性|A|no|density,event,ce|Practice#q-A10.1
+Null sets pass from right to left
+右边的零测集，也是左边的零测集
+For finite measures on the same measurable space, read the direction of the symbol first.\[\nu\ll\mu\iff\forall A,\quad\mu(A)=0\ \Longrightarrow\ \nu(A)=0.\]
+对同一可测空间上的有限测度，先看符号的方向。@1@
+For integrable $X$, define the finite signed measure $\nu(A)=\int_A X\,dP$ on $\C$. If $P(A)=0$, then $\nu(A)=0$. Radon–Nikodym on this restricted field gives\[\frac{d\nu}{d(P|_{\C})}=\E[X\mid\C]\quad\text{a.s.}\]
+取可积的 $X$，在 $\C$ 上定义有限符号测度 $\nu(A)=\int_A X\,dP$。若 $P(A)=0$，积分必为零。在这个子 $\sigma$-域上用 Radon–Nikodym 定理可得@1@
+Absolute continuity does not mean $\nu(A)\le\mu(A)$ for every $A$. For example $\nu=2\mu$ preserves all null sets.
+绝对连续不要求对所有 $A$ 有 $\nu(A)\le\mu(A)$。例如 $\nu=2\mu$ 保留了所有零测集。
+Let $\nu$ put all mass at zero and $\mu$ be Lebesgue measure on $[0,1]$. Does $\nu\ll\mu$ hold?
+$\nu$ 把全部概率集中在 0，$\mu$ 是 $[0,1]$ 上的 Lebesgue 测度。是否有 $\nu\ll\mu$？
+Use $A=\{0\}$. Its length is zero and its $\nu$-mass is one. A single event disproves the assertion.
+取 $A=\{0\}$。它的长度为零，但 $\nu(A)=1$。找到一个这样的事件就能否定绝对连续。
+@@density|An absolutely continuous distribution|分布绝对连续与密度|A|no|measure,ac,cdf|Half_Day#p6
+A density accounts for all the mass
+密度积分能否还原全部概率
+For a real random variable, let $\lambda$ be Lebesgue measure. There is a nonnegative density $f$ precisely when\[\begin{gathered}P_X\ll\lambda,\qquad P_X(A)=\int_A f(t)\,dt,\\ F_X(x)=\int_{-\infty}^{x}f(t)\,dt.\end{gathered}\]
+对实随机变量，记 $\lambda$ 为 Lebesgue 测度。分布对 $\lambda$ 绝对连续等价于存在非负密度 $f$，满足@1@
+Before integrating a density, check for an atom. If $X\sim\operatorname{Exp}(1)$ and $W=X\wedge a$ with $a>0$, then\[P(W=a)=P(X\ge a)=e^{-a}>0.\]
+用密度积分前，先检查是否存在原子。若 $X\sim\operatorname{Exp}(1)$，$W=X\wedge a$ 且 $a>0$，则@1@
+A continuous CDF has no atoms. It may still be singular, as the Cantor distribution shows.
+分布函数连续意味着没有原子。仍可能是奇异连续分布，例如 Cantor 分布。
+Can the density $e^{-w}\ind_{\{0<w<a\}}$ alone give the entire law of $W$?
+仅用密度 $e^{-w}\ind_{\{0<w<a\}}$ 是否就给出了 $W$ 的完整分布？
+The density integrates to $1-e^{-a}$. Account separately for the missing $e^{-a}$ at $a$ when computing a conditional mean.
+积分只有 $1-e^{-a}$。余下 $e^{-a}$ 在 $a$ 点，计算条件期望时要单独处理这一支。
+@@cdf|Uniform convergence of CDFs|分布函数的一致收敛|A|yes|uc,weak,density|Practice#q-A8.5
+One index works for every threshold
+同一个起点，管住所有阈值
+For CDFs $F_n,F$, uniform convergence means\[\sup_{x\in\R}|F_n(x)-F(x)|\longrightarrow0.\]For each $\varepsilon$, the same starting index must work for every $x$.
+对分布函数 $F_n,F$，一致收敛要求@1@给定误差后，选出的起始下标必须对所有 $x$ 同时有效。
+If $X_n$ converges in distribution to $X$ with continuous CDF $F$, cut off the two tails. On the middle compact interval use uniform continuity of $F$ to choose a finite grid. Convergence at its endpoints and monotonicity of $F_n$ bound every intermediate value.
+若 $X_n$ 依分布收敛到 $X$ 且极限分布函数 $F$ 连续，先截去两端尾部。中间的紧区间用 $F$ 的一致连续性选有限网格，再用端点收敛和 $F_n$ 的单调性夹住格内所有点。
+For $X_n=1/n$ and $X=0$, weak convergence holds but the CDFs differ by one at zero. The limit CDF jumps there.
+取 $X_n=1/n$、$X=0$，虽有弱收敛，但两个分布函数在零点相差 1。这里极限分布函数在零点跳跃。
+If $F$ is continuous and $X_n\dto X$, must $F_n(x_n)-F(x_n)\to0$ even if the thresholds $x_n$ vary?
+若 $F$ 连续且 $X_n\dto X$，即使阈值 $x_n$ 随 $n$ 改变，也有 $F_n(x_n)-F(x_n)\to0$ 吗？
+The absolute difference at a moving threshold is at most the supremum over all thresholds. Pointwise convergence alone would not justify substitution of $x_n$.
+移动阈值处的差由所有阈值上的上确界控制。仅有一般函数的逐点收敛时，不能直接把 $x$ 换成 $x_n$。
+@@event|Uniform absolute continuity of integrals|积分的一致绝对连续性|B|no|ui,uniform-events,vitali|Practice#q-D1
+Small probability controls every integral
+事件概率小，整族积分都小
+For $X_n\in L^1$ and each $\varepsilon>0$, one $\delta>0$ must work for all events $A$ and indices $n$.\[P(A)<\delta\ \Longrightarrow\ \sup_n\E[|X_n|\ind_A]<\varepsilon.\]
+设 $X_n\in L^1$。对任意 $\varepsilon>0$，找同一个 $\delta>0$，对所有事件 $A$ 和所有下标 $n$ 都有@1@
+If $P(A_n)\to0$, apply the given bound to $A_n$ and then choose index $n$ inside the supremum. For example, take $A_n=\{|X_n-X|>t\}$ when $X_n\pto X$ and $t>0$ is fixed.\[\E[|X_n|\ind_{A_n}]\le\sup_k\E[|X_k|\ind_{A_n}]\to0.\]
+若 $P(A_n)\to0$，把 $A_n$ 代入定义，再从上确界里取第 $n$ 项。例如 $X_n\pto X$ 时，固定 $t>0$，就可以取 $A_n=\{|X_n-X|>t\}$。@1@
+For a single integrable $X$ the same small-event estimate is automatic. With a family the hard part is finding one $\delta$ independent of the index.
+单个可积的 $X$ 自动满足“小事件上积分小”。变成一族变量后，难点是找到不依赖下标的 $\delta$。
+On every probability space, does this small-event condition alone imply UI?
+在任意概率空间上，仅凭小事件条件就一定能推出 UI 吗？
+On a one-point probability space take $X_n=n$. For $\delta<1$ the only small event is empty, yet $\sup_n\E|X_n|=\infty$. A uniform first-moment bound supplies the missing control.
+在只有一个样本点的空间取 $X_n=n$。选 $\delta<1$ 时，只有空集的概率足够小，但 $\sup_n\E|X_n|=\infty$。加上一阶绝对矩一致有界就足够。
+@@ui|Uniform integrability (UI)|一致可积（UI）|B|yes|event,vitali,conditional-ui|Half_Day#p2
+Choose one tail cutoff for the whole family
+一个截断高度，管住整族的尾部期望
+For $X_n\in L^1$, the definition controls the expected size of the tail, including its height.\[\lim_{K\to\infty}\sup_n\E[|X_n|\ind_{\{|X_n|>K\}}]=0.\]
+设 $X_n\in L^1$。尾部超过 $K$ 的概率即使很小，也要看它对期望贡献了多少。@1@
+Given a rare event $A$, split at $K$.\[\E[|X_n|\ind_A]\le K P(A)+\E[|X_n|\ind_{\{|X_n|>K\}}].\]First choose $K$ so that every tail is below $\varepsilon/2$. Then require $P(A)<\varepsilon/(2K)$. Taking $A=\Omega$ also gives bounded first absolute moments.
+遇到小概率事件 $A$，先按高度 $K$ 把积分切成两段。@1@先选 $K$ 使所有尾项小于 $\varepsilon/2$，再让 $P(A)<\varepsilon/(2K)$。取 $A=\Omega$ 还能得到一阶绝对矩一致有界。
+Conversely, if $M=\sup_n\E|X_n|<\infty$, then $P(|X_n|>K)\le M/K$. Uniform absolute continuity on these events gives UI. Bounded first absolute moments alone fail for $n\ind_{\{U\le1/n\}}$ with $U$ uniform on $(0,1)$.
+反过来，若 $M=\sup_n\E|X_n|<\infty$，由 Markov 有 $P(|X_n|>K)\le M/K$。再对这些事件用积分的一致绝对连续性，就得到 UI。仅有一阶绝对矩一致有界时，取 $U\sim U(0,1)$，则 $n\ind_{\{U\le1/n\}}$ 是反例。
+If $\sup_n\E|X_n|^{1+\eta}\le M$ for some $\eta>0$, can you prove UI directly from the definition?
+若存在 $\eta>0$ 使 $\sup_n\E|X_n|^{1+\eta}\le M$，能直接从给定定义证明 UI 吗？
+On $|X_n|>K$, use $|X_n|\le K^{-\eta}|X_n|^{1+\eta}$. The supremum of the tail expectations is at most $M/K^\eta\to0$.
+在 $|X_n|>K$ 上有 $|X_n|\le K^{-\eta}|X_n|^{1+\eta}$。所以尾部期望的上确界至多是 $M/K^\eta\to0$。
+@@uniform-events|Uniform convergence over events|对事件的一致收敛|B|yes|event,ce|Homework#hw5-2
+The error is small on every event
+所有事件上的积分误差都小
+For integrable $X_n,X$, put $Z_n=X_n-X$. In HW5 the supremum is over all measurable events.\[d_n=\sup_{A\in\A}\left|\int_A Z_n\,dP\right|\to0.\]
+设 $X_n,X$ 可积，记 $Z_n=X_n-X$。HW5 的上确界针对所有可测事件。@1@
+Take $A_n^+=\{Z_n>0\}$ and $A_n^-=\{Z_n<0\}$. The sign stays fixed on each event. Subtract the two integrals to recover the absolute error.\[d_n\le\E|Z_n|\le 2d_n.\]
+取 $A_n^+=\{Z_n>0\}$、$A_n^-=\{Z_n<0\}$。在两个事件上分别定号，两项积分相减就能还原绝对误差。@1@
+Here the event may be large and depend on $n$. For uniform absolute continuity one restricts $P(A)$ and takes a supremum over the family instead.
+这里的事件可以很大，也可以随 $n$ 改变。积分的一致绝对连续性则先限定 $P(A)$ 很小，再对整族变量取上确界。
+If $\int_A Z_n\,dP$ is small uniformly in $A$, may the proof use $A=\{Z_n>0\}$?
+若题设说积分对 $A$ 一致趋于零，可以直接选 $A=\{Z_n>0\}$ 吗？
+One error bound works for all events. Convergence for each fixed event would not license the same step.
+一致的误差界对所有事件同时有效。若题目只说对每个固定事件收敛，这一步便缺少依据。
+@@vitali|Vitali and power means|Vitali 与均值收敛|B|no|event,ui,modes|Half_Day#p5
+Turn convergence in probability into a moment estimate
+从依概率收敛走到矩收敛
+On one probability space let $p>0$, $X_n\in L^p$ and $X$ be finite a.s. Then\[X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{and }\{|X_n|^p\}\ \text{is UI}.\]
+在同一概率空间上，设 $p>0$，$X_n\in L^p$，$X$ 几乎处处有限。则\[X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{且 }\{|X_n|^p\}\text{ 一致可积}.\]
+For $p=1$ let $A_n=\{|X_n-X|>t\}$. The limit is integrable by Fatou on an a.s. convergent subsequence. Split the error,\[\E|X_n-X|\le t+\E[|X_n|\ind_{A_n}]+\E[|X|\ind_{A_n}].\]Use small-event control, then send $t\downarrow0$.
+以 $p=1$ 为例，取 $A_n=\{|X_n-X|>t\}$。先用几乎处处收敛子列和 Fatou 得 $X$ 可积。把误差拆开，@1@两项事件积分由小事件控制趋于零，最后令 $t\downarrow0$。
+If convergence in probability is already known, the large-value events of $|X_n|^p$ become uniformly rare. This is why uniform absolute continuity of their integrals suffices in that theorem.
+若已知依概率收敛，$\sup_n P(|X_n|^p>K)\to0$ 自动成立。因此在这个定理中，针对 $|X_n|^p$ 的小事件条件已经足够。
+If $X_n\pto0$ and $\{X_n\}$ is UI, does $X_n$ have to converge in $L^2$?
+若 $X_n\pto0$ 且 $\{X_n\}$ 一致可积，就能断言 $X_n$ 在 $L^2$ 中趋于零吗？
+With $U$ uniform on $(0,1)$, $X_n=\sqrt n\ind_{\{U<1/n\}}$ tends to zero in $L^1$ and is UI. But $\E|X_n|^2=1$. For $p=2$ test the squares.
+取 $U\sim U(0,1)$，$X_n=\sqrt n\ind_{\{U<1/n\}}$ 在 $L^1$ 中趋零，因而 UI。但 $\E|X_n|^2=1$。要证二阶收敛，应检查平方族。
+@@conditional-ui|UI after conditioning|条件期望与一致可积|B|no|event,ui,ce|Practice#q-D15
+Make a tail event measurable
+让尾事件属于给定的信息集
+Take $X\in L^1$. For each sub-$\sigma$-field $\C$ put $M=\E[X\mid\C]$. To prove UI over all such fields choose\[A=\{|M|>K\}\in\C,\qquad P(A)\le\E|X|/K.\]
+取 $X\in L^1$。对任意子 $\sigma$-域 $\C$，令 $M=\E[X\mid\C]$。要对所有信息集证明 UI，先选@1@
+Conditional Jensen gives $|M|\le\E[|X|\mid\C]$. Apply the defining integral identity on $A$,\[\E[|M|\ind_A]\le\E[\E[|X|\mid\C]\ind_A]=\E[|X|\ind_A].\]The last quantity is small uniformly in $\C$ because $X$ is integrable and Markov’s bound is uniform.
+由条件 Jensen 得 $|M|\le\E[|X|\mid\C]$。在 $A$ 上用条件期望的积分定义，@1@因为 $X$ 可积，且 Markov 给出的概率上界与 $\C$ 无关，最后一项可对所有 $\C$ 同时控制。
+You can vary $X$ over a UI family too. Its bounded means control $P(A)$ and its uniform absolute continuity controls the integral on $A$.
+还可让 $X$ 在一族 UI 变量中变化。先由一阶矩一致有界控制 $P(A)$，再用积分的一致绝对连续性控制右端。
+For $X\in L^1$ and arbitrary $\C_n$, must we assume $X$ is independent of each $\C_n$ for $\{\E[X\mid\C_n]\}$ to be UI?
+若 $X\in L^1$，要使 $\{\E[X\mid\C_n]\}$ 一致可积，是否必须假定 $X$ 与每个 $\C_n$ 独立？
+Measurability of the tail event is all the integral test needs. The same cutoff works for every field.
+积分定义只要求尾事件对相应的信息集可测。上面的截断高度可以对所有信息集通用，无须独立性。
+@@modes|Four modes of convergence|四种收敛的表达式|C|no|arrows,weak,vitali|Half_Day#p5
+Read each arrow as a condition you can check
+把收敛箭头翻译成能直接验证的式子
+The first three compare variables on one probability space. For the last, $F_n$ and $F$ are the CDFs of $X_n$ and $X$. Only their individual laws matter.
+前三种在同一概率空间上比较变量。最后一种只比较各自的分布，记 $F_n,F$ 为 $X_n,X$ 的分布函数。
+For fixed $\varepsilon>0$ write $A_n=\{|X_n-X|>\varepsilon\}$. Convergence in probability checks $P(A_n)\to0$. Almost sure convergence checks the whole tail for every $\varepsilon>0$,\[\lim_{N\to\infty}P\left(\bigcup_{n\ge N} A_n\right)=0.\]Equivalently, $P(A_n\text{ infinitely often})=0$ for each such threshold.
+固定 $\varepsilon>0$，记 $A_n=\{|X_n-X|>\varepsilon\}$。依概率收敛只看第 $n$ 项，要求 $P(A_n)\to0$。几乎处处收敛要看从第 $N$ 项开始的整个尾部，对每个 $\varepsilon>0$ 都有@1@等价地，超过该阈值无穷多次的概率为零。
+The index after which a path stays close may depend on $\omega$. For convergence in distribution, only continuity points of the limit CDF must be checked.
+几乎处处收敛允许每条样本路径从不同的下标开始一直靠近极限。依分布收敛只要求在极限分布函数的连续点检验。
+If $\E[(X_n-X)^2]\to0$, must $P(\lim_n X_n=X)=1$?
+若 $\E[(X_n-X)^2]\to0$，能否直接断言 $P(\lim_n X_n=X)=1$？
+Take independent $A_n$ with $P(A_n)=1/n$ and $X_n=\ind_{A_n}$. The squared error from zero has mean $1/n$, yet the second Borel–Cantelli lemma gives infinitely many ones a.s. By contrast, $\E[(Y-X)^2]=0$ for a fixed pair forces equality a.s. by nonnegativity.
+取相互独立的事件 $A_n$，令 $P(A_n)=1/n$，$X_n=\ind_{A_n}$。对零的均方误差是 $1/n$，但由第二 Borel–Cantelli 引理，几乎每条路径都无穷多次取到 1。若固定一对变量满足 $\E[(Y-X)^2]=0$，由非负随机变量的零期望性质才可直接推出 $X=Y$ a.s.。
+@@arrows|Implications and counterexamples|收敛关系与反例|C|yes|modes,vitali,weak|Practice#q-T14
+Identify the direction before choosing an example
+先看箭头的方向，再选反例
+For $p>0$, the two routes to convergence in probability are\[\begin{gathered}X_n\asto X\ \Longrightarrow\ X_n\pto X,\\ X_n\xrightarrow{L^p} X\ \Longrightarrow\ X_n\pto X,\\ X_n\pto X\ \Longrightarrow\ X_n\dto X.\end{gathered}\]For $0<p<q$, convergence in $L^q$ implies convergence in $L^p$ on a probability space.
+对 $p>0$，前两种收敛分别通向依概率收敛，再通向依分布收敛。@1@在概率空间上，若 $0<p<q$，则 $L^q$ 收敛还推出 $L^p$ 收敛。
+Use the tail union for the first arrow. For the second apply Markov,\[P(|X_n-X|>\varepsilon)\le\frac{\E|X_n-X|^p}{\varepsilon^p}.\]For the third use $r_n=P(|X_n-X|>\varepsilon)$ to get\[F(x-\varepsilon)-r_n\le F_n(x)\le F(x+\varepsilon)+r_n.\]Let $n\to\infty$ and then $\varepsilon\downarrow0$ at a continuity point of $F$.
+第一条用尾并集包含单个事件。第二条用 Markov 不等式，@1@第三条记 $r_n=P(|X_n-X|>\varepsilon)$，用事件包含关系夹住分布函数，@2@先令 $n\to\infty$，再在 $F$ 的连续点令 $\varepsilon\downarrow0$。
+\textbf{No a.s. limit at zero.} Let $X_n=\ind_{A_n}$ for independent events with $P(A_n)=1/n$. Every positive absolute moment tends to zero but the events recur a.s. by Borel–Cantelli.\[\textstyle\sum_nP(A_n)=\infty.\]\textbf{No moment convergence.} For the same $U\sim U(0,1)$ throughout, $X_n=n^{1/p}\ind_{\{U\le1/n\}}\asto0$, yet $\E|X_n|^p=1$.\[\textstyle\E|X_n|^p=n\cdot(1/n)=1.\]\textbf{No convergence in probability to the specified limit.} Let $X,Y$ be independent fair signs and $X_n=Y$. The laws coincide but $P(|X_n-X|>1)=1/2$.
+\textbf{依概率甚至 $L^p$ 都不推出 a.s.。} 取独立事件 $P(A_n)=1/n$，令 $X_n=\ind_{A_n}$。各阶绝对矩都趋零，但由第二 Borel–Cantelli 引理，事件几乎必然发生无穷多次，因为@1@\textbf{a.s. 也不推出 $L^p$。} 用同一个 $U\sim U(0,1)$，令 $X_n=n^{1/p}\ind_{\{U\le1/n\}}\asto0$。高度恰好抵消了概率，@2@\textbf{依分布不推出依概率。} 取相互独立、等概率取正负 1 的 $X,Y$，令 $X_n=Y$。边缘分布相同，但 $P(|X_n-X|>1)=1/2$。
+If $X_n\dto c$ for a constant $c$, can we strengthen the conclusion to $X_n\pto c$?
+若 $X_n\dto c$，且 $c$ 为常数，能否推出 $X_n\pto c$？
+Both $c-\varepsilon$ and $c+\varepsilon$ are continuity points of the limit CDF. Thus\[P(|X_n-c|>\varepsilon)\le F_n(c-\varepsilon)+1-F_n(c+\varepsilon)\to0.\]
+因为 $c-\varepsilon$ 和 $c+\varepsilon$ 都是极限分布函数的连续点，故@1@
+@@dom|A common integrable bound|共同可积控制与条件 DCT|C|no|ui,conditional-ui,vitali|Half_Day#p2
+Use the same dominating variable for every index
+整列由同一个可积变量控制
+Fix $\C$. If $X_n\to X$ a.s. and $|X_n|\le H$ for all $n$ with $H\in L^1$, conditional DCT yields\[\E[X_n\mid\C]\to\E[X\mid\C]\quad\text{a.s.}\]
+固定 $\C$。若 $X_n\to X$ a.s.，且同一个 $H\in L^1$ 满足对所有 $n$ 有 $|X_n|\le H$，条件 DCT 给出@1@
+For an almost sure conclusion, apply conditional Fatou to $H+X_n$ and $H-X_n$. For an $L^1$ conclusion, Jensen gives a shorter route,\[\E\big|\E[X_n\mid\C]-\E[X\mid\C]\big|\le\E|X_n-X|.\]
+要得到几乎处处收敛，可对 $H+X_n$ 和 $H-X_n$ 分别用条件 Fatou。要得到 $L^1$ 收敛，可以直接用条件 Jensen，@1@
+Domination implies UI by bounding all tails by $\E[H\ind_{\{H>K\}}]$. A uniform bound on the numbers $\E|X_n|$ is much weaker.
+有共同控制时，所有尾积分都由 $\E[H\ind_{\{H>K\}}]$ 控制，故有 UI。只给 $\E|X_n|$ 这列数有上界则弱得多。
+If $X_n\to0$ a.s. and $\sup_n\E|X_n|\le1$, must $\E[X_n\mid\C]$ tend to zero a.s.?
+若 $X_n\to0$ a.s. 且 $\sup_n\E|X_n|\le1$，条件期望必然几乎处处趋零吗？
+Take $U$ uniform on $(0,1)$, $X_n=n\ind_{\{U<1/n\}}$ and the trivial field. The conditional means are all one.
+取 $U\sim U(0,1)$，令 $X_n=n\ind_{\{U<1/n\}}$，取平凡信息集。条件均值恒为 1。
+@@weak|Weak convergence and copies|弱收敛与 Skorokhod 副本|C|yes|modes,cdf,vitali|Half_Day#p5
+Check whether the conclusion uses a joint law
+先判断结论是否依赖联合分布
+For real variables, $X_n\dto X$ means $F_n(x)\to F(x)$ at every continuity point of $F$. Equivalently, for every bounded continuous $g$,\[\E[g(X_n)]\to\E[g(X)].\]
+对实随机变量，$X_n\dto X$ 表示在 $F$ 的每个连续点上 $F_n(x)\to F(x)$。等价地，对任意有界连续的 $g$，@1@
+For an unbounded test such as $g(x)=x$, check UI. Skorokhod gives copies with the same individual laws and $X_n^*\to X^*$ a.s. Since UI depends on marginal tails, Vitali on the copies gives\[|\E X_n-\E X|\le\E|X_n^*-X^*|\to0.\]
+若检验函数是 $g(x)=x$ 这样的无界函数，要另查 UI。Skorokhod 表示给出边缘同分布、满足 $X_n^*\to X^*$ a.s. 的副本。UI 只依赖边缘尾积分，故在新空间用 Vitali 得@1@
+The original distance $|X_n-X|$ depends on the pairing. Identical marginals need not give convergence in probability to the specified $X$.
+原空间中的距离 $|X_n-X|$ 依赖变量如何配对。同分布不能保证依概率收敛到指定的 $X$。
+If $X_n\dto X$ and the family is UI, may we conclude $\E X_n\to\E X$ even when the variables live on different spaces?
+若 $X_n\dto X$ 且这族变量 UI，即使变量定义在不同空间上，也能得出 $\E X_n\to\E X$ 吗？
+Each expectation depends on one law. The copy argument transfers these numerical expectations back.
+每个期望只涉及单个变量的分布，所以可以将新空间上的期望结论传回去。
+@@ce|Conditional expectation|条件期望的定义|C|no|measure,generator,independence|Half_Day#p1
+Check what is known and which events to test
+核对可测性和检验事件的范围
+For $X\in L^1$, an integrable $\C$-measurable $M$ is $\E[X\mid\C]$ exactly when\[\int_A M\,dP=\int_A X\,dP\qquad(\forall A\in\C).\]
+设 $X\in L^1$。可积的 $M$ 必须对 $\C$ 可测，且满足下式，才能认定它是 $\E[X\mid\C]$ 的一个版本。@1@
+For a candidate $M$ depending only on the observation, verify the integral on every allowed event. To prove uniqueness against $N$, use $A=\{M>N\}$ and then $\{N>M\}$. On each set the sign is fixed.
+先把候选量写成观测值的函数，再对所有允许的事件验证积分。比较两个版本 $M,N$ 时，取 $A=\{M>N\}$，再取 $\{N>M\}$。每个集合上差的符号都固定。
+Taking only $A=\Omega$ verifies the ordinary mean. If the candidate uses information outside $\C$, even all the integral tests alone cannot identify it as the conditional mean.
+只取 $A=\Omega$ 仅验证了普通均值。若候选量用了 $\C$ 之外的信息，即使所有积分等式成立也不能认定它是条件均值。
+For a nonconstant integrable $X$ and trivial $\C$, does $M=X$ qualify merely because the integrals agree?
+若 $X$ 可积且不几乎处处为常数、$\C$ 平凡，能因为积分显然相同就取 $M=X$ 吗？
+$X$ fails measurability for the trivial field. The correct version is the constant $\E X$.
+$X$ 不满足平凡信息集的可测性。此时条件期望应取常数 $\E X$。
+@@generator|The π–λ theorem|π–λ 定理与事件推广|C|yes|ce,independence|Practice#q-T1
+Extend an identity from simple events
+从简单事件推广到整个信息集
+A $\pi$-system $\mathcal P$ is closed under finite intersections. A $\lambda$-system $\mathcal L$ contains $\Omega$ and is closed under complements and disjoint countable unions. Then\[\mathcal P\subseteq\mathcal L\ \Longrightarrow\ \sigma(\mathcal P)\subseteq\mathcal L.\]
+$\pi$-系统 $\mathcal P$ 对有限交封闭。$\lambda$-系统 $\mathcal L$ 含 $\Omega$，对补集和不交可数并封闭。满足这两类条件时有@1@
+If $W\in L^1$ has mean zero, define the good events by\[\mathcal L=\{D:\E[W\ind_D]=0\}.\]The total is zero, complements follow by subtraction, and disjoint unions by countable additivity. It remains to find a generating $\pi$-system inside this class.
+若 $W\in L^1$ 且均值为零，把所有等式成立的事件放入@1@全集由零均值保证，补集靠相减，不交可数并靠可数可加性。再找一族生成目标信息集的 $\pi$-系统并验证它包含于此类。
+You need not prove that $\mathcal L$ itself is a $\sigma$-field. A $\lambda$-system need not be closed under arbitrary finite intersections.
+无须证明 $\mathcal L$ 本身是 $\sigma$-域。一般的 $\lambda$-系统未必对任意有限交封闭。
+For $W$ as above, is it enough to test all $C\cap\{Y\in B\}$ with $C\in\C$ and $B$ Borel to cover $\sigma(Y)\vee\C$?
+对上述 $W$，要检验 $\sigma(Y)\vee\C$ 上的所有事件，只验 $C\cap\{Y\in B\}$，其中 $C\in\C$、$B$ 为 Borel 集，够吗？
+These rectangles are closed under intersections and contain both families of generators by taking the other event to be the whole space. Apply the theorem to the good events.
+这些矩形事件对交封闭。将其中一个事件取为全集，便包含另一个信息集的生成元。对已构造好的等式成立事件族应用定理即可。
+@@independence|Conditional independence|条件独立的等价刻画|C|no|ce,generator|Half_Day#p1
+Can any bounded test detect the extra information?
+多看一个变量，会改变哪些检验的条件期望？
+Let $\C=\sigma(Z)$ and $\mathcal H=\sigma(Y,Z)$. Conditional independence $X\perp Y\mid Z$ is equivalent to the following identity for every bounded Borel $g$,\[\E[g(X)\mid\mathcal H]=\E[g(X)\mid\C]\quad\text{a.s.}\]
+令 $\C=\sigma(Z)$，$\mathcal H=\sigma(Y,Z)$。$X\perp Y\mid Z$ 等价于下式对每个有界 Borel 函数 $g$ 成立。@1@
+Treat the right side as a candidate. It is $\mathcal H$-measurable since $\C\subseteq\mathcal H$. For $C\in\C$ and $B$ Borel, test on $D=C\cap\{Y\in B\}$, then use the $\pi$–$\lambda$ theorem.
+将右侧当作候选量。因 $\C\subseteq\mathcal H$，它已经对 $\mathcal H$ 可测。先在 $D=C\cap\{Y\in B\}$ 上验证积分等式，其中 $C\in\C$，$B$ 为 Borel 集，再用 $\pi$–$\lambda$ 定理推广。
+To extend an identity to nonnegative functions use increasing simple approximations and conditional MCT. Split positive and negative parts before extending to integrable signed tests.
+要推广到非负函数，用递增简单函数逼近和条件 MCT。推广到可积的有符号函数时，先拆成正负部。
+For integrable $X$, does just $\E[X\mid Y,Z]=\E[X\mid Z]$ prove conditional independence?
+若 $X$ 可积，只知道 $\E[X\mid Y,Z]=\E[X\mid Z]$，就能推出条件独立吗？
+Take $X$ standard normal, $Y=X^2$ and constant $Z$. The mean stays zero by symmetry, but the event $\{|X|\le1\}$ is completely determined by $Y$.
+取 $X$ 为标准正态，$Y=X^2$，$Z$ 为常数。由对称性均值仍为零，但事件 $\{|X|\le1\}$ 是否发生完全由 $Y$ 决定。
+@@lindeberg|Lindeberg and Lyapunov|Lindeberg 与 Lyapunov 条件|C|yes|ui,weak|Half_Day#p7
+Compare each summand with the standard deviation of the sum
+用总和的标准差衡量每一项
+For independent centered $Z_k$ with finite variances let $B_n^2=\sum_{k=1}^n\E Z_k^2>0$. Lindeberg requires, for each fixed $\varepsilon>0$,\[L_n(\varepsilon)=\frac{1}{B_n^2}\sum_{k=1}^n \E[Z_k^2\ind_{\{|Z_k|>\varepsilon B_n\}}]\to0.\]
+设 $Z_k$ 独立、均值为零、方差有限，记 $B_n^2=\sum_{k=1}^n\E Z_k^2>0$。Lindeberg 条件要求对每个固定的 $\varepsilon>0$ 都有@1@
+First see if the indicators eventually vanish. Otherwise, if a moment of order $2+\eta$ is given with $\eta>0$, use $1\le (|Z_k|/(\varepsilon B_n))^\eta$ on the tail. Then\[L_n(\varepsilon)\le\frac{\sum_{k=1}^n\E|Z_k|^{2+\eta}}{\varepsilon^\eta B_n^{2+\eta}}.\]Lyapunov makes the right side tend to zero.
+先看示性函数能否最终全为零。若给了 $2+\eta$ 阶矩且 $\eta>0$，在尾事件上用 $1\le (|Z_k|/(\varepsilon B_n))^\eta$ 得@1@若满足 Lyapunov 条件，右边就趋于零。
+Standardize the sum by its standard deviation $B_n$. Under Lindeberg, $\sum_{k=1}^n Z_k/B_n\dto N(0,1)$.
+要得到标准正态极限，用标准差 $B_n$ 作分母。在 Lindeberg 条件下，$\sum_{k=1}^n Z_k/B_n\dto N(0,1)$。
+If $|Z_k|\le\sqrt k$ and $B_n/n\to c>0$, does Lindeberg follow without computing any tail integrals?
+若 $|Z_k|\le\sqrt k$ 且 $B_n/n\to c>0$，能否不算尾积分就验证 Lindeberg 条件？
+For every $k\le n$ the ratio is bounded by $|Z_k|/B_n\le\sqrt n/B_n\to0$. Each fixed threshold is eventually larger than all these ratios.
+对每个 $k\le n$，有 $|Z_k|/B_n\le\sqrt n/B_n\to0$。因此固定 $\varepsilon>0$ 后，从某个 $n$ 起所有示性函数同时为零。

@@ -1,0 +1,433 @@
+@@independence|8|20–21|Core|Conditional independence|When does more information change nothing?
+<p class="lead">Suppose you already know $Z$. You learn $Y$ as well. To decide whether $Y$ tells you anything about $X$, compare predictions for <em>every</em> bounded observation of $X$.</p>
+<div class="key">
+<div class="scribble">Boxed on p. 20</div>
+$$X\perp\!\!\!\perp Y\mid Z \;\Longleftrightarrow\;
+\E[g(X)\mid Y,Z]=\E[g(X)\mid Z]$$
+<p>For every bounded Borel function $g$, the equality holds almost surely. It then holds for every measurable $g$ with $\E|g(X)|<\infty$ and, in the extended sense, every nonnegative $g$.</p>
+</div>
+<h3>Why one mean can miss dependence</h3>
+<p>Take $Z$ constant, let $X$ be uniform on $\{-2,-1,1,2\}$ and observe $Y=|X|$. Before revealing $Y$, predict both $X$ and $X^2$. Then choose an observation below.</p>
+<figure id="mean-lab" class="experiment">
+<div class="seg" role="group" aria-label="Information about X"><button data-y="0" aria-pressed="true">Before observing</button><button data-y="1" aria-pressed="false">Y = 1</button><button data-y="2" aria-pressed="false">Y = 2</button></div>
+<div class="labgrid"><svg id="mass" viewBox="0 0 348 145" role="img" aria-label="Four equal probability masses before conditioning"></svg>
+<div class="numbers" aria-live="polite"><div><span>Mean of $X$</span><strong id="mu">0</strong></div><div><span>Mean of $X^2$</span><strong id="m2">5/2</strong></div><div><span>Chance of $|X|=1$</span><strong id="prob">1/2</strong></div></div></div>
+<figcaption id="mean-caption">All four values are possible. The signs cancel, giving mean zero.</figcaption>
+</figure>
+<p>Indeed, $\E[X\mid Y]=0=\E X$ by symmetry, while $\E[X^2\mid Y]=Y^2$ takes values $1$ and $4$ instead of $5/2$. Even the bounded test $g(x)=\mathbf1_{\{|x|=1\}}$ detects the change. <strong>One unchanged conditional mean gives conditional mean independence.</strong> The full family of tests determines the conditional law.</p>
+<h3>Three forms of the same statement</h3>
+<p>Use $\C=\sigma(Z)$, $\mathcal B=\sigma(Y)$ and $\mathcal H=\mathcal B\vee\C=\sigma(Y,Z)$. All conditional identities below are almost sure, for each fixed choice of events or functions.</p>
+<ol class="logic"><li><b>Events.</b> For every $A\in\sigma(X)$ and $B\in\mathcal B$,
+$$P(A\cap B\mid\C)=P(A\mid\C)P(B\mid\C).$$</li>
+<li><b>Products.</b> For bounded Borel $g,h$,
+$$\E[g(X)h(Y)\mid\C]=\E[g(X)\mid\C]\,\E[h(Y)\mid\C].$$</li>
+<li><b>Extra information.</b> For bounded Borel $g$,
+$$\E[g(X)\mid\mathcal H]=\E[g(X)\mid\C].$$</li></ol>
+<div class="note"><b>Choose your proof tool.</b> To change the <em>function</em> being averaged, use indicators, simple functions and monotone convergence. To change the <em>events</em> used to verify a conditional expectation, use the $\pi$–$\lambda$ theorem.</div>
+<details class="proof" open><summary>Proof 1 → 2 · From indicators to products</summary>
+<p>Start with $g=\mathbf1_D$ and $h=\mathbf1_E$. The product is the indicator of $\{X\in D\}\cap\{Y\in E\}$, so statement 1 is exactly the requested identity. Expand finite sums to obtain it for nonnegative simple $g,h$.</p>
+<p>For bounded nonnegative functions take $g_n\uparrow g$ and $h_n\uparrow h$ simple. The products increase too. <a href="#limits">Conditional MCT</a> gives the limit on both sides. Split each bounded signed function into its positive and negative parts. Taking indicators proves the reverse implication.</p>
+</details>
+<details class="proof" open><summary>Proof 2 → 3 · Verify the candidate on a generator</summary>
+<p>Fix $U=g(X)$ and propose $M=\E[U\mid\C]$. It is integrable and $\mathcal H$-measurable because $\C\subseteq\mathcal H$. The remaining test is $\E[\mathbf1_D U]=\E[\mathbf1_D M]$ for every $D\in\mathcal H$.</p>
+<p>Begin with $D=B\cap C$, $B\in\mathcal B$, $C\in\C$. The choice keeps $\mathbf1_C$ outside the inner conditioning and leaves a product of an $X$-test and a $Y$-test inside.</p>
+$$\begin{aligned}
+\E[\mathbf1_C\mathbf1_B U]
+&=\E[\mathbf1_C \E[\mathbf1_B U\mid\C]]\\
+&=\E[\mathbf1_C P(B\mid\C)M]\\
+&=\E[\mathbf1_C\mathbf1_B M].
+\end{aligned}$$
+<p>The middle step is product factorization. The last uses $\C$-measurability of $\mathbf1_C M$. These intersections form a $\pi$-system containing $\Omega$ and generating $\mathcal H$. The sets $D$ on which the test holds form a $\lambda$-system by equality of the totals, subtraction and countable additivity of the two finite signed integrals. Hence the test holds throughout $\mathcal H$. Uniqueness gives 3.</p>
+</details>
+<details class="proof" open><summary>Proof 3 → 1 · Condition twice</summary>
+<p>Use $U=\mathbf1_A$ with $A\in\sigma(X)$, and fix $B\in\mathcal B$. Given $\mathcal H$, membership in $B$ is known.</p>
+$$\begin{aligned}
+P(A\cap B\mid\C)
+&=\E\big[\E[\mathbf1_A\mathbf1_B\mid\mathcal H]\mid\C\big]\\
+&=\E\big[\mathbf1_B\,\E[\mathbf1_A\mid\mathcal H]\mid\C\big]\\
+&=\E\big[\mathbf1_B\,\E[\mathbf1_A\mid\C]\mid\C\big]\\
+&=P(A\mid\C)P(B\mid\C).
+\end{aligned}$$
+<p>The first line uses the tower property. The third line is precisely the assumption. To extend 3 from bounded $g$ to nonnegative $g$, truncate at $n$ and use conditional MCT on both sides. Then use positive and negative parts for integrable $g(X)$.</p>
+</details>
+<details class="proof"><summary>Page 21 · Finite families and the conditional CDF criterion</summary>
+<p>For a family $(X_i)_{i\in I}$, test <strong>every finite</strong> $J\subset I$. For $A_j\in\sigma(X_j)$, conditional mutual independence means</p>
+$$P\left(\bigcap_{j\in J}A_j\,\middle|\,\C\right)
+=\prod_{j\in J}P(A_j\mid\C).$$
+<p>It suffices to test $A_j=\{X_j\le x_j\}$ for real variables. Include the whole space by taking a threshold to infinity. Fix all but one event. The admissible events in that coordinate form a $\lambda$-system by linearity, complements and conditional MCT on disjoint partial sums. Extend the half-lines by $\pi$–$\lambda$, then repeat for each coordinate. Pairwise tests alone miss higher-order dependence.</p>
+<p>For bounded tests the equivalent product-expectation formula follows by the same simple-function argument. For nonnegative variables take increasing bounded truncations and interpret a zero factor times infinity as zero. The truncation limit is zero there because that factor is zero at every finite stage.</p>
+</details>
+<details class="test"><summary>Self-test · Can the identity for just one variable ever suffice?</summary>
+<p>If $X\in\{0,1\}$, then $g(X)=g(0)+(g(1)-g(0))X$ for every bounded $g$. The identity for $X$ therefore implies the full family, and conditional independence follows. For general real $X$, the four-point example above rules this out.</p>
+</details>
+<details class="test"><summary>Self-test · Can conditioning create dependence between independent variables?</summary>
+<p>Take two independent fair bits $X,Y$ and reveal their sum $Z=X+Y$. Given $Z=1$, the outcomes $(1,0)$ and $(0,1)$ each have conditional probability $1/2$. The event $X=Y=1$ then has conditional probability zero, whereas the two conditional probabilities multiply to $1/4$. Equivalently $\E[X\mid Y,Z]=Z-Y$ differs from $\E[X\mid Z]=Z/2$ on $\{Z=1\}$.</p>
+<p>In the other direction, $X=Y=Z$ for a nonconstant fair bit gives conditional independence given $Z$, since both variables are then known. They are dependent before conditioning.</p></details>
+@@laws|8|19–17|Marked|Conditional laws & kernels|How do we average using a conditional law?
+<p class="lead">The question beside page 19 asks whether to start with indicators. Yes. They turn an integral formula into the definition of a conditional probability.</p>
+<h3>Recover the joint CDF in either direction</h3>
+<p>For real $X,Y$, let $K(x,B)=P(Y\in B\mid X=x)$ be a regular conditional law and let $F_{Y\mid X}(y\mid x)=K(x,(-\infty,y])$. Replace each event by its indicator. Condition first on the variable whose indicator you want to pull outside.</p>
+$$\begin{aligned}
+F_{X,Y}(x,y)
+&=\E[\mathbf1_{\{X\le x\}}\mathbf1_{\{Y\le y\}}]\\
+&=\E[\mathbf1_{\{X\le x\}} F_{Y\mid X}(y\mid X)]\\
+&=\int_{(-\infty,x]} F_{Y\mid X}(y\mid t)\,dF_X(t)\\
+&=\int_{(-\infty,y]} F_{X\mid Y}(x\mid u)\,dF_Y(u).
+\end{aligned}$$
+<p>The last line comes from conditioning the original product on $Y$. Closed upper endpoints retain atoms.</p>
+<details class="proof" open><summary>The starred proof · From one indicator to a two-variable function</summary>
+<p><b>One variable.</b> For $g=\mathbf1_B$ we have $\E[g(Y)\mid X]=K(X,B)=\int g(y)K(X,dy)$. Linearity gives the result for simple functions. Approximate a nonnegative $g$ from below, using conditional MCT on the left and ordinary MCT inside the kernel on the right. Split signs when $\E|g(Y)|<\infty$.</p>
+<p><b>Two variables.</b> Start with a rectangle $h(x,y)=\mathbf1_D(x)\mathbf1_B(y)$. Pull out the first indicator. Both sides of the desired identity equal $\mathbf1_D(X)K(X,B)$.</p>
+$$\E[h(X,Y)\mid X]=\int h(X,y)\,K(X,dy).$$
+<p>The bounded real functions $h$ satisfying this identity with a measurable right-hand side form a vector space containing constants and rectangle indicators, closed under bounded increasing limits. Apply the functional monotone class theorem. Truncate nonnegative $h$, then split signs for $\E|h(X,Y)|<\infty$. At a fixed $x$ the formula specifies a version for $P_X$-almost every $x$.</p>
+</details>
+<h3>Check a transition kernel in two directions</h3>
+<p>Page 18 works on the Borel space of a real random vector. There a regular conditional law exists. For a law of $Y$ given $X$ the following three checks verify a proposed $K$.</p>
+<ol class="logic"><li><b>Fix the observation $x$.</b> The map $B\mapsto K(x,B)$ must be a probability measure for every $x$.</li><li><b>Fix the event $B$.</b> The map $x\mapsto K(x,B)$ must be measurable.</li><li><b>Test it against observed events.</b> For every Borel $D,B$,
+$$\int_D K(x,B)\,P_X(dx)=P(X\in D,Y\in B).$$</li></ol>
+<p>In page 18 notation, take the random vector law $P_{\mathbf X}$ on $\mathbb R^d$ and a subfield $\C\subseteq\mathcal B(\mathbb R^d)$. The same checks read $K(c,\cdot)$ is a probability measure, $K(\cdot,B)$ is $\C$-measurable, and $\int_C K(c,B)\,P_{\mathbf X}(dc)=P_{\mathbf X}(B\cap C)$ for every $C\in\C$. Lower orthants give the conditional CDF.</p>
+<p>For example, let $X$ be uniform on $[0,1]$ and $Y=\mathbf1_{\{V\le X\}}$ for an independent uniform $V$. Then $K(x,\cdot)=(1-x)\delta_0+x\delta_1$ on $[0,1]$. The weights add to one, each event probability is affine in $x$, and $P(X\in D,Y=1)=\int_D x\,dx$ for $D\subseteq[0,1]$ by integrating over $0\le v\le x$. Subtract from $P(X\in D)$ to check $Y=0$.</p>
+<h3>Why the three circled “a.s.” qualifications matter</h3>
+<p>For each event $A$, $P(A\mid\C)=\E[\mathbf1_A\mid\C]$ lies in $[0,1]$ a.s. and $P(\Omega\mid\C)=1$ a.s. For any <em>fixed</em> disjoint sequence $(A_j)$, linearity on partial sums and conditional MCT give countable additivity a.s. The exceptional set may vary with the sequence.</p>
+<details class="proof" open><summary>Page 17 · A choice of versions that fails at every point</summary>
+<p>Take the uniform law on $[0,1]$ and let $\C$ be the full Borel field. A good kernel is $K(\omega,A)=\mathbf1_A(\omega)$. Now set $\widetilde K(\omega,A)=0$ whenever $A$ is a singleton, leaving all other sets unchanged.</p>
+<p>For each fixed singleton $\{t\}$ the change occurs only at $\omega=t$, a null set. Every fixed-event version remains valid and measurable. Yet for <em>each</em> $\omega$, testing $\{\omega\}$ and its complement gives</p>
+$$\begin{gathered}
+\widetilde K(\omega,\{\omega\})+\widetilde K(\omega,\{\omega\}^{c})=0,\\
+\widetilde K(\omega,\Omega)=1.
+\end{gathered}$$
+<p>Thus separate a.s. choices can fail finite additivity everywhere. A regular choice exists here, namely the original $K$.</p>
+</details>
+<details class="test"><summary>Self-test · What may be changed at an observation of probability zero?</summary><p>A version can be redefined at a fixed null observation. To preserve a kernel, assign a whole probability measure there and preserve measurability in the observation. Choosing unrelated values for individual events can destroy additivity.</p></details>
+@@conditional-moments|8|16|Core|Conditional moments|What can conditioning do to a moment?
+<p class="lead">The handwritten calculation asks how much error remains after subtracting a conditional mean. Put $M=\E[X\mid\C]$. First bound $M$, then bound the difference $X-M$.</p>
+<div class="key"><div class="scribble">Margin calculation · p. 16</div>
+<p>For $1\le p<\infty$ and $X\in L^p$,</p>
+$$\begin{aligned}
+\E[|X-M|^p\mid\C]
+&\le 2^{p-1}\big(\E[|X|^p\mid\C]+|M|^p\big)\\
+&\le 2^p\,\E[|X|^p\mid\C].
+\end{aligned}$$
+<p>Take expectations to get $\E|X-M|^p\le 2^p\E|X|^p$. The second step is an inequality. For $p=2$, <a href="#projection">projection</a> gives the sharper bound $\E|X-M|^2\le\E X^2$.</p></div>
+<h3>Where the two steps come from</h3>
+<p><b>Conditional $C_p$.</b> For $p>0$, set $C_p=\max(1,2^{p-1})$. Apply conditional monotonicity to the pointwise inequality $|x+y|^p\le C_p(|x|^p+|y|^p)$. This works even below one. Here $|M|^p$ is already known given $\C$.</p>
+<p><b>Conditional Jensen.</b> For a finite convex $\varphi$ on $\mathbb R$ and $X,\varphi(X)\in L^1$,</p>
+$$\varphi(\E[X\mid\C])\le \E[\varphi(X)\mid\C].$$
+<details class="proof"><summary>Why Jensen works simultaneously for all supporting lines</summary>
+<p>Take a supporting affine function $\ell_q$ at each rational $q$. Convexity gives $\ell_q\le\varphi$, and continuity with locally bounded slopes gives $\varphi(x)=\sup_{q\in\mathbb Q}\ell_q(x)$. Since $\E[\ell_q(X)\mid\C]=\ell_q(\E[X\mid\C])$, monotonicity bounds every such line by $\E[\varphi(X)\mid\C]$. A countable union of null sets is null, so take the supremum on one common full-probability event.</p></details>
+<h3>Contraction and the exponent restriction</h3>
+<p>Use $\varphi(t)=|t|^p$ for $p\ge1$ and apply the tower property. For $X_n,X\in L^p$,</p>
+$$\begin{aligned}
+\E|\E[X_n\mid\C]-\E[X\mid\C]|^p
+&\le \E\!\left[\E[|X_n-X|^p\mid\C]\right]\\
+&=\E|X_n-X|^p.
+\end{aligned}$$
+<p>Consequently $X_n\to X$ in $L^p$ implies $\E[X_n\mid\C]\to \E[X\mid\C]$ in $L^p$. Here $p=1$ is included. A uniform bound also gives the $L^\infty$ contraction directly.</p>
+<details class="test"><summary>Self-test · Why does the conclusion fail for 0 &lt; p &lt; 1?</summary>
+<p>Let $U$ be uniform on $(0,1)$, set $X_n=n\mathbf1_{\{U\le1/n\}}$ and take $\C$ trivial. Each $X_n$ is integrable. For $p<1$, $\E|X_n|^p=n^{p-1}\to0$, yet $\E[X_n\mid\C]=1$. Even the residual bound cannot hold with a common finite constant, since $\E|X_n-1|^p\ge 1-1/n$. Also, $L^p$ alone in this range need not give integrability.</p></details>
+@@limits|8|15|Core|Conditional MCT & DCT|When can a limit pass through conditioning?
+<p class="lead">Keep the information $\C$ fixed. Monotone convergence identifies the limit by testing events. Fatou then gives a one-sided bound, and domination supplies the other side.</p>
+<h3>Conditional monotone convergence</h3>
+<div class="key">If $0\le X_n\uparrow X$ a.s., then
+$$\E[X_n\mid\C]\uparrow \E[X\mid\C]\quad\text{a.s.}$$
+<p>Nonnegative conditional expectations may be extended-valued. If the course definition is restricted to $L^1$, take $X\in L^1$ in this statement.</p></div>
+<details class="proof" open><summary>Proof · Test the proposed limit on every known event</summary>
+<p>Monotonicity gives $\E[X_n\mid\C]\le \E[X_{n+1}\mid\C]$ outside a common null set, since there are only countably many comparisons. Set $V=\liminf_n \E[X_n\mid\C]$, a $\C$-measurable version of the increasing limit. For $A\in\C$, ordinary MCT gives</p>
+$$\begin{aligned}
+\int_A V\,dP
+&=\lim_n\int_A \E[X_n\mid\C]\,dP\\
+&=\lim_n\int_A X_n\,dP
+=\int_A X\,dP .
+\end{aligned}$$
+<p>The middle equality is the definition of conditional expectation. Uniqueness identifies $V$. Taking only $A=\Omega$ would check the mean without checking the conditional identity.</p></details>
+<h3>Conditional Fatou and reverse Fatou</h3>
+<p>With an integrable lower bound $L\le X_n$ or an integrable upper bound $X_n\le U$, respectively,</p>
+$$\begin{gathered}
+\E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
+\E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
+\end{gathered}$$
+<details class="proof"><summary>Proof · Which sequence is increasing?</summary>
+<p>For $W_n=X_n-L\ge0$, the tail infima $V_m=\inf_{n\ge m}W_n$ increase to $\liminf W_n$. For every $n\ge m$, $\E[V_m\mid\C]\le \E[W_n\mid\C]$. Take the infimum over $n\ge m$, let $m$ increase, and apply conditional MCT on the left. Add back $\E[L\mid\C]$. For the upper bound apply the first result to $-X_n$.</p></details>
+<h3>Conditional dominated convergence</h3>
+<div class="key">Suppose $X_n\to X$ a.s. and $|X_n|\le Y$ a.s. for every $n$ with $Y\in L^1$. Then
+$$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
+<details class="proof" open><summary>Proof · Squeeze the two limits, then check the L¹ claim separately</summary>
+<p>Use the lower bound $-Y$ and the upper bound $Y$. Both the liminf and the limsup of $X_n$ equal $X$ a.s. Therefore</p>
+$$\begin{aligned}
+\E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
+&\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
+\end{aligned}$$
+<p>For $L^1$, contraction gives $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$ by ordinary DCT, since $|X_n-X|\le2Y$.</p></details>
+<details class="proof"><summary>Alternative proof · Control the entire tail by a single random variable</summary>
+<p>Set $R_n=\sup_{k\ge n}|X_k-X|$. Then $0\le R_n\downarrow0$ a.s. and $R_1\le2Y$. Conditional MCT applied to $R_1-R_n$ yields $\E[R_n\mid\C]\downarrow0$ a.s. Now $|\E[X_n\mid\C]-\E[X\mid\C]|\le \E[R_n\mid\C]$. This also explains why a decreasing sequence needs an integrable starting bound.</p></details>
+<h3>Two ways a hypothesis can fail</h3>
+<ul><li>With trivial $\C$, the spike $X_n=n\mathbf1_{\{0<U\le1/n\}}$ for uniform $U$ tends to zero a.s., but $\E[X_n\mid\C]=1$. Uniformly bounded first moments do not provide a common integrable dominator.</li>
+<li>With full $\C$, $\E[X_n\mid\C]=X_n$. The bounded <a href="#modes">moving interval example</a> converges in probability and still fails to converge a.s. Under domination, convergence in probability gives $L^1$ convergence here, which alone cannot give the a.s. conclusion.</li></ul>
+<details class="test"><summary>Self-test · May a nonnegative sum be moved inside conditioning?</summary><p>Yes. Apply conditional MCT to partial sums. For $W_k\ge0$,
+$$\E\Big[\sum_{k\ge1}W_k\,\Big|\,\C\Big]=\sum_{k\ge1}\E[W_k\mid\C].$$
+For signed terms a sufficient condition is $\sum_k\E|W_k|<\infty$. Ordinary MCT makes $\sum_k|W_k|$ an integrable dominator for the partial sums, and conditional DCT finishes.</p></details>
+@@projection|8|14|Core|Projection & variance|Why is the conditional mean the best predictor?
+<p class="lead">For $X\in L^2$, the competing predictors are the square-integrable $\C$-measurable variables. This is the closed subspace $L^2(\C)$. Put $M=\E[X\mid\C]$ and $R=X-M$.</p>
+<figure class="geometry"><svg viewBox="0 0 370 205" role="img" aria-label="Right triangle. The distance from X to Z squared is the sum of the squared distances from X to M and M to Z.">
+<path d="M15 164H351L310 194H0Z" fill="#e3ebfa"/><path d="M24 164H349" stroke="#8496bb" stroke-width="1.5"/><path d="M59 164L254 33" stroke="#68758e" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path d="M59 164H254V33" fill="none" stroke="#294eb3" stroke-width="3"/><path d="M241 164V151H254" fill="none" stroke="#294eb3" stroke-width="1.4"/>
+<g fill="#294eb3"><circle cx="59" cy="164" r="4"/><circle cx="254" cy="164" r="4"/><circle cx="254" cy="33" r="4"/></g>
+<g class="serif"><text x="254" y="22">X</text><text x="53" y="183">Z</text><text x="247" y="183">M</text><text x="122" y="151">M − Z</text><text x="265" y="94">X − M</text><text transform="translate(114 111) rotate(-34)">X − Z</text><text x="297" y="187">L²(𝒞)</text></g></svg>
+<figcaption><strong>Orthogonality is the key step.</strong> Any move from $M$ to another admissible predictor adds the squared length of that move to the mean squared error.</figcaption></figure>
+<h3>Prove orthogonality before minimizing</h3>
+<p>Jensen gives $M\in L^2$. For $W\in L^2(\C)$, the product $RW$ is integrable by Cauchy–Schwarz. Hence</p>
+$$\E[RW]=\E[W\,\E[R\mid\C]]=0.$$
+<p>Conversely, if $M\in L^2(\C)$ has this property, choose $W=\mathbf1_A$ for $A\in\C$. These tests give the defining integrals of conditional expectation. This proves the projection characterization in both directions.</p>
+<div class="key"><div class="scribble">Starred on p. 14</div>
+<p>For any $Z\in L^2(\C)$, expand $X-Z=(X-M)+(M-Z)$. The cross term vanishes with $W=M-Z$.</p>
+$$\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2].$$
+<p>The minimum occurs precisely when $Z=M$ a.s. The same decomposition holds conditionally on $\C$, with the last term equal to $(M-Z)^2$.</p></div>
+<details class="proof" open><summary>Total variance and the value of extra information</summary>
+<p>Use the constant competitor $Z=\E X$. Then $\E M=\E X$ and $\operatorname{Var}(X\mid\C)=\E[X^2\mid\C]-M^2$ give</p>
+$$\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\C)]+\operatorname{Var}(M).$$
+<p>With $\C_1\subseteq\C_2$ and $M_i=\E[X\mid\C_i]$, apply the same identity in the larger subspace with $Z=M_1$.</p>
+$$\begin{gathered}
+\E[(X-M_1)^2]-\E[(X-M_2)^2]\\
+{}=\E[(M_2-M_1)^2].
+\end{gathered}$$
+<p>The reduction in mean squared error is nonnegative. It is zero precisely when the predictions agree a.s. This conclusion compares average errors and does not assert a pointwise ordering of conditional variances.</p>
+</details>
+<details class="test" open><summary>Worked problem · If E[Y | 𝒞] = X and E[Y² | 𝒞] = X², why must X = Y?</summary>
+<p>Assume $Y\in L^2$. Taking expectations gives $\E X^2=\E Y^2<\infty$, so $XY\in L^1$. Choose the $\C$-measurable version of $X$. Then</p>
+$$\begin{aligned}
+\E[(Y-X)^2\mid\C]
+&=\E[Y^2\mid\C]\\
+&\quad{}-2X\E[Y\mid\C]+X^2\\
+&=X^2-2X^2+X^2=0 .
+\end{aligned}$$
+<p>Take expectations to obtain $\E[(Y-X)^2]=0$. For $V\ge0$, the inequality $V\ge n^{-1}\mathbf1_{\{V\ge1/n\}}$ shows that $\E V=0$ forces $P(V\ge1/n)=0$ for every $n$. Their countable union is $\{V>0\}$. Thus $V=(Y-X)^2=0$ a.s.</p>
+<p><strong>Exact zero versus a limit.</strong> A fixed error has zero $L^2$ norm here. A sequence of norms tending to zero can still miss almost sure convergence, as the <a href="#modes">moving intervals</a> show.</p></details>
+@@properties|8|13–12|Core|Properties & smoothing|What can pass through a conditional expectation?
+<p class="lead">Read the conditioning field first. A known factor comes outside. An independent input is integrated out. For nested fields, condition on the richer one first.</p>
+<h3>Independent input, observed parameter</h3>
+<div class="key"><div class="scribble">Starred on p. 13</div>
+<p>If $X$ is independent of $\C$, $Y$ is $\C$-measurable and $\varphi$ is Borel with $\E|\varphi(X,Y)|<\infty$, then</p>
+$$\begin{gathered}
+\E[\varphi(X,Y)\mid\C]=f(Y),\\
+f(y)=\int\varphi(x,y)\,P_X(dx).
+\end{gathered}$$
+<p>Define $f$ arbitrarily where the absolute integral is infinite. These values have zero $P_Y$-measure. Independence from $Y$ alone may be too weak if $\C$ contains more information.</p></div>
+<details class="proof"><summary>Proof · Freeze the observed coordinate</summary>
+<p>For $\varphi(x,y)=\mathbf1_A(x)\mathbf1_B(y)$, the left side becomes $\mathbf1_B(Y)P(X\in A)$ by independence from $\C$. This agrees with the integral. Extend rectangle indicators to bounded Borel functions by the functional monotone class theorem, then to nonnegative functions by truncation and conditional MCT. Apply the nonnegative result to $|\varphi|$ to justify integrability and split signs.</p>
+<p>For example, if $X$ is independent of $\C$ with distribution function $F$ and $Y$ is known, then $P(X\le Y\mid\C)=F(Y)$. For $X<Y$ use $F(Y-)$ when atoms are possible.</p></details>
+<h3>Nested information and smoothing</h3>
+<p>If $\C_1\subseteq\C_2$ and $Y\in L^1$, then</p>
+$$\begin{aligned}
+\E\big[\E[Y\mid\C_2]\mid\C_1\big]&=\E[Y\mid\C_1],\\
+\E\big[\E[Y\mid\C_1]\mid\C_2\big]&=\E[Y\mid\C_1].
+\end{aligned}$$
+<p>The first identity follows by testing $A\in\C_1\subseteq\C_2$. The second follows because $\E[Y\mid\C_1]$ is already $\C_2$-measurable. For a $\C_2$-measurable $X$ with $XY\in L^1$,</p>
+$$\begin{aligned}
+\E[XY\mid\C_1]
+&=\E\big[\E[XY\mid\C_2]\mid\C_1\big]\\
+&=\E\big[X\,\E[Y\mid\C_2]\mid\C_1\big].
+\end{aligned}$$
+<p>Without nested information, neither simplification is automatic.</p>
+<h3>Basic rules and why they hold</h3>
+<dl class="rules"><dt>Linearity</dt><dd>$\E[aX+bY\mid\C]=a\E[X\mid\C]+b\E[Y\mid\C]$ for integrable inputs and fixed real $a,b$. Test both candidates on $A\in\C$.</dd>
+<dt>Positivity</dt><dd>If $X\ge0$, a negative value of $M=\E[X\mid\C]$ on a set of positive probability would contradict the integral test on $\{M<0\}$. Apply to differences for monotonicity. In particular $|\E[X\mid\C]|\le \E[|X|\mid\C]$.</dd>
+<dt>Fixed points</dt><dd>If $X$ is integrable and $\C$-measurable, it passes its own integral tests. Thus $\E[X\mid\C]=X$ and $\E\big[\E[X\mid\C]\mid\C\big]=\E[X\mid\C]$.</dd>
+<dt>Total mean</dt><dd>Take the test event $\Omega$ to obtain $\E[\E[X\mid\C]]=\E X$. A trivial field gives the constant $\E X$.</dd>
+<dt>Pull-out</dt><dd>If $Y$ is $\C$-measurable and $X,XY\in L^1$, then $\E[XY\mid\C]=Y \E[X\mid\C]$. In particular $\E[XY]=\E[Y \E[X\mid\C]]$.</dd>
+<dt>Independence</dt><dd>If $\sigma(X)$ is independent of $\C$, then $\E[g(X)\mid\C]=\E g(X)$ for every integrable $g(X)$. Test indicators first. One unchanged mean alone is weaker.</dd></dl>
+<details class="proof"><summary>Proof · Can an unbounded factor come outside?</summary>
+<p>For $Y=\mathbf1_B$, $B\in\C$, use the defining test on $A\cap B$. Linearity gives simple factors. Bounded approximation and DCT in the defining integrals give bounded factors. For general $Y$, let $Y_n=Y\mathbf1_{\{|Y|\le n\}}$. The bounded result applied to $|Y_n|,|X|$ and ordinary MCT give</p>
+$$\begin{aligned}
+\E|Y\,\E[X\mid\C]|&\le\E\big[|Y|\,\E[|X|\mid\C]\big]\\
+&=\E|YX|<\infty.
+\end{aligned}$$
+<p>We can now take limits in $\int_A Y_n X\,dP=\int_A Y_n \E[X\mid\C]\,dP$ by DCT on both sides. This proves the formula without first assuming that the proposed answer is integrable.</p></details>
+<details class="test"><summary>Self-test · Compute E[XY | S] for two independent standard normals and S = X + Y</summary><p>Put $D=X-Y$. The linear transformation makes $(S,D)$ jointly Gaussian. Their covariance is $\operatorname{Var}X-\operatorname{Var}Y=0$, so they are independent. As $\E D^2=2$,</p>$$\E[XY\mid S]=\tfrac14\E[S^2-D^2\mid S]=\frac{S^2-2}{4}.$$
+<p>Uncorrelatedness alone would not suffice without joint Gaussianity.</p></details>
+@@definition|8|11–2|Marked|Finding & verifying a mean|How do we find the unknown function?
+<p class="lead">If the observation is a real vector $Y$, write $\E[X\mid Y]=g(Y)$. The underlined equation on page 10 determines $g$ by matching the integral of $X$ over every observable event.</p>
+<div class="key"><div class="scribble">Equation (2) · p. 10</div>
+$$\int_B g(y)\,P_Y(dy)=\E[X\mathbf1_{\{Y\in B\}}].$$
+<p>The left side is an integral with respect to the law of the observation. A continuous region suggests differentiation. A point mass calls for a separate event test.</p></div>
+<h3>The starred maximum example</h3>
+<p>Let $X,Y$ be i.i.d. integrable with density $f$ and CDF $F$, and let $V=X\vee Y$. We seek $\E[X\mid V]=g(V)$. Choose $B=(-\infty,z]$ because $V\le z$ splits into two independent restrictions.</p>
+<details class="proof" open><summary>Derive the answer from the event test</summary>
+<p>First $P(V\le z)=F(z)^2$, so $f_V(z)=2F(z)f(z)$ a.e. Let $H(z)=\int_{-\infty}^z u f(u)\,du$. Independence yields</p>
+$$\begin{aligned}
+\int_{-\infty}^z g(v)\,2F(v)f(v)\,dv
+&=\E[X\mathbf1_{\{X\le z\}}\mathbf1_{\{Y\le z\}}]\\
+&=H(z)F(z).
+\end{aligned}$$
+<p>Differentiate a.e. Since $H'(z)=zf(z)$, divide where $f_V(z)>0$ to obtain</p>
+$$g(z)=\frac z2+\frac{H(z)}{2F(z)}.$$
+<p>Values off this support may be assigned arbitrarily. One half corresponds to $X$ attaining the maximum, the other to a draw below that maximum. For uniforms on $(0,1)$ the answer is $3V/4$. Its mean is $(3/4)(2/3)=1/2$, as required.</p></details>
+<details class="test"><summary>Self-test · An exponential observation capped at a &gt; 0</summary>
+<p>Let $X\sim\operatorname{Exp}(1)$ and $V=\min(X,a)$. Below $a$ the observation gives $X=V$. The atom $V=a$ tells us only that $X\ge a$. Its probability is $e^{-a}$, so</p>
+$$\begin{gathered}
+g(a)=\frac{\int_a^\infty xe^{-x}\,dx}{e^{-a}}=a+1,\\
+\E[X\mid V]=V+\mathbf1_{\{V=a\}}.
+\end{gathered}$$
+<p>A density-only argument misses the entire contribution of that atom. Check $\E V=1-e^{-a}$ and add the probability of the atom.</p></details>
+<h3>What counts as a proof of a conditional expectation?</h3>
+<p>For $X\in L^1$, a candidate $M$ must be integrable, $\C$-measurable and satisfy</p>
+$$\int_A M\,dP=\int_A X\,dP\qquad(A\in\C).$$
+<p>Existence follows by applying Radon–Nikodym to the signed measure $A\mapsto\int_A X\,dP$ on $\C$, absolutely continuous with respect to $P|_{\C}$. For verification, a generating $\pi$-system containing $\Omega$ suffices by the $\pi$–$\lambda$ argument in <a href="#independence">the equivalence proof</a>. Include the whole space or check equality of totals by a limit of half-lines.</p>
+<details class="proof" open><summary>Page 7 · Why is the answer unique only almost surely?</summary>
+<p>If $M,N$ pass the tests, $A=\{M>N\}$ is known. Then $\E[(M-N)\mathbf1_A]=0$. This nonnegative integrand must vanish a.s., so $P(A)=0$. Interchange $M,N$. Values on measurable null sets cannot affect the tests.</p></details>
+<h3>Return to the highlighted intuition on page 2</h3>
+<p>On a finite or countable partition $(A_i)$, the observed information distinguishes cells. Within each positive-probability cell it replaces $X$ by its cell average.</p>
+$$\E[X\mid\sigma(A_i:i\ge1)]
+=\sum_{i:P(A_i)>0}\mathbf1_{A_i}\frac{\E[X\mathbf1_{A_i}]}{P(A_i)}.$$
+<p>Set the value to zero on null cells. For a joint density, the corresponding version at $f_Y(y)>0$ is $g(y)=\int x f_{X,Y}(x,y)\,dx/f_Y(y)$ wherever the absolute integral is finite. The event average $\E[X\mid A]$ is a number for $P(A)>0$. The variable $\E[X\mid\C]$ combines predictions across observations.</p>
+@@integration|7|11–6|Bridge|Integrating a kernel|What justifies the iterated integral?
+<p class="lead">The product-space result explains the formula used on page 19. A marginal law and a conditional law specify how to integrate over each coordinate.</p>
+<p>For $K(x,B)=P(Y\in B\mid X=x)$, the rectangle identity gives $P(X\in A,Y\in B)=\int_A K(x,B)\,P_X(dx)$. Consequently for nonnegative or absolutely integrable Borel $h$,</p>
+$$\E h(X,Y)=\int\left(\int h(x,y)K(x,dy)\right)P_X(dx).$$
+<p>To prove it, check rectangle indicators, pass to bounded measurable functions by the functional monotone class theorem, then use MCT and split signs when valid. For the conditional version, repeat with $\mathbf1_A(x)h(x,y)$ for every observed event. This last test is what identifies the inner integral as a conditional expectation.</p>
+<details class="test"><summary>Self-test · When is a marginal law enough for the inner integral?</summary><p>If $X,Y$ are independent, $K(x,dy)=P_Y(dy)$ is valid. In general the kernel must depend on the observation. For $Y=X$ the kernel is $\delta_x$, so $\E[(X-Y)^2\mid X]=0$. Replacing it with a marginal would incorrectly average against a fresh independent draw.</p></details>
+@@skorokhod|6|3–11|Core|Skorokhod’s theorem|Can weak convergence become pathwise convergence?
+<p class="lead">Yes, if you may construct new random variables with the same individual distributions. The freedom to change their dependence is the point of the construction.</p>
+<div class="key"><div class="scribble">Real-valued representation · Note 6, pp. 1–2</div>
+<p>Suppose $X_n\xrightarrow{d}X_0$. There are copies on a single probability space such that</p>
+$$X_n^*\overset{d}=X_n\quad(n\ge0),\qquad X_n^*\to X_0^*\quad\text{a.s.}$$
+<p>Each marginal distribution is preserved. The joint law of the sequence, including the way each $X_n$ is paired with $X_0$, can change.</p></div>
+<h3>Start with a sequence that oscillates</h3>
+<p>Let $N\sim N(0,1)$, $X_n=(-1)^nN$ and $X_0=N$. Every marginal is standard normal. At odd indices $P(|X_n-X_0|>1)=P(2|N|>1)>0$, so the original variables fail to converge in probability to $X_0$. On a new space, take $X_n^*=\Phi^{-1}(U)$ for all $n\ge0$ using <em>one</em> uniform $U$. The copies now agree at every index.</p>
+<h3>Step 1 · Give every law the same uniform input</h3>
+<p>Let $F_n$ be the CDF of $X_n$ and let $Q_n=F_n^{\leftarrow}$ be its generalized inverse. Define for $0<t<1$</p>
+$$\begin{gathered}
+Q_n(t)=\inf\{x:F_n(x)\ge t\},\\
+Q_n(t)\le x\ \Longleftrightarrow\ t\le F_n(x).
+\end{gathered}$$
+<p>The set is nonempty and bounded below. Right continuity gives $F_n(Q_n(t))\ge t$, and monotonicity gives the equivalence. With jumps, $F_n(Q_n(t))$ can exceed $t$. Now take $U(t)=t$ on $((0,1),\mathcal B((0,1)),\lambda)$ with Lebesgue probability measure. Then</p>
+$$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
+<figure class="experiment" id="quant-lab">
+<div class="labtitle">A moving jump in the quantile</div>
+<p>Let $P(X_n=0)=1/2-1/(n+2)$ and put the remaining mass at $1$. The limit gives equal mass to $0$ and $1$.</p>
+<div class="sliders"><label>Uniform input <output id="tout">0.42</output><input id="uniform" type="range" min="1" max="99" value="42" aria-label="Uniform input in hundredths"></label><label>Index <output id="nout">5</output><input id="qindex" type="range" min="1" max="80" value="5" aria-label="Index n"></label></div>
+<svg id="quant" viewBox="0 0 530 138" role="img" aria-label="Quantile values for the nth and limiting Bernoulli laws"></svg>
+<figcaption id="quant-caption" aria-live="polite"></figcaption>
+<div class="tiny-action"><button id="boundary">Try t = 0.50</button><button id="regular">Try t = 0.42</button></div>
+</figure>
+<details class="proof" open><summary>Step 2 · Baby Vervaat’s lemma, with the two bounds separated</summary>
+<p>Fix a continuity point $t\in(0,1)$ of $Q_0$ and write $q=Q_0(t)$. Weak convergence controls $F_n$ at continuity points of <em>$F_0$</em>. We must convert that information into a bound on <em>$Q_n$</em>.</p>
+<p><b>Lower bound.</b> Choose $x\in(q-\varepsilon,q)$ where $F_0$ is continuous. Such points are dense. Since $x<q$, we have $F_0(x)<t$, so eventually $F_n(x)<t$ and $Q_n(t)>x$. Let $\varepsilon\downarrow0$ to obtain $\liminf_n Q_n(t)\ge q$.</p>
+<p><b>Upper bound.</b> A point just above $q$ may still satisfy $F_0(y)=t$ on a flat stretch. To get a strict margin, choose $t<s<1$ and a continuity point $y$ of $F_0$ in $(Q_0(s),Q_0(s)+\varepsilon)$. Then $F_0(y)\ge s>t$, so eventually $F_n(y)>t$. Hence</p>
+$$\limsup_n Q_n(t)\le y<Q_0(s)+\varepsilon.$$
+<p>First send $\varepsilon\downarrow0$ at fixed $s$, then $s\downarrow t$. Continuity of $Q_0$ at $t$ gives the matching upper bound. Thus $Q_n(t)\to Q_0(t)$.</p></details>
+<h3>Step 3 · Why almost surely?</h3>
+<p>Since $Q_0$ is nondecreasing, it has at most countably many discontinuities. A uniform $U$ hits them with probability zero. Therefore $X_n^*=Q_n(U)\to Q_0(U)=X_0^*$ a.s. In the example above $Q_n(1/2)=1$ for every $n$ while $Q_0(1/2)=0$. One exceptional input is enough to rule out an everywhere claim.</p>
+<h3>Which conclusions transfer back?</h3>
+<details class="proof" open><summary>Continuous mapping and the Portmanteau test</summary>
+<p>For continuous $g$, or a Borel $g$ continuous at $X_0$ a.s., $g(X_n^*)\to g(X_0^*)$ a.s. Hence $g(X_n)\xrightarrow d g(X_0)$ by equality of the individual laws. If $g$ is bounded and continuous, DCT on the copies gives</p>
+$$\E g(X_n)=\E g(X_n^*)\longrightarrow \E g(X_0^*)=\E g(X_0).$$
+<p><b>Converse.</b> If the expectations converge for all bounded continuous $g$, bracket $\mathbf1_{(-\infty,x]}$ by two continuous ramps. The lower one drops from one to zero on $[x-\delta,x]$, the upper one on $[x,x+\delta]$. Pass to limits for these fixed ramps to get</p>
+$$\begin{gathered}
+F_0(x-\delta)\le\liminf_n F_n(x),\\
+\limsup_n F_n(x)\le F_0(x+\delta).
+\end{gathered}$$
+<p>Let $\delta\downarrow0$ at continuity points of $F_0$. This proves weak convergence. The requirement on discontinuities matters. If $X_n=1/n$ and $g=\mathbf1_{\{0\}}$, then $g(X_n)=0$ while $g(0)=1$.</p>
+</details>
+<details class="proof"><summary>Unbounded tests, moment convergence and Slutsky’s theorem</summary>
+<p><b>Unbounded $g$.</b> If $g$ is continuous and $\{g(X_n)\}$ is uniformly integrable, the copies have the same tail integrals. Use <a href="#vitali">Vitali</a> with $p=1$ on the copies to pass to expectations. On $(a,b]$ with $a,b$ continuity points of the limit CDF, the bounded test $g(x)\mathbf1_{(a,b]}(x)$ for continuous $g$ is continuous at the limit a.s., so the restricted integrals converge too.</p>
+<p><b>Moments.</b> For $p>0$ and $X_n\in L^p$, in the presence of weak convergence,</p>
+$$\{|X_n|^p\}\text{ is UI}\ \Longleftrightarrow\
+\E|X_n|^p\longrightarrow\E|X_0|^p<\infty.$$
+<p>Apply the $L^p$ theorem on the copies and transfer the moment and tail statements. The error $\E|X_n-X_0|^p$ depends on the original joint law. For the oscillating normal example it stays positive at odd indices.</p>
+<p><b>Slutsky.</b> If $Y_n\xrightarrow P c$ for constant $c$, $(X_n,c)\xrightarrow d(X_0,c)$ by continuous mapping, and the distance to $(X_n,Y_n)$ tends to zero in probability. For a bounded continuous test, restrict $X_n$ to a large compact interval using weak convergence and $Y_n$ to a neighborhood of $c$. Uniform continuity there controls the difference of the tests. The complement contributes arbitrarily little. This proves joint convergence and hence the usual sum, product and ratio limits, with $c\ne0$ for a ratio and any fixed convention on a vanishing denominator event.</p></details>
+<details class="test"><summary>Self-test · Can two separate Skorokhod constructions justify a sum?</summary><p>Two marginal constructions need not preserve the dependence within each pair. For a symmetric random sign $S$, the pairs $(S,S)$ and $(S,-S)$ have the same two marginals. Their sums are $2S$ and $0$. Use joint convergence, or a result such as Slutsky when one limit is constant.</p></details>
+@@vitali|5|11–8|Core|UI & the Lᵖ upgrade|When does convergence in probability control moments?
+<p class="lead">Once $X_n\xrightarrow P X$ is known, large errors are rare. Uniform integrability controls their contribution to the expected error.</p>
+<div class="key"><div class="scribble">The Lᵖ convergence theorem</div>
+<p>Let $0<p<\infty$, $X_n\in L^p$, and $X$ be a finite real variable. Given $X_n\xrightarrow P X$, the following conditions are equivalent.</p>
+<ul><li>$\E|X_n-X|^p\to0$.</li><li>$\{|X_n|^p\}$ is uniformly integrable (UI).</li><li>$\E|X_n|^p\to\E|X|^p<\infty$.</li><li>The integrals of $|X_n|^p$ are uniformly absolutely continuous on events.</li></ul></div>
+<p>For a family $(W_n)$ of integrable variables, UI means</p>
+$$\lim_{K\to\infty}\sup_n\E[|W_n|\mathbf1_{\{|W_n|>K\}}]=0.$$
+<p>Equivalently, $\sup_n\E|W_n|<\infty$ and for every $\eta>0$ one $\delta>0$ works for all $n$ and events $A$ with $P(A)<\delta$, giving $\sup_n\E[|W_n|\mathbf1_A]<\eta$. The second condition alone is uniform absolute continuity.</p>
+<details class="proof" open><summary>Proof · Split into a small error and a rare event</summary>
+<p>Assume UI of $|X_n|^p$. On an a.s. convergent subsequence, Fatou gives $\E|X|^p\le\sup_n\E|X_n|^p<\infty$. Fix $t>0$, set $A_n=\{|X_n-X|>t\}$ and use the $C_p$ inequality on $A_n$.</p>
+$$\begin{aligned}
+\E|X_n-X|^p
+&\le t^p+\E[|X_n-X|^p\mathbf1_{A_n}]\\
+&\le t^p+C_p\E[|X_n|^p\mathbf1_{A_n}]\\
+&\qquad{}+C_p\E[|X|^p\mathbf1_{A_n}].
+\end{aligned}$$
+<p>Since $P(A_n)\to0$, both event terms vanish, the first uniformly by UI and the second by integrability. First take the upper limit in $n$, then send $t\downarrow0$.</p></details>
+<details class="proof"><summary>Proof · Connect the other three conditions</summary>
+<p><b>From error to moments.</b> For $p\ge1$ use the reverse triangle inequality $|\|X_n\|_p-\|X\|_p|\le\|X_n-X\|_p$. For $0<p<1$, use $\big||a|^p-|b|^p\big|\le|a-b|^p$.</p>
+<p><b>From moments to UI.</b> Put $W_n=|X_n|^p$, $W=|X|^p$. Then $W_n\to W$ in probability. The bounded truncations $W_n\wedge K$ converge in mean to $W\wedge K$ by the subsequence criterion and DCT. For fixed $K$ this yields</p>
+$$\E[(W_n-K)^+]\longrightarrow\E[(W-K)^+].$$
+<p>Choose $K$ large so that the limit is small, then take care of the finitely many early terms by further increasing $K$. Use $W_n\mathbf1_{\{W_n>2K\}}\le2(W_n-K)^+$.</p>
+<p><b>UI and small events.</b> Split $\E[|W_n|\mathbf1_A]$ at height $K$ and bound the low part by $K P(A)$. The same split at $A=\Omega$ gives bounded means. Conversely, bounded means make $P(|W_n|>K)$ uniformly small by Markov, so uniform absolute continuity bounds the tail integrals.</p>
+<p><b>Why small-event control suffices here.</b> Convergence in probability to a finite $X$ gives $\sup_n P(|X_n|>b)\to0$. Indeed, bound the late terms by $P(|X|>b-1)+P(|X_n-X|>1)$ and handle finitely many early terms separately. Apply small-event control to $\{|X_n|^p>K\}$ to get UI directly.</p></details>
+<details class="test"><summary>Self-test · Which bound genuinely upgrades convergence?</summary><p>A bound $\sup_n\E|X_n|^p<\infty$ can fail, as the next section’s spike shows. A bound $\sup_n\E|X_n|^q\le M$ with $q>p$ suffices since</p>
+$$\E[|X_n|^p\mathbf1_{\{|X_n|>b\}}]\le b^{p-q}M.$$
+<p>A common integrable bound for the $p$th powers also suffices by ordinary DCT applied to the tails of that bound.</p></details>
+@@modes|5|8–2|Core|Modes & counterexamples|Which arrows can be reversed?
+<p class="lead">Ask what the conclusion measures. A single path, the probability of an error, the size of the error and the distribution of a variable are four different objects.</p>
+<div class="key center">For $0<p<q<\infty$ on a probability space,
+$$\begin{array}{ccccc}
+L^q &\Longrightarrow& L^p & &\\
+& &\Downarrow&&\\
+\text{a.s.}&\Longrightarrow&\text{probability}&\Longrightarrow&\text{law}
+\end{array}$$
+<p>Convergence in law means convergence in distribution. Only this mode can compare laws without putting the variables on a common space. A constant limit turns convergence in distribution into convergence in probability.</p></div>
+<h3>Four definitions and the forward arrows</h3>
+<dl class="rules"><dt>Almost surely</dt><dd>$P(\{\omega:X_n(\omega)\to X(\omega)\})=1$. Equivalently, $P(\bigcup_{k\ge n}\{|X_k-X|>\varepsilon\})\to0$ for every $\varepsilon>0$. This controls <em>any</em> future error. Use countably many thresholds $1/m$ to recover one full-probability set.</dd>
+<dt>In probability</dt><dd>$P(|X_n-X|>\varepsilon)\to0$ for every $\varepsilon>0$. One error event is contained in the preceding tail union, proving the a.s. implication.</dd>
+<dt>In $L^p$</dt><dd>$\E|X_n-X|^p\to0$. Markov bounds the error probability by $\varepsilon^{-p}\E|X_n-X|^p$. Jensen applied to $t^{q/p}$ gives $(\E|V|^p)^{1/p}\le(\E|V|^q)^{1/q}$.</dd>
+<dt>In distribution</dt><dd>$F_n(x)\to F(x)$ at every continuity point $x$ of $F$. For $r_n=P(|X_n-X|>\varepsilon)$, sandwich $F_n(x)$ between $F(x-\varepsilon)-r_n$ and $F(x+\varepsilon)+r_n$. Take $n\to\infty$, then $\varepsilon\downarrow0$.</dd></dl>
+<p>For a constant limit $c$ and $X_n\xrightarrow{d}c$, bound $P(|X_n-c|>\varepsilon)$ by $F_n(c-\varepsilon)+1-F_n(c+\varepsilon)$. The two endpoints are continuity points of the limiting CDF, so the bound tends to zero.</p>
+<h3>Build a counterexample by choosing what goes wrong</h3>
+<p>On $(0,1]$ with uniform probability, partition the interval into $m$ equal cells. List their indicators from left to right, first for $m=1$, then $m=2$, and so on. One observation $u$ lies in exactly one active cell per row.</p>
+<figure class="experiment" id="moving-lab">
+<div class="labtitle">Moving intervals · one path across many rows</div>
+<div class="sliders"><label>Fixed point u <output id="uout">0.37</output><input type="range" id="point" min="1" max="100" value="37" aria-label="Fixed point in hundredths"></label><label>Term n <output id="iout">13</output><input type="range" id="term" min="1" max="78" value="13" aria-label="Term n in moving interval sequence"></label></div>
+<svg id="moving" viewBox="0 0 540 162" role="img" aria-label="Active interval and values at a fixed point in four consecutive rows"></svg>
+<div class="tiny-action"><button id="hit">Next hit at u</button><button id="step">Next term</button><button id="restart">Restart</button></div>
+<figcaption id="moving-caption" aria-live="polite"></figcaption>
+</figure>
+<p>For $n=m(m-1)/2+j$ with $1\le j\le m$, let $X_n=\mathbf1_{\{(j-1)/m<U\le j/m\}}$. Then $\E|X_n|^p=1/m\to0$ for every finite $p>0$. Every path sees both ones and zeros infinitely often. This disproves both $L^p\Rightarrow\mathrm{a.s.}$ and convergence in probability $\Rightarrow\mathrm{a.s.}$</p>
+<div class="cases"><h4>A shrinking spike · a.s. and probability need not give $L^p$</h4>
+<p>For $U$ uniform on $(0,1)$ let $X_n=n^{1/p}\mathbf1_{\{U\le1/n\}}$. Every fixed $U>0$ eventually leaves the support. Yet $\E|X_n|^p=1$ for all $n$. The $p$th powers fail UI because for $n>K$ their tail expectation above $K$ equals one.</p>
+<h4>A tuned spike · $L^p$ need not give $L^q$</h4>
+<p>For $q>p$ use $X_n=n^{1/q}\mathbf1_{\{U\le1/n\}}$. Then $\E|X_n|^p=n^{p/q-1}\to0$, but $\E|X_n|^q=1$. Choosing $p=1,q=2$ distinguishes the first and second moments.</p>
+<h4>Alternating signs · equal laws need not give probability convergence</h4>
+<p>Take $X_n=(-1)^nN$, $X=N$ as in <a href="#skorokhod">the coupling example</a>. The CDFs agree exactly but the odd-index error has the law of $2|N|$. This rules out every stronger arrow from distributional convergence to that limit.</p></div>
+<details class="proof"><summary>Subsequence criterion · the exact repair for convergence in probability</summary>
+<p>$X_n\xrightarrow P X$ iff every subsequence contains a further subsequence converging a.s. to $X$. In any given subsequence choose successive indices $n_k$ with $P(|X_{n_k}-X|>2^{-k})<2^{-k}$. Borel–Cantelli I gives almost sure convergence. If convergence in probability fails, extract a subsequence with error probability bounded below by a fixed $\delta>0$ at one threshold. No further subsequence can converge a.s. to $X$.</p>
+<p>For the whole sequence, $\sum_n\E|X_n-X|^p<\infty$ suffices. Apply Markov and Borel–Cantelli at every threshold $1/m$, then intersect these countably many full-probability events.</p></details>
+<details class="test"><summary>Self-test · Does one a.s. convergent subsequence imply probability convergence?</summary><p>No. Take $X_{2k}=0$ and $X_{2k+1}=1$. The even subsequence converges to zero, but no further subsequence of the odd terms can converge to zero. The word <em>every</em> is essential.</p></details>
+@@moments|4|17–19|Core|Moment inequalities|Which inequality fits the target?
+<p class="lead">Start with the expression you must bound. These moment tools are used in the conditional estimates, projection proof and convergence arguments above.</p>
+<h3>Turn a moment into a tail bound</h3>
+<p><b>Markov.</b> For $a,p>0$, use $a^p\mathbf1_{\{|X|\ge a\}}\le|X|^p$. Taking expectations, or conditioning the same pointwise inequality, gives</p>
+$$\begin{gathered}
+P(|X|\ge a)\le a^{-p}\E|X|^p,\\
+P(|X|\ge a\mid\C)\le a^{-p}\E[|X|^p\mid\C] .
+\end{gathered}$$
+<p><b>Chebyshev.</b> Apply this with $p=2$ to $X-\E X$. The numerator is $\operatorname{Var}X$. Conditionally center at $\E[X\mid\C]$ to obtain the conditional variance in the numerator.</p>
+<h3>Bound a power of a sum</h3>
+<p><b>$C_p$ inequality.</b> For $p>0$,</p>
+$$\begin{gathered}|x+y|^p\le C_p(|x|^p+|y|^p),\\ C_p=\begin{cases}
+2^{p-1},&p\ge1,\\1,&0<p<1.
+\end{cases}\end{gathered}$$
+<p>For $p\ge1$, use convexity on the average of $|x|$ and $|y|$. For $0<p<1$, write $u=|x|/(|x|+|y|)$ when the denominator is positive. The inequality $u^p+(1-u)^p\ge1$ proves subadditivity. Integrate or condition to use the bound for random variables.</p>
+<h3>Compare moments or control a product</h3>
+<p><b>Jensen.</b> For a convex $\varphi$ and integrable $X,\varphi(X)$, $\varphi(\E X)\le\E\varphi(X)$. A supporting line at $\E X$ proves it. For $0<r<s$ use $W=|X|^r$ and $\varphi(u)=u^{s/r}$ on $u\ge0$ to get the <b>moment comparison</b></p>
+$$(\E|X|^r)^{1/r}\le(\E|X|^s)^{1/s}.$$
+<p><b>Hölder.</b> With $1<p,q<\infty$ and $1/p+1/q=1$,</p>
+$$\E|XY|\le\|X\|_p\|Y\|_q.$$
+<p>Divide $|X|,|Y|$ by their finite, positive norms and apply Young’s inequality $ab\le a^p/p+b^q/q$ before integrating. A zero norm makes that variable zero a.s. The case $p=q=2$ is Cauchy–Schwarz, which makes the projection cross term integrable.</p>
+<details class="proof"><summary>Conditional Hölder and Cauchy–Schwarz · What if the denominator vanishes?</summary>
+<p>Set $A=(\E[|X|^p\mid\C])^{1/p}$, $B=(\E[|Y|^q\mid\C])^{1/q}$ with $X\in L^p$, $Y\in L^q$. Divide by $A+\varepsilon$ and $B+\varepsilon$ in Young’s inequality. Condition, pull out these known reciprocal factors and use $A^p/(A+\varepsilon)^p\le1$ and the analogous inequality for $B$. Thus $\E[|XY|\mid\C]\le(A+\varepsilon)(B+\varepsilon)$. Let $\varepsilon\downarrow0$ through $1/n$ to get $\E[|XY|\mid\C]\le AB$, including zero denominators.</p></details>
+<h3>Keep the sharp triangle inequality</h3>
+<p><b>Minkowski.</b> For $1\le p<\infty$, $\|X+Y\|_p\le\|X\|_p+\|Y\|_p$. At $p=1$ integrate the triangle inequality. For $p>1$, $C_p$ first ensures $S=X+Y\in L^p$. Use Hölder, with $q=p/(p-1)$, to get</p>
+$$\begin{aligned}
+\E|S|^p&\le\E[(|X|+|Y|)|S|^{p-1}]\\
+&\le(\|X\|_p+\|Y\|_p)\|S\|_p^{p-1}.
+\end{aligned}$$
+<p>Divide if $\|S\|_p>0$. Otherwise the claim is automatic. The same argument using conditional Hölder yields the conditional version.</p>
+<div class="note"><b>Below one.</b> For $0<p<1$, $d(X,Y)=\E|X-Y|^p$ is a metric on a.s. equivalence classes. Scaling both inputs by $a$ multiplies it by $|a|^p$. It does not define a norm. The convergence criterion $\E|X_n-X|^p\to0$ still applies.</div>
+<details class="test"><summary>Self-test · A single calculation using three bounds</summary><p>Suppose $\sup_n\E|X_n|^2\le4$ and $P(A_n)\le n^{-2}$. By Cauchy–Schwarz, $\E[|X_n|\mathbf1_{A_n}]\le2/n$. Conditional $L^1$ contraction gives $\E|\E[X_n\mathbf1_{A_n}\mid\C]|\le2/n$. Markov yields</p>
+$$P(|\E[X_n\mathbf1_{A_n}\mid\C]|>\varepsilon)\le\frac{2}{n\varepsilon}.$$
+<p>For fixed $\varepsilon$ this proves convergence in probability. The harmonic upper bound is not summable. If instead $P(A_n)\le n^{-4}$, the bound becomes $2/(n^2\varepsilon)$, so Borel–Cantelli at thresholds $1/m$ gives almost sure convergence.</p></details>
