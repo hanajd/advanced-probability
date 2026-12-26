@@ -237,10 +237,10 @@ Check the direction of the approximation
 先看逼近方向，再看是否非负
 Fix $\C$. If $0\le X_n\uparrow X$ almost surely, conditional monotone convergence gives\[\E[X_n\mid\C]\uparrow\E[X\mid\C]\quad\text{a.s.}\]
 固定子 $\sigma$-域 $\C$。若 $0\le X_n\uparrow X$ 几乎处处成立，则条件单调收敛定理给出@1@
-To handle an unbounded nonnegative $X$, first work with $X\wedge n$. As the cutoff rises, the truncated variables increase to $X$. The limiting conditional expectation may be infinite.
-处理无界非负随机变量时，先对截断量 $X\wedge n$ 做计算，再让截断水平升高。截断量逐点递增到 $X$，极限的条件期望允许取正无穷。
-For decreasing sequences check that the first term is integrable before subtracting the sequence from it.
-遇到递减序列，若想用首项减去每一项来转成递增序列，先检查首项是否可积。
+Take $M=\sup_{n\ge1}\E[X_n\mid\C]$. This countable supremum is $\C$-measurable and equals the increasing limit a.s. For each $A\in\C$, use ordinary MCT, the defining identity, then ordinary MCT again to get $\int_A M\,dP=\int_A X\,dP$.
+取 $M=\sup_{n\ge1}\E[X_n\mid\C]$。可数上确界对 $\C$ 可测，且几乎处处等于递增极限。任取 $A\in\C$，依次用普通 MCT、条件期望的定义、普通 MCT，得 $\int_A M\,dP=\int_A X\,dP$。
+The limit may be $+\infty$. For $0\le X_n\downarrow X$ with $X_1\in L^1$, use $0\le X_1-X_n\uparrow X_1-X$. The integrable first term makes cancellation valid.
+非负递增列的极限允许取 $+\infty$。若 $0\le X_n\downarrow X$ 且 $X_1\in L^1$，改用 $0\le X_1-X_n\uparrow X_1-X$。首项可积保证最后可以消去它的条件期望。
 If $X\ge0$, can you use $X\ind_{\{X>n\}}$ as an increasing approximation to $X$?
 对非负的 $X$，能用 $X\ind_{\{X>n\}}$ 从下方递增逼近 $X$ 吗？
 No. At any finite positive value the tail eventually vanishes. Use $X\wedge n$ instead.
@@ -250,8 +250,8 @@ Compare a lower limit with the terms in each tail
 从每一段尾部的下确界看不等号方向
 For nonnegative $X_n$ and a fixed $\C$, the conditional Fatou inequality holds almost surely.\[\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].\]
 固定子 $\sigma$-域 $\C$。若每个 $X_n$ 都非负，即使序列没有极限，下式也几乎处处成立。@1@
-If $X_n\ge Z$ for one $Z\in L^1$, apply the nonnegative form to $X_n-Z$. Each tail infimum is at most every term in that tail.
-若全体 $X_n$ 有同一个可积下界 $Z$，先对 $X_n-Z$ 使用非负情形。记方向时，想想每段尾部的下确界都不超过该段中的任意一项。
+Set $V_m=\inf_{k\ge m}X_k$. Then $V_m\uparrow\liminf_n X_n$ and $V_m\le X_k$ for every $k\ge m$. Condition first, take the infimum over $k$ in that tail, then the supremum over $m$. With a common lower bound $Z\in L^1$, start from $X_n-Z$.
+令 $V_m=\inf_{k\ge m}X_k$，则 $V_m\uparrow\liminf_n X_n$，且对每个 $k\ge m$ 有 $V_m\le X_k$。先取条件期望，再对尾部的 $k$ 取下确界，最后对 $m$ 取上确界。若有共同下界 $Z\in L^1$，先对 $X_n-Z$ 用非负情形。
 The inequality can be strict even when all the expectations are finite and equal.
 即便每一项的期望都有限且相同，取极限时仍可能出现严格不等号。
 With trivial $\C$ and $U$ uniform on $(0,1)$, is there equality for $X_n=n\ind_{\{U<1/n\}}$?

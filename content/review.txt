@@ -134,35 +134,56 @@ $$\begin{aligned}
 <div class="key">If $0\le X_n\uparrow X$ a.s., then
 $$\E[X_n\mid\C]\uparrow \E[X\mid\C]\quad\text{a.s.}$$
 <p>Nonnegative conditional expectations may be extended-valued. If the course definition is restricted to $L^1$, take $X\in L^1$ in this statement.</p></div>
-<details class="proof" open><summary>Proof · Test the proposed limit on every known event</summary>
-<p>Monotonicity gives $\E[X_n\mid\C]\le \E[X_{n+1}\mid\C]$ outside a common null set, since there are only countably many comparisons. Set $V=\liminf_n \E[X_n\mid\C]$, a $\C$-measurable version of the increasing limit. For $A\in\C$, ordinary MCT gives</p>
+<details class="proof" open><summary>Proof · Take the supremum, then test every event</summary>
+<p>Put $M_n=\E[X_n\mid\C]$. For each $n$, monotonicity gives $0\le M_n\le M_{n+1}$ a.s. A countable union of null sets is null, so these comparisons hold simultaneously a.s. The increasing limit is the supremum.</p>
+$$M:=\sup_{n\ge1}\E[X_n\mid\C]=\sup_{n\ge1}M_n.$$
+<p><strong>Measurability.</strong> For every real $t$, the following is a countable union of events in the conditioning field.</p>
+$$\{M>t\}=\bigcup_{n\ge1}\{M_n>t\}\in\C.$$
+<p><strong>Integral identity.</strong> Fix $A\in\C$. We have $\ind_A M_n\uparrow\ind_A M$ and $\ind_A X_n\uparrow\ind_A X$ a.s. Both sequences are nonnegative, so ordinary MCT applies on each side of the definition of conditional expectation.</p>
 $$\begin{aligned}
-\int_A V\,dP
-&=\lim_n\int_A \E[X_n\mid\C]\,dP\\
-&=\lim_n\int_A X_n\,dP
-=\int_A X\,dP .
+\int_A M\,dP
+&\overset{\mathrm{MCT}}{=}\lim_n\int_A M_n\,dP\\
+&\overset{\mathrm{def}}{=}\lim_n\int_A X_n\,dP\\
+&\overset{\mathrm{MCT}}{=}\int_A X\,dP.
 \end{aligned}$$
-<p>The middle equality is the definition of conditional expectation. Uniqueness identifies $V$. Taking only $A=\Omega$ would check the mean without checking the conditional identity.</p></details>
+<p>Thus $M$ is $\C$-measurable and satisfies the defining identity for every $A\in\C$. By uniqueness, $M_n\uparrow M=\E[X\mid\C]$ a.s. Testing only $A=\Omega$ would verify just the mean.</p></details>
 <h3>Conditional Fatou and reverse Fatou</h3>
 <p>With an integrable lower bound $L\le X_n$ or an integrable upper bound $X_n\le U$, respectively,</p>
 $$\begin{gathered}
 \E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
 \E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
 \end{gathered}$$
-<details class="proof"><summary>Proof · Which sequence is increasing?</summary>
-<p>For $W_n=X_n-L\ge0$, the tail infima $V_m=\inf_{n\ge m}W_n$ increase to $\liminf W_n$. For every $n\ge m$, $\E[V_m\mid\C]\le \E[W_n\mid\C]$. Take the infimum over $n\ge m$, let $m$ increase, and apply conditional MCT on the left. Add back $\E[L\mid\C]$. For the upper bound apply the first result to $-X_n$.</p></details>
+<details class="proof"><summary>Proof · Take the infimum in each tail, then the supremum over tails</summary>
+<p>Subtract the common lower bound to get $W_n=X_n-L\ge0$. Set $V_m=\inf_{k\ge m}W_k$. Each successive tail has fewer terms, so $V_m\uparrow\liminf_n W_n$. For all $k\ge m$, we have $V_m\le W_k$. Monotonicity gives all the countably many conditional comparisons simultaneously a.s.</p>
+$$\E[V_m\mid\C]\le\inf_{k\ge m}\E[W_k\mid\C].$$
+<p>Take the supremum over $m$. On the left apply conditional MCT to the increasing sequence $V_m$.</p>
+$$\begin{aligned}
+\E[\liminf_n W_n\mid\C]
+&=\sup_m\E[V_m\mid\C]\\
+&\le\sup_m\inf_{k\ge m}\E[W_k\mid\C]\\
+&=\liminf_n\E[W_n\mid\C].
+\end{aligned}$$
+<p>Since $L\in L^1$, we can add back the a.s. finite $\E[L\mid\C]$ on both sides. For the reverse bound use $-X_n\ge-U$ and $\liminf_n(-X_n)=-\limsup_n X_n$, then reverse the inequality when multiplying by $-1$.</p></details>
 <h3>Conditional dominated convergence</h3>
 <div class="key">Suppose $X_n\to X$ a.s. and $|X_n|\le Y$ a.s. for every $n$ with $Y\in L^1$. Then
 $$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
 <details class="proof" open><summary>Proof · Squeeze the two limits, then check the L¹ claim separately</summary>
-<p>Use the lower bound $-Y$ and the upper bound $Y$. Both the liminf and the limsup of $X_n$ equal $X$ a.s. Therefore</p>
+<p>Apply conditional Fatou with lower bound $-Y$ and reverse Fatou with upper bound $Y$. Both the liminf and the limsup of $X_n$ equal $X$ a.s. Therefore</p>
 $$\begin{aligned}
 \E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
 &\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
 \end{aligned}$$
 <p>For $L^1$, contraction gives $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$ by ordinary DCT, since $|X_n-X|\le2Y$.</p></details>
-<details class="proof"><summary>Alternative proof · Control the entire tail by a single random variable</summary>
-<p>Set $R_n=\sup_{k\ge n}|X_k-X|$. Then $0\le R_n\downarrow0$ a.s. and $R_1\le2Y$. Conditional MCT applied to $R_1-R_n$ yields $\E[R_n\mid\C]\downarrow0$ a.s. Now $|\E[X_n\mid\C]-\E[X\mid\C]|\le \E[R_n\mid\C]$. This also explains why a decreasing sequence needs an integrable starting bound.</p></details>
+<details class="proof"><summary>Alternative proof · Turn a decreasing error bound into an increasing sequence</summary>
+<p>Set $R_n=\sup_{k\ge n}|X_k-X|$. The tails shrink and the errors tend to zero, so $0\le R_n\downarrow0$ a.s. Since $|X|\le Y$, we have $R_n\le2Y$. Apply conditional MCT to $0\le2Y-R_n\uparrow2Y$.</p>
+$$2\E[Y\mid\C]-\E[R_n\mid\C]\uparrow2\E[Y\mid\C].$$
+<p>As $Y\in L^1$, the common term $2\E[Y\mid\C]$ is finite a.s. Cancelling gives $\E[R_n\mid\C]\downarrow0$ a.s. Conditional Jensen and monotonicity now bound the error.</p>
+$$\begin{aligned}
+|\E[X_n\mid\C]-\E[X\mid\C]|
+&\le\E[|X_n-X|\mid\C]\\
+&\le\E[R_n\mid\C]\to0.
+\end{aligned}$$
+<p>The same error is dominated by $2\E[Y\mid\C]\in L^1$, so ordinary DCT also gives convergence in mean.</p></details>
 <h3>Two ways a hypothesis can fail</h3>
 <ul><li>With trivial $\C$, the spike $X_n=n\ind_{\{0<U\le1/n\}}$ for uniform $U$ tends to zero a.s., but $\E[X_n\mid\C]=1$. Uniformly bounded first moments do not provide a common integrable dominator.</li>
 <li>With full $\C$, $\E[X_n\mid\C]=X_n$. The bounded <a href="#modes">moving interval example</a> converges in probability and still fails to converge a.s. Under domination, convergence in probability gives $L^1$ convergence here, which alone cannot give the a.s. conclusion.</li></ul>
@@ -237,13 +258,15 @@ $$\begin{aligned}
 <dt>Total mean</dt><dd>Take the test event $\Omega$ to obtain $\E[\E[X\mid\C]]=\E X$. A trivial field gives the constant $\E X$.</dd>
 <dt>Pull-out</dt><dd>If $Y$ is $\C$-measurable and $X,XY\in L^1$, then $\E[XY\mid\C]=Y \E[X\mid\C]$. In particular $\E[XY]=\E[Y \E[X\mid\C]]$.</dd>
 <dt>Independence</dt><dd>If $\sigma(X)$ is independent of $\C$, then $\E[g(X)\mid\C]=\E g(X)$ for every integrable $g(X)$. Test indicators first. One unchanged mean alone is weaker.</dd></dl>
-<details class="proof"><summary>Proof · Can an unbounded factor come outside?</summary>
-<p>For $Y=\ind_B$, $B\in\C$, use the defining test on $A\cap B$. Linearity gives simple factors. Bounded approximation and DCT in the defining integrals give bounded factors. For general $Y$, let $Y_n=Y\ind_{\{|Y|\le n\}}$. The bounded result applied to $|Y_n|,|X|$ and ordinary MCT give</p>
+<details class="proof"><summary>Proof · Pull out a bounded factor twice</summary>
+<p>For $Y=\ind_B$ with $B\in\C$, test on $A\in\C$ using the definition on $A\cap B$. Linearity gives simple factors. Approximate any bounded measurable factor uniformly by simple ones. Since $X$ and $\E[X\mid\C]$ are integrable, the two test integrals converge. This proves the rule for bounded factors.</p>
+<p>For any finite $Y$ measurable with respect to $\C$, put $A_n=\{|Y|\le n\}\in\C$. The first equality uses the bounded factor $\ind_{A_n}$ with $XY\in L^1$. The second uses the bounded factor $\ind_{A_n}Y$ with $X\in L^1$.</p>
 $$\begin{aligned}
-\E|Y\,\E[X\mid\C]|&\le\E\big[|Y|\,\E[|X|\mid\C]\big]\\
-&=\E|YX|<\infty.
+\ind_{A_n}\E[XY\mid\C]
+&=\E[\ind_{A_n}YX\mid\C]\\
+&=\ind_{A_n}Y\E[X\mid\C].
 \end{aligned}$$
-<p>We can now take limits in $\int_A Y_n X\,dP=\int_A Y_n \E[X\mid\C]\,dP$ by DCT on both sides. This proves the formula without first assuming that the proposed answer is integrable.</p></details>
+<p>After excluding a countable union of null sets, these equalities hold for all $n$. Since $A_n\uparrow\Omega$, the indicators eventually equal one on each remaining path. Thus $Y\E[X\mid\C]=\E[XY\mid\C]$ a.s. The right side belongs to $L^1$, so the left side does too.</p></details>
 <details class="test"><summary>Self-test · Compute E[XY | S] for two independent standard normals and S = X + Y</summary><p>Put $D=X-Y$. The linear transformation makes $(S,D)$ jointly Gaussian. Their covariance is $\operatorname{Var}X-\operatorname{Var}Y=0$, so they are independent. As $\E D^2=2$,</p>$$\E[XY\mid S]=\tfrac14\E[S^2-D^2\mid S]=\frac{S^2-2}{4}.$$
 <p>Uncorrelatedness alone would not suffice without joint Gaussianity.</p></details>
 @@definition|8|11–2|Marked|Finding & verifying a mean|How do we find the unknown function?
@@ -333,12 +356,15 @@ $$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
 <figcaption id="quant-caption" aria-live="polite"></figcaption>
 <div class="tiny-action"><button id="boundary">Try t = 0.50</button><button id="regular">Try t = 0.42</button></div>
 </figure>
-<details class="proof" open><summary>Step 2 · Baby Vervaat’s lemma, with the two bounds separated</summary>
-<p>Fix a continuity point $t\in(0,1)$ of $Q_0$ and write $q=Q_0(t)$. Weak convergence controls $F_n$ at continuity points of <em>$F_0$</em>. We must convert that information into a bound on <em>$Q_n$</em>.</p>
-<p><b>Lower bound.</b> Choose $x\in(q-\varepsilon,q)$ where $F_0$ is continuous. Such points are dense. Since $x<q$, we have $F_0(x)<t$, so eventually $F_n(x)<t$ and $Q_n(t)>x$. Let $\varepsilon\downarrow0$ to obtain $\liminf_n Q_n(t)\ge q$.</p>
-<p><b>Upper bound.</b> A point just above $q$ may still satisfy $F_0(y)=t$ on a flat stretch. To get a strict margin, choose $t<s<1$ and a continuity point $y$ of $F_0$ in $(Q_0(s),Q_0(s)+\varepsilon)$. Then $F_0(y)\ge s>t$, so eventually $F_n(y)>t$. Hence</p>
-$$\limsup_n Q_n(t)\le y<Q_0(s)+\varepsilon.$$
-<p>First send $\varepsilon\downarrow0$ at fixed $s$, then $s\downarrow t$. Continuity of $Q_0$ at $t$ gives the matching upper bound. Thus $Q_n(t)\to Q_0(t)$.</p></details>
+<details class="proof" open><summary>Step 2 · Baby Vervaat’s lemma with one ε</summary>
+<p>Assume $Q_0$ is continuous at $t\in(0,1)$. Put $q=Q_0(t)$ and fix $\varepsilon>0$. By continuity at $t$, we can choose $s\in(t,1)$ close enough that $Q_0(s)<q+\varepsilon$. Since $F_0$ has at most countably many jumps, it has continuity points $a,b$ with</p>
+$$q-\varepsilon<a<q\le Q_0(s)<b<q+\varepsilon.$$
+<p>By the inverse relation, $F_0(a)<t$ and $F_0(b)\ge s>t$. Why choose the higher quantile? From $b>q$ the inverse relation alone gives only $F_0(b)\ge t$. If we had only equality, convergence would not tell us on which side of $t$ the approximating values lie. Our strict bounds and weak convergence at both continuity points give, for all sufficiently large $n$,</p>
+$$\begin{gathered}
+F_n(a)<t<F_n(b)\\
+\Longrightarrow\quad q-\varepsilon<a<Q_n(t)\le b<q+\varepsilon.
+\end{gathered}$$
+<p>Thus $|Q_n(t)-q|<\varepsilon$ eventually, proving $Q_n(t)\to Q_0(t)$.</p></details>
 <h3>Step 3 · Why almost surely?</h3>
 <p>Since $Q_0$ is nondecreasing, it has at most countably many discontinuities. A uniform $U$ hits them with probability zero. Therefore $X_n^*=Q_n(U)\to Q_0(U)=X_0^*$ a.s. In the example above $Q_n(1/2)=1$ for every $n$ while $Q_0(1/2)=0$. One exceptional input is enough to rule out an everywhere claim.</p>
 <h3>Which conclusions transfer back?</h3>

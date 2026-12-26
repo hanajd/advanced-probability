@@ -77,6 +77,17 @@ for(const id of ['hw6-1','hw7-2','hw7-3']){
 }
 for(const i of [0,1]){
  const part=(id,n=0)=>expand(db.pages[id].parts[n][i]);
+ // The monotone sequence has a supremum. Only the Fatou step needs tail infima.
+ for(const id of ['p2','q-T6','g-limits']){
+  const proof=id==='g-limits'?expand(db.pages[id].body[i]):part(id,1);
+  const mct=proof.split('\\liminf')[0];
+  assert(mct.includes('M:=\\sup_{n\\ge1}\\E['),id+' conditional MCT candidate');
+  assert.match(mct,/\\int_[AB] M\\,dP[\s\S]*?\\mathrm\{MCT\}[\s\S]*?\\mathrm\{def\}[\s\S]*?\\mathrm\{MCT\}[\s\S]*?\\int_[AB] [XY]\\,dP/,id+' event test');
+  assert(proof.includes('\\sup_m\\inf_{k\\ge m}')&&proof.includes('\\liminf_n'),id+' Fatou bound');
+ }
+ for(const note of [part('mct',2),part('r2',1),expand(db.quizzes.find(q=>q.topic==='limits').why[i])]){
+  assert(note.includes('M=\\sup_{n\\ge1}\\E['),'conditional MCT recall');
+ }
  assert(part('hw6-1').includes(i?'不依概率收敛到 X':'does not converge in probability to X'));
  assert(part('hw7-1',1).includes('\\bigcup_{k=1}^n A_{n,k}'));
  assert(part('hw7-2').includes('\\E|X_k|^{2+\\delta}<\\infty'));

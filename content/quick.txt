@@ -19,6 +19,8 @@ Testing only the mean cannot establish conditional independence in general. Take
 @@2|Conditional MCT, Fatou and DCT|limits|T6 T7|Core|2|6.2
 Name the monotone sequence. Where do both DCT bounds come from?
 %%
+\textbf{To prove conditional MCT, take the supremum.} For $0\le Y_n\uparrow Y$, monotonicity gives the increasing limit $M=\sup_{n\ge1}\E[Y_n\mid\C]$ a.s. It is $\C$-measurable. Test every $A\in\C$ by ordinary MCT, the defining identity and ordinary MCT again.
+
 \textbf{Nonnegative increasing sums give equality.} If $W_k\ge0$, the partial sums are increasing. Conditional MCT lets us condition term by term. For independent $U,V\sim U(0,1)$ and $W_k=U V^k/2^k$,
 \[
 \E\left[\sum_{k=0}^{\infty}W_k\mid U\right]

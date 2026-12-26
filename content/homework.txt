@@ -212,15 +212,16 @@ Monotonicity forces $a<b$, even if $F$ has flat stretches. Fix $\varepsilon=b-a>
 \{X_n\le a\}\cap\{X>b\}
 \subseteq \{|X_n-X|>\varepsilon\}.
 \]
-Independence between $X_n$ and $X$ factors the probability on the left. Weak convergence at the continuity point $a$ evaluates its limit,
+Independence of $X_n$ and $X$ factors the probability of the intersection. Since $F$ is continuous at $a$, weak convergence gives $F_n(a)\to F(a)=1/4$. Thus
 \[
 \begin{aligned}
-P(|X_n-X|>\varepsilon)&\ge F_n(a)[1-F(b)],\\
-\liminf_{n\to\infty} P(|X_n-X|>\varepsilon)
-&\ge F(a)[1-F(b)]=1/16.
+P(|X_n-X|>\varepsilon)
+&\ge P(X_n\le a)P(X>b)\\
+&=F_n(a)[1-F(b)]\\
+&=\tfrac14 F_n(a)\longrightarrow\tfrac1{16}.
 \end{aligned}
 \]
-This contradicts the limit zero required for convergence in probability. No independence among the $X_n$ is needed.
+The lower bound tends to $1/16$, so the error probability is at least $1/32$ for all large $n$. It cannot tend to zero. No independence among the $X_n$ is needed.
 
 \textbf{Check what Skorokhod's theorem preserves.} In (i) the copies $X_n^*=X^*=U$ with a common uniform $U$ have exactly the required individual laws and zero distance. The original pair was independent. The event controlling its distance involves both variables, so its probability can change under this new pairing.
 @@7.1|Two consequences of the Lindeberg condition|moments|A9.1|Standard

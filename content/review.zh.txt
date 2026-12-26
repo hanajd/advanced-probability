@@ -134,35 +134,56 @@ $$\begin{aligned}
 <div class="key">若 $0\le X_n\uparrow X$ 几乎处处成立，则
 $$\E[X_n\mid\C]\uparrow \E[X\mid\C]\quad\text{a.s.}$$
 <p>非负随机变量的条件期望允许取无穷大。若课程只对 $L^1$ 中的随机变量定义条件期望，这里就加上 $X\in L^1$。</p></div>
-<details class="proof" open><summary>证明 · 用每个已知事件检验候选极限</summary>
-<p>由单调性得 $\E[X_n\mid\C]\le \E[X_{n+1}\mid\C]$ 在同一个零集之外成立，因为只涉及可列次比较。令 $V=\liminf_n \E[X_n\mid\C]$，取递增极限的一个 $\C$ 可测版本。对 $A\in\C$，由普通单调收敛定理可得</p>
+<details class="proof" open><summary>证明 · 先取上确界，再逐个事件检验</summary>
+<p>记 $M_n=\E[X_n\mid\C]$。对每个 $n$，由保序性得 $0\le M_n\le M_{n+1}$ 几乎处处成立。可数个零测集的并仍是零测集，故这些不等式几乎处处同时成立。递增列的极限就是上确界，令</p>
+$$M:=\sup_{n\ge1}\E[X_n\mid\C]=\sup_{n\ge1}M_n.$$
+<p><strong>可测性。</strong> 对任意实数 $t$，上确界超过它，等价于至少有一项超过它。右边是可数个可测事件的并。</p>
+$$\{M>t\}=\bigcup_{n\ge1}\{M_n>t\}\in\C.$$
+<p><strong>积分等式。</strong> 任取 $A\in\C$。此时 $\ind_A M_n\uparrow\ind_A M$ 和 $\ind_A X_n\uparrow\ind_A X$ 都几乎处处成立。两列均非负，故首尾两步都能用普通 MCT，中间一步用条件期望的定义。</p>
 $$\begin{aligned}
-\int_A V\,dP
-&=\lim_n\int_A \E[X_n\mid\C]\,dP\\
-&=\lim_n\int_A X_n\,dP
-=\int_A X\,dP .
+\int_A M\,dP
+&\overset{\mathrm{MCT}}{=}\lim_n\int_A M_n\,dP\\
+&\overset{\mathrm{def}}{=}\lim_n\int_A X_n\,dP\\
+&\overset{\mathrm{MCT}}{=}\int_A X\,dP.
 \end{aligned}$$
-<p>中间的等号来自条件期望的定义。由唯一性即可确定 $V$。若只取 $A=\Omega$，就只检验了总体均值，尚未验证条件期望的定义等式。</p></details>
+<p>这样，$M$ 对 $\C$ 可测，且对每个 $A\in\C$ 都满足定义中的积分等式。由唯一性，$M_n\uparrow M=\E[X\mid\C]$ 几乎处处成立。只取 $A=\Omega$ 只能检验总体均值。</p></details>
 <h3>条件 Fatou 引理及其反向形式</h3>
 <p>分别假设存在可积下界 $L\le X_n$ 或可积上界 $X_n\le U$，则有</p>
 $$\begin{gathered}
 \E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
 \E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
 \end{gathered}$$
-<details class="proof"><summary>证明 · 哪个序列在递增？</summary>
-<p>对 $W_n=X_n-L\ge0$，尾部下确界 $V_m=\inf_{n\ge m}W_n$ 递增趋于 $\liminf W_n$。对每个 $n\ge m$，有 $\E[V_m\mid\C]\le \E[W_n\mid\C]$。先对 $n\ge m$ 取下确界，再令 $m$ 递增，在左侧使用条件单调收敛定理。最后加回 $\E[L\mid\C]$。若给出的是上界，则对 $-X_n$ 应用前一结论。</p></details>
+<details class="proof"><summary>证明 · 先对每段尾部取下确界，再对所有尾部取上确界</summary>
+<p>减去共同下界，得 $W_n=X_n-L\ge0$。令 $V_m=\inf_{k\ge m}W_k$。尾部逐次缩小，下确界递增，故 $V_m\uparrow\liminf_n W_n$。对所有 $k\ge m$ 都有 $V_m\le W_k$。由保序性，取条件期望后可数多个不等式几乎处处同时成立。</p>
+$$\E[V_m\mid\C]\le\inf_{k\ge m}\E[W_k\mid\C].$$
+<p>两边对 $m$ 取上确界。左边对递增列 $V_m$ 用条件 MCT。</p>
+$$\begin{aligned}
+\E[\liminf_n W_n\mid\C]
+&=\sup_m\E[V_m\mid\C]\\
+&\le\sup_m\inf_{k\ge m}\E[W_k\mid\C]\\
+&=\liminf_n\E[W_n\mid\C].
+\end{aligned}$$
+<p>因 $L\in L^1$，两边可加回几乎处处有限的 $\E[L\mid\C]$。要证反向形式，只需用 $-X_n\ge-U$ 和 $\liminf_n(-X_n)=-\limsup_n X_n$，最后乘 $-1$，不等号反向。</p></details>
 <h3>条件控制收敛定理</h3>
 <div class="key">假设 $X_n\to X$ 几乎处处成立，且 $|X_n|\le Y$ 对每个 $n$ 都几乎处处成立，其中 $Y\in L^1$。则
 $$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
 <details class="proof" open><summary>证明 · 先夹住上下极限，再单独验证 L¹ 收敛</summary>
-<p>分别用下界 $-Y$ 和上界 $Y$。由于 $X_n$ 的下极限和上极限几乎处处都等于 $X$，因此</p>
+<p>下界 $-Y$ 允许使用条件 Fatou 引理，上界 $Y$ 允许使用反向 Fatou 引理。由于 $X_n$ 的下极限和上极限几乎处处都等于 $X$，因此</p>
 $$\begin{aligned}
 \E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
 &\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
 \end{aligned}$$
 <p>要证 $L^1$ 收敛，用收缩性得 $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$，其中极限来自普通控制收敛定理，因为 $|X_n-X|\le2Y$。</p></details>
-<details class="proof"><summary>另一种证明 · 用一个随机变量控制整个尾部</summary>
-<p>令 $R_n=\sup_{k\ge n}|X_k-X|$。则 $0\le R_n\downarrow0$ 几乎处处成立，且 $R_1\le2Y$。对 $R_1-R_n$ 用条件单调收敛定理，得 $\E[R_n\mid\C]\downarrow0$ 几乎处处成立。再利用 $|\E[X_n\mid\C]-\E[X\mid\C]|\le \E[R_n\mid\C]$ 即可。这也解释了为什么处理递减序列时需要一个可积的初始上界。</p></details>
+<details class="proof"><summary>另一种证明 · 把递减的误差上界变成递增列</summary>
+<p>令 $R_n=\sup_{k\ge n}|X_k-X|$。尾部逐次缩小，且误差趋于零，故 $0\le R_n\downarrow0$ 几乎处处成立。由 $|X|\le Y$ 得 $R_n\le2Y$。对非负递增列 $0\le2Y-R_n\uparrow2Y$ 使用条件 MCT。</p>
+$$2\E[Y\mid\C]-\E[R_n\mid\C]\uparrow2\E[Y\mid\C].$$
+<p>因 $Y\in L^1$，公共项 $2\E[Y\mid\C]$ 几乎处处有限，可以消去，得到 $\E[R_n\mid\C]\downarrow0$ 几乎处处成立。再用条件 Jensen 和保序性夹住误差。</p>
+$$\begin{aligned}
+|\E[X_n\mid\C]-\E[X\mid\C]|
+&\le\E[|X_n-X|\mid\C]\\
+&\le\E[R_n\mid\C]\to0.
+\end{aligned}$$
+<p>误差还受 $2\E[Y\mid\C]\in L^1$ 控制，故由普通 DCT 也得到平均收敛。</p></details>
 <h3>两种假设失效的情形</h3>
 <ul><li>取平凡 σ 代数 $\C$。尖峰序列 $X_n=n\ind_{\{0<U\le1/n\}}$ 中的 $U$ 服从均匀分布。该序列几乎处处趋于零，但 $\E[X_n\mid\C]=1$。一阶绝对矩一致有界，仍未必有共同的可积控制变量。</li>
 <li>若 $\C$ 包含全部信息，则 $\E[X_n\mid\C]=X_n$。有界的<a href="#modes">移动区间例子</a>依概率收敛，却不几乎处处收敛。在有可积控制变量时，依概率收敛可推出 $L^1$ 收敛，仅凭这一点仍推不出几乎处处收敛。</li></ul>
@@ -237,13 +258,15 @@ $$\begin{aligned}
 <dt>全期望公式</dt><dd>取检验事件 $\Omega$ 即得 $\E[\E[X\mid\C]]=\E X$。对平凡 σ 代数取条件期望，得到常数 $\E X$。</dd>
 <dt>提出已知因子</dt><dd>若 $Y$ 关于 $\C$ 可测且 $X,XY\in L^1$，则 $\E[XY\mid\C]=Y \E[X\mid\C]$。特别地，$\E[XY]=\E[Y \E[X\mid\C]]$。</dd>
 <dt>独立性</dt><dd>若 $\sigma(X)$ 与 $\C$ 独立，则 $\E[g(X)\mid\C]=\E g(X)$ 对每个可积的 $g(X)$ 成立。先用示性函数检验。仅有某个均值不变是更弱的条件。</dd></dl>
-<details class="proof"><summary>证明 · 无界因子也能提出吗？</summary>
-<p>取 $Y=\ind_B$，其中 $B\in\C$，在 $A\cap B$ 上用定义检验。由线性性推广到简单函数因子，再用有界逼近并对定义中的积分应用控制收敛定理，推广到有界因子。对一般的 $Y$，令 $Y_n=Y\ind_{\{|Y|\le n\}}$。把有界情形的结论用于 $|Y_n|,|X|$，再用普通单调收敛定理可得</p>
+<details class="proof"><summary>证明 · 无界因子怎样用两次有界公式提出？</summary>
+<p>若 $Y=\ind_B$ 且 $B\in\C$，在 $A\in\C$ 上检验时，只需对 $A\cap B$ 用定义。由线性性推广到简单因子。再用简单函数一致逼近有界可测因子，由于 $X$ 和 $\E[X\mid\C]$ 都可积，两边的检验积分都收敛，得到有界因子的提出公式。</p>
+<p>设 $Y$ 取有限值且对 $\C$ 可测，令 $A_n=\{|Y|\le n\}\in\C$。第一个等号用有界因子 $\ind_{A_n}$ 和可积变量 $XY\in L^1$，第二个等号用有界因子 $\ind_{A_n}Y$ 和可积变量 $X\in L^1$。</p>
 $$\begin{aligned}
-\E|Y\,\E[X\mid\C]|&\le\E\big[|Y|\,\E[|X|\mid\C]\big]\\
-&=\E|YX|<\infty.
+\ind_{A_n}\E[XY\mid\C]
+&=\E[\ind_{A_n}YX\mid\C]\\
+&=\ind_{A_n}Y\E[X\mid\C].
 \end{aligned}$$
-<p>现在可在 $\int_A Y_n X\,dP=\int_A Y_n \E[X\mid\C]\,dP$ 两边用控制收敛定理取极限。这样就证明了公式，无须预先假设候选结果可积。</p></details>
+<p>去掉可数个例外零测集的并，等式对所有 $n$ 同时成立。因 $A_n\uparrow\Omega$，剩下的每条路径上示性函数最终等于一。故 $Y\E[X\mid\C]=\E[XY\mid\C]$ 几乎处处成立。右边属于 $L^1$，左边也就可积。</p></details>
 <details class="test"><summary>自测 · 设 X、Y 为两个独立标准正态变量，S = X + Y，求 E[XY | S]</summary><p>令 $D=X-Y$。由线性变换可知 $(S,D)$ 联合正态。两者的协方差为 $\operatorname{Var}X-\operatorname{Var}Y=0$，故相互独立。由于 $\E D^2=2$，有</p>$$\E[XY\mid S]=\tfrac14\E[S^2-D^2\mid S]=\frac{S^2-2}{4}.$$
 <p>缺少联合正态性时，仅凭不相关还无法推出独立。</p></details>
 @@definition|8|11–2|Marked|求解与验证条件均值|怎样求出未知函数？
@@ -333,12 +356,15 @@ $$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
 <figcaption id="quant-caption" aria-live="polite"></figcaption>
 <div class="tiny-action"><button id="boundary">试试 t = 0.50</button><button id="regular">试试 t = 0.42</button></div>
 </figure>
-<details class="proof" open><summary>第二步 · Baby Vervaat 引理，分别证明上下界</summary>
-<p>固定连续点 $t\in(0,1)$，这里讨论的是 $Q_0$ 的连续点，记 $q=Q_0(t)$。弱收敛告诉我们 $F_n$ 在 <em>$F_0$</em> 的连续点处如何收敛。现在要把这些信息转化为对 <em>$Q_n$</em> 的估计。</p>
-<p><b>下界。</b>取 $x\in(q-\varepsilon,q)$，使 $F_0$ 在该点连续。这样的点是稠密的。因为 $x<q$，所以 $F_0(x)<t$，从某项起就有 $F_n(x)<t$，进而 $Q_n(t)>x$。令 $\varepsilon\downarrow0$ 得 $\liminf_n Q_n(t)\ge q$。</p>
-<p><b>上界。</b>略大于 $q$ 的点可能仍在平坦段上，满足 $F_0(y)=t$。为了得到严格不等式，取 $t<s<1$，再取连续点 $y$，要求 $F_0$ 在该点连续，且该点位于 $(Q_0(s),Q_0(s)+\varepsilon)$ 内。于是 $F_0(y)\ge s>t$，故从某项起 $F_n(y)>t$。因此</p>
-$$\limsup_n Q_n(t)\le y<Q_0(s)+\varepsilon.$$
-<p>先令 $\varepsilon\downarrow0$，此时固定 $s$，再令 $s\downarrow t$。由 $Q_0$ 在 $t$ 处连续，得到与下界一致的上界。因此 $Q_n(t)\to Q_0(t)$。</p></details>
+<details class="proof" open><summary>第二步 · Baby Vervaat 引理，一次夹住分位数</summary>
+<p>固定 $Q_0$ 的连续点 $t\in(0,1)$，记 $q=Q_0(t)$。任给 $\varepsilon>0$，由连续性，可取足够靠近 $t$ 的 $s\in(t,1)$ 使 $Q_0(s)<q+\varepsilon$。分布函数至多有可数个跳点，故能选出 $F_0$ 的两个连续点 $a,b$，满足</p>
+$$q-\varepsilon<a<q\le Q_0(s)<b<q+\varepsilon.$$
+<p>由广义逆关系，$F_0(a)<t$ 且 $F_0(b)\ge s>t$。为何要选更高的分位点？仅用广义逆关系，从 $b>q$ 只能读出 $F_0(b)\ge t$。若只有等号，收敛本身无法保证近似值落在 $t$ 的哪一侧。现在两端均为严格不等式，由弱收敛，对充分大的 $n$ 有</p>
+$$\begin{gathered}
+F_n(a)<t<F_n(b)\\
+\Longrightarrow\quad q-\varepsilon<a<Q_n(t)\le b<q+\varepsilon.
+\end{gathered}$$
+<p>故最终 $|Q_n(t)-q|<\varepsilon$，即 $Q_n(t)\to Q_0(t)$。</p></details>
 <h3>第三步 · 为什么是几乎处处收敛？</h3>
 <p>因为 $Q_0$ 单调不减，至多只有可列个不连续点。均匀随机变量 $U$ 落在这些点上的概率为零。因此 $X_n^*=Q_n(U)\to Q_0(U)=X_0^*$ 几乎处处成立。上例中，$Q_n(1/2)=1$ 对每个 $n$ 都成立，而 $Q_0(1/2)=0$。只需一个例外输入，就能否定处处收敛。</p>
 <h3>哪些结论可以带回原概率空间？</h3>

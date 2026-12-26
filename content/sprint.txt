@@ -90,27 +90,35 @@ Fix a sub-$\sigma$-field $\C$.
 \item Let $U,V$ be independent $U(0,1)$ variables, $\C=\sigma(U)$ and $X_n=nU\ind_{\{V\le1/n\}}$. Does a.s. convergence with bounded first absolute moments suffice? What if $X_n\pto X$ and the family is uniformly integrable?
 \end{enumerate}
 %%
-\textbf{(a) Conditional MCT. Identify a candidate.} Suppose $0\le Y_n\uparrow Y$ a.s. Put $M_n=\E[Y_n\mid\C]$. By monotonicity $0\le M_n\le M_{n+1}$ for all $n$ outside a countable union of null sets. Hence $M=\liminf_n M_n$ is $\C$-measurable and $M_n\uparrow M$ a.s. For every $A\in\C$,
+\textbf{(a) Conditional MCT. Take the supremum.} Suppose $0\le Y_n\uparrow Y$ a.s. Set $M_n=\E[Y_n\mid\C]$. By monotonicity, $0\le M_n\le M_{n+1}$ a.s. for each $n$. The union of the countably many exceptional sets is null, so all these inequalities hold together off that set. Define
+\[
+M:=\sup_{n\ge1}\E[Y_n\mid\C]=\sup_{n\ge1}M_n.
+\]
+Each $M_n$ is $\C$-measurable, so their countable supremum is too. An increasing sequence converges to its supremum, hence $M_n\uparrow M$ a.s.
+
+\textbf{Check the defining integrals.} Fix any $A\in\C$. Multiplying by $\ind_A$ preserves nonnegativity and monotonicity for both sequences. Apply ordinary MCT twice, using the definition of $M_n$ in between.
 \[
 \begin{aligned}
 \int_A M\,dP
-&=\lim_n\E[\ind_A M_n]\\
-&=\lim_n\E[\ind_A Y_n]=\int_A Y\,dP.
+&\overset{\mathrm{MCT}}{=}\lim_n\int_A M_n\,dP\\
+&\overset{\mathrm{def}}{=}\lim_n\int_A Y_n\,dP\\
+&\overset{\mathrm{MCT}}{=}\int_A Y\,dP.
 \end{aligned}
 \]
-Multiplication by $\ind_A$ preserves the increasing nonnegative sequences, justifying ordinary MCT in the first and last steps. The middle step uses the definition of $M_n$. Thus $M=\E[Y\mid\C]$ a.s. under the nonnegative definition. If $Y\in L^1$, taking $A=\Omega$ also gives $\E M=\E Y<\infty$. No truncation is required.
+This holds for every $A\in\C$. Measurability and uniqueness now give $\E[Y_n\mid\C]\uparrow M=\E[Y\mid\C]$ a.s., allowing $+\infty$. If $Y\in L^1$, taking $A=\Omega$ also gives $\E M=\E Y<\infty$.
 
-\textbf{(b) Fatou. Create an increasing sequence.} Set $V_m=\inf_{k\ge m}Y_k$ pointwise. Removing early terms can only raise the infimum, so $0\le V_m\uparrow\liminf_n Y_n$. For each $k\ge m$, $V_m\le Y_k$. Monotonicity gives all these countable comparisons a.s. Take the infimum after conditioning, then use (a),
+\textbf{(b) Fatou. Which sequence increases?} Here $Y_n\ge0$ need not be monotone. Set $V_m=\inf_{k\ge m}Y_k$. Dropping the first term of each tail can only raise its infimum, so $0\le V_m\uparrow\liminf_n Y_n$. For every $k\ge m$, $V_m\le Y_k$. By monotonicity these countably many comparisons hold simultaneously a.s. after conditioning, hence
 \[
-\begin{gathered}
-\E[V_m\mid\C]\le\inf_{k\ge m}\E[Y_k\mid\C],\\
+\E[V_m\mid\C]\le\inf_{k\ge m}\E[Y_k\mid\C].
+\]
+Take the supremum over $m$. Use (a) on the left and the definition of the lower limit on the right.
+\[
 \begin{aligned}
 \E[\liminf_n Y_n\mid\C]
-&=\lim_m \E[V_m\mid\C]\\
-&\le\lim_m\inf_{k\ge m}\E[Y_k\mid\C]\\
+&=\sup_m \E[V_m\mid\C]\\
+&\le\sup_m\inf_{k\ge m}\E[Y_k\mid\C]\\
 &=\liminf_n \E[Y_n\mid\C].
 \end{aligned}
-\end{gathered}
 \]
 \textbf{DCT. Use both signs.} Passing to the a.s. limit in $|X_n|\le H$ yields $|X|\le H$, so all variables are integrable. Both $H+X_n$ and $H-X_n$ are nonnegative, with limits $H+X$ and $H-X$. Write $B=\E[H\mid\C]$, $Z_n=\E[X_n\mid\C]$ and $Z=\E[X\mid\C]$. Applying conditional Fatou twice gives
 \[
@@ -123,7 +131,7 @@ Since $\E B=\E H<\infty$, $B$ can be cancelled a.s. Use $\liminf_n(-Z_n)=-\limsu
 \[
 Z\le\liminf_n Z_n\le\limsup_n Z_n\le Z.
 \]
-This proves $Z_n\to Z$ a.s. Moreover $|Z_n-Z|\le2B\in L^1$, so ordinary DCT gives $\E|Z_n-Z|\to0$.
+This proves $Z_n\to Z$ a.s. By conditional Jensen, $|Z_n-Z|\le\E[|X_n-X|\mid\C]\le2B\in L^1$, so ordinary DCT gives $\E|Z_n-Z|\to0$.
 
 \textbf{(c) Why a uniform first-moment bound fails.} For $V>0$, the inequality $1/n<V$ eventually holds, so $X_n\to0$ a.s. But $U$ is known given $\C$ and $V$ is independent of $\C$. Therefore
 \[
@@ -148,7 +156,7 @@ Thus this family fails the UI tail test.
 \]
 This proves $L^1$ convergence, hence convergence in probability. To see why a.s. convergence can fail even for bounded variables, take events $A_n$ independent with $P(A_n)=1/n$ and condition on $\sigma(A_1,A_2,\ldots)$. Each $\ind_{A_n}$ is its own conditional expectation. It converges in probability to zero, yet Borel–Cantelli II gives infinitely many ones a.s.
 %%
-For MCT, check measurability and test every $A\in\C$. For Fatou, the tail infima are monotone. For DCT, ask which two nonnegative sequences give opposite inequalities.
+For MCT, take the countable supremum and test every $A\in\C$. For Fatou, the tail infima are monotone. For DCT, ask which two nonnegative sequences give opposite inequalities.
 %%
 Lecture 8 p. 15, Lecture 5 pp. 9–11 and HW6 Q2. The earlier Fatou quiz and the midterm MCT counterexample make a proof followed by a failed hypothesis particularly worth practising.
 %%
