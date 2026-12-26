@@ -388,7 +388,7 @@ Can we always set $C_2=1$?
 平方时，逐点估计中的系数总能取一吗？
 No. For $x=y=1$, the squared sum is four while the sum of squares is two.
 不能。取两个数都为一，和的平方为四，平方和仅为二。
-@@integral|Fubini and Tonelli theorems|Fubini 和 Tonelli 定理|F|yes|tails,dom,density|Homework#hw8-1
+@@integral|Fubini and Tonelli theorems|Fubini 和 Tonelli 定理|F|yes|tails,dom,density,g-integration|Homework#hw8-1
 Check the sign before changing the order
 交换积分次序前先看正负
 For a jointly measurable $f\ge0$ on a product of two $\sigma$-finite measure spaces, Tonelli allows either order, even with infinite value.\[\int\!\left(\int f(x,y)\,d\nu(y)\right)d\mu(x)=\int\!\left(\int f(x,y)\,d\mu(x)\right)d\nu(y).\]

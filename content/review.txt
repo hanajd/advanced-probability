@@ -282,11 +282,31 @@ $$\int_A M\,dP=\int_A X\,dP\qquad(A\in\C).$$
 $$\E[X\mid\sigma(A_i:i\ge1)]
 =\sum_{i:P(A_i)>0}\ind_{A_i}\frac{\E[X\ind_{A_i}]}{P(A_i)}.$$
 <p>Set the value to zero on null cells. For a joint density, the corresponding version at $f_Y(y)>0$ is $g(y)=\int x f_{X,Y}(x,y)\,dx/f_Y(y)$ wherever the absolute integral is finite. The event average $\E[X\mid A]$ is a number for $P(A)>0$. The variable $\E[X\mid\C]$ combines predictions across observations.</p>
-@@integration|7|11–6|Bridge|Integrating a kernel|What justifies the iterated integral?
+@@integration|7|13–6|Bridge|Fubini and probability kernels|What justifies the iterated integral?
 <p class="lead">The product-space result explains the formula used on page 19. A marginal law and a conditional law specify how to integrate over each coordinate.</p>
 <p>For real $X,Y$ and $K(x,B)=P(Y\in B\mid X=x)$, the rectangle identity gives $P(X\in A,Y\in B)=\int_A K(x,B)\,dF_X(x)$. Consequently for nonnegative or absolutely integrable Borel $h$,</p>
 $$\E h(X,Y)=\int\left(\int h(x,y)\,K(x,dy)\right)dF_X(x).$$
 <p>To prove it, check rectangle indicators, pass to bounded measurable functions by the functional monotone class theorem, then use MCT and split signs when valid. For the conditional version, repeat with $\ind_A(x)h(x,y)$ for every observed event. This last test is what identifies the inner integral as a conditional expectation.</p>
+<div class="note"><strong>Which theorem does what?</strong> The functional monotone class theorem extends the formula from rectangle indicators to bounded measurable functions. The monotone convergence theorem (MCT) justifies each increasing limit of integrals.</div>
+<details class="proof"><summary>Proof of Fubini · Lecture 7, pp. 11–13</summary>
+<p><b>1. State the identity.</b> Let $P$ be the joint law from Lecture 7 with first marginal $P_1$ and transition kernel $K=P_{2\mid1}$. For a bounded measurable function $f$, put</p>
+$$g(\omega_1)=\int_{\Omega_2} f(\omega_1,\omega_2)\,K(\omega_1,d\omega_2).$$
+<p>Let $\mathcal H$ consist of bounded measurable $f$ for which $g$ is $\mathcal A_1$-measurable and the following identity holds.</p>
+$$\int_{\Omega_1\times\Omega_2} f\,dP=\int_{\Omega_1}g\,dP_1.\qquad(*)$$
+<p><b>2. Start with rectangles.</b> For $f=I_{A_1\times A_2}$, the inner integral is $g(\omega_1)=I_{A_1}(\omega_1)K(\omega_1,A_2)$, which is measurable. By the defining rectangle identity,</p>
+$$\int g\,dP_1=\int_{A_1} K(\omega_1,A_2)\,dP_1(\omega_1)=P(A_1\times A_2).$$
+<p>Thus every rectangle indicator belongs to $\mathcal H$, including the constant one. Linearity of both integrals makes $\mathcal H$ a vector space.</p>
+<p><b>3. Verify closure using MCT.</b> Take $f_n\in\mathcal H$ with $0\le f_n\uparrow f$ and $f$ bounded. Denote the corresponding inner integrals by $g_n$. At each fixed $\omega_1$, MCT in the second variable gives</p>
+$$g_n(\omega_1)\uparrow g(\omega_1).$$
+<p>Thus $g$ is measurable. Apply MCT to the joint integral and to the outer integral. The middle equality holds because each $f_n$ satisfies $(*)$.</p>
+$$\begin{aligned}
+\int f\,dP&=\lim_n\int f_n\,dP\\
+&=\lim_n\int g_n\,dP_1=\int g\,dP_1.
+\end{aligned}$$
+<p><b>4. Extend the identity.</b> Rectangles form a $\pi$-system generating $\mathcal A_1\otimes\mathcal A_2$. The functional monotone class theorem now puts every bounded measurable $f$ in $\mathcal H$. For any nonnegative measurable $f$, take $f\wedge n\uparrow f$ and repeat the MCT argument. Infinite integrals are allowed.</p>
+<p><b>5. Get both orders.</b> For $P=P_1\otimes P_2$, set $K(\omega_1,\cdot)=P_2(\cdot)$. Interchanging the coordinates yields the other iterated integral. Both equal the joint integral. For signed $f$ with $\int |f|\,dP<\infty$, apply the nonnegative case to $f^+$ and $f^-$ separately and subtract. Both integrals are finite, so this avoids $\infty-\infty$.</p>
+<p><b>HW 8.1.</b> For $X\ge0$ and $p>0$, the integrand $p t^{p-1}I_{\{X>t\}}$ on $t>0$ is nonnegative. Tonelli applies even if $\E[X^p]=\infty$. To work only with finite measures, first integrate over $(0,M]$ and then let $M\uparrow\infty$ by MCT.</p>
+</details>
 <details class="test"><summary>Self-test · When is a marginal law enough for the inner integral?</summary><p>If $X,Y$ are independent, $K(x,dy)=P_Y(dy)$ is valid. In general the kernel must depend on the observation. For $Y=X$ the kernel is $\delta_x$, so $\E[(X-Y)^2\mid X]=0$. Replacing it with a marginal would incorrectly average against a fresh independent draw.</p></details>
 @@skorokhod|6|3–11|Core|Skorokhod’s theorem|Can weak convergence become pathwise convergence?
 <p class="lead">Yes, if you may construct new random variables with the same individual distributions. The freedom to change their dependence is the point of the construction.</p>

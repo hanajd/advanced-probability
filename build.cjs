@@ -39,7 +39,10 @@ for(const key of ['sprint','quick','homework']){
   const id=prefix[key]+n.replace('.','-'), cards=(refs[id]||'').split(' ').filter(Boolean);
   const see=[...cards,'g-'+topic,...bank.split(' ').map(k=>'q-'+k),...(hw?hw.split(' ').map(toHW):[])];
   if(key!=='homework')see.push((key==='quick'?'p':'r')+(special||n));
-  add(id,key,{name:[en,cn],no:n,topic,level,warning:key==='homework'&&special||'',parts:A.map((t,i)=>pair(t,B[i])),see});
+  const parts=A.map((t,i)=>pair(t,B[i]));
+  if(key==='homework')assert([2,3].includes(parts.length),id);
+  const correction=key==='homework'&&parts.length===3?parts.pop():undefined;
+  add(id,key,{name:[en,cn],no:n,topic,level,correction,parts,see});
  }
 }
 for(const [[slug,lecture,pp,level,en,h],[,,,,cn,ch],a,b] of byId(blocks('review'),blocks('review',true))){
@@ -91,6 +94,7 @@ for(const p of Object.values(pages)){
  p.heading=p.name.map(annotate);
  if(['hw6-2','q-A8.2'].includes(p.id))p.worked=p.parts[1].map(annotate);
  if(originals[p.id])p.printed=originals[p.id].map(annotate);
+ if(p.correction)assert(p.printed&&p.tab==='homework',p.id);
 }
 for(const q of quizzes)q.prompt=q.q.map((s,i)=>prepare({id:'test-'+q.topic},s,i));
 const data={pages,names,groups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:prepare({id:'diagnose'},content('diagnostic.html'),0)};

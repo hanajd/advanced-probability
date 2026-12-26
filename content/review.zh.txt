@@ -282,11 +282,31 @@ $$\int_A M\,dP=\int_A X\,dP\qquad(A\in\C).$$
 $$\E[X\mid\sigma(A_i:i\ge1)]
 =\sum_{i:P(A_i)>0}\ind_{A_i}\frac{\E[X\ind_{A_i}]}{P(A_i)}.$$
 <p>在零概率分块上取零。若存在联合密度，给定观测值 $f_Y(y)>0$ 时，相应的版本为 $g(y)=\int x f_{X,Y}(x,y)\,dx/f_Y(y)$，这里要求绝对值积分有限。事件平均值 $\E[X\mid A]$ 在 $P(A)>0$ 时是一个数。随机变量 $\E[X\mid\C]$ 则把不同观测值对应的预测组合在一起。</p>
-@@integration|7|11–6|Bridge|对概率核积分|为什么可以写成累次积分？
+@@integration|7|13–6|Bridge|Fubini 定理与概率核|为什么可以写成累次积分？
 <p class="lead">乘积空间上的结论解释了第 19 页使用的公式。边缘分布和条件分布共同规定了如何分别对两个坐标积分。</p>
 <p>设 $X,Y$ 为实随机变量，令 $K(x,B)=P(Y\in B\mid X=x)$，由矩形上的恒等式得 $P(X\in A,Y\in B)=\int_A K(x,B)\,dF_X(x)$。因此，对非负或绝对可积的 Borel 函数 $h$，有</p>
 $$\E h(X,Y)=\int\left(\int h(x,y)\,K(x,dy)\right)dF_X(x).$$
 <p>先检验矩形示性函数，借助函数型单调类定理推广到有界可测函数，再用单调收敛定理处理非负情形，可积时分解正负部。要证明条件期望形式，对每个可观测事件改用 $\ind_A(x)h(x,y)$ 重复上述步骤。正是最后这个检验说明内层积分给出了条件期望。</p>
+<div class="note"><strong>这里用了两个定理。</strong> 函数型单调类定理负责从矩形示性函数推广到一般有界可测函数。单调收敛定理（MCT）负责证明递增取极限后，积分等式依然成立。</div>
+<details class="proof"><summary>Fubini 的证明 · 第 7 讲第 11–13 页</summary>
+<p><b>1. 写清要证明的等式。</b> 设 $P$ 是第 7 讲构造的联合分布，第一边缘分布为 $P_1$，转移核为 $K=P_{2\mid1}$。对有界可测函数 $f$，记</p>
+$$g(\omega_1)=\int_{\Omega_2} f(\omega_1,\omega_2)\,K(\omega_1,d\omega_2).$$
+<p>定义函数类 $\mathcal H$，收集所有满足以下两点的有界可测函数 $f$。第一，$g$ 对 $\mathcal A_1$ 可测。第二，下面的等式成立。</p>
+$$\int_{\Omega_1\times\Omega_2} f\,dP=\int_{\Omega_1}g\,dP_1.\qquad(*)$$
+<p><b>2. 先验证矩形。</b> 取 $f=I_{A_1\times A_2}$，内层积分就是 $g(\omega_1)=I_{A_1}(\omega_1)K(\omega_1,A_2)$，由概率核的定义可知它可测。再用矩形上概率的定义，</p>
+$$\int g\,dP_1=\int_{A_1} K(\omega_1,A_2)\,dP_1(\omega_1)=P(A_1\times A_2).$$
+<p>因此所有矩形的示性函数都属于 $\mathcal H$，其中包括常数函数 1。两边积分都满足线性，所以 $\mathcal H$ 是向量空间。</p>
+<p><b>3. 用 MCT 验证对单调极限封闭。</b> 取 $f_n\in\mathcal H$，满足 $0\le f_n\uparrow f$ 且 $f$ 有界。对应的内层积分记为 $g_n$。固定 $\omega_1$，在第二个变量上用 MCT 得</p>
+$$g_n(\omega_1)\uparrow g(\omega_1).$$
+<p>所以 $g$ 可测。再对联合积分和外层积分分别用 MCT。中间的等号来自每个 $f_n$ 都满足 $(*)$。</p>
+$$\begin{aligned}
+\int f\,dP&=\lim_n\int f_n\,dP\\
+&=\lim_n\int g_n\,dP_1=\int g\,dP_1.
+\end{aligned}$$
+<p><b>4. 推广到一般函数。</b> 矩形构成 $\pi$ 系统，并生成 $\mathcal A_1\otimes\mathcal A_2$。现在用函数型单调类定理，得到所有有界可测函数 $f$ 都在 $\mathcal H$ 中。若 $f$ 非负可测，取 $f\wedge n\uparrow f$，重复上面的 MCT 论证即可，此时允许积分为无穷。</p>
+<p><b>5. 得到两种积分次序。</b> 对乘积测度 $P=P_1\otimes P_2$，取 $K(\omega_1,\cdot)=P_2(\cdot)$。交换两个坐标，再做一次，两种累次积分就都等于联合积分。若 $f$ 有正有负且 $\int |f|\,dP<\infty$，分别处理 $f^+$ 和 $f^-$ 再相减。两者积分都有限，因而不会出现 $\infty-\infty$。</p>
+<p><b>应用到 HW 8.1。</b> 当 $X\ge0$ 且 $p>0$ 时，被积函数 $p t^{p-1}I_{\{X>t\}}$ 在 $t>0$ 上非负。即使 $\E[X^p]=\infty$，也可用 Tonelli 换序。若只用有限测度的结论，可先在 $(0,M]$ 上积分，再用 MCT 令 $M\uparrow\infty$。</p>
+</details>
 <details class="test"><summary>自测 · 何时内层积分只用边缘分布就够了？</summary><p>若 $X,Y$ 独立，可取 $K(x,dy)=P_Y(dy)$。一般情况下，核需随观测值而定。例如 $Y=X$ 时，核为 $\delta_x$，所以 $\E[(X-Y)^2\mid X]=0$。若换成边缘分布，就相当于错误地用另一次独立抽样的结果来求平均。</p></details>
 @@skorokhod|6|3–11|Core|Skorokhod 表示定理|能把弱收敛变成逐路径收敛吗？
 <p class="lead">可以，前提是允许重新构造各自分布不变的随机变量。构造的关键在于可以改变它们之间的依赖关系。</p>

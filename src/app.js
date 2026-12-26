@@ -152,10 +152,12 @@ function detail(a,b,open=false,cls=''){return '<details class="'+cls+'"'+(open?'
 function prov(p){return p.source?'<p class="source">'+(p.no.startsWith('T')?Z('依据 ','Adapted from '):'')+math(p.source)+'</p>':''}
 function origin(p){
  const hw=p.tab==='homework',bank=p.tab==='bank';
- const kind=hw?Z('作业整理版','Homework · restated'):bank?(p.no.startsWith('T')?Z('定理改编','Adapted from theory'):Z('公开习题转述','Exercise · restated')):p.printed?Z('小测拓展','Quiz extension'):p.tab==='quick'?Z('自测','Recall'):Z('综合练习','Practice');
+ const kind=p.correction?Z('作业 · 已勘误','Homework · corrected'):hw?Z('作业整理版','Homework · restated'):bank?(p.no.startsWith('T')?Z('定理改编','Adapted from theory'):Z('公开习题转述','Exercise · restated')):p.printed?Z('小测拓展','Quiz extension'):p.tab==='quick'?Z('自测','Recall'):Z('综合练习','Practice');
  const source=p.source?' · '+math(p.source):'';
  const note='<div class="origin"><span>'+kind+source+'</span><span class="termTip">'+icon('book')+Z('点虚线处查卡片','Dotted terms open cards')+'</span></div>';
- const printed=p.printed?detail(hw?Z('对照英文原题','Compare original wording'):Z('对照小测题面（回忆版）','Compare recalled quiz'),'<div class="printed">'+math(loc(p.printed))+'</div>',false,'original'):'';
+ const compareLabel=p.correction?Z('查看勘误与英文原题','See corrections and original wording'):hw?Z('对照英文原题','Compare original wording'):Z('对照小测题面（回忆版）','Compare recalled quiz');
+ const correction=p.correction?'<p class="contrast">'+math(loc(p.correction))+'</p>':'';
+ const printed=p.printed?detail(compareLabel,correction+'<div class="printed">'+math(loc(p.printed))+'</div>',false,'original'):'';
  return note+printed;
 }
 function distinction(p){
@@ -172,11 +174,10 @@ function exercise(p){
  detail(icon('list')+Z(quick?'核对答案':'查看分步解析',quick?'Check answer':'Show worked solution'),distinction(p)+math(loc(p.worked||p.parts[1]))+more,view[p.id]??quick,'answer');
 }
 const levelNames={P1:['Core','核心'],P2:['Standard','常规'],P3:['Optional','拓展'],Short:['Quick','快练'],Extra:['Reserve','备选'],Core:['Core','核心'],Standard:['Standard','常规'],Marked:['Marked','重点'],Bridge:['Bridge','衔接']};
-const warnings={'Check wording':['Check wording','题意辨析'],'Check notation':['Check notation','注意记号'],'Check denominator':['Check denominator','核对分母']};
 function pageBody(p){
  const quick=p.tab==='quick',sprint=p.tab==='sprint',guide=p.tab==='guide',cls=p.tab;
  const sub=group(p)||loc(codes[p.tab]);
- const meta='<div class="meta"><span>'+esc(sub)+'</span>'+(p.level?'<span class="badge">'+loc(levelNames[p.level])+'</span>':'')+(p.warning?'<span class="warn">'+loc(warnings[p.warning])+'</span>':'')+(sprint&&minutes(p.no)?'<span class="time">'+icon('clock')+minutes(p.no)+Z(' 分钟',' min')+'</span>':'')+'</div>';
+ const meta='<div class="meta"><span>'+esc(sub)+'</span>'+(p.level?'<span class="badge">'+loc(levelNames[p.level])+'</span>':'')+(sprint&&minutes(p.no)?'<span class="time">'+icon('clock')+minutes(p.no)+Z(' 分钟',' min')+'</span>':'')+'</div>';
  const content=guide?'<p class="lead">'+math(loc(p.lead))+'</p><div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):exercise(p);
  return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+content;
 }

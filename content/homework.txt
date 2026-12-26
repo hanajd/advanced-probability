@@ -47,7 +47,7 @@ The rightmost bound works for every event at once. Taking the supremum gives $d_
 \end{aligned}
 \]
 Hence $d_n\to0$ forces $\E|X_n-X|\to0$. Uniformity is what permits the events to change with $n$. The same sign-set argument proves uniqueness of a conditional expectation when both candidates are measurable for the testing field.
-@@6.1|A constant Bernoulli sequence|modes|A8.10|Core|Check wording
+@@6.1|A constant Bernoulli sequence|modes|A8.10|Core
 Suppose $X$ and $Y$ are i.i.d. $\operatorname{Bern}(p)$, i.e.,
 \[
 P(X=1)=p=1-P(X=0),\qquad 0<p<1.
@@ -55,7 +55,7 @@ P(X=1)=p=1-P(X=0),\qquad 0<p<1.
 Let $X_n=Y$ for $n\ge1$. Show that
 \begin{enumerate}[label=(\roman*)]
 \item $X_n\dto X$ as $n\to\infty$.
-\item $\{X_n\}$ does not converge in probability.
+\item $X_n$ does not converge in probability to $X$.
 \end{enumerate}
 %%
 \textbf{(i) Distribution.} Since $Y$ and $X$ have the same law, for every real $t$,
@@ -64,7 +64,7 @@ P(X_n\le t)=P(Y\le t)=P(X\le t).
 \]
 In particular the CDFs converge at every continuity point of the target CDF.
 
-\textbf{(ii) What the statement can mean.} The printed assertion without a target is false. Every $X_n$ equals $Y$, so the sequence converges almost surely and in probability to $Y$. The natural corrected assertion is that it fails to converge in probability \emph{to the specified variable $X$}.
+\textbf{(ii) Test the distance to $X$.} Since $X_n=Y$ for every $n$, the sequence converges almost surely and in probability to $Y$. To check convergence in probability to $X$, consider $P(|Y-X|>\varepsilon)$.
 
 For $0<\varepsilon<1$, the difference exceeds $\varepsilon$ precisely when the two Bernoulli outcomes differ. Independence gives
 \[
@@ -75,6 +75,8 @@ P(|X_n-X|>\varepsilon)
 \end{aligned}
 \]
 This positive number does not shrink with $n$. Equal laws alone give no control of the difference on this probability space.
+%%
+Part (ii) omits the target of convergence. The exercise specifies convergence in probability to $X$.
 @@6.2|Rare spikes and three modes of convergence|modes|A8.2|Core
 Let $\{X_n,n\ge1\}$ be a sequence of random variables on a probability space satisfying
 \[
@@ -173,14 +175,28 @@ L_n(\varepsilon)=B_n^{-2}\sum_{k=1}^n
 \]
 The assumption gives $L_n(\varepsilon)\to0$ for every fixed $\varepsilon>0$.
 
-\textbf{(i) A large maximum requires a large summand.} Apply the union bound. On $\{|Z_k|\ge\varepsilon B_n\}$ we have $1\le Z_k^2/(\varepsilon^2 B_n^2)$. Hence
+\textbf{(i) Express the maximum event as a union.} Fix $\varepsilon>0$ and set $A_{n,k}=\{|Z_k|\ge\varepsilon B_n\}$. The maximum reaches the threshold exactly when at least one term does. This gives the equality below. The union bound then gives the inequality.
 \[
 \begin{aligned}
-P\!\left(\max_{k\le n}|Z_k|/B_n>\varepsilon\right)
-&\le\sum_{k=1}^n P(|Z_k|\ge\varepsilon B_n)\\
-&\le\varepsilon^{-2}L_n(\varepsilon)\longrightarrow0.
+P\!\left(\max_{1\le k\le n}\frac{|Z_k|}{B_n}\ge\varepsilon\right)
+&=P\!\left(\bigcup_{k=1}^n A_{n,k}\right)\\
+&\le\sum_{k=1}^n P(A_{n,k}).
 \end{aligned}
 \]
+On $A_{n,k}$ we have $Z_k^2\ge\varepsilon^2 B_n^2$. On the complement both sides of the next inequality vanish. Thus
+\[
+I_{A_{n,k}}\le\frac{Z_k^2}{\varepsilon^2 B_n^2}I_{A_{n,k}}.
+\]
+Take expectations and sum over $k$. Keeping the tail indicator gives the Lindeberg expression,
+\[
+\begin{aligned}
+\sum_{k=1}^n P(A_{n,k})
+&\le\frac{1}{\varepsilon^2 B_n^2}\sum_{k=1}^n\E[Z_k^2 I_{A_{n,k}}]\\
+&=\frac{L_n(\varepsilon)}{\varepsilon^2}\longrightarrow0.
+\end{aligned}
+\]
+Dropping the indicator would give the ordinary Chebyshev bound $1/\varepsilon^2$ after summing. That bound does not vanish.
+
 \textbf{(ii) Split a single variance before taking the maximum.} On the small part $Z_k^2/B_n^2<\varepsilon^2$. The remaining term is bounded by the sum of all nonnegative tail terms.
 \[
 \begin{aligned}
@@ -189,17 +205,19 @@ P\!\left(\max_{k\le n}|Z_k|/B_n>\varepsilon\right)
 &\le \varepsilon^2+L_n(\varepsilon).
 \end{aligned}
 \]
-This bound works for each $k\le n$. Take the maximum, then $\limsup_n$, then $\varepsilon\downarrow0$. Nonnegativity gives the required limit. Independence is used later for the CLT. These two bounds themselves require only the moment assumptions.
-@@7.2|From Lyapunov to Lindeberg|moments|A9.17|Standard|Check notation
-Continue with Q1. Suppose there exists $\delta>0$ such that
+The bound is uniform in $k$. Take the maximum and then the upper limit,
+\[
+0\le\limsup_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}\le\varepsilon^2.
+\]
+Let $\varepsilon\downarrow0$ to obtain the desired limit. Independence is used later for the CLT. These two bounds themselves require only the moment assumptions.
+@@7.2|From Lyapunov to Lindeberg|moments|A9.17|Standard
+Let $X_k$ be independent with $\E X_k=a_k$, $\Var(X_k)=\sigma_k^2$, and $B_n^2=\sum_{k=1}^n\sigma_k^2$. Assume $B_n>0$ for all sufficiently large $n$. Suppose there is a $\delta>0$ such that $\E|X_k|^{2+\delta}<\infty$ for every $k$ and the Lyapunov condition holds,
 \[
 \lim_{n\to\infty}\frac{1}{B_n^{2+\delta}}\sum_{k=1}^n
 \E|X_k-a_k|^{2+\delta}=0.\qquad(0.1)
 \]
-and assume $\E X_n^{2+\delta}<\infty$ for all $n$. Show that (0.1) implies the Lindeberg condition.
+Prove that the Lindeberg condition of HW 7.1 holds for every $\varepsilon>0$.
 %%
-\textbf{Moment convention.} The extra assumption is printed without absolute values. For negative values of $X_n$ and general real $\delta$, that power may fail to be real-valued. The proof uses the absolute centered moments displayed in (0.1).
-
 \textbf{Convert the tail restriction into a power.} Fix $\varepsilon>0$ and write $Z_k=X_k-a_k$. On the event $\{|Z_k|\ge\varepsilon B_n\}$, $(|Z_k|/(\varepsilon B_n))^\delta\ge1$. Thus, on the entire space,
 \[
 Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}\le
@@ -207,48 +225,46 @@ Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}\le
 \]
 \textbf{Sum with the required normalization.} Taking expectations, summing over $k$, and dividing by $B_n^2$ gives
 \[
-0\le L_n(\varepsilon)\le
-\varepsilon^{-\delta}\frac{\sum_{k=1}^n\E|Z_k|^{2+\delta}}{B_n^{2+\delta}}
-\longrightarrow0.
+\begin{aligned}
+L_n(\varepsilon)&:=\frac{1}{B_n^2}\sum_{k=1}^n\E[Z_k^2 I_{\{|Z_k|\ge\varepsilon B_n\}}]\\
+&\le\varepsilon^{-\delta}\frac{\sum_{k=1}^n\E|Z_k|^{2+\delta}}{B_n^{2+\delta}}\longrightarrow0.
+\end{aligned}
 \]
 The factor $\varepsilon^{-\delta}$ is constant in $n$. Since the argument holds for every $\varepsilon>0$, this proves Lindeberg.
-@@7.3|Normalizing a sum of independent uniforms|moments|A9.4|Standard|Check denominator
-Let $\{X_n,n\ge1\}$ be independent with $X_n\sim U(-\sqrt n,\sqrt n)$. Let $S_n=\sum_{k=1}X_k$. Use Q2 to show that
+%%
+The original moment assumption omits absolute values. For general $\delta>0$, the power of a negative value may be undefined over the reals. We use $\E|X_k|^{2+\delta}<\infty$.
+@@7.3|Normalizing a sum of independent uniforms|moments|A9.4|Standard
+Let $\{X_n,n\ge1\}$ be independent with $X_n\sim U(-\sqrt n,\sqrt n)$. Let $S_n=\sum_{k=1}^{n}X_k$. Use the Lyapunov criterion from HW 7.2 to show that
 \[
-\frac{S_n-\E S_n}{\Var S_n}\dto N(0,1).
+\frac{S_n-\E[S_n]}{\sqrt{\Var(S_n)}}\dto N(0,1).
 \]
 %%
-\textbf{Read the normalization carefully.} The printed sum has no upper index. We use $S_n=\sum_{k=1}^n X_k$. The claimed limit with the printed variance denominator is false. First compute what it actually gives, then prove the standard CLT.
-
-\textbf{Find the variance scale.} Symmetry gives $\E X_k=0$ and, for $r>0$,
+\textbf{Step 1. Compute the mean and variance.} By symmetry $\E X_k=0$, hence $\E S_n=0$. Integrating the uniform density gives, for $r>0$,
 \[
 \E|X_k|^r=\frac{1}{\sqrt k}\int_0^{\sqrt k}x^r\,dx
 =\frac{k^{r/2}}{r+1}.
 \]
-With $r=2$ and independence we obtain
+For $r=2$ this gives $\Var(X_k)=k/3$. Independence allows the variances to add,
 \[
-B_n^2=\Var S_n=\sum_{k=1}^n\frac{k}{3}=\frac{n(n+1)}6.
+B_n^2=\Var(S_n)=\sum_{k=1}^n\frac{k}{3}=\frac{n(n+1)}6.
 \]
-\textbf{Evaluate the printed expression.} Squaring its denominator gives $B_n^4$, so
-\[
-\E\left[\left(\frac{S_n-\E S_n}{\Var S_n}\right)^2\right]
-=\frac{B_n^2}{B_n^4}=\frac{6}{n(n+1)}\to0.
-\]
-It converges in $L^2$, hence in probability and in distribution, to zero.
+The standard deviation is therefore $B_n=\sqrt{n(n+1)/6}$. To check the scale, $\Var(S_n/B_n)=1$, whereas $\Var(S_n/B_n^2)=1/B_n^2\to0$. Since the mean is zero, the latter ratio tends to zero in $L^2$.
 
-\textbf{Prove the corrected limit using Q2.} Choose $\delta=2$. The fourth moment is $k^2/5$. The Lyapunov ratio equals
+\textbf{Step 2. Verify the Lyapunov condition.} Choose $\delta=2$ so that a fourth moment suffices. Substitution of $r=4$ gives $\E|X_k|^4=k^2/5$. Since $\E X_k=0$, the Lyapunov ratio is
 \[
 \begin{aligned}
-\frac{\sum_{k=1}^n\E|X_k|^4}{B_n^4}
-&=\frac{n(n+1)(2n+1)/30}{n^2(n+1)^2/36}\\
+\frac{\sum_{k=1}^n\E|X_k-\E X_k|^4}{B_n^4}
+&=\frac{\sum_{k=1}^n k^2/5}{[n(n+1)/6]^2}\\
 &=\frac{6(2n+1)}{5n(n+1)}\to0.
 \end{aligned}
 \]
-Q2 now gives Lindeberg. The independent-sum CLT yields
+\textbf{Step 3. Apply the central limit theorem.} HW 7.2 gives the Lindeberg condition. The variables are independent, so the Lindeberg central limit theorem yields
 \[
-\boxed{\frac{S_n-\E S_n}{\sqrt{\Var S_n}}
+\boxed{\frac{S_n-\E[S_n]}{\sqrt{\Var(S_n)}}
 =\sqrt{\frac6{n(n+1)}}\,S_n\dto N(0,1).}
 \]
+%%
+The original below omits the upper limit $n$ and divides by the variance. The exercise restores $n$ and divides by the standard deviation $\sqrt{\Var(S_n)}$.
 @@8.1|The tail integral formula|integration|A5.22|Core
 For any nonnegative random variable $X$ and $p>0$, use Fubini’s theorem to show that
 \[

@@ -68,6 +68,23 @@ assert.equal(courseMath('d\\mu/d\\lambda'),'d\\mu/d\\lambda');
 assert.equal(db.macros['\\C'],'\\mathcal C');
 for(const [macro,value] of Object.entries({'\\E':'E','\\Pp':'P','\\ind':'I'}))assert.equal(db.macros[macro],value);
 const expand=s=>s.replace(/⟪(\d+)⟫/g,(_,i)=>db.formulas[i][0]);
+// Only the comparison fold may reproduce a known misprint. The reader and
+// the paper exporter both consume the corrected prompt from parts[0].
+for(const id of ['hw6-1','hw7-2','hw7-3']){
+ const p=db.pages[id];
+ assert(p.correction?.length===2&&p.correction.every(s=>s.trim()),id);
+ assert.equal(p.parts.length,2,id);
+}
+for(const i of [0,1]){
+ const part=(id,n=0)=>expand(db.pages[id].parts[n][i]);
+ assert(part('hw6-1').includes(i?'不依概率收敛到 X':'does not converge in probability to X'));
+ assert(part('hw7-1',1).includes('\\bigcup_{k=1}^n A_{n,k}'));
+ assert(part('hw7-2').includes('\\E|X_k|^{2+\\delta}<\\infty'));
+ assert(part('hw7-3').includes('S_n=\\sum_{k=1}^{n}X_k'));
+ assert(part('hw7-3').includes('\\frac{S_n-\\E[S_n]}{\\sqrt{\\Var(S_n)}}\\dto N(0,1)'));
+ assert(part('hw7-3',1).includes('\\frac{6(2n+1)}{5n(n+1)}\\to0'));
+ assert(expand(db.pages['hw7-3'].printed[i]).includes('\\frac{S_n-\\E S_n}{\\Var S_n}'));
+}
 const uiTail='\\sup_{i\\in I}\\E\\!\\left[|X_i|\\,I_{\\{|X_i|>a\\}}\\right]\\xrightarrow{a\\to\\infty}0';
 for(const s of [...db.pages.ui.parts[1],...db.pages['g-vitali'].body])assert(expand(s).includes(uiTail));
 for(const s of db.pages['uniform-events'].parts[1])assert(expand(s).includes('\\sup_{A\\in\\A}'));
