@@ -47,7 +47,7 @@ Hölder 控制乘积，要求 $p,q>1$、$1/p+1/q=1$。Minkowski 控制和，要�
 %%
 对实随机变量 $X_n\dto X$，所有分位数使用同一个 $U\sim U(0,1)$，
 @1@
-在 $Q_F$ 的连续点上分位数收敛。副本保留各自的分布。对有界连续的 $f$ 在新空间上用 DCT，得 $\E f(X_n)\to\E f(X)$。若有 UI，则可在新空间用 Vitali，得到 $\E X_n\to\E X$。
+在 $F^{\leftarrow}$ 的连续点上分位数收敛。副本保留各自的分布。对有界连续的 $f$ 在新空间上用 DCT，得 $\E f(X_n)\to\E f(X)$。若有 UI，则可在新空间用 Vitali，得到 $\E X_n\to\E X$。
 
 \textbf{不能直接传回原配对。} $\E|X_n-X|$ 依赖联合分布。即使 $X$ 为等概率正负号且 $Y_n=X/n\to0$ a.s.，仍有 $\E[X\mid Y_n]=X$，而 $\E[X\mid0]=0$。此例中变化的是条件信息集。
 @@6|收敛关系、UI 和反例
@@ -58,7 +58,7 @@ Hölder 控制乘积，要求 $p,q>1$、$1/p+1/q=1$。Minkowski 控制和，要�
 \[
 X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{且 }\{|X_n|^p\}\text{ 一致可积}.
 \]
-第 5 讲第 9 页。设 $\{X_i:i\in I\}\subset L^1$，一致可积的定义为\[\lim_{a\to\infty}\sup_{i\in I}\E[|X_i|I_{\{|X_i|>a\}}]=0.\]
+第 5 讲第 9 页。设 $\{X_i:i\in I\}\subset L^1$，一致可积的定义为\[\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]\xrightarrow{a\to\infty}0.\]
 
 \textbf{依分布不推依概率。} 取独立同分布的两个等概率正负号 $X,Y$，令 $X_n=Y$，它不依概率趋于 $X$。常数极限例外，$X_n\dto c$ 推出 $X_n\pto c$。
 

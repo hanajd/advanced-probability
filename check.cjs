@@ -28,6 +28,9 @@ for(const m of source.replaceAll('\\"','"').matchAll(/data-card="([^"]+)"/g))ass
 assert.equal(list.filter(x=>x.printed).length,14);
 assert(list.filter(x=>x.tab==='homework').every(x=>x.printed));
 assert(db.pages.p3.printed&&db.pages.p6.printed);
+for(const field of ['heading','prompt','printed'])for(const t of db.pages['hw5-2'][field]){
+ assert(t.includes('data-card="uniform-events"')&&!t.includes('data-card="cdf"'),'HW 5.2 '+field);
+}
 assert(!db.pages['hw6-2'].parts[0].some(q=>/independen|独立/i.test(q)));
 assert(db.pages['q-A8.2'].parts[0].every(q=>/independen|独立/i.test(q)));
 assert(!db.pages['q-A6.5'].parts[0].some(q=>/Recall:|回顾定义/.test(q)));
@@ -54,7 +57,23 @@ for(const d of ['src','content'])for(const n of fs.readdirSync(d)){
 }
 const frame=html.replace(/<script>[\s\S]*?<\/script>/g,'');
 assert(!/<(?:script|img|iframe)\b[^>]*\bsrc\s*=|url\(fonts\/|<link[^>]+stylesheet/i.test(frame));
+// Lecture notation, absolute tails and preservation of the variable of integration.
+const {bookMath,courseMath}=require('./src/tex.cjs');
+assert.equal(bookMath('F(dw)'),'dF(w)');
+assert.equal(bookMath('F_n(dx)'),'dF_n(x)');
+assert.equal(bookMath('F(dx)=f(x)\\,dx'),'dF(x)=f(x)\\,dx');
+assert.equal(courseMath('\\int K(x,dy)\\,\\mu(dx)'),'\\int K(x,dy)\\,d\\mu(x)');
+assert.equal(courseMath('\\nu(dx,dy)=\\mu_X(dx)K(x,dy)'),'\\nu(dx,dy)=\\mu_X(dx)K(x,dy)');
+assert.equal(courseMath('d\\mu/d\\lambda'),'d\\mu/d\\lambda');
+assert.equal(db.macros['\\C'],'\\mathcal C');
+for(const [macro,value] of Object.entries({'\\E':'E','\\Pp':'P','\\ind':'I'}))assert.equal(db.macros[macro],value);
+const expand=s=>s.replace(/⟪(\d+)⟫/g,(_,i)=>db.formulas[i][0]);
+const uiTail='\\sup_{i\\in I}\\E\\!\\left[|X_i|\\,I_{\\{|X_i|>a\\}}\\right]\\xrightarrow{a\\to\\infty}0';
+for(const s of [...db.pages.ui.parts[1],...db.pages['g-vitali'].body])assert(expand(s).includes(uiTail));
+for(const s of db.pages['uniform-events'].parts[1])assert(expand(s).includes('\\sup_{A\\in\\A}'));
+for(const [t] of db.formulas)if(t.includes('\\int'))assert(!/[FG](?:_n)?\(d[a-z]\)/.test(t),t);
+for(const s of db.pages['q-A5.17'].prompt)assert(s.includes('data-card="stieltjes"')&&expand(s).includes('dF(x)')&&expand(s).includes('dG(x)'));
 assert.equal(db.modeRows.length,4);
-assert.deepEqual(counts,{cards:47,sprint:7,quick:10,homework:12,guide:12,bank:156});
+assert.deepEqual(counts,{cards:48,sprint:7,quick:10,homework:12,guide:12,bank:156});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);
 

@@ -32,8 +32,16 @@
     "用同一个概率阈值控制整族积分。"
   ],
   [
+    "uniform-events",
+    "A\\in\\A",
+    "An integral error on every event",
+    "每个事件上的积分误差",
+    "Take the supremum over events, then let n tend to infinity.",
+    "对所有事件取上确界，再令 n 趋于无穷。"
+  ],
+  [
     "ui",
-    "|X_n|>K",
+    "|X_i|>a",
     "A variable takes large values",
     "变量取值大",
     "Bound the tail expectation uniformly over the family.",

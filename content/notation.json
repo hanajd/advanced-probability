@@ -1,0 +1,13 @@
+[
+ ["indicator", "I_A", "Indicator of an event", "事件的示性函数", "One on A, zero elsewhere. Some texts use $\\boldsymbol{1}_A$.", "在 $A$ 上取 1，在补集上取 0。有的书也写作 $\\boldsymbol{1}_A$。"],
+ ["ce", "\\E[X\\mid\\C]", "Conditional expectation", "条件期望", "$\\C$ is a sub-$\\sigma$-field of $\\A$. Test the integral on every $A\\in\\C$.", "$\\C$ 是 $\\A$ 的子 $\\sigma$ 代数。对每个 $A\\in\\C$ 检验积分等式。"],
+ ["projection", "L^2(\\C)", "Space of predictors", "可用的预测量", "Square-integrable, $\\C$-measurable random variables. The inner product is $\\E[UV]$.", "对 $\\C$ 可测且平方可积的随机变量。实随机变量的内积为 $\\E[UV]$。"],
+ ["stieltjes", "dF(w)", "Distribution measure", "分布测度", "The book also uses $F(dw)$. Use $f(w)\\,dw$ only when the law has a density.", "教材也写作 $F(dw)$。分布有密度时才可以换成 $f(w)\\,dw$。"],
+ ["kernel", "K(x,dy)", "Conditional distribution", "条件分布", "Fix $x$ and integrate over $y$. For real $Y$ this uses $dF_{Y\\mid X}(y\\mid x)$.", "固定 $x$，对 $y$ 积分。对实随机变量 $Y$，对应 $dF_{Y\\mid X}(y\\mid x)$。"],
+ ["quantile", "F^{\\leftarrow}(t)", "Generalized inverse", "分布函数的广义逆", "For $0<t<1$ take the first $x$ with $F(x)\\ge t$. The graphs abbreviate $F_n^{\\leftarrow}$ as $Q_n$.", "对 $0<t<1$，取首个满足 $F(x)\\ge t$ 的 $x$。图中 $Q_n$ 是 $F_n^{\\leftarrow}$ 的简写。"],
+ ["weak", "C(F)", "Continuity points", "连续点集", "For $X_n\\dto X$, check $F_n(x)\\to F(x)$ at each $x\\in C(F)$.", "判断 $X_n\\dto X$ 时，在每个 $x\\in C(F)$ 检验 $F_n(x)\\to F(x)$。"],
+ ["uniform-events", "\\sup_{A\\in\\A}", "Uniform over events", "对事件一致", "In HW 5.2, test every event $A$ at fixed $n$, then let $n\\to\\infty$.", "HW 5.2 固定 $n$，考察所有事件 $A$，再令 $n\\to\\infty$。"],
+ ["ui", "\\sup_{i\\in I}", "Uniform over indices", "对下标一致", "For UI use one cutoff $a$ for all $i$ and let $a\\to\\infty$. Control the absolute tail.", "一致可积对所有 $i$ 共用截断高度 $a$，再令 $a\\to\\infty$。控制的是绝对值的尾部期望。"],
+ ["lln", "\\bar S_n", "Sample mean", "样本均值", "Lecture 6 uses $\\bar S_n=S_n/n$ where $S_n=\\sum_{i=1}^n X_i$. Also written $\\bar X_n$.", "第 6 讲用 $\\bar S_n=S_n/n$，其中 $S_n=\\sum_{i=1}^n X_i$。常见写法还有 $\\bar X_n$。"],
+ ["lindeberg", "B_n^2", "Variance of a sum", "总和的方差", "For independent terms, $B_n^2=\\sum_{i=1}^n\\sigma_i^2$. Standardize by $B_n$.", "各项独立时，$B_n^2=\\sum_{i=1}^n\\sigma_i^2$。标准化时分母取 $B_n$。"]
+]

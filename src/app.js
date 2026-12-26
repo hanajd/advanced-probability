@@ -105,7 +105,7 @@ function railItem(p){
 function rail(){
  const k=tab(),ls=visible(),nums=tabs[k],n=nums.filter(p=>state.done.includes(p.id)).length, prev=$('#list').scrollTop;
  let options='';
- if(k==='cards')options=btn('compare',icon('compare')+Z('五个易混条件辨析','Compare five conditions')+icon('right'),'shortcut');
+ if(k==='cards')options=btn('compare',icon('compare')+Z('易混条件辨析','Compare conditions')+icon('right'),'shortcut');
  if(k==='sprint')options='<div class="seg wide">'+[2,3,4].map(h=>btn('time',h+Z(' 小时','h'),'','data-v="'+h+'" '+pressed(state.hours===h))).join('')+'</div>'+btn('strategy',icon('clock')+Z('时间分配与选题依据','Plan and rationale')+icon('right'),'shortcut');
  if(k==='quick')options=btn('diagnose',icon('clock')+Z('5 分钟应用诊断','5-minute diagnostic')+icon('right'),'shortcut');
  if(k==='quick'){
@@ -167,7 +167,7 @@ function exercise(p){
  const given=['p2','p5','r6'].includes(p.id)?uiGiven():'';
  const help=timed?detail(icon('bulb')+Z('只看第一步','First step only'),part(p,2),false,'hint'):'';
  const more=timed?'<div class="goal">'+label('过关标准','Ready to move on','check')+part(p,4)+'</div>'+detail(Z('考查依据','Why this question'),part(p,3)):'';
- const related=cards.length?'<div class="tags">'+icon('book')+cards.map(id=>abr(id)).join('')+'</div>':'';
+ const related=cards.length?'<div class="tags">'+icon('book')+cards.map(id=>p.id==='hw5-2'&&id!=='uniform-events'?abr(id,Z('辨析 · ','Compare · ')+title(P[id])):abr(id)).join('')+'</div>':'';
  return origin(p)+'<div class="statement">'+math(loc(p.prompt))+'</div>'+(p.id==='r6'?modeTable():'')+given+related+help+
  detail(icon('list')+Z(quick?'核对答案':'查看分步解析',quick?'Check answer':'Show worked solution'),distinction(p)+math(loc(p.worked||p.parts[1]))+more,view[p.id]??quick,'answer');
 }
@@ -207,6 +207,7 @@ function related(p){
  if(p.tab==='quick'){const a=[30,20,15][4-state.hours];top+='<section class="quickPlan">'+label('查漏补缺','Last review','clock')+'<p>'+Z('先做 5 分钟诊断，再用 '+(a-10)+' 分钟复习标记题，最后 5 分钟复测。','Diagnose for 5 min. Review marked items for '+(a-10)+' min. Retest for 5 min.')+'</p>'+btn('diagnose',Z('开始诊断','Start')+icon('next'),'inline')+'</section>'}
  if(p.tab==='guide')top+=btn('quiz',icon('check')+Z('判断自测','True or false')+icon('right'),'shortcut');
  if(p.tab==='guide')top+=btn('proofs',icon('list')+Z('展开或收起全部证明','Toggle all proofs'),'shortcut');
+ top+=btn('notation',icon('book')+Z('常用记号','Notation')+icon('right'),'shortcut');
  if(p.tab==='cards'&&p.group==='A')top+=btn('compare',icon('compare')+Z('辨析相近概念','Compare concepts')+icon('right'),'shortcut');
  let priority=p.tab==='quick'?items.filter(x=>state.retry.includes(x.id)&&x.see.includes(p.id)).map(x=>x.id):[];
  return top+side(priority,label('我的再看清单','My retries','retry'))+side(m,label('相关知识卡','Related cards','book'),4)+side(r,label('关联内容','Continue studying','list'),8);

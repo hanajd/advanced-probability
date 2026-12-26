@@ -18,7 +18,7 @@ function quant(){
  $('#tout').textContent=t.toFixed(2);$('#nout').textContent=n;
  const X=x=>82+375*x;
  let s='';
- [[p,'Qₙ(t)',a],[.5,'Q(t)',b]].forEach(([v,label,k],j)=>{
+ [[p,'Qₙ(t)',a],[.5,'Q₀(t)',b]].forEach(([v,label,k],j)=>{
  const y=38+j*51; s+=txt(8,y+5,label,'start')+line(X(0),y,X(v),y,'#afc6f1',19)+line(X(v),y,X(1),y,blue,19)+line(X(v),y-13,X(v),y+13,'#0c306a',1.7)+txt(503,y+5,'= '+k);
  });
  s+=line(X(t),19,X(t),107,red,2.5)+dot(X(t),19,red,4)+txt(82,126,'0')+txt(X(.5),126,'0.50')+txt(X(1),126,'1');

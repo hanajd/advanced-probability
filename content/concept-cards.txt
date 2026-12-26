@@ -76,11 +76,11 @@ On every probability space, does this small-event condition alone imply UI?
 在任意概率空间上，仅凭小事件条件就一定能推出 UI 吗？
 On a one-point probability space take $X_n=n$. For $\delta<1$ the only small event is empty, yet $\sup_n\E|X_n|=\infty$. A uniform first-moment bound supplies the missing control.
 在只有一个样本点的空间取 $X_n=n$。选 $\delta<1$ 时，只有空集的概率足够小，但 $\sup_n\E|X_n|=\infty$。加上一阶绝对矩一致有界就足够。
-@@ui|Uniform integrability (UI)|一致可积（UI）|B|yes|event,vitali,conditional-ui,guac|Half_Day#p2
+@@ui|Uniform integrability (UI)|一致可积（UI）|B|yes|uniform-events,event,vitali,conditional-ui,guac|Half_Day#p2
 Choose one tail cutoff for the whole family
 一个截断高度，管住整族的尾部期望
-Lecture 5, p. 9. Let $\{X_i:i\in I\}$ be a family of $L^1$ random variables. The index set $I$ is arbitrary. The family is uniformly integrable if\[\lim_{a\to\infty}\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]=0.\]For each $\varepsilon>0$ a single cutoff $a$ must make the supremum less than $\varepsilon$.
-第 5 讲第 9 页。设 $\{X_i:i\in I\}$ 是一族 $L^1$ 随机变量，指标集 $I$ 可以任意。若@1@则称这族随机变量一致可积。给定 $\varepsilon>0$，要找同一个 $a$，使上确界小于 $\varepsilon$。$I_A$ 表示事件 $A$ 的示性函数。
+Lecture 5, p. 9. Let $\{X_i:i\in I\}$ be a family of $L^1$ random variables. The index set $I$ is arbitrary. The family is uniformly integrable if\[\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]\xrightarrow{a\to\infty}0.\]For each $\varepsilon>0$ a single cutoff $a$ must work for every $i$. The absolute value inside the expectation prevents positive and negative tails from canceling.
+第 5 讲第 9 页。设 $\{X_i:i\in I\}$ 是一族 $L^1$ 随机变量，指标集 $I$ 可以任意。若@1@则称这族随机变量一致可积。给定 $\varepsilon>0$，要找同一个 $a$，对所有 $i$ 同时有效。示性函数前也要写 $|X_i|$，防止正负尾部相互抵消。
 For a small event $A$, split at height $a>0$.\[\E[|X_i|I_A]\le aP(A)+\E[|X_i|I_{\{|X_i|>a\}}].\]First make the supremum of the tails less than $\varepsilon/2$. Then take $P(A)<\varepsilon/(2a)$.
 若要控制小概率事件 $A$ 上的积分，在 $a>0$ 处分开。@1@先用 UI 选 $a$ 让所有尾项的上确界小于 $\varepsilon/2$，再令 $P(A)<\varepsilon/(2a)$。
 Lecture 5, p. 10 gives an equivalent pair of conditions. Both are needed on general probability spaces.\[\begin{gathered}\forall\varepsilon>0\ \exists\eta_\varepsilon>0\ \forall A\in\A,\\ P(A)<\eta_\varepsilon\ \Longrightarrow\ \sup_{i\in I}\E[|X_i|I_A]<\varepsilon,\\ \sup_{i\in I}\E|X_i|<\infty.\end{gathered}\]These are uniform absolute continuity of integrals and a uniform first absolute moment bound. For the converse use Markov on $\{|X_i|>a\}$. Replacing $>a$ by $\ge a$ in the tail definition yields the same limit. For $a>0$,\[\{|X_i|>a\}\subseteq\{|X_i|\ge a\}\subseteq\{|X_i|>a/2\}.\]
@@ -89,15 +89,15 @@ If $\sup_n\E|X_n|^{1+\eta}\le M$ for some $\eta>0$, can you prove UI directly fr
 若存在 $\eta>0$ 使 $\sup_n\E|X_n|^{1+\eta}\le M$，能直接从给定定义证明 UI 吗？
 On $|X_n|>a$ one has $|X_n|\le a^{-\eta}|X_n|^{1+\eta}$. The supremum of the tails is at most $M/a^\eta\to0$.
 在 $|X_n|>a$ 上有 $|X_n|\le a^{-\eta}|X_n|^{1+\eta}$，故尾部期望的上确界至多为 $M/a^\eta\to0$。
-@@uniform-events|Uniform convergence over events|对事件的一致收敛|B|yes|event,ce|Homework#hw5-2
+@@uniform-events|Uniform convergence over events|对事件的一致收敛|B|yes|ui,event,ce|Homework#hw5-2
 The error is small on every event
 所有事件上的积分误差都小
-For integrable $X_n,X$, put $Z_n=X_n-X$. In HW5 the supremum is over all measurable events.\[d_n=\sup_{A\in\A}\left|\int_A Z_n\,dP\right|\to0.\]
-设 $X_n,X$ 可积，记 $Z_n=X_n-X$。HW5 的上确界针对所有可测事件。@1@
+For $X_n,X\in L^1$ put $Z_n=X_n-X$. In HW 5.2, take the supremum over events $A$ for each $n$.\[d_n:=\sup_{A\in\A}\left|\E[(X_n-X)I_A]\right|\xrightarrow{n\to\infty}0.\]For each $\varepsilon>0$, choose one $N$ so that the error is below $\varepsilon$ for all $A$ and all $n\ge N$.
+设 $X_n,X\in L^1$，记 $Z_n=X_n-X$。HW 5.2 中，每个 $n$ 都对所有事件 $A$ 取上确界。@1@对每个 $\varepsilon>0$，要选同一个 $N$，使所有 $n\ge N$、所有 $A$ 的误差都小于 $\varepsilon$。
 Take $A_n^+=\{Z_n>0\}$ and $A_n^-=\{Z_n<0\}$. The sign stays fixed on each event. Subtract the two integrals to recover the absolute error.\[d_n\le\E|Z_n|\le 2d_n.\]
 取 $A_n^+=\{Z_n>0\}$、$A_n^-=\{Z_n<0\}$。在两个事件上分别定号，两项积分相减就能还原绝对误差。@1@
-Here the event may be large and depend on $n$. For uniform absolute continuity one restricts $P(A)$ and takes a supremum over the family instead.
-这里的事件可以很大，也可以随 $n$ 改变。积分的一致绝对连续性则先限定 $P(A)$ 很小，再对整族变量取上确界。
+HW 5.2 allows any event, including one that changes with $n$. Uniform integrability in Lecture 5, p. 9 takes the supremum over indices $i$ and sends the tail cutoff $a$ to infinity.\[\sup_{i\in I}\E[|X_i|I_{\{|X_i|>a\}}]\xrightarrow{a\to\infty}0.\]The absolute value is inside the expectation in UI. In HW 5.2 it is outside the expectation of the signed error.
+HW 5.2 允许任意事件，事件还可以随 $n$ 改变。第 5 讲第 9 页的一致可积则对下标 $i$ 取上确界，让截断高度 $a$ 趋于无穷。@1@一致可积把绝对值放在期望里面。HW 5.2 先计算事件上的有符号积分，再对积分取绝对值。
 If $\int_A Z_n\,dP$ is small uniformly in $A$, may the proof use $A=\{Z_n>0\}$?
 若题设说积分对 $A$ 一致趋于零，可以直接选 $A=\{Z_n>0\}$ 吗？
 One error bound works for all events. Convergence for each fixed event would not license the same step.
@@ -167,11 +167,11 @@ If $X_n\to0$ a.s. and $\sup_n\E|X_n|\le1$, must $\E[X_n\mid\C]$ tend to zero a.s
 若 $X_n\to0$ a.s. 且 $\sup_n\E|X_n|\le1$，条件期望必然几乎处处趋零吗？
 Take $U$ uniform on $(0,1)$, $X_n=n\ind_{\{U<1/n\}}$ and the trivial field. The conditional means are all one.
 取 $U\sim U(0,1)$，令 $X_n=n\ind_{\{U<1/n\}}$，取平凡信息集。条件均值恒为 1。
-@@weak|Weak convergence and copies|弱收敛与 Skorokhod 副本|C|yes|modes,cdf,vitali|Half_Day#p5
+@@weak|Weak convergence and copies|弱收敛与 Skorokhod 副本|C|yes|modes,quantile,stieltjes,cdf,vitali|Half_Day#p5
 Check whether the conclusion uses a joint law
 先判断结论是否依赖联合分布
-For real variables, $X_n\dto X$ means $F_n(x)\to F(x)$ at every continuity point of $F$. Equivalently, for every bounded continuous $g$,\[\E[g(X_n)]\to\E[g(X)].\]
-对实随机变量，$X_n\dto X$ 表示在 $F$ 的每个连续点上 $F_n(x)\to F(x)$。等价地，对任意有界连续的 $g$，@1@
+Let $F_n,F$ be the distribution functions of $X_n,X$. Write $C(F)$ for the continuity set of $F$. Weak convergence means\[X_n\dto X\ \Longleftrightarrow\ F_n(x)\to F(x)\quad(x\in C(F)).\]Equivalently, for every bounded continuous $g$,\[\begin{gathered}\E[g(X_n)]\to\E[g(X)],\\ \int_{\R}g(x)\,dF_n(x)\to\int_{\R}g(x)\,dF(x).\end{gathered}\]
+设 $F_n,F$ 分别为 $X_n,X$ 的分布函数，$C(F)$ 表示 $F$ 的连续点集。依分布收敛的定义为@1@等价地，对每个有界连续函数 $g$，同一个条件可以写成期望形式或积分形式。@2@
 For an unbounded test such as $g(x)=x$, check UI. Skorokhod gives copies with the same individual laws and $X_n^*\to X^*$ a.s. Since UI depends on marginal tails, Vitali on the copies gives\[|\E X_n-\E X|\le\E|X_n^*-X^*|\to0.\]
 若检验函数是 $g(x)=x$ 这样的无界函数，要另查 UI。Skorokhod 表示给出边缘同分布、满足 $X_n^*\to X^*$ a.s. 的副本。UI 只依赖边缘尾积分，故在新空间用 Vitali 得@1@
 The original distance $|X_n-X|$ depends on the pairing. Identical marginals need not give convergence in probability to the specified $X$.
@@ -222,8 +222,8 @@ Take $X$ standard normal, $Y=X^2$ and constant $Z$. The mean stays zero by symme
 @@lindeberg|Lindeberg and Lyapunov|Lindeberg 与 Lyapunov 条件|C|yes|ui,weak|Half_Day#p7
 Compare each summand with the standard deviation of the sum
 用总和的标准差衡量每一项
-For independent centered $Z_k$ with finite variances let $B_n^2=\sum_{k=1}^n\E Z_k^2>0$. Lindeberg requires, for each fixed $\varepsilon>0$,\[L_n(\varepsilon)=\frac{1}{B_n^2}\sum_{k=1}^n \E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}]\to0.\]
-设 $Z_k$ 独立、均值为零、方差有限，记 $B_n^2=\sum_{k=1}^n\E Z_k^2>0$。Lindeberg 条件要求对每个固定的 $\varepsilon>0$ 都有@1@
+Let $X_k$ be independent, $\mu_k=\E X_k$, $\sigma_k^2=\Var X_k<\infty$ and $B_n^2=\sum_{k=1}^n\sigma_k^2>0$. Center each summand by $Z_k=X_k-\mu_k$. The Lindeberg condition requires that for every $\varepsilon>0$,\[L_n(\varepsilon):=\frac{1}{B_n^2}\sum_{k=1}^n \E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}]\to0.\]
+设 $X_k$ 相互独立，$\mu_k=\E X_k$，$\sigma_k^2=\Var X_k<\infty$，$B_n^2=\sum_{k=1}^n\sigma_k^2>0$。先令 $Z_k=X_k-\mu_k$。Lindeberg 条件要求对每个固定的 $\varepsilon>0$ 都有@1@
 First see if the indicators eventually vanish. Otherwise, if a moment of order $2+\eta$ is given with $\eta>0$, use $1\le (|Z_k|/(\varepsilon B_n))^\eta$ on the tail. Then\[L_n(\varepsilon)\le\frac{\sum_{k=1}^n\E|Z_k|^{2+\eta}}{\varepsilon^\eta B_n^{2+\eta}}.\]Lyapunov makes the right side tend to zero.
 先看示性函数能否最终全为零。若给了 $2+\eta$ 阶矩且 $\eta>0$，在尾事件上用 $1\le (|Z_k|/(\varepsilon B_n))^\eta$ 得@1@若满足 Lyapunov 条件，右边就趋于零。
 Standardize the sum by its standard deviation $B_n$. Under Lindeberg, $\sum_{k=1}^n Z_k/B_n\dto N(0,1)$.
@@ -261,8 +261,8 @@ No. Almost every path eventually vanishes, but each expectation is one.
 @@projection|Orthogonal projection in L²|L² 正交投影|E|no|ce,conditional-moment,jensen|Practice#q-T8
 Test the residual against observable variables
 用已知信息能确定的变量检验残差
-For $X\in L^2$, its projection $M=\E[X\mid\C]$ belongs to $L^2(\C)$. Orthogonality means\[\E[(X-M)Z]=0\qquad(Z\in L^2(\C)).\]
-设 $X\in L^2$。投影 $M=\E[X\mid\C]$ 属于 $L^2(\C)$，残差与这个空间中每个变量正交，即@1@
+For $X\in L^2$, the projection $M=\E[X\mid\C]$ belongs to $L^2(\C)$. With the inner product $\langle U,V\rangle=\E[UV]$, orthogonality means\[\langle X-M,Z\rangle=\E[(X-M)Z]=0\]for every $Z\in L^2(\C)$.
+设 $X\in L^2$，投影 $M=\E[X\mid\C]$ 属于 $L^2(\C)$。实随机变量的内积是 $\langle U,V\rangle=\E[UV]$。正交要求对每个 $Z\in L^2(\C)$ 都有@1@
 For a proposed predictor $H\in L^2(\C)$, split $X-H=(X-M)+(M-H)$. Check whether the second term can serve as $Z$ before expanding the square.
 比较另一个预测量 $H\in L^2(\C)$ 时，先拆成 $X-H=(X-M)+(M-H)$。展开平方前，看看第二项能否充当检验变量 $Z$。
 The test variable must be observable and square integrable. Testing only $Z=1$ checks the mean of the residual. It misses other directions unless the observable space consists of constants.
@@ -297,13 +297,13 @@ Can $V=\ind_A$ be taken out if $A\in\C$?
 若 $A\in\C$，能把 $V=\ind_A$ 提到条件期望外吗？
 Yes. The event is observable and its indicator is bounded, so $|VX|\le|X|$.
 能。已知信息可以判断事件是否发生，且示性函数有界，由 $|VX|\le|X|$ 可知乘积可积。
-@@kernel|Regular conditional distributions and probability kernels|正则条件分布与概率核|E|yes|ce,sigma,generator|Practice#q-T3
+@@kernel|Regular conditional distributions and probability kernels|正则条件分布与概率核|E|yes|ce,stieltjes,sigma,generator|Practice#q-T3
 Fix the event, then fix the observation
 固定事件和固定观测值，分别检查
 For real $X,Y$, a probability kernel $K$ represents the conditional law of $Y$ given $X$ if for every Borel set $B$,\[K(X,B)=\E[\ind_{\{Y\in B\}}\mid\sigma(X)]\quad\text{a.s.}\]
 对实随机变量 $X,Y$，若概率核 $K$ 对每个 Borel 集 $B$ 均满足下式，就称它给出了已知 $X$ 时 $Y$ 的正则条件分布。@1@
-Fix $B$ and check that $x\mapsto K(x,B)$ is Borel measurable. Then fix $x$ and check that $B\mapsto K(x,B)$ is a probability measure.
-固定事件 $B$，检查 $x\mapsto K(x,B)$ 是否为 Borel 可测函数。再固定观测值 $x$，检查 $B\mapsto K(x,B)$ 是否为概率测度。
+For fixed $B$, check that $x\mapsto K(x,B)$ is Borel measurable. For fixed $x$, check that $B\mapsto K(x,B)$ is a probability measure. For real $Y$ the associated conditional distribution function is\[F_{Y\mid X}(y\mid x)=K(x,(-\infty,y]).\]Thus $K(x,dy)$ denotes integration with respect to $dF_{Y\mid X}(y\mid x)$ at fixed $x$.
+固定 $B$，检查 $x\mapsto K(x,B)$ 可测。固定 $x$，检查 $B\mapsto K(x,B)$ 是概率测度。对实随机变量 $Y$，对应的条件分布函数为@1@在积分里，$K(x,dy)$ 表示固定 $x$，按 $dF_{Y\mid X}(y\mid x)$ 对 $y$ 积分。
 Values in $[0,1]$ and total mass one alone do not guarantee countable additivity.
 取值都在零和一之间且总质量为一，还不能保证对两两不交的事件满足可列可加性。
 Is $K(x,B)=\ind_B(x^2)$ a probability kernel?
@@ -430,9 +430,9 @@ No. Repeat the same event of probability $1/2$ forever. Then $B$ is that event i
 @@lln|Laws of large numbers|大数定律|F|no|markov,clt,vitali|Practice#q-D3
 Identify the limit of the sample average
 确定样本均值的极限
-For i.i.d. $X_i$ with $\E|X_1|<\infty$, let $\mu=\E X_1$. The strong law gives almost sure convergence, which implies the weak law.\[\bar X_n=\frac1n\sum_{i=1}^n X_i\asto\mu,\qquad \bar X_n\pto\mu.\]
-设各项独立同分布，一阶绝对矩有限，记均值为 $\mu$。强大数定律给出样本均值几乎处处收敛，进而得到弱大数定律中的依概率收敛。@1@
-If the variance is finite, use independence to compute the variance of the average, then apply Chebyshev.\[\Var(\bar X_n)=\frac{\Var(X_1)}n.\]
+For i.i.d. $X_i$ with $\E|X_1|<\infty$, let $\mu=\E X_1$, $S_n=\sum_{i=1}^n X_i$ and $\bar S_n=S_n/n$. The strong law implies the weak law.\[\bar S_n\asto\mu\quad\Longrightarrow\quad \bar S_n\pto\mu.\]The sample mean $\bar S_n$ is also often written $\bar X_n$.
+设 $X_i$ 独立同分布，$\E|X_1|<\infty$，$\mu=\E X_1$。记 $S_n=\sum_{i=1}^n X_i$，$\bar S_n=S_n/n$。强大数定律推出弱大数定律。@1@课件用 $\bar S_n$ 表示样本均值，常见的 $\bar X_n$ 也是同一个量。
+With finite variance, use independence to compute the variance of the average, then apply Chebyshev.\[\Var(\bar S_n)=\frac{\Var(X_1)}n.\]
 若方差也有限，可利用独立性将和的方差拆开，再除以样本量的平方，最后用切比雪夫不等式证明弱大数定律。@1@
 Almost sure convergence alone does not imply convergence of the mean absolute error.
 单凭几乎处处收敛，不能推断平均绝对误差趋于零。
@@ -443,8 +443,8 @@ No. A finite first absolute moment suffices.
 @@clt|Central limit theorem and standardization|中心极限定理与标准化|F|no|lln,lindeberg,delta|Half_Day#p7
 Match the denominator to the fluctuation size
 用标准差衡量波动
-For i.i.d. variables with mean $\mu$ and variance $0<\sigma^2<\infty$, write $S_n=\sum_{i=1}^n X_i$. The classical central limit theorem gives\[\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\dto\Nlaw(0,1).\]
-设各项独立同分布，均值为 $\mu$，方差为有限正数 $\sigma^2$。记前 $n$ 项之和为 $S_n$。经典中心极限定理给出@1@
+For i.i.d. variables with mean $\mu$ and variance $0<\sigma^2<\infty$, put $S_n=\sum_{i=1}^n X_i$ and $\bar S_n=S_n/n$. The classical central limit theorem gives\[\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\bar S_n-\mu}{\sigma/\sqrt n}\dto\Nlaw(0,1).\]
+设各项独立同分布，均值为 $\mu$，方差为有限正数 $\sigma^2$。记 $S_n=\sum_{i=1}^n X_i$，$\bar S_n=S_n/n$。经典中心极限定理给出@1@
 Subtract the mean of the statistic, then divide by its standard deviation. For a sum this is $\sigma\sqrt n$, for an average it is $\sigma/\sqrt n$.
 先减去统计量自身的均值，再除以它的标准差。和的标准差为 $\sigma\sqrt n$，平均数的标准差为 $\sigma/\sqrt n$。
 For an array of independent terms, standardization alone does not guarantee a normal limit. Check a condition such as Lindeberg's.
@@ -456,16 +456,16 @@ No. For Bernoulli trials the sum still has finite support after standardization.
 @@quantile|Quantiles and generalized inverses|分位数和广义逆|F|no|cdf,weak,mapping|Practice#q-T11
 Find the first point at the required height
 寻找分布函数首次达到指定高度的位置
-For a CDF $F$ and $0<u<1$, define its generalized inverse by\[\displaystyle Q(u)=\inf\{x\in\R:F(x)\ge u\}.\]
-给定分布函数 $F$ 和介于零与一之间的概率水平 $u$，从左向右找第一个函数值达到或超过该水平的点，这就定义了广义逆。@1@
-Monotonicity and right continuity turn a quantile comparison into a CDF comparison. Use this to evaluate probabilities when $u$ is replaced by a uniform variable.\[Q(u)\le x\quad\Longleftrightarrow\quad u\le F(x).\]
-利用单调性和右连续性，可把分位数的不等式改写为分布函数的不等式。若输入换成均匀随机变量，就可以据此计算概率。@1@
+For a distribution function $F$ and $0<t<1$, the generalized inverse is\[\displaystyle F^{\leftarrow}(t):=\inf\{x\in\R:F(x)\ge t\}.\]For a sequence of distribution functions, write $Q_n(t)=F_n^{\leftarrow}(t)$ when a short label is needed.
+设 $F$ 为分布函数，$0<t<1$。广义逆取函数值首次达到或超过 $t$ 的位置。@1@在分位数图和证明中，$Q_n(t)$ 是 $F_n^{\leftarrow}(t)$ 的简写。
+Monotonicity and right continuity give\[F^{\leftarrow}(t)\le x\quad\Longleftrightarrow\quad t\le F(x).\]Substitute $U\sim U(0,1)$ for $t$ to get $P(F^{\leftarrow}(U)\le x)=F(x)$.
+由单调性和右连续性，@1@把 $t$ 换成 $U\sim U(0,1)$，就得到 $P(F^{\leftarrow}(U)\le x)=F(x)$。
 At a jump, the CDF can overshoot the target. An ordinary inverse may not exist.
 若分布函数有跳跃，函数值可能直接越过目标高度，普通反函数未必存在。
-Must $F(Q(u))=u$ hold?
-是否总有 $F(Q(u))=u$？
-No. For a point mass at zero, $Q(1/2)=0$ but $F(0)=1$.
-不一定。若全部质量都集中在零点，中位数为零，但零点的分布函数值为一。
+Must $F(F^{\leftarrow}(t))=t$ hold?
+是否总有 $F(F^{\leftarrow}(t))=t$？
+For a point mass at zero, $F^{\leftarrow}(1/2)=0$ but $F(0)=1$.
+若全部概率都集中在零点，$F^{\leftarrow}(1/2)=0$，但 $F(0)=1$。
 @@mapping|Continuous mapping and Slutsky’s theorem|连续映射与 Slutsky 定理|F|no|weak,delta,clt|Practice#q-D5
 Check continuity under the limiting law
 检查极限分布是否落在间断点上
@@ -609,3 +609,16 @@ If $\sum_nP(A_n)=\infty$, can you conclude that almost surely infinitely many $A
 若 $\sum_nP(A_n)=\infty$，仅凭各项概率能否断言这些事件几乎必然发生无穷多次？
 For the common $U$, $A_n$ decreases to a null event. The series diverges but only finitely many $A_n$ occur a.s.
 共用 $U$ 时，事件递减到概率为零的事件。尽管概率和发散，几乎每条路径也只会命中有限次。
+@@stieltjes|Integration with respect to a distribution|对分布函数积分|F|no|cdf,density,kernel,ac,measure|Practice#q-A5.5
+Which distribution supplies the weights?
+积分时用哪个分布给各个取值加权
+Let $X$ be real with $F(w)=P(X\le w)$. The distribution assigns mass $F(b)-F(a)$ to $(a,b]$. For a nonnegative Borel function $g$ or one with $\E|g(X)|<\infty$,\[\E[g(X)]=\int_{\R}g(w)\,dF(w).\]The notation $F(dw)$ in the book represents the same measure. Both forms include point masses.
+实随机变量 $X$ 的分布函数记为 $F(w)=P(X\le w)$。区间 $(a,b]$ 分到的概率是 $F(b)-F(a)$。对非负 Borel 函数 $g$ 或满足 $\E|g(X)|<\infty$ 的 $g$，有@1@书中也把这个分布测度写作 $F(dw)$。两种记号都包含跳跃点的概率。
+If $F$ is absolutely continuous with density $f$, use $dF(w)=f(w)\,dw$. For a discrete law, sum over the jumps.\[\int g(w)\,dF(w)=\sum_{k} g(w_k)P(X=w_k).\]
+若 $F$ 绝对连续且密度为 $f$，可写 $dF(w)=f(w)\,dw$。若 $X$ 只取离散值 $w_k$，把积分改为按概率加权的和。@1@
+At $w$ the jump size is $F(w)-F(w-)=P(X=w)$. Replacing the distribution by only its ordinary derivative can lose mass. A continuous distribution need not have a density either.
+在 $w$ 点，跳跃量是 $F(w)-F(w-)=P(X=w)$。直接用普通导数替换分布测度可能漏掉概率。即使分布函数连续，也未必有密度。
+If $P(X=0)=P(X=2)=1/2$, does $\int w\,dF(w)$ equal 1?
+若 $P(X=0)=P(X=2)=1/2$，则 $\int w\,dF(w)$ 等于 1 吗？
+The two jumps have size $1/2$ each, so the integral is $0/2+2/2=1$, although $F'=0$ almost everywhere.
+两次跳跃均为 $1/2$，所以积分为 $0/2+2/2=1$，尽管 $F'=0$ 几乎处处成立。

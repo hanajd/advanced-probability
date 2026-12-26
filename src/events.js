@@ -13,15 +13,21 @@ function modal(kind,name,body,cls=''){
 function popCard(id){
  const p=P[id];focusCard=id;
  if(!dialog.open)cardParent=null;
- else if(['compare','diagnose','quiz'].includes(dialogKind))cardParent={kind:dialogKind,y:$('.dlgBody').scrollTop,opened:all('details',dialog).map(d=>d.open)};
+ else if(['compare','notation','diagnose','quiz'].includes(dialogKind))cardParent={kind:dialogKind,y:$('.dlgBody').scrollTop,opened:all('details',dialog).map(d=>d.open)};
  const back=cardParent?btn('returnDialog',icon('back')+Z('返回上页','Go back'),'backToTest'):'';
  modal('card',Z('知识卡片','Concepts')+' · '+code(p),back+'<div class="readPop"><h1>'+title(p)+'</h1>'+card(p)+
  '<div class="tags">'+p.see.filter(k=>P[k].tab==='cards').map(k=>abr(k)).join('')+'</div>'+link(p.id,Z('打开完整卡片','Open in reader')+icon('next'),'inline')+'</div>')
 }
-function compare(){
- modal('compare',Z('题目里，什么量要小？','What has to be small?'),DB.compare.map(([id,tex,name,note])=>'<button class="compare" data-card="'+id+'"><span>'+math(tex)+'</span><span><b>'+loc(name)+'</b><small>'+loc(note)+'</small><em>'+title(P[id])+'</em></span>'+icon('right')+'</button>').join('')+
+function reference(kind){
+ const isNotation=kind==='notation';
+ const label=Z('常用记号','Notation'),other=Z('易混条件辨析','Compare conditions');
+ const nav='<div class="seg wide">'+btn('compare',other,'',pressed(!isNotation))+btn('notation',label,'',pressed(isNotation))+'</div>';
+ const entries=DB[kind].map(([id,tex,name,note])=>'<button class="compare" data-card="'+id+'"><span>'+math(tex)+'</span><span><b>'+loc(name)+'</b><small>'+math(loc(note))+'</small><em>'+title(P[id])+'</em></span>'+icon('right')+'</button>').join('');
+ modal(kind,isNotation?label:Z('题目里，什么量要小？','What has to be small?'),nav+entries+
  '<div class="tags">'+['density','cdf','modes','arrows'].map(k=>abr(k)).join('')+'</div>')
 }
+function compare(){reference('compare')}
+function notation(){reference('notation')}
 function timing(){
  let min=0,html='';
  const slot=(title,d)=>{html+='<div class="slot"><span>'+Math.floor(min/60)+':'+nn(min%60)+'</span><div>'+title+'</div><b>'+d+Z(' 分',' min')+'</b></div>';min+=d};
@@ -36,7 +42,7 @@ function quiz(){
  DB.quizzes.map(({prompt:q,ans,why,topic},i)=>'<div class="qtest"><b>'+nn(i+1)+'</b> '+math(loc(q))+'<div class="choices">'+['true','false'].map((v,j)=>btn('judge',j?Z('错误','False'):Z('正确','True'),'pick '+(testVotes[i]===v?(ans===v?'correct':'wrong'):''),'data-i="'+i+'" data-v="'+v+'"')).join('')+'</div>'+(testVotes[i]?'<div class="feedback">'+math(loc(why))+' '+link('g-'+topic,Z('回看专题','Theory'))+'</div>':'')+'</div>').join(''))
 }
 function refreshModal(){
- const f={card:()=>popCard(focusCard),compare,strategy:timing,search:()=>search(false),saved:()=>search(true),diagnose:diagnostic,quiz,type:prefs,paper};
+ const f={card:()=>popCard(focusCard),compare,notation,strategy:timing,search:()=>search(false),saved:()=>search(true),diagnose:diagnostic,quiz,type:prefs,paper};
  if(dialog.open&&f[dialogKind])f[dialogKind]();
 }
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s.‐–—\\_{}·\-^]/g,'');
@@ -111,6 +117,7 @@ document.addEventListener('click',e=>{
   }
   case 'zh':case 'en':case 'lang':switchLang(act==='lang'?!zh:act==='zh');break;
   case 'compare':compare();break;
+  case 'notation':notation();break;
   case 'search':searchTerm='';search();break;
   case 'saved':searchTerm='';folder=state.saved.length?'saved':state.retry.length?'retry':'saved';search(true);break;
   case 'folder':folder=v;search(true);break;

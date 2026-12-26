@@ -3,13 +3,13 @@ const katex=require('katex');
 // Keep the conditioning bar and the following field on the same line.
 const keepCondition=tex=>tex.replace(/\\mid\b(?=\s*(?:\\(?:mathcal|C|A|G)\b|[A-Z]))/g,'\\mid\\nobreak ');
 
-// Match the handbook's style.tex, including capitalized probability operators.
+// Follow the lectures for E, P, I_A and N. Keep event families calligraphic.
 const macros={
   '\\C':'\\mathcal C','\\A':'\\mathcal A','\\G':'\\mathcal G',
-  '\\E':'\\mathbb E','\\Pp':'\\mathbb P','\\R':'\\mathbb R',
+  '\\E':'E','\\Pp':'P','\\R':'\\mathbb R',
   '\\Var':'\\operatorname{Var}','\\Cov':'\\operatorname{Cov}','\\Law':'\\operatorname{Law}',
-  '\\dto':'\\xrightarrow{\\mathrm d}','\\pto':'\\xrightarrow{\\Pp}',
-  '\\asto':'\\xrightarrow{\\mathrm{a.s.}}','\\ind':'\\mathbf1','\\Nlaw':'\\mathcal N'
+  '\\dto':'\\xrightarrow{d}','\\pto':'\\xrightarrow{\\Pp}',
+  '\\asto':'\\xrightarrow{\\mathrm{a.s.}}','\\ind':'I','\\Nlaw':'N'
 };
 const tags={textbf:'strong',emph:'em',textit:'i',textnormal:'span',mbox:'span class="mbox"'};
 const accents={"'":'\u0301','"':'\u0308','^':'\u0302','\x60':'\u0300'};
@@ -74,8 +74,27 @@ function convert(source){
 }
 
 const formulas=[],seen=new Map();
+// Only change mathematical tokens. In particular, a two-argument kernel K(x,dy)
+// cannot be treated as a marginal CDF. Keep the kernel factorization as written.
+function courseMath(input){
+ let s=input.replace(/\\mathbf\s*(?:\{1\}|1)(?!\d)/g,'\\ind');
+ if(/\\int(?![a-zA-Z])/.test(s)){
+  s=s.replace(/\\Law\(Y\)\(dy\)/g,'dP_Y(y)');
+  s=s.replace(/(\\,)?(\\(?:mu|nu|lambda)(?:_[12nXY])?)\(d([a-z])\)/g,'\\,d$2($3)');
+ }
+ return s;
+}
+// The archive keeps the book's source syntax. Only distribution differentials
+// are converted here, including stand-alone symbols in the exercise text.
+function bookMath(s){
+ return s.replace(/(\\,)?([FG](?:_n)?)\(d([a-z])\)/g,(m,space,F,x,i,t)=>{
+  const left=t.slice(0,i);
+  const gap=space||(/(?:[)\]}]|[a-z0-9])\s*$/.test(left)?'\\,':'');
+  return gap+'d'+F+'('+x+')'
+ });
+}
 function token(expr,display=false){
-  const tex=keepCondition(expr.trim()), key=(display?'d':'i')+tex;
+  const tex=keepCondition(courseMath(expr.trim())), key=(display?'d':'i')+tex;
   if(!seen.has(key)){
     katex.renderToString(tex,{displayMode:display,throwOnError:true,trust:false,strict:'error',macros:{...macros}});
     seen.set(key,formulas.length);formulas.push([tex,+display]);
@@ -85,4 +104,4 @@ function token(expr,display=false){
 function theory(input){
  return input.replace(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g,(_,a,b)=>a?'<div class="formula">'+token(a,true)+'</div>':token(b));
 }
-module.exports={convert,theory,formulas,macros};
+module.exports={convert,theory,formulas,macros,bookMath,courseMath};

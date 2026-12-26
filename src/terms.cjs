@@ -12,12 +12,13 @@ const rules=[
  ['guac',/广义(?:的)?一致绝对连续性?|\bgeneralized uniform absolute continuity\b|\bGUAC\b/i],
  ['event',/积分的一致绝对连续性?|一致绝对连续性?|\buniform(?:ly)? absolut(?:e continuity|ely continuous)\b/i],
  ['ui',/一致可积性?|均匀可积性?|\b(?:uniform(?:ly)? integrab(?:le|ility)|u\.?i\.?)(?![a-z])/i],
- ['uniform-events',/对(?:所有)?事件的?一致收敛|对所有⟪\d+⟫一致成立|\buniform(?:ly)? (?:over all|for any|over) (?:events|⟪\d+⟫)/i],
+ ['uniform-events',/对(?:所有)?事件的?一致收敛|对所有⟪\d+⟫一致成立|\buniform convergence over (?:all )?events\b|\buniform(?:ly)? (?:over all|for any|over) (?:events|⟪\d+⟫)/i],
  ['weak-l1',/⟪\d+⟫\s*中(?:的)?弱收敛|\bweak convergence in ⟪\d+⟫|weakly in ⟪\d+⟫/i],
  ['uc',/一致连续性?|\buniform(?:ly)? continu(?:ity|ous)\b/i],
  ['ac',/绝对连续性?|\babsolut(?:e continuity|ely continuous)\b/i],
  ['measure',/零测集|换测度|(?:关于|对)[^⟪< ，]{0,2}绝对连续|\b(?:null sets?|change of measure|Radon[–— -]Niko?dym)\b/i],
  ['density',/概率密度|密度函数|密度|原子|点质量|\b(?:densit(?:y|ies)|atoms?|point mass)\b/i],
+ ['stieltjes',/勒贝格[–— -]斯蒂尔切斯积分|斯蒂尔切斯积分|\b(?:Lebesgue[–— -])?Stieltjes integrals?\b/i],
  ['cdf',/分布函数(?:列)?|一致收敛(?:性)?|\b(?:c\.?d\.?f\.?s?|distribution functions?|uniform convergence|converge[s]? uniformly)\b/i],
  ['independence',/条件独立性?|条件独立|\bconditional(?:ly)? independen(?:t|ce)\b/i],
  ['conditional-moment',/条件方差|零误差|零预测误差|\bconditional variance|zero (?:prediction )?error\b/i],
@@ -59,11 +60,13 @@ const special={
 };
 const rule=new RegExp(rules.map(r=>'('+r[1].source+')').join('|'),'gi');
 function fromTex(tex,id){
+ if(/d[FG](?:_(?:[a-zA-Z]|\{[^}]+\}))?\([a-z]\)/.test(tex))return 'stieltjes';
+ if(/F(?:_[a-z0-9])?\^\{\\leftarrow\}/.test(tex))return 'quantile';
  if(id==='test-moments'&&tex.includes('1/r'))return 'moment';
  if(id==='hw7-1'&&tex.includes('B_n')&&tex.includes('epsilon'))return 'lindeberg';
  if((id==='hw6-2'||id==='q-A8.2')&&/\\limsup_n A|\\sum_n P\(A/.test(tex))return 'bc';
  if(id==='hw6-2'&&tex.includes('A_')&&tex.includes('U'))return 'marginals';
- if(/\\text\{[^}]*(uniformly integrable| UI)/.test(tex)||/\\sup[\s\S]*\\(?:ind|mathbf1)[\s\S]*(?:>|\\ge)/.test(tex))return 'ui';
+ if(/\\text\{[^}]*(uniformly integrable| UI)/.test(tex)||/\\sup[\s\S]*(?:\\ind|I_)[\s\S]*(?:>|\\ge)/.test(tex))return 'ui';
  if(id==='q-A8.36'&&tex.includes('\\Rightarrow'))return 'weak';
  if((id==='hw6-2'||id==='q-A8.2')&&tex.includes('X_n=n'))return 'marginals';
  if(id==='hw7-3'&&tex.includes('Var'))return 'clt';

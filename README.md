@@ -4,7 +4,8 @@
 
 网站只需要 `index.html`。可在网页的 **Aa → 下载离线版 HTML** 保存到本地，直接用浏览器打开。中英文共用题号与进度。
 
-- **知识卡片** 共 47 张。点击题干或标题中的虚线词语、公式可直接查卡，关闭弹窗后继续读题。`#uc` 是一致连续，`#ac` 是函数绝对连续，`#event` 是积分的一致绝对连续，`#ui` 是一致可积。
+- **知识卡片** 共 48 张。点击题干或标题中的虚线词语、公式可直接查卡，关闭弹窗后继续读题。`#uc` 是一致连续，`#ac` 是函数绝对连续，`#event` 是积分的一致绝对连续，`#ui` 是一致可积。
+- **常用记号** 对照第 5–8 讲与 Resnick 的 *A Probability Path*。用 $P$、$E$、$I_A$ 和 $E[X\mid\mathcal C]$。分布积分写 $dF(w)$，一般条件概率核用 $K(x,dy)$。`#stieltjes` 比较离散分布和密度两种情况。`#uniform-events` 对照 HW 5.2 与一致可积的不同量词。
 - **半天刷题** 有 7 道综合题，可选 2、3、4 小时。条件期望和条件独立排在前面。P3、P6 可展开对照小测回忆题面，新增追问属于综合练习。
 - **考前速查** 有 10 个检查点。先用 5 分钟诊断，再回看标记项。时间与选题是复习建议。
 - **作业 5–9** 按原顺序整理 12 题，每题可展开对照英文题面。题目有歧义时在解析内分别讨论。网站不附原始 PDF。
@@ -19,7 +20,7 @@
 
 | 修改对象 | 对应文件 |
 |---|---|
-| 知识卡与四种收敛 | `content/concept-cards.txt`、`modes.json`、`compare.json` |
+| 知识卡与四种收敛 | `content/concept-cards.txt`、`modes.json`、`compare.json`、`notation.json` |
 | 刷题、速查、作业 | `content/sprint*.txt`、`quick*.txt`、`homework*.txt` |
 | 复习专题与判断题 | `content/review*.txt`、`recall*.txt` |
 | 题库及分类 | `content/library.json`、`library.zh.json`、`topics.json` |

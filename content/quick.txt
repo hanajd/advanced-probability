@@ -80,11 +80,11 @@ What exactly is preserved? What stays on the new space?
 For real $X_n\dto X$, the quantile construction uses a single $U\sim U(0,1)$ and gives
 \[
 \begin{aligned}
-Q_F(u)&=\inf\{x:F(x)\ge u\},\\
-X_n^*&=Q_{F_n}(U)\asto Q_F(U)=X^*.
+F^{\leftarrow}(u)&=\inf\{x:F(x)\ge u\},\\
+X_n^*&=F_n^{\leftarrow}(U)\asto F^{\leftarrow}(U)=X^*.
 \end{aligned}
 \]
-The quantiles converge at continuity points of $Q_F$. The copies preserve individual laws. For bounded continuous $f$, DCT on the copies gives $\E f(X_n)\to\E f(X)$. With UI, Vitali on the copies gives $\E X_n\to\E X$.
+The quantiles converge at continuity points of $F^{\leftarrow}$. The copies preserve individual laws. For bounded continuous $f$, DCT on the copies gives $\E f(X_n)\to\E f(X)$. With UI, Vitali on the copies gives $\E X_n\to\E X$.
 
 \textbf{Do not transfer the pairing.} $\E|X_n-X|$ depends on their joint law. Even $Y_n=X/n\to0$ a.s. for a fair sign $X$ leaves $\E[X\mid Y_n]=X$ while $\E[X\mid0]=0$. Here the conditioning field changes.
 @@6|Convergence arrows, UI and counterexamples|modes|T13 T14 A8.2|Core|5|6.1 6.2
@@ -98,7 +98,7 @@ For $p>0$ on a common probability space,
 \[
 X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{and }\{|X_n|^p\}\text{ is UI}.
 \]
-Lecture 5, p. 9. For $\{X_i:i\in I\}\subset L^1$, UI means\[\lim_{a\to\infty}\sup_{i\in I}\E[|X_i|I_{\{|X_i|>a\}}]=0.\]
+Lecture 5, p. 9. For $\{X_i:i\in I\}\subset L^1$, UI means\[\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]\xrightarrow{a\to\infty}0.\]
 
 \textbf{Weak only.} Independent identically distributed fair signs $X,Y$ and $X_n=Y$ fail to converge in probability to $X$. A constant limit is an exception, $X_n\dto c$ implies $X_n\pto c$.
 

@@ -208,11 +208,11 @@ Suppose $X_n\dto X$ on the real line.
 \item Find a sequence converging in $L^2$ but failing to converge a.s., and one converging a.s. but failing to converge in $L^1$.
 \end{enumerate}
 %%
-\textbf{(a) Match laws.} Write $Q_F(u)=\inf\{x:F(x)\ge u\}$. For the same $U\sim U(0,1)$ put $X_n^*=Q_{F_n}(U)$ and $X^*=Q_F(U)$. Then
+\textbf{(a) Match laws.} Write $F^{\leftarrow}(u)=\inf\{x:F(x)\ge u\}$. For the same $U\sim U(0,1)$ put $X_n^*=F_n^{\leftarrow}(U)$ and $X^*=F^{\leftarrow}(U)$. Then
 \[
-P(Q_F(U)\le x)=P(U\le F(x))=F(x).
+P(F^{\leftarrow}(U)\le x)=P(U\le F(x))=F(x).
 \]
-At a continuity point $u\in(0,1)$ of $Q_F$, let $q=Q_F(u)$. Choose continuity points $a,b$ of $F$ arbitrarily close on either side of $q$ with $F(a)<u<F(b)$. The right strict inequality is possible because a flat stretch at level $u$ to the right of $q$ would give a right jump of $Q_F$. Weak convergence gives $F_n(a)<u<F_n(b)$ eventually. Hence $a<Q_{F_n}(u)\le b$. Squeezing proves convergence. The monotone quantile has at most countably many discontinuities, so $X_n^*\to X^*$ a.s.
+At a continuity point $u\in(0,1)$ of $F^{\leftarrow}$, let $q=F^{\leftarrow}(u)$. Choose continuity points $a,b$ of $F$ arbitrarily close on either side of $q$ with $F(a)<u<F(b)$. The right strict inequality is possible because a flat stretch at level $u$ to the right of $q$ would give a right jump of $F^{\leftarrow}$. Weak convergence gives $F_n(a)<u<F_n(b)$ eventually. Hence $a<F_n^{\leftarrow}(u)\le b$. Squeezing proves convergence. The monotone quantile has at most countably many discontinuities, so $X_n^*\to X^*$ a.s.
 
 On this new space continuity and boundedness allow us to apply ordinary DCT, giving
 \[

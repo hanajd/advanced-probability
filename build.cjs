@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-const {convert:fmt,theory,macros,formulas}=require('./src/tex.cjs');
+const {convert:fmt,theory,macros,formulas,bookMath}=require('./src/tex.cjs');
 process.chdir(__dirname);
 const read=f=>fs.readFileSync(f,'utf8'), content=name=>read('content/'+name), json=name=>JSON.parse(content(name+'.json'));
 const draft=process.argv.includes('--preview');
@@ -28,6 +28,10 @@ for(const id of order){
  add(id,'cards',{name:[en,cn],answer,group:order.indexOf(id)<4?'D':g,parts,see:[...near.split(','),exercise.split('#')[1]]});
 }
 const modeRows=json('modes').map(([a,b,x,y,c,d])=>[[a,b],fmt('$'+x+'$'),fmt('$'+y+'$'),[c,d]]);
+const notation=json('notation').map(([id,tex,a,b,c,d])=>{
+ assert.equal(pages[id]?.tab,'cards',id);
+ return [id,fmt('$'+tex+'$'),[a,b],[fmt(c),fmt(d)]];
+});
 const compare=json('compare').map(([id,tex,a,b,c,d])=>[id,fmt('$'+tex+'$'),[a,b],[c,d]]);
 for(const key of ['sprint','quick','homework']){
  for(const [[n,en,topic,bank,level,special,hw],[,cn],a,b] of byId(blocks(key),blocks(key,true))){
@@ -51,7 +55,7 @@ const bank=json('library'), zhBank=draft&&!fs.existsSync('content/library.zh.jso
 const zhMap=Object.fromEntries(zhBank.map(o=>[o.id,o]));
 if(!draft)assert.deepEqual(zhBank.map(o=>o.id),bank.map(o=>o.id));
 const bankIds=Object.values(topics).flat();assert.deepEqual([...bankIds].sort(),bank.map(o=>o.id).sort());
-const cardOf={'A8.2':'marginals',T8:'projection',T3:'kernel',T4:'jensen',T5:'moment',T9:'tower',T10:'ce',T11:'quantile',T12:'weak',T15:'holder',D10:'kernel',D11:'generator',D3:'lln',D5:'mapping','A10.9':'weak-l1','A5.17':'density','A6.9':'holder','A8.23':'delta',T1:'independence',D1:'guac',D15:'conditional-ui',T13:'vitali',T14:'arrows','A8.33':'uc','A8.5':'cdf','A10.1':'measure',D6:'cdf','A6.10':'ui',T6:'dom',T7:'dom'};
+const cardOf={'A5.5':'stieltjes','A5.20':'stieltjes','A7.22':'stieltjes','A8.36':'stieltjes','A8.2':'marginals',T8:'projection',T3:'kernel',T4:'jensen',T5:'moment',T9:'tower',T10:'ce',T11:'quantile',T12:'weak',T15:'holder',D10:'kernel',D11:'generator',D3:'lln',D5:'mapping','A10.9':'weak-l1','A5.17':'density','A6.9':'holder','A8.23':'delta',T1:'independence',D1:'guac',D15:'conditional-ui',T13:'vitali',T14:'arrows','A8.33':'uc','A8.5':'cdf','A10.1':'measure',D6:'cdf','A6.10':'ui',T6:'dom',T7:'dom'};
 const topicCards={independence:['independence','generator'],laws:['kernel','measure','ce'],'conditional-moments':['jensen','conditional-moment','conditional-ui'],limits:['mct','fatou','dom','conditional-ui'],projection:['projection','conditional-moment','ce'],properties:['tower','ce'],definition:['ce','measure'],integration:['integral','measure'],skorokhod:['weak','cdf','uc'],modes:['modes','arrows'],vitali:['ui','event','vitali'],moments:['moment','holder','markov'],products:['tails','integral'],lln:['lln','modes'],clt:['clt','lindeberg','delta']};
 for(const [topic,ids] of Object.entries(topics)){
  assert(names[topic],topic);
@@ -60,10 +64,10 @@ for(const [topic,ids] of Object.entries(topics)){
  for(const [i,id] of ids.entries()){
   const r=bank.find(x=>x.id===id),z=zhMap[id]||{};
   if(!draft)assert(z.title&&z.problem&&z.answer,'Incomplete '+id);
-  const see=[cardOf[id],...topicCards[topic],guide?.id,i<2?'q-'+ids[1-i]:null];
-  const title=s=>fmt(s), Q=t=>fmt(['D8','A5.19'].includes(id)?t.replace(/\\\[\s*(\\int[^\n]+)\n\s*\\qquad\s*\n\s*(\\int[^\n]+)\s*\\\]/,(_,a,b)=>'\\[\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}\\]'):t);
+  const see=[cardOf[id],id==='A5.17'?'stieltjes':null,...topicCards[topic],guide?.id,i<2?'q-'+ids[1-i]:null];
+  const title=s=>fmt(bookMath(s)), Q=t=>fmt(bookMath(['D8','A5.19'].includes(id)?t.replace(/\\\[\s*(\\int[^\n]+)\n\s*\\qquad\s*\n\s*(\\int[^\n]+)\s*\\\]/,(_,a,b)=>'\\[\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}\\]'):t));
   add('q-'+id,'bank',{name:[title(r.title),title(z.title||r.title)],no:id,level:r.priority,topic,source:fmt(r.source),round:guide&&i<2?i+1:0,
-    parts:[[Q(r.problem),Q(z.problem||r.problem)],[fmt(r.answer),fmt(z.answer||r.answer)]],see:[...new Set(see.filter(Boolean))]});
+    parts:[[Q(r.problem),Q(z.problem||r.problem)],[fmt(bookMath(r.answer)),fmt(bookMath(z.answer||r.answer))]],see:[...new Set(see.filter(Boolean))]});
  }
 }
 for(const p of Object.values(pages)){
@@ -89,7 +93,7 @@ for(const p of Object.values(pages)){
  if(originals[p.id])p.printed=originals[p.id].map(annotate);
 }
 for(const q of quizzes)q.prompt=q.q.map((s,i)=>prepare({id:'test-'+q.topic},s,i));
-const data={pages,names,groups,quizzes,compare,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:prepare({id:'diagnose'},content('diagnostic.html'),0)};
+const data={pages,names,groups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:prepare({id:'diagnose'},content('diagnostic.html'),0)};
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
 const app=['app','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
