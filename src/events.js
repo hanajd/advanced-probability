@@ -1,5 +1,5 @@
 const dialog=$('#dialog');
-let searchTerm='',folder='saved';
+let searchTerm='',folder='saved',cardParent=null;
 const toggle=(list,id)=>state[list]=state[list].includes(id)?state[list].filter(x=>x!==id):[...state[list],id];
 const empty=()=>'<p class="muted">'+Z('暂无匹配内容。','No matches yet.')+'</p>';
 function drawer(on){document.body.classList.toggle('open',on);$('#veil').hidden=!on;$('#menu').setAttribute('aria-expanded',String(on))}
@@ -12,7 +12,10 @@ function modal(kind,name,body,cls=''){
 }
 function popCard(id){
  const p=P[id];focusCard=id;
- modal('card',Z('知识卡片','Concepts')+' · '+code(p),'<div class="readPop"><h1>'+title(p)+'</h1>'+card(p)+
+ if(!dialog.open)cardParent=null;
+ else if(['compare','diagnose','quiz'].includes(dialogKind))cardParent={kind:dialogKind,y:$('.dlgBody').scrollTop,opened:all('details',dialog).map(d=>d.open)};
+ const back=cardParent?btn('returnDialog',icon('back')+Z('返回上页','Go back'),'backToTest'):'';
+ modal('card',Z('知识卡片','Concepts')+' · '+code(p),back+'<div class="readPop"><h1>'+title(p)+'</h1>'+card(p)+
  '<div class="tags">'+p.see.filter(k=>P[k].tab==='cards').map(k=>abr(k)).join('')+'</div>'+link(p.id,Z('打开完整卡片','Open in reader')+icon('next'),'inline')+'</div>')
 }
 function compare(){
@@ -30,7 +33,7 @@ function diagnostic(){modal('diagnose',Z('考前速查','Last review'),DB.diagno
 function quiz(){
  const actual=Object.keys(testVotes),score=actual.filter(n=>DB.quizzes[n].ans===testVotes[n]).length;
  modal('quiz',Z('判断自测','True or false'),' <div class="quizTools">'+Z('已答 '+actual.length+' / 11，答对 '+score,actual.length+' of 11 answered · '+score+' correct')+btn('resetQuiz',Z('重新开始','Restart'),'secondary')+'</div>'+
- DB.quizzes.map(({q,ans,why,topic},i)=>'<div class="qtest"><b>'+nn(i+1)+'</b> '+math(loc(q))+'<div class="choices">'+['true','false'].map((v,j)=>btn('judge',j?Z('错误','False'):Z('正确','True'),'pick '+(testVotes[i]===v?(ans===v?'correct':'wrong'):''),'data-i="'+i+'" data-v="'+v+'"')).join('')+'</div>'+(testVotes[i]?'<div class="feedback">'+math(loc(why))+' '+link('g-'+topic,Z('回看专题','Theory'))+'</div>':'')+'</div>').join(''))
+ DB.quizzes.map(({prompt:q,ans,why,topic},i)=>'<div class="qtest"><b>'+nn(i+1)+'</b> '+math(loc(q))+'<div class="choices">'+['true','false'].map((v,j)=>btn('judge',j?Z('错误','False'):Z('正确','True'),'pick '+(testVotes[i]===v?(ans===v?'correct':'wrong'):''),'data-i="'+i+'" data-v="'+v+'"')).join('')+'</div>'+(testVotes[i]?'<div class="feedback">'+math(loc(why))+' '+link('g-'+topic,Z('回看专题','Theory'))+'</div>':'')+'</div>').join(''))
 }
 function refreshModal(){
  const f={card:()=>popCard(focusCard),compare,strategy:timing,search:()=>search(false),saved:()=>search(true),diagnose:diagnostic,quiz,type:prefs,paper};
@@ -93,11 +96,19 @@ function refreshChoice(b){
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(a){drawer(false);if(dialog.open)dialog.close();if(a.hash==='#'+here){e.preventDefault();window.scrollTo(0,0)}return}
- const b=e.target.closest('button');if(!b)return;
+ const b=e.target.closest('button,[data-card]');if(!b)return;
  if(b.dataset.card){popCard(b.dataset.card);return}
  const {act,v,id,i}=b.dataset;switch(act){
   case 'menu':drawer(!document.body.classList.contains('open'));break;
   case 'close':dialog.close();break;
+  case 'returnDialog':{
+   if(cardParent){
+    const {kind,y,opened}=cardParent;cardParent=null;dialogKind=kind;refreshModal();
+    all('details',dialog).forEach((d,i)=>{if(i<opened.length)d.open=opened[i]});
+    $('.dlgBody').scrollTop=y;
+   }
+   break;
+  }
   case 'zh':case 'en':case 'lang':switchLang(act==='lang'?!zh:act==='zh');break;
   case 'compare':compare();break;
   case 'search':searchTerm='';search();break;
@@ -155,10 +166,11 @@ document.addEventListener('change',async e=>{
  }
 });
 document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.termDisplay')){e.preventDefault();e.target.click();return}
  if(e.key==='Escape'&&!dialog.open)drawer(false);
  if(dialog.open||e.target.closest('input,select,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();searchTerm='';search()}
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('.formula')){
   const list=visible(),i=list.indexOf(record())+(e.key==='ArrowLeft'?-1:1);if(list[i]){e.preventDefault();location.hash=list[i].id}
  }
 });

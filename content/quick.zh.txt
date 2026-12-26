@@ -58,7 +58,7 @@ Hölder 控制乘积，要求 $p,q>1$、$1/p+1/q=1$。Minkowski 控制和，要�
 \[
 X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{且 }\{|X_n|^p\}\text{ 一致可积}.
 \]
-$Z_n$ 一致可积指 $\lim_{K\to\infty}\sup_n\E[|Z_n|\ind_{\{|Z_n|>K\}}]=0$。
+第 5 讲第 9 页。设 $\{X_i:i\in I\}\subset L^1$，一致可积的定义为\[\lim_{a\to\infty}\sup_{i\in I}\E[|X_i|I_{\{|X_i|>a\}}]=0.\]
 
 \textbf{依分布不推依概率。} 取独立同分布的两个等概率正负号 $X,Y$，令 $X_n=Y$，它不依概率趋于 $X$。常数极限例外，$X_n\dto c$ 推出 $X_n\pto c$。
 

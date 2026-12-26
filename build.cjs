@@ -12,13 +12,14 @@ const pair=(en,zh)=>{const math=[...en.matchAll(/\\\[[\s\S]*?\\\]/g)].map(a=>a[0
 const pages={}, refs=json('links'),topics=json('topics'), quizzes=[];
 const add=(id,tab,meta)=>{assert(!pages[id],id);pages[id]={id,tab,...meta}};
 const byId=(a,b)=>{assert.deepEqual(a.map(x=>x[0][0]),b.map(x=>x[0][0]));return a.map(([h,s],i)=>[h,b[i][0],s,b[i][1]])};
-const groups={A:['Continuity and measures','连续性与测度'],B:['Small events and tails','小事件与尾积分'],C:['Conditioning','条件期望与独立性'],D:['Convergence and limits','收敛与极限定理']};
+const groups={A:['Continuity and measures','连续性与测度'],B:['Small events and tails','小事件与尾积分'],C:['Conditioning','条件期望与独立性'],D:['Convergence and limits','收敛与极限定理'],E:['Conditional expectation tools','条件期望的证明工具'],F:['Inequalities and limits','不等式、积分与极限']};
 const extra={products:['Tails and applications','尾积分与应用'],lln:['Laws of large numbers','大数定律'],clt:['CLT and delta method','中心极限定理与 Delta 方法']};
 const names={...extra};
 const prefix={sprint:'p',quick:'r',homework:'hw'};
 const toHW=s=>'hw'+s.replace('.','-');
 const order=['modes','arrows','weak','lindeberg','uc','ac','measure','density','cdf','event','ui','uniform-events','vitali','conditional-ui','ce','generator','independence','dom'];
 const allCards=blocks('concept-cards');
+order.push(...allCards.filter(([[id,a,b,g]])=>['E','F'].includes(g)).map(([[id]])=>id));
 assert.deepEqual(allCards.map(x=>x[0][0]).sort(),[...order].sort());
 for(const id of order){
  const [[,en,cn,g,answer,near,exercise],s]=allCards.find(x=>x[0][0]===id), a=s.split('\n');
@@ -50,8 +51,8 @@ const bank=json('library'), zhBank=draft&&!fs.existsSync('content/library.zh.jso
 const zhMap=Object.fromEntries(zhBank.map(o=>[o.id,o]));
 if(!draft)assert.deepEqual(zhBank.map(o=>o.id),bank.map(o=>o.id));
 const bankIds=Object.values(topics).flat();assert.deepEqual([...bankIds].sort(),bank.map(o=>o.id).sort());
-const cardOf={T1:'independence',D1:'event',D15:'conditional-ui',T13:'vitali',T14:'arrows','A8.33':'uc','A8.5':'cdf','A10.1':'measure',D6:'cdf','A6.10':'ui',T6:'dom',T7:'dom'};
-const topicCards={independence:['independence','generator'],laws:['measure','ce'],'conditional-moments':['conditional-ui'],limits:['dom','conditional-ui'],projection:['ce'],properties:['ce'],definition:['ce','measure'],integration:['density'],skorokhod:['weak','cdf','uc'],modes:['modes','arrows'],vitali:['ui','event','vitali'],moments:['ui'],products:['density'],lln:['modes'],clt:['lindeberg']};
+const cardOf={'A8.2':'marginals',T8:'projection',T3:'kernel',T4:'jensen',T5:'moment',T9:'tower',T10:'ce',T11:'quantile',T12:'weak',T15:'holder',D10:'kernel',D11:'generator',D3:'lln',D5:'mapping','A10.9':'weak-l1','A5.17':'density','A6.9':'holder','A8.23':'delta',T1:'independence',D1:'guac',D15:'conditional-ui',T13:'vitali',T14:'arrows','A8.33':'uc','A8.5':'cdf','A10.1':'measure',D6:'cdf','A6.10':'ui',T6:'dom',T7:'dom'};
+const topicCards={independence:['independence','generator'],laws:['kernel','measure','ce'],'conditional-moments':['jensen','conditional-moment','conditional-ui'],limits:['mct','fatou','dom','conditional-ui'],projection:['projection','conditional-moment','ce'],properties:['tower','ce'],definition:['ce','measure'],integration:['integral','measure'],skorokhod:['weak','cdf','uc'],modes:['modes','arrows'],vitali:['ui','event','vitali'],moments:['moment','holder','markov'],products:['tails','integral'],lln:['lln','modes'],clt:['clt','lindeberg','delta']};
 for(const [topic,ids] of Object.entries(topics)){
  assert(names[topic],topic);
  const guide=pages['g-'+topic];
@@ -69,7 +70,26 @@ for(const p of Object.values(pages)){
  for(const id of p.see){const target=pages[id];assert(target,p.id+' → '+id);
   if(!target.see.includes(p.id)&&p.tab!=='bank'&&target.tab!=='bank'&&p.tab!==target.tab)target.see.push(p.id)}
 }
-const data={pages,names,groups,quizzes,compare,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:content('diagnostic.html')};
+const originals={};
+for(const [[id],body] of blocks('printed')){
+ const [en,zh]=body.split(/^%%$/m);
+ originals[id]=zh?[fmt(en),fmt(zh)]:[fmt(en),fmt(en)];
+ assert(pages[id],id);
+}
+const prepare=require('./src/terms.cjs')({pages,formulas});
+for(const p of Object.values(pages)){
+ if(!['bank','sprint','homework','quick'].includes(p.tab))continue;
+ // Store annotations separately. The bilingual source and paper exports retain the plain problem.
+ const annotate=(s,lang)=>prepare(p,s,lang);
+ // Retain the archived problem in the source. Do not present a reviewer's reminder as part of the exercise.
+ if(p.id==='q-A6.5')p.parts[0]=p.parts[0].map(s=>s.split(/<strong>Recall:|回顾定义/)[0].trim());
+ p.prompt=p.parts[0].map(annotate);
+ p.heading=p.name.map(annotate);
+ if(['hw6-2','q-A8.2'].includes(p.id))p.worked=p.parts[1].map(annotate);
+ if(originals[p.id])p.printed=originals[p.id].map(annotate);
+}
+for(const q of quizzes)q.prompt=q.q.map((s,i)=>prepare({id:'test-'+q.topic},s,i));
+const data={pages,names,groups,quizzes,compare,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:prepare({id:'diagnose'},content('diagnostic.html'),0)};
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
 const app=['app','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');

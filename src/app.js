@@ -144,20 +144,32 @@ function ask(p){
  (choice?'<div class="feedback" role="status"><b>'+Z(ok?'判断正确。':'再看条件。',ok?'Correct. ':'Check the hypothesis. ' )+'</b>'+part(p,5)+'</div>':'')+'</div>';
 }
 function card(p){
- return '<p class="lead">'+part(p,0)+'</p>'+(p.id==='modes'?modeTable()+'<p class="subnote">'+part(p,1)+'</p>':'<div class="condition">'+label('定义或判据','Definition or criterion','book')+part(p,1)+'</div>')+
- h(Z('第一步怎么写','First step'))+part(p,2)+h(Z('容易混淆的地方','Watch for this'),'trap')+part(p,3)+ask(p)
+ return '<p class="lead">'+part(p,0)+'</p>'+(p.id==='modes'?modeTable()+'<p class="subnote">'+part(p,1)+'</p>':'<div class="condition">'+(p.id==='ui'?label('课件定义','Lecture definition','book'):label('定义或判据','Definition or criterion','book'))+part(p,1)+'</div>')+
+ h(Z('第一步怎么写','First step'))+part(p,2)+h(p.id==='ui'?Z('等价判据 · 两条同时满足','Equivalent test · both conditions are required'):Z('容易混淆的地方','Watch for this'),'trap')+part(p,3)+ask(p)
 }
-function uiGiven(){return '<div class="condition given">'+label('随题定义 · 一致可积','Definition provided · UI','book')+part(P.ui,1)+'</div>'}
+function uiGiven(){return '<div class="condition given"><div class="givenTitle">'+label('复习补充','Study note','book')+abr('ui',Z('一致可积','Uniform integrability'))+'</div>'+part(P.ui,1)+'</div>'}
 function detail(a,b,open=false,cls=''){return '<details class="'+cls+'"'+(open?' open':'')+'><summary>'+a+icon('down')+'</summary><div class="detailBody">'+b+'</div></details>'}
 function prov(p){return p.source?'<p class="source">'+(p.no.startsWith('T')?Z('依据 ','Adapted from '):'')+math(p.source)+'</p>':''}
+function origin(p){
+ const hw=p.tab==='homework',bank=p.tab==='bank';
+ const kind=hw?Z('作业整理版','Homework · restated'):bank?(p.no.startsWith('T')?Z('定理改编','Adapted from theory'):Z('公开习题转述','Exercise · restated')):p.printed?Z('小测拓展','Quiz extension'):p.tab==='quick'?Z('自测','Recall'):Z('综合练习','Practice');
+ const source=p.source?' · '+math(p.source):'';
+ const note='<div class="origin"><span>'+kind+source+'</span><span class="termTip">'+icon('book')+Z('点虚线处查卡片','Dotted terms open cards')+'</span></div>';
+ const printed=p.printed?detail(hw?Z('对照英文原题','Compare original wording'):Z('对照小测题面（回忆版）','Compare recalled quiz'),'<div class="printed">'+math(loc(p.printed))+'</div>',false,'original'):'';
+ return note+printed;
+}
+function distinction(p){
+ if(p.id!=='hw6-2'&&p.id!=='q-A8.2')return '';
+ return '<p class="contrast">'+link('hw6-2','HW 6.2')+Z(' 未假设独立。',' does not assume independence. ')+link('q-A8.2','A8.2(c)')+Z(' 另加了独立假设。两题的条件不同。',' adds independence. The two questions have different assumptions.')+'</p>';
+}
 function exercise(p){
  const quick=p.tab==='quick', timed=p.tab==='sprint', cards=p.see.filter(x=>P[x].tab==='cards');
- const given=['p2','p5','r6','q-T13','q-D15','q-A6.10','q-A6.5','q-A6.7','q-D2'].includes(p.id)?uiGiven():'';
+ const given=['p2','p5','r6'].includes(p.id)?uiGiven():'';
  const help=timed?detail(icon('bulb')+Z('只看第一步','First step only'),part(p,2),false,'hint'):'';
  const more=timed?'<div class="goal">'+label('过关标准','Ready to move on','check')+part(p,4)+'</div>'+detail(Z('考查依据','Why this question'),part(p,3)):'';
  const related=cards.length?'<div class="tags">'+icon('book')+cards.map(id=>abr(id)).join('')+'</div>':'';
- return '<div class="statement">'+part(p,0)+'</div>'+(p.id==='r6'?modeTable():'')+given+related+help+
- detail(icon('list')+Z(quick?'核对答案':'查看分步解析',quick?'Check answer':'Show worked solution'),part(p,1)+more+prov(p),view[p.id]??quick,'answer');
+ return origin(p)+'<div class="statement">'+math(loc(p.prompt))+'</div>'+(p.id==='r6'?modeTable():'')+given+related+help+
+ detail(icon('list')+Z(quick?'核对答案':'查看分步解析',quick?'Check answer':'Show worked solution'),distinction(p)+math(loc(p.worked||p.parts[1]))+more,view[p.id]??quick,'answer');
 }
 const levelNames={P1:['Core','核心'],P2:['Standard','常规'],P3:['Optional','拓展'],Short:['Quick','快练'],Extra:['Reserve','备选'],Core:['Core','核心'],Standard:['Standard','常规'],Marked:['Marked','重点'],Bridge:['Bridge','衔接']};
 const warnings={'Check wording':['Check wording','题意辨析'],'Check notation':['Check notation','注意记号'],'Check denominator':['Check denominator','核对分母']};
@@ -166,7 +178,7 @@ function pageBody(p){
  const sub=group(p)||loc(codes[p.tab]);
  const meta='<div class="meta"><span>'+esc(sub)+'</span>'+(p.level?'<span class="badge">'+loc(levelNames[p.level])+'</span>':'')+(p.warning?'<span class="warn">'+loc(warnings[p.warning])+'</span>':'')+(sprint&&minutes(p.no)?'<span class="time">'+icon('clock')+minutes(p.no)+Z(' 分钟',' min')+'</span>':'')+'</div>';
  const content=guide?'<p class="lead">'+math(loc(p.lead))+'</p><div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):exercise(p);
- return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+title(p)+'</h1>'+content;
+ return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+content;
 }
 function mapPanel(){
  const nodes=[[11,13,112,Z('几乎处处','Almost surely')],[163,13,112,'Lᵖ '+Z('收敛','limit')],[87,92,112,Z('依概率','In probability')],[87,169,112,Z('依分布','In law')]];
@@ -201,7 +213,7 @@ function related(p){
 }
 function fit(root=document){
  const blocks=all('.formula',root).filter(f=>f.clientWidth);
- for(const f of blocks){f.classList.remove('wrap','split');f.style.fontSize='';f.removeAttribute('tabindex')}
+ for(const f of blocks){f.classList.remove('wrap','split');f.style.fontSize='';if(!f.dataset.card)f.removeAttribute('tabindex')}
  for(const f of blocks){
   const k=f.querySelector(':scope > .katex-display');
   if(!k)continue;
@@ -211,7 +223,7 @@ function fit(root=document){
     f.classList.add('wrap');const tmp=f.querySelector('template');
     if(tmp){if(!f.querySelector('.rows')){let d=document.createElement('div');d.className='rows';d.append(tmp.content.cloneNode(true));f.append(d)}f.classList.add('split')}
   }
-  if(f.scrollWidth>f.clientWidth+2){f.tabIndex=0;f.ariaLabel=Z('横向查看公式','Scrollable formula')}
+  if(f.scrollWidth>f.clientWidth+2){f.tabIndex=0;if(!f.dataset.card)f.ariaLabel=Z('横向查看公式','Scrollable formula')}
  }
 }
 function render(reset=false){

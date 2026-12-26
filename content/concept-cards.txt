@@ -63,32 +63,32 @@ If $F$ is continuous and $X_n\dto X$, must $F_n(x_n)-F(x_n)\to0$ even if the thr
 若 $F$ 连续且 $X_n\dto X$，即使阈值 $x_n$ 随 $n$ 改变，也有 $F_n(x_n)-F(x_n)\to0$ 吗？
 The absolute difference at a moving threshold is at most the supremum over all thresholds. Pointwise convergence alone would not justify substitution of $x_n$.
 移动阈值处的差由所有阈值上的上确界控制。仅有一般函数的逐点收敛时，不能直接把 $x$ 换成 $x_n$。
-@@event|Uniform absolute continuity of integrals|积分的一致绝对连续性|B|no|ui,uniform-events,vitali|Practice#q-D1
+@@event|Uniform absolute continuity of integrals|积分的一致绝对连续性|B|no|ui,guac,uniform-events,vitali|Practice#q-D1
 Small probability controls every integral
 事件概率小，整族积分都小
-For $X_n\in L^1$ and each $\varepsilon>0$, one $\delta>0$ must work for all events $A$ and indices $n$.\[P(A)<\delta\ \Longrightarrow\ \sup_n\E[|X_n|\ind_A]<\varepsilon.\]
-设 $X_n\in L^1$。对任意 $\varepsilon>0$，找同一个 $\delta>0$，对所有事件 $A$ 和所有下标 $n$ 都有@1@
+On p. 10 of Lecture 5, for $X_i\in L^1$, the same $\eta_\varepsilon$ works for all events and all indices.\[\begin{gathered}\forall\varepsilon>0\ \exists\eta_\varepsilon>0\ \forall A\in\A,\\ P(A)<\eta_\varepsilon\ \Longrightarrow\ \sup_{i\in I}\E[|X_i|I_A]<\varepsilon.\end{gathered}\]
+第 5 讲第 10 页。设每个 $X_i\in L^1$。所选的 $\eta_\varepsilon$ 不能依赖事件 $A$ 或下标 $i$。@1@
 If $P(A_n)\to0$, apply the given bound to $A_n$ and then choose index $n$ inside the supremum. For example, take $A_n=\{|X_n-X|>t\}$ when $X_n\pto X$ and $t>0$ is fixed.\[\E[|X_n|\ind_{A_n}]\le\sup_k\E[|X_k|\ind_{A_n}]\to0.\]
 若 $P(A_n)\to0$，把 $A_n$ 代入定义，再从上确界里取第 $n$ 项。例如 $X_n\pto X$ 时，固定 $t>0$，就可以取 $A_n=\{|X_n-X|>t\}$。@1@
-For a single integrable $X$ the same small-event estimate is automatic. With a family the hard part is finding one $\delta$ independent of the index.
-单个可积的 $X$ 自动满足“小事件上积分小”。变成一族变量后，难点是找到不依赖下标的 $\delta$。
+For a single integrable random variable this property holds automatically. For a family the issue is finding a single threshold. The weighted test in D1 also allows functions $0\le h\le1$.
+单个可积随机变量自动满足“小事件上积分小”。一族变量的难点是选统一的概率阈值。D1 的广义判据还允许用 $0\le h\le1$ 的权重代替示性函数。
 On every probability space, does this small-event condition alone imply UI?
 在任意概率空间上，仅凭小事件条件就一定能推出 UI 吗？
 On a one-point probability space take $X_n=n$. For $\delta<1$ the only small event is empty, yet $\sup_n\E|X_n|=\infty$. A uniform first-moment bound supplies the missing control.
 在只有一个样本点的空间取 $X_n=n$。选 $\delta<1$ 时，只有空集的概率足够小，但 $\sup_n\E|X_n|=\infty$。加上一阶绝对矩一致有界就足够。
-@@ui|Uniform integrability (UI)|一致可积（UI）|B|yes|event,vitali,conditional-ui|Half_Day#p2
+@@ui|Uniform integrability (UI)|一致可积（UI）|B|yes|event,vitali,conditional-ui,guac|Half_Day#p2
 Choose one tail cutoff for the whole family
 一个截断高度，管住整族的尾部期望
-For $X_n\in L^1$, the definition controls the expected size of the tail, including its height.\[\lim_{K\to\infty}\sup_n\E[|X_n|\ind_{\{|X_n|>K\}}]=0.\]
-设 $X_n\in L^1$。尾部超过 $K$ 的概率即使很小，也要看它对期望贡献了多少。@1@
-Given a rare event $A$, split at $K$.\[\E[|X_n|\ind_A]\le K P(A)+\E[|X_n|\ind_{\{|X_n|>K\}}].\]First choose $K$ so that every tail is below $\varepsilon/2$. Then require $P(A)<\varepsilon/(2K)$. Taking $A=\Omega$ also gives bounded first absolute moments.
-遇到小概率事件 $A$，先按高度 $K$ 把积分切成两段。@1@先选 $K$ 使所有尾项小于 $\varepsilon/2$，再让 $P(A)<\varepsilon/(2K)$。取 $A=\Omega$ 还能得到一阶绝对矩一致有界。
-Conversely, if $M=\sup_n\E|X_n|<\infty$, then $P(|X_n|>K)\le M/K$. Uniform absolute continuity on these events gives UI. Bounded first absolute moments alone fail for $n\ind_{\{U\le1/n\}}$ with $U$ uniform on $(0,1)$.
-反过来，若 $M=\sup_n\E|X_n|<\infty$，由 Markov 有 $P(|X_n|>K)\le M/K$。再对这些事件用积分的一致绝对连续性，就得到 UI。仅有一阶绝对矩一致有界时，取 $U\sim U(0,1)$，则 $n\ind_{\{U\le1/n\}}$ 是反例。
+Lecture 5, p. 9. Let $\{X_i:i\in I\}$ be a family of $L^1$ random variables. The index set $I$ is arbitrary. The family is uniformly integrable if\[\lim_{a\to\infty}\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]=0.\]For each $\varepsilon>0$ a single cutoff $a$ must make the supremum less than $\varepsilon$.
+第 5 讲第 9 页。设 $\{X_i:i\in I\}$ 是一族 $L^1$ 随机变量，指标集 $I$ 可以任意。若@1@则称这族随机变量一致可积。给定 $\varepsilon>0$，要找同一个 $a$，使上确界小于 $\varepsilon$。$I_A$ 表示事件 $A$ 的示性函数。
+For a small event $A$, split at height $a>0$.\[\E[|X_i|I_A]\le aP(A)+\E[|X_i|I_{\{|X_i|>a\}}].\]First make the supremum of the tails less than $\varepsilon/2$. Then take $P(A)<\varepsilon/(2a)$.
+若要控制小概率事件 $A$ 上的积分，在 $a>0$ 处分开。@1@先用 UI 选 $a$ 让所有尾项的上确界小于 $\varepsilon/2$，再令 $P(A)<\varepsilon/(2a)$。
+Lecture 5, p. 10 gives an equivalent pair of conditions. Both are needed on general probability spaces.\[\begin{gathered}\forall\varepsilon>0\ \exists\eta_\varepsilon>0\ \forall A\in\A,\\ P(A)<\eta_\varepsilon\ \Longrightarrow\ \sup_{i\in I}\E[|X_i|I_A]<\varepsilon,\\ \sup_{i\in I}\E|X_i|<\infty.\end{gathered}\]These are uniform absolute continuity of integrals and a uniform first absolute moment bound. For the converse use Markov on $\{|X_i|>a\}$. Replacing $>a$ by $\ge a$ in the tail definition yields the same limit. For $a>0$,\[\{|X_i|>a\}\subseteq\{|X_i|\ge a\}\subseteq\{|X_i|>a/2\}.\]
+第 5 讲第 10 页给的是等价判据。一般概率空间上，要同时满足积分的一致绝对连续和一阶绝对矩一致有界。@1@反推时，先用 Markov 不等式统一控制 $P(|X_i|>a)$，再对这些尾事件用第一条。遇到题目写 $\ge a$ 也不影响尾部定义。对 $a>0$，有@2@
 If $\sup_n\E|X_n|^{1+\eta}\le M$ for some $\eta>0$, can you prove UI directly from the definition?
 若存在 $\eta>0$ 使 $\sup_n\E|X_n|^{1+\eta}\le M$，能直接从给定定义证明 UI 吗？
-On $|X_n|>K$, use $|X_n|\le K^{-\eta}|X_n|^{1+\eta}$. The supremum of the tail expectations is at most $M/K^\eta\to0$.
-在 $|X_n|>K$ 上有 $|X_n|\le K^{-\eta}|X_n|^{1+\eta}$。所以尾部期望的上确界至多是 $M/K^\eta\to0$。
+On $|X_n|>a$ one has $|X_n|\le a^{-\eta}|X_n|^{1+\eta}$. The supremum of the tails is at most $M/a^\eta\to0$.
+在 $|X_n|>a$ 上有 $|X_n|\le a^{-\eta}|X_n|^{1+\eta}$，故尾部期望的上确界至多为 $M/a^\eta\to0$。
 @@uniform-events|Uniform convergence over events|对事件的一致收敛|B|yes|event,ce|Homework#hw5-2
 The error is small on every event
 所有事件上的积分误差都小
@@ -105,8 +105,8 @@ One error bound works for all events. Convergence for each fixed event would not
 @@vitali|Vitali and power means|Vitali 与均值收敛|B|no|event,ui,modes|Half_Day#p5
 Turn convergence in probability into a moment estimate
 从依概率收敛走到矩收敛
-On one probability space let $p>0$, $X_n\in L^p$ and $X$ be finite a.s. Then\[X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{and }\{|X_n|^p\}\ \text{is UI}.\]
-在同一概率空间上，设 $p>0$，$X_n\in L^p$，$X$ 几乎处处有限。则\[X_n\xrightarrow{L^p}X\iff X_n\pto X\ \text{且 }\{|X_n|^p\}\text{ 一致可积}.\]
+Lecture 5, p. 11. Let $p>0$, $X_n\in L^p$ and $X$ be finite a.s. on the same probability space. Convergence in $L^p$ is equivalent to convergence in probability plus any one of these three conditions.\[\begin{gathered}\E|X_n|^p\to\E|X|^p<\infty,\\ \{|X_n|^p\}\text{ is UI},\\ \{|X_n|^p\}\text{ has uniformly}\\ \text{absolutely continuous integrals}.\end{gathered}\]
+第 5 讲第 11 页。设 $p>0$，$X_n\in L^p$，$X$ 在同一空间上且几乎处处有限。$X_n\xrightarrow{L^p}X$ 等价于 $X_n\pto X$ 加上下列三条中的任意一条。\[\begin{gathered}\E|X_n|^p\to\E|X|^p<\infty,\\ \{|X_n|^p\}\text{ 一致可积},\\ \{|X_n|^p\}\text{ 的积分一致绝对连续}.\end{gathered}\]
 For $p=1$ let $A_n=\{|X_n-X|>t\}$. The limit is integrable by Fatou on an a.s. convergent subsequence. Split the error,\[\E|X_n-X|\le t+\E[|X_n|\ind_{A_n}]+\E[|X|\ind_{A_n}].\]Use small-event control, then send $t\downarrow0$.
 以 $p=1$ 为例，取 $A_n=\{|X_n-X|>t\}$。先用几乎处处收敛子列和 Fatou 得 $X$ 可积。把误差拆开，@1@两项事件积分由小事件控制趋于零，最后令 $t\downarrow0$。
 If convergence in probability is already known, the large-value events of $|X_n|^p$ become uniformly rare. This is why uniform absolute continuity of their integrals suffices in that theorem.
@@ -144,7 +144,7 @@ Take independent $A_n$ with $P(A_n)=1/n$ and $X_n=\ind_{A_n}$. The squared error
 @@arrows|Implications and counterexamples|收敛关系与反例|C|yes|modes,vitali,weak|Practice#q-T14
 Identify the direction before choosing an example
 先看箭头的方向，再选反例
-For $p>0$, the two routes to convergence in probability are\[\begin{gathered}X_n\asto X\ \Longrightarrow\ X_n\pto X,\\ X_n\xrightarrow{L^p} X\ \Longrightarrow\ X_n\pto X,\\ X_n\pto X\ \Longrightarrow\ X_n\dto X.\end{gathered}\]For $0<p<q$, convergence in $L^q$ implies convergence in $L^p$ on a probability space.
+For $p>0$, the standard implications are\[\begin{gathered}X_n\asto X\ \Longrightarrow\ X_n\pto X,\\ X_n\xrightarrow{L^p} X\ \Longrightarrow\ X_n\pto X,\\ X_n\pto X\ \Longrightarrow\ X_n\dto X.\end{gathered}\]For $0<p<q$, convergence in $L^q$ implies convergence in $L^p$ on a probability space.
 对 $p>0$，前两种收敛分别通向依概率收敛，再通向依分布收敛。@1@在概率空间上，若 $0<p<q$，则 $L^q$ 收敛还推出 $L^p$ 收敛。
 Use the tail union for the first arrow. For the second apply Markov,\[P(|X_n-X|>\varepsilon)\le\frac{\E|X_n-X|^p}{\varepsilon^p}.\]For the third use $r_n=P(|X_n-X|>\varepsilon)$ to get\[F(x-\varepsilon)-r_n\le F_n(x)\le F(x+\varepsilon)+r_n.\]Let $n\to\infty$ and then $\varepsilon\downarrow0$ at a continuity point of $F$.
 第一条用尾并集包含单个事件。第二条用 Markov 不等式，@1@第三条记 $r_n=P(|X_n-X|>\varepsilon)$，用事件包含关系夹住分布函数，@2@先令 $n\to\infty$，再在 $F$ 的连续点令 $\varepsilon\downarrow0$。
@@ -222,7 +222,7 @@ Take $X$ standard normal, $Y=X^2$ and constant $Z$. The mean stays zero by symme
 @@lindeberg|Lindeberg and Lyapunov|Lindeberg 与 Lyapunov 条件|C|yes|ui,weak|Half_Day#p7
 Compare each summand with the standard deviation of the sum
 用总和的标准差衡量每一项
-For independent centered $Z_k$ with finite variances let $B_n^2=\sum_{k=1}^n\E Z_k^2>0$. Lindeberg requires, for each fixed $\varepsilon>0$,\[L_n(\varepsilon)=\frac{1}{B_n^2}\sum_{k=1}^n \E[Z_k^2\ind_{\{|Z_k|>\varepsilon B_n\}}]\to0.\]
+For independent centered $Z_k$ with finite variances let $B_n^2=\sum_{k=1}^n\E Z_k^2>0$. Lindeberg requires, for each fixed $\varepsilon>0$,\[L_n(\varepsilon)=\frac{1}{B_n^2}\sum_{k=1}^n \E[Z_k^2\ind_{\{|Z_k|\ge\varepsilon B_n\}}]\to0.\]
 设 $Z_k$ 独立、均值为零、方差有限，记 $B_n^2=\sum_{k=1}^n\E Z_k^2>0$。Lindeberg 条件要求对每个固定的 $\varepsilon>0$ 都有@1@
 First see if the indicators eventually vanish. Otherwise, if a moment of order $2+\eta$ is given with $\eta>0$, use $1\le (|Z_k|/(\varepsilon B_n))^\eta$ on the tail. Then\[L_n(\varepsilon)\le\frac{\sum_{k=1}^n\E|Z_k|^{2+\eta}}{\varepsilon^\eta B_n^{2+\eta}}.\]Lyapunov makes the right side tend to zero.
 先看示性函数能否最终全为零。若给了 $2+\eta$ 阶矩且 $\eta>0$，在尾事件上用 $1\le (|Z_k|/(\varepsilon B_n))^\eta$ 得@1@若满足 Lyapunov 条件，右边就趋于零。
@@ -232,3 +232,380 @@ If $|Z_k|\le\sqrt k$ and $B_n/n\to c>0$, does Lindeberg follow without computing
 若 $|Z_k|\le\sqrt k$ 且 $B_n/n\to c>0$，能否不算尾积分就验证 Lindeberg 条件？
 For every $k\le n$ the ratio is bounded by $|Z_k|/B_n\le\sqrt n/B_n\to0$. Each fixed threshold is eventually larger than all these ratios.
 对每个 $k\le n$，有 $|Z_k|/B_n\le\sqrt n/B_n\to0$。因此固定 $\varepsilon>0$ 后，从某个 $n$ 起所有示性函数同时为零。
+@@mct|Conditional monotone convergence|条件单调收敛定理（MCT）|E|no|fatou,dom,ce|Practice#q-T6
+Check the direction of the approximation
+先看逼近方向，再看是否非负
+Fix $\C$. If $0\le X_n\uparrow X$ almost surely, conditional monotone convergence gives\[\E[X_n\mid\C]\uparrow\E[X\mid\C]\quad\text{a.s.}\]
+固定子 $\sigma$-域 $\C$。若 $0\le X_n\uparrow X$ 几乎处处成立，则条件单调收敛定理给出@1@
+To handle an unbounded nonnegative $X$, first work with $X\wedge n$. As the cutoff rises, the truncated variables increase to $X$. The limiting conditional expectation may be infinite.
+处理无界非负随机变量时，先对截断量 $X\wedge n$ 做计算，再让截断水平升高。截断量逐点递增到 $X$，极限的条件期望允许取正无穷。
+For decreasing sequences check that the first term is integrable before subtracting the sequence from it.
+遇到递减序列，若想用首项减去每一项来转成递增序列，先检查首项是否可积。
+If $X\ge0$, can you use $X\ind_{\{X>n\}}$ as an increasing approximation to $X$?
+对非负的 $X$，能用 $X\ind_{\{X>n\}}$ 从下方递增逼近 $X$ 吗？
+No. At any finite positive value the tail eventually vanishes. Use $X\wedge n$ instead.
+不能。对每个有限的正取值，尾部示性函数最终都变成零。可改用 $X\wedge n$。
+@@fatou|Conditional Fatou lemma|条件 Fatou 引理|E|no|mct,dom|Practice#q-T6
+Compare a lower limit with the terms in each tail
+从每一段尾部的下确界看不等号方向
+For nonnegative $X_n$ and a fixed $\C$, the conditional Fatou inequality holds almost surely.\[\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].\]
+固定子 $\sigma$-域 $\C$。若每个 $X_n$ 都非负，即使序列没有极限，下式也几乎处处成立。@1@
+If $X_n\ge Z$ for one $Z\in L^1$, apply the nonnegative form to $X_n-Z$. Each tail infimum is at most every term in that tail.
+若全体 $X_n$ 有同一个可积下界 $Z$，先对 $X_n-Z$ 使用非负情形。记方向时，想想每段尾部的下确界都不超过该段中的任意一项。
+The inequality can be strict even when all the expectations are finite and equal.
+即便每一项的期望都有限且相同，取极限时仍可能出现严格不等号。
+With trivial $\C$ and $U$ uniform on $(0,1)$, is there equality for $X_n=n\ind_{\{U<1/n\}}$?
+若 $\C$ 为平凡域，$U$ 在 $(0,1)$ 上均匀分布，取 $X_n=n\ind_{\{U<1/n\}}$，上式取等吗？
+No. Almost every path eventually vanishes, but each expectation is one.
+不取等。几乎每条样本路径最终都为零，左边为零，而每一项的期望都是一，右边为一。
+@@projection|Orthogonal projection in L²|L² 正交投影|E|no|ce,conditional-moment,jensen|Practice#q-T8
+Test the residual against observable variables
+用已知信息能确定的变量检验残差
+For $X\in L^2$, its projection $M=\E[X\mid\C]$ belongs to $L^2(\C)$. Orthogonality means\[\E[(X-M)Z]=0\qquad(Z\in L^2(\C)).\]
+设 $X\in L^2$。投影 $M=\E[X\mid\C]$ 属于 $L^2(\C)$，残差与这个空间中每个变量正交，即@1@
+For a proposed predictor $H\in L^2(\C)$, split $X-H=(X-M)+(M-H)$. Check whether the second term can serve as $Z$ before expanding the square.
+比较另一个预测量 $H\in L^2(\C)$ 时，先拆成 $X-H=(X-M)+(M-H)$。展开平方前，看看第二项能否充当检验变量 $Z$。
+The test variable must be observable and square integrable. Testing only $Z=1$ checks the mean of the residual. It misses other directions unless the observable space consists of constants.
+检验变量必须能由已知信息确定，并且平方可积。只取 $Z=1$ 只能检查残差均值。只要还能观测到非常数变量，这一项检验就不够。
+If $X$ takes values $\pm1$ equally often and $\C=\sigma(X)$, is zero the projection?
+若 $X$ 等概率取 $\pm1$ 且 $\C=\sigma(X)$，零是投影吗？
+No. Testing the candidate zero with $Z=X$ gives $\E[X^2]=1$.
+不是。取 $Z=X$ 检验候选量零，得到 $\E[X^2]=1$，不满足正交条件。
+@@jensen|Conditional Jensen inequality|条件 Jensen 不等式|E|no|ce,projection,conditional-ui|Practice#q-T4
+Which side averages the transformed values?
+先做凸变换还是先取条件期望
+Let $\phi$ be finite and convex on $\R$, with $X,\phi(X)\in L^1$. Almost surely,\[\phi(\E[X\mid\C])\le\E[\phi(X)\mid\C].\]
+设 $\phi$ 是实轴上的有限凸函数，且 $X$ 与 $\phi(X)$ 都可积。先取条件期望再做凸变换，所得结果几乎处处满足@1@
+To bound the absolute value of a conditional mean, use $\phi(t)=|t|$. For a concave function apply the convex result to its negative and reverse the inequality.
+想控制条件均值的绝对值，就选 $\phi(t)=|t|$。遇到凹函数，可先对它的相反数使用凸函数结论，再将不等号反向。
+Convexity gives a weak inequality. Even strict convexity allows equality when $X$ is already observable.
+凸性只保证弱不等式。若已知信息足以确定 $X$，即使函数严格凸，也会取等。
+If $X$ takes values $\pm1$ with equal probability and $\C$ is trivial, does absolute value give equality?
+若 $X$ 等概率取 $\pm1$，$\C$ 为平凡域，取绝对值函数时等号成立吗？
+No. The mean is zero whereas the absolute value is always one.
+不成立。正负值在求均值时抵消，左边为零，右边对恒等于一的绝对值求均值，结果为一。
+@@tower|Tower property and taking out known factors|塔式性质与提出已知因子|E|yes|ce,sigma,independence|Practice#q-T9
+Check inclusion and measurability separately
+先查信息包含关系，再查因子可测性
+For $X\in L^1$ and $\G\subseteq\C$, averaging a finer prediction over coarser information gives, almost surely,\[\E[\E[X\mid\C]\mid\G]=\E[X\mid\G].\]
+若 $X$ 可积且 $\G\subseteq\C$，先按较细的信息预测，再按较粗的信息求条件期望，几乎处处有@1@
+For a bounded $\C$-measurable factor $V$, use the following identity almost surely. For finite unbounded $V$ also check $VX\in L^1$.\[\E[VX\mid\C]=V\E[X\mid\C].\]
+若 $V$ 有界且对 $\C$ 可测，下式几乎处处成立。若 $V$ 取有限值但无界，还要检查乘积 $VX$ 可积。@1@
+A factor known given $\C$ may still be unknown given $\G$. Recheck the field at each conditioning step.
+对较细的域可测的因子，换成较粗的域后可能无法确定。每提出一次因子，都要看当前竖线右边的域。
+Can $V=\ind_A$ be taken out if $A\in\C$?
+若 $A\in\C$，能把 $V=\ind_A$ 提到条件期望外吗？
+Yes. The event is observable and its indicator is bounded, so $|VX|\le|X|$.
+能。已知信息可以判断事件是否发生，且示性函数有界，由 $|VX|\le|X|$ 可知乘积可积。
+@@kernel|Regular conditional distributions and probability kernels|正则条件分布与概率核|E|yes|ce,sigma,generator|Practice#q-T3
+Fix the event, then fix the observation
+固定事件和固定观测值，分别检查
+For real $X,Y$, a probability kernel $K$ represents the conditional law of $Y$ given $X$ if for every Borel set $B$,\[K(X,B)=\E[\ind_{\{Y\in B\}}\mid\sigma(X)]\quad\text{a.s.}\]
+对实随机变量 $X,Y$，若概率核 $K$ 对每个 Borel 集 $B$ 均满足下式，就称它给出了已知 $X$ 时 $Y$ 的正则条件分布。@1@
+Fix $B$ and check that $x\mapsto K(x,B)$ is Borel measurable. Then fix $x$ and check that $B\mapsto K(x,B)$ is a probability measure.
+固定事件 $B$，检查 $x\mapsto K(x,B)$ 是否为 Borel 可测函数。再固定观测值 $x$，检查 $B\mapsto K(x,B)$ 是否为概率测度。
+Values in $[0,1]$ and total mass one alone do not guarantee countable additivity.
+取值都在零和一之间且总质量为一，还不能保证对两两不交的事件满足可列可加性。
+Is $K(x,B)=\ind_B(x^2)$ a probability kernel?
+$K(x,B)=\ind_B(x^2)$ 是概率核吗？
+Yes. Squaring is continuous and at each $x$ the measure is a unit point mass at $x^2$.
+是。平方函数连续，所以第一项检查通过。固定 $x$ 后，得到的是集中在 $x^2$ 处的单位点质量。
+@@sigma|Sub-σ-fields, measurability and generated σ-fields|子 σ 域、可测性与生成 σ 域|E|no|ce,generator,tower|Half_Day#p1
+Which events can the observation decide?
+观测值能判断哪些事件
+A sub-$\sigma$-field $\C\subseteq\A$ contains $\Omega$ and is closed under complements and countable unions. For real $X$, the smallest $\sigma$-field making $X$ measurable is\[\sigma(X)=\{\{X\in B\}:B\in\mathcal B(\R)\}.\]
+子 $\sigma$-域 $\C\subseteq\A$ 包含全集，对补集和可列并封闭。使实随机变量 $X$ 可测的最小 $\sigma$-域为@1@
+To check whether a real $Y$ is $\C$-measurable, test whether $\{Y\le r\}\in\C$ for every rational $r$. This is equivalent to $\sigma(Y)\subseteq\C$.
+检查实随机变量 $Y$ 对 $\C$ 是否可测，只需对每个有理数 $r$ 检查 $\{Y\le r\}\in\C$。这等价于 $\sigma(Y)\subseteq\C$。
+A function of the observation can lose information. The reverse inclusion needs a separate argument.
+从观测值计算一个函数时，可能会丢失信息。若想把生成域之间的包含关系反过来，需要另外证明。
+If $X$ takes values $\pm1$ with equal probability, is $X$ measurable with respect to $\sigma(X^2)$?
+若 $X$ 只取 $\pm1$ 且概率相等，它对 $\sigma(X^2)$ 可测吗？
+No. Both values give the same square, so observing the square cannot decide $\{X=1\}$.
+不可测。两种取值的平方相同，只看平方无法判断事件 $\{X=1\}$ 是否发生。
+@@conditional-moment|Conditional variance and zero error|条件方差与零误差|E|no|projection,ce,jensen|Homework#hw9-2
+Measure the error around the conditional mean
+看条件均值周围还剩多少波动
+For $X\in L^2$, set $M=\E[X\mid\C]$. Conditional variance is the conditional mean of the squared error.\[\Var(X\mid\C)=\E[(X-M)^2\mid\C].\]
+设 $X$ 平方可积，记 $M=\E[X\mid\C]$。以条件均值为预测量，误差平方在已知信息下的条件均值就是条件方差。@1@
+On a finite partition, compute the mean in each positive-probability cell. Subtract that cell’s mean, square the deviations, then average with the probabilities within that cell.
+若信息来自有限划分，先在每个正概率分支内求均值。用各取值减去本分支的均值，平方后再按分支内的条件概率加权。
+A signed error can average to zero by cancellation. For a squared error, use nonnegativity when checking whether it vanishes.
+正负误差可能抵消，平均误差为零仍可能有波动。判断平方误差能否为零时，关键在于每项都非负。
+If a cell has two distinct values with positive conditional probabilities, can its conditional variance vanish?
+同一分支里有两个不同取值，各自条件概率都为正，条件方差能为零吗？
+No. At least one value differs from the cell mean and contributes a strictly positive term.
+不能。至少一个取值偏离分支均值，它的平方偏差乘以相应权重后严格为正。
+@@exchange|Exchangeability, independence and i.i.d. pairs|可交换性、独立与独立同分布|E|no|independence,sigma,ce|Homework#hw9-1
+Does swapping the coordinates change the joint law?
+交换两个位置，联合分布会变吗
+Two real variables are exchangeable when swapping them preserves their joint law. For all Borel sets $A,B$ this means\[\Pp(X\in A,Y\in B)=\Pp(X\in B,Y\in A).\]
+两个实随机变量可交换，指互换位置后联合分布不变。等价地，对任意 Borel 集 $A,B$ 都有@1@
+Independence factors the left side into $\Pp(X\in A)\Pp(Y\in B)$. If the marginal laws also agree, the pair is i.i.d. and the product is unchanged by swapping.
+独立意味着左边能分解为 $\Pp(X\in A)\Pp(Y\in B)$。若边缘分布也相同，就称为独立同分布，此时互换位置不改变乘积。
+Equal marginals alone do not guarantee exchangeability. In a discrete joint table, compare each cell with its transpose.
+单有同分布不保证可交换。看离散联合分布表时，要逐格对照关于主对角线对称的两个位置。
+If $X=Y$ records one fair coin toss, does exchangeability force independence?
+若 $X,Y$ 记录同一次公平抛币的结果，由可交换性能推出独立性吗？
+They are exchangeable. The probability of two heads is $1/2$, whereas independence would give $1/4$.
+可交换，因为互换位置后记录完全相同。但不独立，两者同时记录正面的概率为 $1/2$，独立时应为 $1/4$。
+@@markov|Markov and Chebyshev inequalities|马尔可夫与切比雪夫不等式|F|no|holder,modes,lln|Practice#q-A6.12
+Bound the probability of crossing a threshold
+用矩控制越过阈值的概率
+For nonnegative $Y$ and $a>0$, compare $Y$ with $a\ind_{\{Y\ge a\}}$. Taking expectations gives Markov's inequality.\[P(Y\ge a)\le \frac{\E Y}{a}.\]
+若 $Y$ 非负且 $a>0$，在事件 $\{Y\ge a\}$ 上用 $a$ 作下界，在其余地方用零作下界。两边取期望得到马尔可夫不等式。@1@
+For $X$ with finite variance, take $Y=(X-\E X)^2$ and $a=t^2$ for $t>0$. This gives Chebyshev's inequality.\[P(|X-\E X|\ge t)\le \frac{\Var(X)}{t^2}.\]
+若 $X$ 方差有限，要控制偏离均值至少 $t>0$ 的概率，就把偏差和阈值同时平方，得到切比雪夫不等式。@1@
+For a transformed variable, check the lower bound on the event of interest before dividing.
+若题中给了变换后的变量，先在目标事件上找出变换值的正下界，再用期望除以这个下界。
+Does $\E X=0$ imply $P(X\ge1)=0$?
+均值为零能否推出 $P(X\ge1)=0$？
+No. Equal probabilities at $1$ and $-1$ give mean zero and upper tail probability $1/2$.
+不能。等概率取正负一时，均值为零，右尾概率仍为一半。
+@@holder|Hölder and Cauchy–Schwarz inequalities|Hölder 和 Cauchy–Schwarz 不等式|F|no|moment,markov,event|Practice#q-T15
+Split a product into two moment bounds
+把乘积拆成两个矩来估计
+Write $\|X\|_p=(\E|X|^p)^{1/p}$. For $p,q>1$ with $1/p+1/q=1$ and finite norms, Hölder gives\[\E|XY|\le \|X\|_p\|Y\|_q.\]
+记 $\|X\|_p=(\E|X|^p)^{1/p}$。若 $p,q>1$ 满足 $1/p+1/q=1$，称它们为共轭指数。两边所需的矩有限时，Hölder 不等式给出@1@
+Setting $p=q=2$ gives Cauchy–Schwarz. For an integral over $A$, use the indicator as the second factor.\[\E[|X|\ind_A]\le(\E|X|^2)^{1/2}P(A)^{1/2}.\]
+取 $p=q=2$ 就是 Cauchy–Schwarz 不等式。遇到事件上的积分，把指示函数当成第二个因子，利用它的平方仍是自身。@1@
+Independence is unnecessary. Integrability of each factor alone need not make the product integrable.
+不要求两个因子独立。仅知道各自一阶绝对矩有限，还不能保证乘积可积。
+If $p=3$, is $q=2$ its conjugate?
+若 $p=3$，共轭指数是否为 2？
+No. Since $1/q=1-1/3$, the correct exponent is $3/2$.
+不是。两个指数的倒数之和应为一，所以 $q=3/2$。
+@@moment|Power bounds and Minkowski’s inequality|幂和不等式与 Minkowski|F|no|holder,vitali,lln|Practice#q-T15
+Distinguish pointwise bounds from norm bounds
+先分清是逐点估计还是范数估计
+For real $x,y$ and $p>0$, bound a power of a sum pointwise.\[|x+y|^p\le C_p(|x|^p+|y|^p),\qquad C_p=\max(1,2^{p-1}).\]
+给定实数 $x,y$ 和 $p>0$，若要把和的绝对值的幂拆开，可逐点使用下式。指数至多为一时用次可加性，大于一时用凸性。@1@
+For $1\le p<\infty$ and finite $p$th absolute moments, take the $p$th root after averaging. Minkowski gives\[\|X+Y\|_p\le\|X\|_p+\|Y\|_p,\qquad\|X\|_p=(\E|X|^p)^{1/p}.\]
+若 $1\le p<\infty$ 且两个变量的 $p$ 阶绝对矩有限，先取期望再开方得到范数。估计和的范数时可直接用 Minkowski 不等式。@1@
+For $0<p<1$ the same expression need not satisfy the triangle inequality.
+当指数小于一且为正时，同样的表达式未必满足三角不等式。
+Can we always set $C_2=1$?
+平方时，逐点估计中的系数总能取一吗？
+No. For $x=y=1$, the squared sum is four while the sum of squares is two.
+不能。取两个数都为一，和的平方为四，平方和仅为二。
+@@integral|Fubini and Tonelli theorems|Fubini 和 Tonelli 定理|F|yes|tails,dom,density|Homework#hw8-1
+Check the sign before changing the order
+交换积分次序前先看正负
+For a jointly measurable $f\ge0$ on a product of two $\sigma$-finite measure spaces, Tonelli allows either order, even with infinite value.\[\int\!\left(\int f(x,y)\,d\nu(y)\right)d\mu(x)=\int\!\left(\int f(x,y)\,d\mu(x)\right)d\nu(y).\]
+在两个 $\sigma$ 有限测度空间的乘积上，若函数联合可测且非负，可用 Tonelli 定理交换积分次序。两边可以同为正无穷。@1@
+For signed $f$, apply Tonelli to $|f|$ first. If the following integral is finite, Fubini gives the same equality for $f$, with finite values.\[\iint |f(x,y)|\,d\nu(y)\,d\mu(x)<\infty.\]
+若函数有正有负，先对绝对值使用 Tonelli，选方便的次序验证下式，再用 Fubini 对原函数换序，结果有限。@1@
+A finite iterated integral in one order alone does not establish absolute integrability.
+只算出某个次序下的累次积分有限，不能据此断言绝对可积。
+Can an expectation count as one of the integrals?
+期望也可以作为其中一层积分吗？
+Yes. It is integration against a probability measure, which has total mass one.
+可以。期望就是对概率测度积分，而概率测度的总质量为一。
+@@tails|Tail integral formula|尾积分公式|F|no|integral,markov,ui|Homework#hw8-1
+Recover a moment from tail probabilities
+由尾概率算出矩
+For nonnegative $X$ and $p>0$, the identity holds even for an infinite moment.\[\E X^p=\int_0^\infty p t^{p-1}P(X>t)\,dt.\]
+对非负随机变量 $X$ 和任意正指数 $p$，可把各个阈值处的尾概率加权积分，得到相应的矩。即使矩为正无穷，等式依然成立。@1@
+With $p=1$ this is the area under the tail curve. For a signed variable, replace $X$ by $|X|$ to study absolute moments.\[\E|X|=\int_0^\infty P(|X|>t)\,dt.\]
+指数为一时，期望就是尾概率曲线下的面积。原变量可正可负时，先取绝对值，再用同一公式考察绝对矩。@1@
+The identity $1-F(t)=P(X>t)$ is pointwise. At an atom $P(X\ge t)$ differs, although changing the tail at countably many atoms leaves this Lebesgue integral unchanged.
+逐点有 $1-F(t)=P(X>t)$。在原子处，严格不等号和非严格不等号给出的概率不同。不过原子至多可数，改动这些点不改变这里的 Lebesgue 积分。
+Does a tail equal to $1/t$ for $t\ge1$ give a finite mean for nonnegative $X$?
+非负变量从一开始的尾概率若为 $1/t$，均值有限吗？
+No. The integral from one to infinity diverges logarithmically.
+不有限。从一到无穷的积分已经发散。
+@@bc|The two Borel–Cantelli lemmas|两个 Borel–Cantelli 引理|F|no|modes,lln,arrows|Homework#hw6-2
+Will an event recur infinitely often?
+事件会不会发生无穷多次
+Write $B=\bigcap_{m\ge1}\bigcup_{n\ge m}A_n$ for the event that infinitely many $A_n$ occur. The first lemma requires no independence.\[\sum_n P(A_n)<\infty\ \Longrightarrow\ P(B)=0.\]
+记 $B=\bigcap_{m\ge1}\bigcup_{n\ge m}A_n$，即无论从哪一项开始，后面总还有事件发生。第一引理不要求独立。@1@
+For independent events, the second lemma gives the opposite conclusion when the series diverges.\[\sum_n P(A_n)=\infty\ \Longrightarrow\ P(B)=1.\]
+若各事件相互独立，且概率之和发散，就能用第二引理断定几乎必然发生无穷多次。@1@
+For almost sure convergence, test deviations above each $1/k$ for positive integers $k$. Convergence of the individual probabilities to zero is insufficient.
+要证几乎处处收敛，可逐个检查偏差超过 $1/k$ 的事件，其中 $k$ 取正整数。单项概率趋零还不够。
+Does divergence alone force $P(B)=1$?
+只知道概率之和发散就够吗？
+No. Repeat the same event of probability $1/2$ forever. Then $B$ is that event itself.
+不够。一直重复同一个概率为一半的事件，发生无穷多次的概率也只有一半。
+@@lln|Laws of large numbers|大数定律|F|no|markov,clt,vitali|Practice#q-D3
+Identify the limit of the sample average
+确定样本均值的极限
+For i.i.d. $X_i$ with $\E|X_1|<\infty$, let $\mu=\E X_1$. The strong law gives almost sure convergence, which implies the weak law.\[\bar X_n=\frac1n\sum_{i=1}^n X_i\asto\mu,\qquad \bar X_n\pto\mu.\]
+设各项独立同分布，一阶绝对矩有限，记均值为 $\mu$。强大数定律给出样本均值几乎处处收敛，进而得到弱大数定律中的依概率收敛。@1@
+If the variance is finite, use independence to compute the variance of the average, then apply Chebyshev.\[\Var(\bar X_n)=\frac{\Var(X_1)}n.\]
+若方差也有限，可利用独立性将和的方差拆开，再除以样本量的平方，最后用切比雪夫不等式证明弱大数定律。@1@
+Almost sure convergence alone does not imply convergence of the mean absolute error.
+单凭几乎处处收敛，不能推断平均绝对误差趋于零。
+For i.i.d. variables with $\E|X_1|<\infty$, does infinite variance rule out the strong law?
+独立同分布且 $\E|X_1|<\infty$ 时，方差无穷会阻止使用强大数定律吗？
+No. A finite first absolute moment suffices.
+仍可使用，只要一阶绝对矩有限即可。
+@@clt|Central limit theorem and standardization|中心极限定理与标准化|F|no|lln,lindeberg,delta|Half_Day#p7
+Match the denominator to the fluctuation size
+用标准差衡量波动
+For i.i.d. variables with mean $\mu$ and variance $0<\sigma^2<\infty$, write $S_n=\sum_{i=1}^n X_i$. The classical central limit theorem gives\[\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\dto\Nlaw(0,1).\]
+设各项独立同分布，均值为 $\mu$，方差为有限正数 $\sigma^2$。记前 $n$ 项之和为 $S_n$。经典中心极限定理给出@1@
+Subtract the mean of the statistic, then divide by its standard deviation. For a sum this is $\sigma\sqrt n$, for an average it is $\sigma/\sqrt n$.
+先减去统计量自身的均值，再除以它的标准差。和的标准差为 $\sigma\sqrt n$，平均数的标准差为 $\sigma/\sqrt n$。
+For an array of independent terms, standardization alone does not guarantee a normal limit. Check a condition such as Lindeberg's.
+若题给独立三角阵，仅完成标准化还不能保证正态极限，需另查林德伯格条件等充分条件。
+Is the standardized sum necessarily normal for each fixed $n$?
+固定样本量时，标准化后的和一定服从正态分布吗？
+No. For Bernoulli trials the sum still has finite support after standardization.
+不一定。伯努利试验的和即使经过标准化，也只有有限个可能取值。
+@@quantile|Quantiles and generalized inverses|分位数和广义逆|F|no|cdf,weak,mapping|Practice#q-T11
+Find the first point at the required height
+寻找分布函数首次达到指定高度的位置
+For a CDF $F$ and $0<u<1$, define its generalized inverse by\[\displaystyle Q(u)=\inf\{x\in\R:F(x)\ge u\}.\]
+给定分布函数 $F$ 和介于零与一之间的概率水平 $u$，从左向右找第一个函数值达到或超过该水平的点，这就定义了广义逆。@1@
+Monotonicity and right continuity turn a quantile comparison into a CDF comparison. Use this to evaluate probabilities when $u$ is replaced by a uniform variable.\[Q(u)\le x\quad\Longleftrightarrow\quad u\le F(x).\]
+利用单调性和右连续性，可把分位数的不等式改写为分布函数的不等式。若输入换成均匀随机变量，就可以据此计算概率。@1@
+At a jump, the CDF can overshoot the target. An ordinary inverse may not exist.
+若分布函数有跳跃，函数值可能直接越过目标高度，普通反函数未必存在。
+Must $F(Q(u))=u$ hold?
+是否总有 $F(Q(u))=u$？
+No. For a point mass at zero, $Q(1/2)=0$ but $F(0)=1$.
+不一定。若全部质量都集中在零点，中位数为零，但零点的分布函数值为一。
+@@mapping|Continuous mapping and Slutsky’s theorem|连续映射与 Slutsky 定理|F|no|weak,delta,clt|Practice#q-D5
+Check continuity under the limiting law
+检查极限分布是否落在间断点上
+Suppose $X_n\dto X$. For a Borel function $g$ with discontinuity set $D_g$, the continuous mapping theorem gives\[P(X\in D_g)=0\quad\Longrightarrow\quad g(X_n)\dto g(X).\]
+设 $X_n\dto X$，可测函数 $g$ 的间断点集为 $D_g$。用连续映射定理时，只需检查极限变量落入间断点集的概率。@1@
+If also $Y_n\pto c$ for a constant $c$, Slutsky gives joint convergence. Apply a continuous function to the pair to handle sums or products.\[(X_n,Y_n)\dto(X,c).\]
+若另一个变量依概率收敛到常数 $c$，可用 Slutsky 定理先得到联合收敛，再对这一对变量取和或乘积。@1@
+For division by $Y_n$, check that $c\ne0$ and that the ratios are defined.
+若要除以该变量，还要检查分母的极限非零，且原来的比值有定义。
+Do separate distributional limits always determine the limit of a sum?
+分别知道两个变量的分布极限，就能确定和的极限分布吗？
+No. For symmetric random signs $Z$, the pairs $(Z,Z)$ and $(Z,-Z)$ have identical marginals but different sums.
+不能。令 $Z$ 等概率取正负一，$(Z,Z)$ 与 $(Z,-Z)$ 的边缘分布相同，和却分别为 $2Z$ 和零。
+@@delta|The delta method|Delta 方法|F|no|mapping,clt,lln|Practice#q-A8.23
+Linearize at the limiting value
+在极限点作一阶展开
+Suppose $a_n\to\infty$, $a_n(T_n-\theta)\dto Z$ and $g$ is differentiable at $\theta$. Then\[a_n\{g(T_n)-g(\theta)\}\dto g'(\theta)Z.\]
+若 $a_n\to\infty$，且 $a_n(T_n-\theta)\dto Z$，函数 $g$ 在极限点 $\theta$ 可导，则变换后的波动满足@1@
+Identify the center and scale first. For a normal limit with variance $v$, the new limiting variance is $[g'(\theta)]^2v$.
+先从原统计量的极限定理读出中心和放大倍数，再求函数在中心处的导数。若原极限为正态，变换后的极限方差为原方差乘以导数的平方。
+If $g'(\theta)=0$, the first-order limit is zero. A nondegenerate limit may require a higher-order expansion and a different scale.
+若一阶导数为零，原尺度下极限退化为零。要找非退化极限，可能需要继续展开并改变放大倍数。
+For $g(x)=-3x$, is the limiting variance multiplied by three?
+若 $g(x)=-3x$，极限方差变为原来的三倍吗？
+No. The multiplier on the random variable is $-3$, so the variance multiplier is nine.
+不是。随机变量乘以负三，方差就乘以九。
+@@guac|Generalized uniform absolute continuity|广义一致绝对连续性（GUAC）|F|yes|event,ui,markov|Practice#q-D1
+What if the test is a weight instead of an event?
+题目给的是权重还是事件？
+For integrable $U\in\Lambda$, the weighted condition in Driver, Definition 17.53, uses all measurable $0\le h\le1$. For every $\varepsilon>0$ choose $\delta>0$ such that\[\E h<\delta\ \Longrightarrow\ \sup_{U\in\Lambda}\E[|U|h]<\varepsilon.\]
+Driver 定义 17.53 允许检验任意满足 $0\le h\le1$ 的可测函数。设 $\Lambda\subset L^1$。对任意 $\varepsilon>0$，存在 $\delta>0$ 使@1@
+Set $h=I_A$ to recover the event test. To start from UI, split the expectation at height $a$.\[\E[|U|h]\le a\E h+\E[|U|I_{\{|U|>a\}}].\]
+取 $h=I_A$ 就退回课件中的小事件条件。从 UI 出发时，先在高度 $a$ 分开期望。@1@
+On a probability space these tests include small positive constants. Testing one constant also gives a uniform first moment bound. The event test alone may miss it.
+在概率空间上可以用很小的正常数作为 $h$，从而得到一阶绝对矩一致有界。单纯的小事件条件可能缺少这项控制。
+If $\E h<\delta$ is required, may we choose $h=\min(\delta/2,1/2)$?
+要求 $\E h<\delta$ 时，可以取常数 $h=\min(\delta/2,1/2)$ 吗？
+Yes. The expectation of this constant is the same strictly positive constant, smaller than $\delta$. Divide the weighted bound by that constant.
+可以。它的期望等于该常数，严格大于零且小于 $\delta$，因此加权上界可以除以这个常数。
+@@weak-l1|Weak convergence in L¹|L¹ 空间中的弱收敛|F|no|modes,weak,ce|Practice#q-A10.9
+Test against a bounded random variable on the same space
+检验对象是同一空间上的有界随机变量
+For $X_n,X\in L^1$ on one probability space, weak convergence in $L^1$ means\[\E[X_nY]\longrightarrow\E[XY]\quad(\forall Y\in L^\infty).\]
+设 $X_n,X\in L^1$ 且定义在同一概率空间上。$L^1$ 弱收敛的定义是@1@
+If a conditional mean appears, its pairing with a bounded $Y$ can be rewritten as\[\E[\E[X_n\mid\C]Y]=\E[X_n\E[Y\mid\C]].\]The new test is still bounded.
+遇到条件期望，可先用两次塔式性质把检验变量换到另一边。@1@新的检验变量仍然有界。
+Convergence in distribution tests bounded continuous functions of the variable. Here the test $Y$ may depend on $X$.
+依分布收敛检验的是变量的有界连续函数。这里的检验变量 $Y$ 可以依赖 $X$。
+Does equality in distribution suffice for this weak convergence?
+仅凭同分布能推出这种弱收敛吗？
+No. Let $X$ take the values $\pm1$ with equal probability and set $X_n=-X$. Testing with $Y=X$ gives $-1$ rather than $1$.
+不能。令 $X$ 等概率取正负一，$X_n=-X$。用 $Y=X$ 检验，左边恒为 $-1$，右边为 $1$。
+@@as|Almost surely and zero expectation|几乎处处与非负变量的零期望|F|yes|ce,modes,conditional-moment|Homework#hw9-2
+Zero error versus errors going to zero
+误差等于零和误差趋于零
+An identity holds almost surely when the event where it fails has probability zero. For nonnegative $Z$,\[\E Z=0\ \Longleftrightarrow\ P(Z=0)=1.\]
+等式几乎处处成立，指不成立的样本点构成零概率事件。对非负随机变量 $Z$，有@1@
+To compare two variables one can set $Z=(X-Y)^2$. For a proof from first principles, use $P(Z\ge1/n)\le n\E Z$ and take a countable union.
+比较两个变量时可取 $Z=(X-Y)^2$。若需要从头证明，对每个 $n$ 用 $P(Z\ge1/n)\le n\E Z$，再取可数并。
+The conclusion for a single nonnegative variable uses equality to zero. Convergence of mean squared errors to zero alone implies convergence in probability.
+单个非负变量的期望等于零才能直接使用这个结论。均方误差趋于零能推出依概率收敛，未必能推出几乎处处收敛。
+If $X=Y$ a.s. and $Y=Z$ a.s., is $X=Z$ a.s.?
+若 $X=Y$ a.s. 且 $Y=Z$ a.s.，则 $X=Z$ a.s. 吗？
+Yes. The union of the two exceptional events still has probability zero.
+是。两个例外事件的并仍是零概率事件。
+@@lp|Integrability and Lᵖ spaces|可积性与 Lᵖ 空间|F|no|modes,holder,ui|Practice#q-T13
+Membership and convergence ask different questions
+属于某个空间要检查什么
+For $0<p<\infty$, membership requires a finite absolute moment. Integrability means $p=1$.\[X\in L^p\iff \E|X|^p<\infty.\]
+对 $0<p<\infty$，检查绝对矩是否有限。通常说的可积对应 $p=1$。@1@
+On a probability space $L^q\subset L^p$ for $0<p<q$. In contrast, to check convergence in $L^p$ apply the moment to the difference $X_n-X$.
+在概率空间上，若 $0<p<q$，则 $L^q\subset L^p$。要检查 $L^p$ 收敛，应对差 $X_n-X$ 取绝对矩并考察极限。
+An $L^1$ bound on a family controls the whole expectation but may fail to control its tails uniformly. $L^\infty$ means bounded outside a null set.
+一族变量的 $L^1$ 范数有界未必能统一控制尾积分。$L^\infty$ 表示除零测集外有统一上界。
+Does every integrable random variable have finite second moment?
+每个可积变量都有有限二阶矩吗？
+No. For $U$ uniform on $(0,1)$ take $X=U^{-1/2}$. Then $\E X=2$ and $\E X^2=\infty$.
+否。取 $U$ 在 $(0,1)$ 上均匀分布，$X=U^{-1/2}$。此时 $\E X=2$ 而 $\E X^2=\infty$。
+@@product|Product measures and sections|乘积测度与可测截面|F|yes|sigma,integral,generator|Practice#q-A5.12
+Fix one coordinate
+先固定一个坐标
+The product $\sigma$-field is generated by measurable rectangles. A product of two $\sigma$-finite measures satisfies\[(\mu\otimes\nu)(A\times B)=\mu(A)\nu(B).\]
+乘积 $\sigma$-域由可测矩形生成。两个 $\sigma$-有限测度的乘积在可测矩形上满足@1@
+Given a product-measurable set $D$, fix $x$ and form $D_x=\{y:(x,y)\in D\}$. Tonelli applied to the indicator gives $(\mu\otimes\nu)(D)=\int\nu(D_x)\,d\mu(x)$.
+对乘积可测集 $D$，固定 $x$，取截面 $D_x=\{y:(x,y)\in D\}$。对示性函数用 Tonelli 可得 $(\mu\otimes\nu)(D)=\int\nu(D_x)\,d\mu(x)$。
+Measurable sections alone need not imply that the set is product measurable.
+所有截面各自可测，仍不足以保证整个集合在乘积域中可测。
+For a rectangle $A\times B$, is its section at $x\notin A$ empty?
+对矩形 $A\times B$，若 $x\notin A$，对应的截面是空集吗？
+Yes. No pair with first coordinate $x$ can belong to that rectangle.
+是。以这个 $x$ 为第一坐标的点都不在矩形内。
+@@uniform|Uniform convergence and equicontinuity|一致收敛与等度连续|F|no|uc,cdf,weak|Practice#q-A8.35
+Which choice has to work for every point or function?
+同一个下标，还是同一个距离
+Uniform convergence of $f_n$ to $f$ on $D$ means\[\sup_{x\in D}|f_n(x)-f(x)|\to0.\]
+函数列在 $D$ 上一致收敛到 $f$，指@1@
+For a family $\mathcal F$ equicontinuous at $x$, the same $\delta>0$ works for every $g\in\mathcal F$ at that point. Uniform equicontinuity asks that it also work for every base point $x$.
+函数族 $\mathcal F$ 在点 $x$ 等度连续，是说给定 $\varepsilon>0$ 后，同一个 $\delta$ 对所有 $g\in\mathcal F$ 都适用。若还要求它不依赖基点 $x$，便是一致等度连续。
+In uniform convergence the index is common to all points. In uniform continuity the distance is common to all pairs.
+一致收敛是所有点共用一个起始下标。一致连续是所有点对共用一个距离阈值。
+Does pointwise convergence of $x^n$ on $[0,1]$ give uniform convergence there?
+$x^n$ 在 $[0,1]$ 上逐点收敛，它在该区间上一致收敛吗？
+No. The limit jumps at one, whereas a uniform limit of continuous functions is continuous.
+否。极限在 1 处不连续，而连续函数的一致极限仍连续。
+@@indicator|Indicators and truncation|示性函数与截断|F|yes|event,ui,dom|Practice#q-A5.15
+Restrict a calculation to an event
+把计算限制到事件上
+An indicator $I_A$ equals one on $A$ and zero elsewhere. For integrable $X$,\[\E[X I_A]=\int_A X\,dP.\]
+示性函数 $I_A$ 在 $A$ 上取 1，在其他地方取 0。对可积变量 $X$ 有@1@
+On $A=\{|X|>a\}$, use the lower bound on the absolute value. On its complement, $|X|\le a$. When a reciprocal is involved, define the restricted variable by cases.
+令 $A=\{|X|>a\}$。在 $A$ 上可利用绝对值下界，在补集上有 $|X|\le a$。若涉及倒数，先用分段定义明确分母为零时取什么值。
+For nonnegative $X$, $X\wedge a$ keeps the value $a$ on $\{X>a\}$ while $X I_{\{X\le a\}}$ vanishes there.
+对非负 $X$，$X\wedge a$ 在 $X>a$ 时取值为 $a$，而 $XI_{\{X\le a\}}$ 在这一支取零。
+Does $I_A^2=I_A$ imply $\E[I_A^2]=P(A)$?
+由 $I_A^2=I_A$ 能推出 $\E[I_A^2]=P(A)$ 吗？
+Yes. Integrating an indicator gives the probability of the event.
+是。示性函数的积分等于事件的概率。
+@@normal|Joint normality and independence|联合正态与独立性|F|no|exchange,ce,projection|Half_Day#p3
+Check joint normality before using covariance
+用协方差前先核对联合正态
+For jointly normal $U,V$, independence is equivalent to zero covariance.\[U\perp V\quad\Longleftrightarrow\quad \operatorname{Cov}(U,V)=0.\]
+若 $(U,V)$ 联合正态，则独立性等价于协方差为零。@1@
+Independent normal coordinates form a jointly normal vector. A deterministic linear transformation preserves joint normality. Compute the covariance of the transformed coordinates.
+相互独立的正态坐标组成联合正态向量。施加确定的线性变换后仍联合正态，再计算新坐标间的协方差。
+Having two normal marginal distributions does not ensure joint normality.
+仅有两个边缘分布各自正态，无法保证联合正态。
+Are two uncorrelated standard normal variables necessarily independent if joint normality is unknown?
+若只知道两个标准正态变量不相关，能推出独立吗？
+No. Take a standard normal $U$ and an independent fair sign $R$. Then $V=RU$ is standard normal and uncorrelated with $U$, but $|V|=|U|$.
+否。令 $U$ 标准正态，$R$ 为与它独立且等概率取正负一的变量。$V=RU$ 也是标准正态，且与 $U$ 不相关，但 $|V|=|U|$。
+@@marginals|Marginal laws and dependence|边缘分布与独立性|F|no|bc,modes,exchange,weak|Homework#hw6-2
+What can you tell from one time point at a time?
+只给每一项的分布，能确定哪些结论
+The marginal law of $X_n$ gives $P(X_n\in B)$ for each Borel set $B$. It does not specify the joint law at distinct times. For independent events, every finite set of distinct indices must satisfy\[\Pp\!\left(\bigcap_{j=1}^k A_{n_j}\right)=\prod_{j=1}^k\Pp(A_{n_j}).\]
+第 $n$ 项的边缘分布给出各个 Borel 集 $B$ 的 $P(X_n\in B)$。多个时点同时发生什么，取决于联合分布。若事件相互独立，对任意有限个互异下标都应有@1@
+For spikes, define $A_n=\{X_n=n\}$. With one uniform $U$, put $A_n=\{U\le 1/n\}$. With independent uniform variables $U_n$, put $A_n=\{U_n\le 1/n\}$. Both give $P(A_n)=1/n$, but for the first and second construction respectively,\[P(A_2\cap A_3)=1/3,\qquad P(A_2\cap A_3)=1/6.\]
+尖峰题先定义 $A_n=\{X_n=n\}$。第一种构造共用一个均匀变量 $U$，取 $A_n=\{U\le 1/n\}$。第二种构造选独立均匀变量 $U_n$，取 $A_n=\{U_n\le 1/n\}$。两种构造都有 $P(A_n)=1/n$，但交集的概率依次为@1@
+In a proof for every admissible sequence, independence must be given or proved. In a counterexample you may choose it, then check all the stated assumptions.
+要对任意满足题意的序列证明结论，独立性必须由题目给出或自行证明。要举反例，可以主动构造独立变量，再逐项验证原题条件。
+If $\sum_nP(A_n)=\infty$, can you conclude that almost surely infinitely many $A_n$ occur from the marginal probabilities alone?
+若 $\sum_nP(A_n)=\infty$，仅凭各项概率能否断言这些事件几乎必然发生无穷多次？
+For the common $U$, $A_n$ decreases to a null event. The series diverges but only finitely many $A_n$ occur a.s.
+共用 $U$ 时，事件递减到概率为零的事件。尽管概率和发散，几乎每条路径也只会命中有限次。

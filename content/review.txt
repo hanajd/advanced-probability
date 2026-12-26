@@ -340,9 +340,10 @@ $$\{|X_n|^p\}\text{ is UI}\ \Longleftrightarrow\
 <div class="key"><div class="scribble">The Lᵖ convergence theorem</div>
 <p>Let $0<p<\infty$, $X_n\in L^p$, and $X$ be a finite real variable. Given $X_n\xrightarrow P X$, the following conditions are equivalent.</p>
 <ul><li>$\E|X_n-X|^p\to0$.</li><li>$\{|X_n|^p\}$ is uniformly integrable (UI).</li><li>$\E|X_n|^p\to\E|X|^p<\infty$.</li><li>The integrals of $|X_n|^p$ are uniformly absolutely continuous on events.</li></ul></div>
-<p>For a family $(W_n)$ of integrable variables, UI means</p>
-$$\lim_{K\to\infty}\sup_n\E[|W_n|\mathbf1_{\{|W_n|>K\}}]=0.$$
-<p>Equivalently, $\sup_n\E|W_n|<\infty$ and for every $\eta>0$ one $\delta>0$ works for all $n$ and events $A$ with $P(A)<\delta$, giving $\sup_n\E[|W_n|\mathbf1_A]<\eta$. The second condition alone is uniform absolute continuity.</p>
+<p>Lecture 5, p. 9. For $\{X_i:i\in I\}\subset L^1$, uniform integrability means</p>
+$$\lim_{a\to\infty}\sup_{i\in I}\E[|X_i| I_{\{|X_i|>a\}}]=0.$$
+<p>The criterion on p. 10 requires both uniform absolute continuity of integrals and bounded first absolute moments.</p>
+$$\begin{gathered}\forall\varepsilon>0\ \exists\eta_\varepsilon>0\ \forall A\in\A,\\ P(A)<\eta_\varepsilon\implies\sup_{i\in I}\E[|X_i|I_A]<\varepsilon,\\ \sup_{i\in I}\E|X_i|<\infty.\end{gathered}$$
 <details class="proof" open><summary>Proof · Split into a small error and a rare event</summary>
 <p>Assume UI of $|X_n|^p$. On an a.s. convergent subsequence, Fatou gives $\E|X|^p\le\sup_n\E|X_n|^p<\infty$. Fix $t>0$, set $A_n=\{|X_n-X|>t\}$ and use the $C_p$ inequality on $A_n$.</p>
 $$\begin{aligned}

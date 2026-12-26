@@ -1,0 +1,74 @@
+@@hw5-1
+For any r.v. $X$ and $a>0$, show that
+\[
+\begin{aligned}
+\E\!\left(\frac{|X|^r}{1+|X|^r}\right)-\frac{a^r}{1+a^r}
+&\le P(|X|\ge a)\\
+&\le\frac{1+a^r}{a^r}\E\!\left(\frac{|X|^r}{1+|X|^r}\right),\quad r>0.
+\end{aligned}
+\]
+@@hw5-2
+Let $\{X_n,n\ge1\}$ be a sequence of integrable r.v.s on $(\Omega,\A,P)$. Show that $X_n\xrightarrow{L_1}X$ iff uniformly for any $A\in\A$,
+\[\E[X_n I_A]\to \E[X I_A].\]
+@@hw6-1
+Suppose $X$ and $Y$ are i.i.d. $\sim\operatorname{Bern}(p)$, i.e.,
+\[P(X=1)=p=1-P(X=0),\qquad 0<p<1.\]
+Let $X_n=Y$ for $n\ge1$. Show that
+\begin{enumerate}[label=(\roman*)]
+\item $X_n\dto X$ as $n\to\infty$.
+\item $\{X_n\}$ does not converge in probability.
+\end{enumerate}
+@@hw6-2
+Let $\{X_n,n\ge1\}$ be a sequence of r.v.s on a probability space, satisfying
+\[\begin{gathered}P(X_n=n)=\frac1n\\P(X_n=0)=1-\frac1n.\end{gathered}\]
+\begin{enumerate}[label=(\roman*)]
+\item Does $\{X_n\}$ converge in distribution?
+\item Does $\{X_n\}$ converge in probability?
+\item Does $\{X_n\}$ converge almost surely?
+\end{enumerate}
+If results are true, please show the proof. Otherwise, counterexamples should be given.
+@@hw6-3
+If $X_n\dto X\sim F$ and $F$ is continuous.
+\begin{enumerate}[label=(\roman*)]
+\item give a counterexample to show that $\{X_n\}$ does not necessarily converge to $X$ in probability.
+\item If $X_n$ and $X$ are independent for all $n\ge1$, prove that $\{X_n\}$ does not converge to $X$ in probability.
+\end{enumerate}
+@@hw7-1
+$\{X_n,n\ge1\}$ is a sequence of independent r.v.s. Let $\E X_n=a_n$ and $\Var X_n=\sigma_n^2<\infty$ for $n\ge1$. Denote $B_n^2=\sum_{k=1}^n\sigma_k^2$. If for any $\epsilon>0$,
+\[
+\lim_{n\to\infty}\frac1{B_n^2}\sum_{k=1}^n\allowbreak \E\!\left[(X_k-a_k)^2 I\{|X_k-a_k|\ge\epsilon B_n\}\right]=0
+\]
+called Linderberg condition. Show that
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle\max_{1\le k\le n}\left|\frac{X_k-a_k}{B_n}\right|\xrightarrow{p}0$ as $n\to\infty$.
+\item $\displaystyle\lim_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}=0$.
+\end{enumerate}
+@@hw7-2
+Continue with Q1. If there exists some $\delta>0$ such that
+\[
+\lim_{n\to\infty}\frac1{B_n^{2+\delta}}\sum_{k=1}^n\E|X_k-a_k|^{2+\delta}=0\qquad (0.1)
+\]
+provided that $\E X_n^{2+\delta}<\infty$ for all $n$. Show that (0.1) implies Linderberg condition.
+@@hw7-3
+$\{X_n,n\ge1\}$ is a sequence of independent r.v.s. and $X_n\sim U(-\sqrt n,\sqrt n)$ (uniform distribution). Let $S_n=\sum_{k=1}X_k$. Use Q2 to show that
+\[\frac{S_n-\E S_n}{\Var S_n}\dto N(0,1).\]
+@@hw8-1
+For any nonnegative r.v. $X$ and $p>0$, use Fubini theorem to show that
+\[\E[X^p]=\int_0^\infty p x^{p-1}[1-F(x)]\,dx.\qquad(0.1)\]
+@@hw8-2
+Let $X$ and $Y$ be nonnegative r.v.s. For $t>0$, we have
+\[P(Y>t)\le\frac1t\int_{Y>t}X\,dP.\]
+Use Q1 and Hölder inequality to prove
+\[\E(Y^2)\le4\E(X^2).\]
+@@hw9-1
+$X$ and $Y$ are i.i.d. $U(-1,1)$ r.v.s. Compute $\E(X\mid X+Y)$.
+@@hw9-2
+$X$ and $Y$ are integrable on $(\Omega,\A,P)$ and $\E(Y^2)<\infty$. Let $\C$ be a sub $\sigma$-field of $\A$. If $\E(Y\mid\C)=X$ and $\E(Y^2\mid\C)=X^2$, show that $X=Y$ a.s.
+@@p3
+Let $X,Y$ be i.i.d. $N(0,1)$. Set $S=X+Y$ and $D=X-Y$. Prove that $S$ and $D$ are independent. Compute $\E[XY\mid S]$.
+%%
+设 $X,Y$ 独立同分布，均服从 $N(0,1)$。令 $S=X+Y$，$D=X-Y$。证明 $S$ 和 $D$ 独立，计算 $\E[XY\mid S]$。
+@@p6
+Let $X\sim\operatorname{Exp}(1)$ and $a>0$. Find $\E[X\mid\min(X,a)]$.
+%%
+设 $X\sim\operatorname{Exp}(1)$，$a>0$。求 $\E[X\mid\min(X,a)]$。

@@ -93,13 +93,43 @@ P(|X_n|>\varepsilon)=P(X_n=n)=1/n\longrightarrow0.
 \]
 Thus $X_n\pto0$, which implies $X_n\dto0$. Both answers follow from the one-dimensional distributions.
 
-\textbf{(iii) Use the same marginals in two different constructions.} With one $U\sim U(0,1)$ define $X_n=n\ind_{\{U\le 1/n\}}$. Each spike has probability $1/n$. For every $U>0$, eventually $1/n<U$, so $X_n=0$ from then on. This gives almost sure convergence.
-
-Now use independent uniforms $U_n$ and put $X_n=n\ind_{\{U_n\le1/n\}}$. The spike events $A_n$ are independent and
+\textbf{(iii) Almost sure convergence is not guaranteed.} The question gives the law of each $X_n$ separately. It says nothing about independence across $n$. Define the event of a spike by
 \[
-\sum_n P(A_n)=\sum_n\frac1n=\infty.
+A_n:=\{X_n=n\},\qquad P(A_n)=1/n.
 \]
-Borel–Cantelli II gives $P(A_n\text{ infinitely often})=1$. There are also infinitely many zeros almost surely by the same argument applied to $A_n^c$. Consequently the paths fail to converge. The given marginals allow both answers.
+Then $X_n=n\ind_{A_n}$ a.s. A path converges to zero exactly when only finitely many spikes occur, up to a null set. Thus
+\[
+\{X_n\not\to0\}=\limsup_n A_n
+=\bigcap_{m=1}^\infty\bigcup_{n\ge m}A_n\quad\text{a.s.}
+\]
+Although $\sum_n P(A_n)=\infty$, the hypothesis needed for the second Borel–Cantelli lemma has not been given. We may choose the dependence when constructing examples. Both sequences below have the required marginal laws.
+
+\textbf{Example 1. A single uniform variable gives convergence.} Take $U\sim U(0,1)$ and set
+\[
+A_n^{(1)}=\{U\le 1/n\},\qquad X_n^{(1)}=n\ind_{A_n^{(1)}}.
+\]
+Here $P(A_n^{(1)})=1/n$. The events decrease. Whenever $U(\omega)>0$, every $n>1/U(\omega)$ gives $X_n^{(1)}(\omega)=0$. Hence $X_n^{(1)}\to0$ a.s. even though the series of spike probabilities diverges.
+
+\textbf{Example 2. A counterexample with independent coordinates.} For this example alone, choose independent $U_1,U_2,\ldots$ with each $U_n\sim U(0,1)$, for instance the coordinates of the product space $(0,1)^{\mathbb N}$ with product uniform measure. Define
+\[
+A_n^{(2)}:=\{U_n\le 1/n\},\qquad X_n^{(2)}:=n\ind_{A_n^{(2)}}.
+\]
+Again $P(X_n^{(2)}=n)=1/n$ and $P(X_n^{(2)}=0)=1-1/n$. Each event depends on a different coordinate. For any distinct indices $n_1,\ldots,n_k$, independence of our chosen $U_n$ gives
+\[
+\begin{aligned}
+P\!\left(\bigcap_{j=1}^k A_{n_j}^{(2)}\right)
+&=P\!\left(\bigcap_{j=1}^k\{U_{n_j}\le1/n_j\}\right)\\
+&=\prod_{j=1}^k\frac1{n_j}
+=\prod_{j=1}^kP(A_{n_j}^{(2)}).
+\end{aligned}
+\]
+This proves independence of the events for this construction. We can now apply the second Borel–Cantelli lemma,
+\[
+\sum_n P(A_n^{(2)})=\sum_n 1/n=\infty
+\quad\Longrightarrow\quad
+P(\limsup_n A_n^{(2)})=1.
+\]
+The complements are also independent across $n$, with $\sum_n(1-1/n)=\infty$. The same lemma gives infinitely many zeros almost surely. Thus $\liminf_n X_n^{(2)}=0$ and $\limsup_n X_n^{(2)}=\infty$ a.s. This sequence has no a.s. limit. The marginal laws alone cannot decide (iii).
 
 \textbf{Useful extension.} In either construction $\E X_n=1$ and $\E[X_n\ind_{\{X_n>K\}}]=1$ whenever $n>K$. The family is not uniformly integrable and does not converge in $L^1$ to zero.
 @@6.3|A continuous limit and independent copies|skorokhod|T11|Core
@@ -166,7 +196,7 @@ Continue with Q1. Suppose there exists $\delta>0$ such that
 \lim_{n\to\infty}\frac{1}{B_n^{2+\delta}}\sum_{k=1}^n
 \E|X_k-a_k|^{2+\delta}=0.\qquad(0.1)
 \]
-The sheet also assumes $\E X_n^{2+\delta}<\infty$ for all $n$. Show that (0.1) implies the Lindeberg condition.
+and assume $\E X_n^{2+\delta}<\infty$ for all $n$. Show that (0.1) implies the Lindeberg condition.
 %%
 \textbf{Moment convention.} The extra assumption is printed without absolute values. For negative values of $X_n$ and general real $\delta$, that power may fail to be real-valued. The proof uses the absolute centered moments displayed in (0.1).
 

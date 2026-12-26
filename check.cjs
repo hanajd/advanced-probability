@@ -12,6 +12,25 @@ for(const p of list){
  }
  for(const next of p.see)assert(Object.hasOwn(db.pages,next),p.id+' links to '+next);
 }
+// Linking concepts must never change the original exercises or reveal any solution.
+const original=s=>s.replace(/<button [^>]+>|<\/button>/g,'').replace(/<div class="formula termDisplay"[^>]*>/g,'<div class="formula">');
+function linked(a,b,id,required=false){
+ assert.deepEqual(a.map(original),b,id+' changed while adding links');
+ if(required)assert(a.every(t=>t.includes('data-card=')),id+' missing a concept in a language');
+}
+for(const p of list.filter(p=>p.prompt)){
+ linked(p.prompt,p.parts[0],p.id,true);
+ linked(p.heading,p.name,p.id);
+ if(p.worked)linked(p.worked,p.parts[1],p.id);
+}
+for(const q of db.quizzes)linked(q.prompt,q.q,q.topic,true);
+for(const m of source.replaceAll('\\"','"').matchAll(/data-card="([^"]+)"/g))assert.equal(db.pages[m[1]]?.tab,'cards',m[1]);
+assert.equal(list.filter(x=>x.printed).length,14);
+assert(list.filter(x=>x.tab==='homework').every(x=>x.printed));
+assert(db.pages.p3.printed&&db.pages.p6.printed);
+assert(!db.pages['hw6-2'].parts[0].some(q=>/independen|独立/i.test(q)));
+assert(db.pages['q-A8.2'].parts[0].every(q=>/independen|独立/i.test(q)));
+assert(!db.pages['q-A6.5'].parts[0].some(q=>/Recall:|回顾定义/.test(q)));
 const tex=s=>(s.match(/\$[^$]+\$|\\\[[\s\S]*?\\\]/g)||[]).map(s=>s.trim());
 const en=JSON.parse(read('content/library.json')),cn=JSON.parse(read('content/library.zh.json'));
 for(let i=0;i<en.length;i++){
@@ -36,6 +55,6 @@ for(const d of ['src','content'])for(const n of fs.readdirSync(d)){
 const frame=html.replace(/<script>[\s\S]*?<\/script>/g,'');
 assert(!/<(?:script|img|iframe)\b[^>]*\bsrc\s*=|url\(fonts\/|<link[^>]+stylesheet/i.test(frame));
 assert.equal(db.modeRows.length,4);
-assert.deepEqual(counts,{cards:18,sprint:7,quick:10,homework:12,guide:12,bank:156});
+assert.deepEqual(counts,{cards:47,sprint:7,quick:10,homework:12,guide:12,bank:156});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);
 

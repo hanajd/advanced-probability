@@ -25,7 +25,7 @@ function paperContent(){
  const showProblem=paperMode!=='answer',showAnswer=paperMode!=='problem';
  return '<div class="sheet"><h1>'+Z('高等概率论','Advanced Probability')+' · '+loc({problem:['Problems','试题'],answer:['Solutions','答案与解析'],both:['Practice with solutions','试题与解析']}[paperMode])+'</h1>'+
  chosen().map((p,i)=>'<section class="paperQuestion"><h2>'+nn(i+1)+'　'+title(p)+' <small>'+code(p)+'</small></h2>'+
- (showProblem?'<div class="statement">'+part(p,0)+'</div>'+(['p2','p5','q-A6.10','q-D15','q-T13'].includes(p.id)?uiGiven():''):'')+
+ (showProblem?'<div class="statement">'+part(p,0)+'</div>':'')+
  (showAnswer?'<div class="answerText">'+label('解析','Solution','list')+part(p,1)+'</div>':'')+prov(p)+'</section>').join('')+'</div>'
 }
 function paper(){
