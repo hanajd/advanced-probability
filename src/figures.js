@@ -1,3 +1,4 @@
+let quantilePoint=30,quantileIndex=5;
 function figures(){
 if($('#pathLab')){
  const [u,v]=all('#pathLab input'),grid=$('#pathLab .pathGrid'),header=grid.innerHTML;
@@ -39,19 +40,53 @@ function means(y){
  $('#mean-caption').textContent=msg;$('#mass').setAttribute('aria-label',msg);
 }
 if($('#mass')){ all('[data-y]').forEach(b=>b.onclick=()=>means(+b.dataset.y));means(0)}
-function quant(){
- const i=+$('#uniform').value,t=i/100,n=+$('#qindex').value,p=.5-1/(n+2),a=2*i*(n+2)>100*n?1:0,b=i>50?1:0;
- $('#tout').textContent=t.toFixed(2);$('#nout').textContent=n;
- const X=x=>82+375*x;
- let s='';
- [[p,'Qₙ(t)',a],[.5,'Q₀(t)',b]].forEach(([v,label,k],j)=>{
- const y=38+j*51; s+=txt(8,y+5,label,'start')+line(X(0),y,X(v),y,'#afc6f1',19)+line(X(v),y,X(1),y,blue,19)+line(X(v),y-13,X(v),y+13,'#0c306a',1.7)+txt(503,y+5,'= '+k);
- });
- s+=line(X(t),19,X(t),107,red,2.5)+dot(X(t),19,red,4)+txt(82,126,'0')+txt(X(.5),126,'0.50')+txt(X(1),126,'1');
- $('#quant').innerHTML=s;const msg=zh?'浅蓝取 0，深蓝取 1。红线是共用的均匀变量取值。'+(i===50?'这里正好位于极限分位数的跳点。':a===b?'两个分位数相同。':'增大 n，观察上方阈值从左侧趋近 0.50。')+' 上方阈值为 '+p.toFixed(3)+'。':'Light blue gives 0, dark blue gives 1. The red line is the shared input. '+(i===50?'At the limit jump, Qₙ stays at 1 while Q equals 0.':a===b?'Both values agree at this input.':'Increase n. The upper cutoff approaches 0.50 from below.')+' The upper cutoff is '+p.toFixed(3)+'.';
- $('#quant-caption').textContent=msg;$('#quant').setAttribute('aria-label','At input '+t+', nth quantile '+a+', limiting quantile '+b);
+if($('#quant-lab')){
+ const input=$('#uniform'),index=$('#qindex');
+ input.value=quantilePoint;index.value=quantileIndex;
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const tex=s=>katex.renderToString(s,{throwOnError:true,strict:'error',trust:false});
+ function quant(){
+  const i=quantilePoint=+input.value,n=quantileIndex=+index.value;
+  const u=(i/100).toFixed(2),den=2*(n+2),p=n/den,d=gcd(n,den);
+  // Compare integers so a point exactly on a cutoff stays in the left cell.
+  const a=Number(i*den>100*n),b=Number(i>50);
+  $('#tout').value=u;$('#nout').value=n;
+  input.setAttribute('aria-valuetext',u);
+  $('#qnext').disabled=n===+index.max;
+  const X=x=>68+277*x;
+  let s='';
+  for(const [y,v,label,k] of [[34,p,'Qₙ(u)',a],[80,.5,'Q₀(u)',b]]){
+   s+=txt(5,y+5,label,'start')+line(X(0),y,X(v),y,'#afc6f1',19)+
+    line(X(v),y,X(1),y,blue,19)+line(X(v),y-13,X(v),y+13,'#0c306a',1.7)+txt(370,y+5,'= '+k);
+  }
+  s+=line(X(i/100),11,X(i/100),96,red,2.5)+dot(X(i/100),11,red,3.5)+
+   txt(X(0),115,'0')+txt(X(.5),115,'0.50')+txt(X(1),115,'1');
+  $('#quant').innerHTML=s;
+  const decimal=1000*n%den===0?'=':'\\approx ';
+  const cutoff='p_{'+n+'}=\\tfrac12-\\tfrac1{'+(n+2)+'}=\\tfrac{'+n/d+'}{'+den/d+'}'+decimal+p.toFixed(3);
+  $('#quant-values').innerHTML='<div>'+tex(cutoff)+'</div><div>'+tex('Q_{'+n+'}('+u+')='+a)+tex('Q_0('+u+')='+b)+'</div>';
+  let msg;
+  if(i===50){
+   msg=Z('每个有限 n 都有 pₙ < 0.50。上排始终取 1，下排恰好在分界点，取 0。只有这一个点无法收敛到目标值，它的概率为零。',
+    'For every finite n, the upper cutoff is below 0.50, so the top gives 1. The bottom gives 0 at its cutoff. This is the only input missing the target, and it has probability zero.');
+  }else if(i>50){
+   msg=Z('红线在两条分界线右侧。无论 n 多大，两排始终取 1。','The red line is to the right of both cutoffs. Both rows give 1 for every n.');
+  }else{
+   // p_n >= i/100 iff n(50-i) >= 2i. The latest switch is n=98 at u=0.49.
+   const first=Math.ceil(2*i/(50-i));
+   msg=a?Z('红线夹在两条分界线之间，上排取 1，下排取 0。保持 u 不变，把 n 调到 '+first+'，从这一项起两排都取 0。',
+    'The red line lies between the cutoffs. The top gives 1 and the bottom gives 0. Keep u fixed and increase n to '+first+'. Both rows give 0 from then on.'):
+    Z('从 n = '+first+' 起，上排分界点就已到达或越过红线。往后两排始终取 0。',
+     'At n = '+first+' the upper cutoff first reaches or passes the red line. Both rows give 0 from then on.');
+  }
+  $('#quant-caption').textContent=msg;
+  $('#quant').setAttribute('aria-label','u = '+u+', n = '+n+', Qₙ(u) = '+a+', Q₀(u) = '+b+'. '+msg);
+ }
+ input.oninput=index.oninput=quant;
+ for(const [selector,value] of [['#qstart',30],['#regular',42],['#boundary',50]]){
+  $(selector).onclick=()=>{input.value=value;index.value=5;quant()};
+ }
+ $('#qnext').onclick=()=>{index.stepUp();quant()};
+ quant();
 }
-if($('#uniform')){ $('#uniform').oninput=$('#qindex').oninput=quant;
-$('#boundary').onclick=()=>{$('#uniform').value=50;quant()};
-$('#regular').onclick=()=>{$('#uniform').value=42;$('#qindex').value=5;quant()};quant()}
 }

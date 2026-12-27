@@ -349,12 +349,14 @@ Q_n(t)\le x\ \Longleftrightarrow\ t\le F_n(x).
 <p>The set is nonempty and bounded below. Right continuity gives $F_n(Q_n(t))\ge t$, and monotonicity gives the equivalence. With jumps, $F_n(Q_n(t))$ can exceed $t$. Now take $U(t)=t$ on $((0,1),\mathcal B((0,1)),\lambda)$ with Lebesgue probability measure. Then</p>
 $$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
 <figure class="experiment" id="quant-lab">
-<div class="labtitle">A moving jump in the quantile</div>
-<p>Let $P(X_n=0)=1/2-1/(n+2)$ and put the remaining mass at $1$. The limit gives equal mass to $0$ and $1$.</p>
-<div class="sliders"><label>Uniform input <output id="tout">0.42</output><input id="uniform" type="range" min="1" max="99" value="42" aria-label="Uniform input in hundredths"></label><label>Index <output id="nout">5</output><input id="qindex" type="range" min="1" max="80" value="5" aria-label="Index n"></label></div>
-<svg id="quant" viewBox="0 0 530 138" role="img" aria-label="Quantile values for the nth and limiting Bernoulli laws"></svg>
+<div class="labtitle">Hold one point fixed and move the cutoff</div>
+<p>The upper row assigns 0 to the left interval of length $p_n=P(X_n=0)=1/2-1/(n+2)$. The lower row shows the limiting law, with its cutoff fixed at $1/2$.</p>
+<div class="sliders"><label>Point u = <output id="tout" for="uniform">0.30</output><input id="uniform" type="range" min="1" max="99" value="30"></label><label>Index n = <output id="nout" for="qindex">5</output><input id="qindex" type="range" min="1" max="100" value="5"></label></div>
+<svg id="quant" viewBox="0 0 390 125" role="img" aria-label="Quantiles of the current and limiting laws"></svg>
+<div class="quantKey">Red marks the same u in both rows. Light blue gives 0 and dark blue gives 1. At the cutoff, take 0.</div>
+<div class="cellCalc" id="quant-values"></div>
 <figcaption id="quant-caption" aria-live="polite"></figcaption>
-<div class="tiny-action"><button id="boundary">Try t = 0.50</button><button id="regular">Try t = 0.42</button></div>
+<div class="tiny-action"><button id="qstart">u = 0.30</button><button id="regular">u = 0.42</button><button id="boundary">u = 0.50</button><button id="qnext">Next term</button></div>
 </figure>
 <details class="proof" open><summary>Step 2 · Baby Vervaat’s lemma with one ε</summary>
 <p>Assume $Q_0$ is continuous at $t\in(0,1)$. Put $q=Q_0(t)$ and fix $\varepsilon>0$. By continuity at $t$, we can choose $s\in(t,1)$ close enough that $Q_0(s)<q+\varepsilon$. Since $F_0$ has at most countably many jumps, it has continuity points $a,b$ with</p>

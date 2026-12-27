@@ -5,6 +5,17 @@ figure.studyFig{
  container-type:inline-size;text-align:left;letter-spacing:normal;
 }
 .studyTitle{display:block;font:650 1.05em/1.5 var(--sans);color:var(--ink)}
+#quant-lab{--paper:#f2f5fc}
+#quant-lab .labtitle{font-weight:650;color:var(--ink);font-size:16px}
+#quant-lab p{font-size:15px;line-height:1.6;margin:8px 0 12px}
+#quant-lab .sliders label{min-width:110px}
+#uniform{accent-color:#ad3056}
+#quant{max-width:500px;margin:3px auto 6px}
+#quant-lab .quantKey{font-size:14px;line-height:1.55;color:var(--soft)}
+#quant-lab .cellCalc{font-size:15px;padding-inline:3px;margin-top:10px}
+#quant-lab .cellCalc .katex{font-size:1.05em}
+#quant-lab .tiny-action{gap:6px}
+#quant-lab .tiny-action button{font-size:13px;min-height:34px;padding:6px 9px}
 .studyFig figcaption{margin-top:10px;font-size:.95em;line-height:1.65}
 .studyFig .katex{font-size:1.06em}
 .studyPlot .proofChart{width:100%;max-width:430px;margin:9px auto 2px;overflow:visible}

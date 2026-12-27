@@ -1,16 +1,21 @@
 @@01|construct|Core|A Bernoulli threshold that moves|两点分布，阈值怎么选？|quantile weak cdf g-skorokhod q-T11 ex-quantile
 Suppose $P(X_n=0)=p_n=1/2-1/(n+2)$ and $P(X_n=1)=1-p_n$. Construct copies using one uniform variable. Show almost sure convergence to a fair Bernoulli variable on that space. What happens at $u=1/2$? || 已知 $P(X_n=0)=p_n=1/2-1/(n+2)$，$P(X_n=1)=1-p_n$。用同一个均匀变量构造副本，证明副本几乎处处收敛到公平伯努利变量。$u=1/2$ 处发生什么？
 %%
-\textbf{Allocate lengths to the two atoms.} The CDF first reaches $p_n$ at 0 and reaches 1 at 1. For $0<u<1$ its generalized inverse is || \textbf{按概率给两个原子分配区间长度。} 分布函数在 0 处首次达到 $p_n$，到 1 处达到 1。因此对 $0<u<1$，广义逆为
+\textbf{What are we constructing?} Only the individual laws are given. Put all the copies on one interval. Draw $U\sim U(0,1)$ once and use that same point at every index. We want two things. Each copy has the prescribed law, and for almost every fixed point the values eventually agree with the limiting copy. || \textbf{题目要我们构造什么？} 已知的是每一项各自的分布。把所有副本放在同一个单位区间上，只抽一次 $U\sim U(0,1)$，各项共用这个点。我们要做到两件事。每个副本都保持原题给的分布，而且对几乎每个固定的点，读出的值最终都和极限副本相同。
+\textbf{Why cut at $p_n$?} A uniform point lands in an interval with probability equal to its length. To give 0 probability $p_n$, assign 0 to the first $p_n$ units of length and 1 to the rest. This is the quantile rule for $0<u<1$. || \textbf{为什么在 $p_n$ 处分割？} 均匀点落入一个区间的概率等于区间长度。要让取值 0 的概率为 $p_n$，就把左边长为 $p_n$ 的一段标成 0，剩下的标成 1。这恰好给出 $0<u<1$ 上的分位数函数。
 \[Q_n(u)=\begin{cases}0,&u\le p_n,\\1,&u>p_n.\end{cases}\]
-\textbf{Use the same input and check the laws.} Let $U\sim U(0,1)$ and take || \textbf{代入同一个输入，核对分布。} 令 $U\sim U(0,1)$，取
-\[X_n^*=I_{\{U>p_n\}},\qquad X^*=I_{\{U>1/2\}}.\]
+\textbf{Check both laws.} For the limiting law the cut is at $1/2$. Write $Q_0$ for its quantile function. Substituting the same random input gives || \textbf{核对分布。} 极限分布在 $1/2$ 处分割，记它的分位数函数为 $Q_0$。把同一个随机输入代入两条规则，得到
+\[X_n^*=Q_n(U)=I_{\{U>p_n\}},\qquad X^*=Q_0(U)=I_{\{U>1/2\}}.\]
 Then $P(X_n^*=0)=P(U\le p_n)=p_n$, and $P(X^*=1)=1/2$. This determines both two-point distributions. || 于是 $P(X_n^*=0)=P(U\le p_n)=p_n$，且 $P(X^*=1)=1/2$。这已确定两个两点分布。
-\textbf{Fix $u$ and let $n$ grow.} If $u<1/2$, eventually $u\le p_n$ and both values are zero. If $u>1/2$, both are one for every $n$. At $u=1/2$, $Q_n(u)=1$ but $Q(u)=0$. || \textbf{固定 $u$，再让 $n$ 增大。} 若 $u<1/2$，最终有 $u\le p_n$，两者都为零。若 $u>1/2$，每个 $n$ 下两者都为一。在 $u=1/2$ 处，$Q_n(u)=1$，但 $Q(u)=0$。
+\textbf{Read one path.} Fix $u=0.30$. At $n=1$ the cutoff is $1/6$, so the top row gives 1. At $n=3$ the cutoff reaches $0.30$. The left interval includes its right endpoint, so the value switches to 0 and stays there. For example, || \textbf{沿一条路径读图。} 固定 $u=0.30$。当 $n=1$ 时，分界点是 $1/6$，上排读出 1。到 $n=3$，分界点恰好到达 $0.30$。左段包含右端点，因此这一项开始变成 0，以后也一直是 0。例如
+\[p_5=\frac12-\frac17=\frac5{14}>0.30,\qquad Q_5(0.30)=Q_0(0.30)=0.\]
+\textbf{Which inputs can keep disagreeing?} The upper cutoff increases to $1/2$ from below. The two rules disagree exactly on the interval between the cuts. || \textbf{哪些点会一直读出不同的值？} 上排的分界点从左边递增到 $1/2$。只有位于两条分界线之间的点才会读出不同的值，端点要按取等号的规则处理。
+\[\{u:Q_n(u)\ne Q_0(u)\}=(p_n,1/2]\downarrow\{1/2\}.\]
+For $u<1/2$, eventually $u\le p_n$ and both values are zero. For $u>1/2$, both are one at every index. At $u=1/2$, every $Q_n(u)=1$ while $Q_0(u)=0$. The sequence at that point converges to 1, missing the target. This single point has probability zero. || 若 $u<1/2$，最终有 $u\le p_n$，两者都取零。若 $u>1/2$，两者始终取一。若 $u=1/2$，每个 $Q_n(u)=1$，而 $Q_0(u)=0$。此处数列本身收敛到 1，和目标值不同。这个单点的概率为零。
 \[P(X_n^*\to X^*)=1-P(U=1/2)=1.\]
 Since the copies have the required laws, $X_n\dto\operatorname{Bern}(1/2)$. || 副本分布已经核对，故原序列满足 $X_n\dto\operatorname{Bern}(1/2)$。
 %%
-The endpoint convention matters when evaluating a quantile. A single exceptional input is harmless for a uniform variable. Try the two preset inputs below. || 代入分位数时，端点取等号的约定很重要。单个例外输入对均匀变量的几乎处处结论没有影响。下图可以对照跳点和普通点。
+The construction proves almost sure convergence for these copies. It gives convergence in distribution for the original sequence. In the diagram, hold the red line still and change only the index. || 我们构造的副本在同一空间上几乎处处收敛。对题目原来的序列，由此能推出依分布收敛。看图时先固定红线，只改变序号。
 
 @@02|construct|Core|From a discrete grid to a continuous uniform law|离散网格怎样逼近连续均匀分布？|weak quantile density mapping q-A8.18 ex-boundary
 Let $X_n$ have mass $1/n$ at each $k/n$, $k=1,\ldots,n$. Construct copies to prove weak convergence to $U(0,1)$ and evaluate the limit for every bounded continuous test function $g$. || $X_n$ 在每个 $k/n$ 上有概率 $1/n$，其中 $k=1,\ldots,n$。构造副本证明它弱收敛到 $U(0,1)$，并求任意有界连续检验函数 $g$ 的期望极限。

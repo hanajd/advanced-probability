@@ -19,7 +19,10 @@ function experiment(id){
    ' <span aria-live="polite"></span></figcaption></figure>';
  }
  const guide={'ex-mean':'g-independence','sk-01':'g-skorokhod'}[id];
- return guide?loc(P[guide].body).match(/<figure [^>]*class="experiment"[^>]*>[\s\S]*?<\/figure>/)?.[0]||'':'';
+ if(!guide)return '';
+ // Reused guide fragments have the same formula markers as the full chapter.
+ const figure=loc(P[guide].body).match(/<figure [^>]*class="experiment"[^>]*>[\s\S]*?<\/figure>/)?.[0];
+ return math(figure||'');
 }
 function skIndex(){
  const sections=Object.entries(DB.skGroups).map(([id,name])=>{

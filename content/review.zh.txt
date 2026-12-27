@@ -349,12 +349,14 @@ Q_n(t)\le x\ \Longleftrightarrow\ t\le F_n(x).
 <p>该集合非空且有下界。由右连续性得 $F_n(Q_n(t))\ge t$，再由单调性得上述等价关系。有跳跃时，$F_n(Q_n(t))$ 可能大于 $t$。现在取 $U(t)=t$，定义在配有 Lebesgue 概率测度的 $((0,1),\mathcal B((0,1)),\lambda)$ 上。于是</p>
 $$P(Q_n(U)\le x)=P(U\le F_n(x))=F_n(x).$$
 <figure class="experiment" id="quant-lab">
-<div class="labtitle">分位数函数的跳跃点如何移动？</div>
-<p>令 $P(X_n=0)=1/2-1/(n+2)$，把剩余概率放在 $1$ 上。极限分布给 $0$ 和 $1$ 分配相同的概率。</p>
-<div class="sliders"><label>均匀输入 <output id="tout">0.42</output><input id="uniform" type="range" min="1" max="99" value="42" aria-label="Uniform input in hundredths"></label><label>下标 <output id="nout">5</output><input id="qindex" type="range" min="1" max="80" value="5" aria-label="Index n"></label></div>
-<svg id="quant" viewBox="0 0 530 138" role="img" aria-label="Quantile values for the nth and limiting Bernoulli laws"></svg>
+<div class="labtitle">固定同一个点，看分界线移动</div>
+<p>上排把长为 $p_n=P(X_n=0)=1/2-1/(n+2)$ 的左段标为 0。下排是极限分布，分界点固定在 $1/2$。</p>
+<div class="sliders"><label>固定点 u = <output id="tout" for="uniform">0.30</output><input id="uniform" type="range" min="1" max="99" value="30"></label><label>序号 n = <output id="nout" for="qindex">5</output><input id="qindex" type="range" min="1" max="100" value="5"></label></div>
+<svg id="quant" viewBox="0 0 390 125" role="img" aria-label="当前分布和极限分布的分位数"></svg>
+<div class="quantKey">红线表示同一个 u。浅蓝色取 0，深蓝色取 1。恰好在分界点时取 0。</div>
+<div class="cellCalc" id="quant-values"></div>
 <figcaption id="quant-caption" aria-live="polite"></figcaption>
-<div class="tiny-action"><button id="boundary">试试 t = 0.50</button><button id="regular">试试 t = 0.42</button></div>
+<div class="tiny-action"><button id="qstart">u = 0.30</button><button id="regular">u = 0.42</button><button id="boundary">u = 0.50</button><button id="qnext">下一项</button></div>
 </figure>
 <details class="proof" open><summary>第二步 · Baby Vervaat 引理，一次夹住分位数</summary>
 <p>固定 $Q_0$ 的连续点 $t\in(0,1)$，记 $q=Q_0(t)$。任给 $\varepsilon>0$，由连续性，可取足够靠近 $t$ 的 $s\in(t,1)$ 使 $Q_0(s)<q+\varepsilon$。分布函数至多有可数个跳点，故能选出 $F_0$ 的两个连续点 $a,b$，满足</p>

@@ -120,6 +120,18 @@ const lectures=list.filter(p=>p.tab==='guide'&&!p.series&&!p.index);
 assert.equal(lectures.length,12);
 assert(lectures.every(p=>p.see.some(id=>/^a[1-7]$/.test(id))));
 const examples=list.filter(p=>p.tab==='examples'&&!p.index),sk=list.filter(p=>p.series==='SK');
+// Reusing an experiment bypasses the guide renderer. Check that the fragment
+// goes through the formula renderer in both languages before it reaches HTML.
+for(const lang of [0,1]){
+ const experiment=require('node:vm').runInNewContext(read('src/examples.js')+'\nexperiment',{
+  DB:db,P:db.pages,tabs:{guide:sk,examples},loc:pair=>pair[lang],math:expand
+ });
+ for(const [id,lab] of [['sk-01','quant-lab'],['ex-mean','mean-lab']]){
+  const fragment=experiment(id);
+  assert(fragment.includes('id="'+lab+'"')&&fragment.includes('X'),id+' missing experiment or expression');
+  assert.doesNotMatch(fragment,/⟪\d+⟫/,id+' leaked a formula marker');
+ }
+}
 assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod']);
 assert.equal(examples.length,37);
 assert.equal(examples.at(-1).id,'ex-conditional-spike');
