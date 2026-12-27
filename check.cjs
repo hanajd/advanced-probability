@@ -123,6 +123,34 @@ const examples=list.filter(p=>p.tab==='examples'&&!p.index),sk=list.filter(p=>p.
 assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod']);
 assert.equal(examples.length,37);
 assert.equal(examples.at(-1).id,'ex-conditional-spike');
+// A single hit per row. Integer comparisons also cover points lying on seams.
+const {indices,placements}=require('./src/illustrations.js');
+for(const id of Object.keys(placements))assert(db.pages[id],id+' has no page');
+for(const {id} of examples){
+ if(id==='ex-mean'||id==='ex-conditional-spike')assert(read('src/examples.js').includes("'"+id+"'"));
+ else assert(placements[id],id+' has no figure');
+}
+for(const dyadic of [false,true]){
+ const {info,contains}=indices(dyadic);
+ let n=0;
+ for(let r=dyadic?0:1;r<=(dyadic?3:12);r++){
+  const count=dyadic?2**r:r;
+  for(let z=0;z<count;z++){
+   ++n;
+   const term=info(n);
+   assert.deepEqual([term.r,term.count,term.j,term.offset+term.j],[r,count,dyadic?z:z+1,n]);
+   for(let u=dyadic?0:1;u<(dyadic?100:101);u++){
+    const x=count*u,lo=100*z,hi=lo+100;
+    assert.equal(contains(n,u),dyadic?lo<=x&&x<hi:lo<x&&x<=hi);
+   }
+  }
+ }
+}
+assert.deepEqual(Array.from({length:10},(_,i)=>Number(indices(false).contains(i+1,60))),[1,0,1,0,1,0,0,0,1,0]);
+for(const s of db.pages['ex-moving'].parts[1]){
+ const proof=expand(s);
+ assert(proof.includes('T_{m-1}+j')&&proof.includes('j=9-6=3')&&proof.includes('X_9='),'E01 worked index');
+}
 assert.deepEqual([...new Set(examples.map(p=>p.group))],Object.keys(db.exampleGroups));
 assert.deepEqual([...new Set(sk.map(p=>p.group))],Object.keys(db.skGroups));
 assert.deepEqual(sk.map(p=>p.id),Array.from({length:10},(_,i)=>'sk-'+String(i+1).padStart(2,'0')));

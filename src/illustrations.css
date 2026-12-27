@@ -1,0 +1,96 @@
+/* Use the same units, proportions and colors in the proof and its diagram. */
+figure.studyFig{
+ --paper:#f2f5fc;--teal:#006c5d;--hot:#b4462a;
+ font:15px/1.55 var(--sans);color:var(--text);padding:clamp(10px,2vw,18px);
+ container-type:inline-size;text-align:left;letter-spacing:normal;
+}
+.studyTitle{display:block;font:650 1.05em/1.5 var(--sans);color:var(--ink)}
+.studyFig figcaption{margin-top:10px;font-size:.95em;line-height:1.65}
+.studyFig .katex{font-size:1.06em}
+.studyPlot .proofChart{width:100%;max-width:430px;margin:9px auto 2px;overflow:visible}
+.studyFig .studyPlot .proofChart text{font:14px var(--sans)}
+#pathLab{--paper:#f2f5fc}
+#pathLab .slicePlot{margin:0 0 15px;font-size:14px}
+#pathLab .slicePlot .proofChart{max-width:372px}
+#pathLab .slicePlot p{margin:10px 0;line-height:1.55}
+#pathLab .cellCalc{font-size:14px;display:block}
+.pathGrid>span small{display:block;white-space:nowrap;font-size:11px;color:var(--soft)}
+.studyFig .studyTable{margin:9px 0}
+.sampleTrack{display:flex;align-items:center;gap:6px}
+.sampleTrack>span{display:block;flex:1;background:#eef1f8;height:12px;position:relative}
+.sampleTrack i{display:block;background:#b4c7fc;height:100%;border-right:1px solid #3e61bb}
+.sampleTrack b{width:9px;height:9px;background:var(--hot);position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.sampleTrack strong{font-size:13px}
+.toneA,.toneB{display:block;font-weight:640}
+.toneA{color:var(--hot)}
+.toneB{color:var(--teal)}
+.mixBar{display:flex;align-items:center;margin:5px 0 13px}
+.mixBar span{padding:5px 0;background:var(--blue);text-align:center;color:white;font:600 14px/1.4 var(--sans)}
+.mixBar span+span{background:var(--teal)}
+#fig-a2 .studyTable tbody tr:nth-child(4) td:nth-child(2),#fig-ex-latent .studyTable tbody tr:nth-child(4) td:nth-child(2){color:var(--blue);background:#eef2ff}
+#fig-a2 .studyTable tbody tr:nth-child(4) td:last-child,#fig-ex-latent .studyTable tbody tr:nth-child(4) td:last-child{color:var(--teal);background:#e5f6f0}
+.studyFig .studyControls{display:flex;gap:18px;margin:13px auto 5px}
+.studyControls label{display:block;flex:1;min-width:0}
+.studyControls label>span{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:520;color:var(--soft);gap:6px}
+.studyControls output{color:var(--blue);font-variant-numeric:tabular-nums;font-weight:660}
+.studyFig input[type=range]{accent-color:var(--blue);width:100%;display:block;height:26px;margin:0}
+.studyFig input#point{accent-color:var(--hot)}
+.studyFig #uout{color:var(--hot)}
+.studyFig .tiny-action{gap:7px}
+.studyFig .tiny-action button{font:550 13px/1.4 var(--sans);min-height:34px;padding:5px 11px}
+.studyFig .tiny-action button:hover:not([disabled]){background:#dbe4ff}
+.studyTable{width:100%;border-spacing:0;text-align:center;color:var(--ink);line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums}
+.studyTable th,.studyTable td{padding:7px 4px;border-bottom:1px solid var(--line);font-weight:450}
+.studyTable th{background:#f1f5fe;font-weight:620}
+.studyTable td b{font-weight:700;color:var(--blue)}
+.cellKey{font-size:13px;color:var(--soft);margin:0 0 6px}
+.cellBoard{--stub:58px;--gap:4px;position:relative;padding:2px 5px 0 0;font-variant-numeric:tabular-nums}
+.cellAxis{height:24px;position:relative;margin-left:var(--stub);font:13px/1 var(--sans);display:flex;justify-content:space-between;align-items:start}
+.cellAxis i{position:absolute;left:var(--u);top:12px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--hot);transform:translateX(-50%)}
+.cellLine{display:grid;grid-template-columns:var(--stub) minmax(0,1fr);align-items:center}
+.cellLine+.cellLine{margin-top:var(--gap)}
+.cellLine>span{font:italic 15px/1.3 Georgia,serif;white-space:nowrap;color:var(--soft)}
+.cellLine.now>span{color:var(--blue);font-weight:700}
+.cellLine>div{display:flex;position:relative}
+.cellLine>div:after{content:"";position:absolute;top:-5px;bottom:-3px;left:var(--u);border-left:2px solid var(--hot);transform:translateX(-1px);pointer-events:none}
+.cellPick{min-width:0;flex:1;background:var(--paper);box-shadow:inset 0 0 0 1px #ced8ee;height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;line-height:1}
+.cellPick>*{background:inherit;z-index:1;padding:0 2px}
+.cellPick span{font:1.06em/1.1 Georgia,serif;color:#324271}
+.cellPick sub{font-size:.8em}
+.cellPick strong{font-size:13px;font-weight:500;color:#647592}
+.cellPick.takesOne{background:#d7f3ea;box-shadow:inset 0 0 0 1px #73bfac}
+.cellPick.takesOne span,.cellPick.takesOne strong{color:#005749;font-weight:700}
+.cellPick[aria-pressed=true]{outline:2px solid #254fc5;outline-offset:-2px}
+.cellPick:focus-visible,.cellPick:hover{outline:2px solid var(--blue);outline-offset:0;z-index:3}
+.cellPick:focus-visible{box-shadow:inset 0 0 0 3px #afc5ff}
+.cellCalc{margin-top:14px;background:var(--paper);border-radius:7px;text-align:center;padding:8px;font-size:1.04em;line-height:1.9;color:var(--ink)}
+.cellCalc>div{display:flex;justify-content:center;gap:2px 17px;flex-wrap:wrap}
+.cellCalc>div+div{margin-top:5px}
+.cellCalc .katex,.indexLookup th{white-space:nowrap}
+#reading .indexLookup summary{padding:10px 0 0;font-size:14px}
+.indexLookup .studyTable{margin-top:10px}
+.indexLookup .studyTable td{word-spacing:.24em}
+.indexLookup .studyTable td:has(b){background:#f2f5ff}
+@container(max-width:470px){
+ .cellBoard{--stub:46px}
+ .cellPick{height:45px}
+ .cellLine>span{font-size:13px}
+ .cellLine.dense .cellPick span i{display:none}
+ .cellLine.dense .cellPick sub{font:12px var(--sans);vertical-align:baseline}
+ .cellLine.dense .cellPick>*{padding:0}
+ .studyFig .tiny-action button{font-size:12px;padding-inline:8px}
+ .studyTable{font-size:13px}
+ .indexLookup .studyTable td{word-spacing:.08em}
+}
+@container(max-width:305px){
+ .cellBoard{--stub:46px}
+ .cellCalc{padding-inline:2px;font-size:14px}
+ .cellCalc>div{column-gap:11px}
+ .cellLine>span{font-size:12px}
+ .cellPick span{font-size:.95em}
+ .studyFig .studyControls{gap:10px}
+ .studyControls label>span{font-size:13px}
+ .studyFig .tiny-action button{padding-inline:6px}
+ .studyTable{font-size:12px}
+}
+@media print{.studyFig{break-inside:avoid;print-color-adjust:exact}.studyFig input[type=range],.studyFig .tiny-action{display:none}}

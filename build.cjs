@@ -181,9 +181,9 @@ for(const [[id,en,cn,refs],body] of blocks('boundary-checks')){
 }
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
-const app=['app','examples','convergence','figures','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
+const app=['app','examples','convergence','figures','illustrations','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
 new Function('DB',app);
-const html=read('src/frame.html').replace('/*STYLE*/',()=>fonts+'\n'+read('src/style.css')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
+const html=read('src/frame.html').replace('/*STYLE*/',()=>[fonts,read('src/style.css'),read('src/illustrations.css')].join('\n')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
 assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');
 fs.writeFileSync(draft?'preview.html':'index.html',html);
 console.log(Object.keys(pages).length+' items, '+order.length+' cards, '+quizzes.length+' self-tests, '+formulas.length+' distinct expressions, '+(Buffer.byteLength(html)/1e6).toFixed(2)+' MB');

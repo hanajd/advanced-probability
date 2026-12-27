@@ -18,7 +18,7 @@ function experiment(id){
    '<figcaption>'+Z('从左到右，每格代表一项，浅色为零。右侧数字是该组最大值。','Each cell is one term. Pale cells are zeros. The number at right is the block maximum.')+
    ' <span aria-live="polite"></span></figcaption></figure>';
  }
- const guide={'ex-moving':'g-modes','ex-mean':'g-independence','sk-01':'g-skorokhod'}[id];
+ const guide={'ex-mean':'g-independence','sk-01':'g-skorokhod'}[id];
  return guide?loc(P[guide].body).match(/<figure [^>]*class="experiment"[^>]*>[\s\S]*?<\/figure>/)?.[0]||'':'';
 }
 function skIndex(){

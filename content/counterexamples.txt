@@ -1,13 +1,22 @@
 @@moving|limits|Core|Moving intervals (typewriter sequence)|移动区间（打字机序列）|arrows modes as g-modes r6 q-T14 q-T8 hw9-2 ex-independent
 If a uniformly bounded sequence converges in every finite $L^p$, must it converge almost surely? || 每个有限阶的 $L^p$ 都收敛，甚至变量一致有界，能推出几乎处处收敛吗？
 %%
-\textbf{Make each event small, yet cover every point repeatedly.} Take $U$ uniform on $(0,1]$. In row $m$ split the unit interval into $m$ equal cells. Read their indicators from left to right and then start the next row. || \textbf{让每一项覆盖得很少，每一行却扫过所有点。} 取 $U$ 在 $(0,1]$ 上均匀分布。第 $m$ 行把区间等分成 $m$ 格，按从左到右的顺序列出各格的示性函数，再进入下一行。
-\[n=\frac{m(m-1)}2+j,\qquad 1\le j\le m,\]
+\textbf{Read the rows as one sequence.} Draw a single $U$ uniformly on $(0,1]$. Row $m$ divides that interval into $m$ equal cells. The position $j$ starts at 1 in each row. The overall index $n$ keeps counting from the previous row. Each $X_n$ indicates whether the same point lies in its cell. || \textbf{把每一行首尾相接，读成一列。} 只抽一次均匀分布在 $(0,1]$ 上的 $U$。行号 $m$ 表示把区间等分成 $m$ 格。行内编号 $j$ 每行从 1 重新数，总编号 $n$ 则接着上一行往下数。每个 $X_n$ 都判断同一个点是否落在自己这格。
+\textbf{How many terms come before this row?} Row 1 has one term, row 2 has two, and so on. The first $m-1$ rows contain $T_{m-1}$ terms. Add the position within the row to get the overall index. || \textbf{为什么要加前面所有行的项数？} 第 1 行有一项，第 2 行有两项，依次类推。前 $m-1$ 行合计有 $T_{m-1}$ 项，再往右数到本行第几格，就是总编号。
+\[T_{m-1}=1+\cdots+(m-1)=\frac{m(m-1)}2,\qquad T_0=0.\]
+\[\boxed{n=T_{m-1}+j},\qquad 1\le j\le m.\]
+Cell $j$ has left endpoint $(j-1)/m$ and right endpoint $j/m$. Including only the right endpoint counts every boundary point exactly once. || 第 $j$ 格的左端点是 $(j-1)/m$，右端点是 $j/m$。左开右闭，这样分界点也恰好只算一次。
 \[X_n=I_{\{(j-1)/m<U\le j/m\}}.\]
-\textbf{Fix the index.} For $0<\varepsilon<1$ and any $0<p<\infty$, the probability and the moment both equal the length of one cell. As $n\to\infty$, the row $m$ also tends to infinity. || \textbf{先固定项号看概率。} 对 $0<\varepsilon<1$ 和任意 $0<p<\infty$，概率与矩都等于一格的长度。随 $n\to\infty$，行号 $m$ 也趋于无穷。
+\textbf{Work backwards from $n=9$.} Find the first row whose last index reaches $n$. Equivalently, solve $T_{m-1}<n\le T_m$. || \textbf{只给 $n=9$，如何反查？} 看每一行最后一项的编号，找到第一个达到或超过 $n$ 的行号。也就是找满足 $T_{m-1}<n\le T_m$ 的那一行。
+\[T_3=1+2+3=6<9\le10=T_4.\]
+\[m=4,\qquad j=9-6=3,\qquad X_9=I_{\{2/4<U\le3/4\}}.\]
+For $u=0.6$, the ninth term equals 1. Reading the first four rows at that same point gives || 固定 $u=0.6$，第九项取值为 1。把前四行的取值按顺序接起来，就得到
+\[\underbrace{1}_{m=1},\quad\underbrace{0,1}_{m=2},\quad\underbrace{0,1,0}_{m=3},\quad\underbrace{0,0,1,0}_{m=4},\ldots\]
+\textbf{Fix the index and vary the point.} For $0<\varepsilon<1$ and $0<p<\infty$, the probability and the moment both equal the length of one cell. Each fixed set of initial rows contains only finitely many terms, so $n\to\infty$ forces $m\to\infty$. || \textbf{固定项号，让点在区间内变化。} 对 $0<\varepsilon<1$ 和 $0<p<\infty$，概率与矩都等于一格的长度。前面任意有限行只能容纳有限项，所以 $n\to\infty$ 时必有 $m\to\infty$。
 \[P(|X_n|>\varepsilon)=E|X_n|^p=\frac1m\to0.\]
-\textbf{Fix the outcome instead.} Every $u$ hits exactly one cell per row. From row two on, each row also has a miss. Hence the path has infinitely many ones and zeros, even though $0\le X_n\le1$. || \textbf{再固定样本点看路径。} 每个 $u$ 每行恰好落入一格，从第二行起每行还至少错过一格。因此即使 $0\le X_n\le1$，每条路径也有无穷多个 1 和无穷多个 0。
+\textbf{Fix the point and vary the index.} Now take any $u\in(0,1]$. The unique hit in each row occurs at position $j=\lceil mu\rceil$. Each row after the first also contains a zero. Thus the path has infinitely many ones and zeros, even though $0\le X_n\le1$. || \textbf{固定样本点，沿序列往下读。} 任取 $u\in(0,1]$，每行恰在第 $j=\lceil mu\rceil$ 格取到 1，第二行起每行还至少有一个 0。因此即使 $0\le X_n\le1$，每条路径也有无穷多个 1 和无穷多个 0。
 \[\liminf_n X_n=0,\qquad\limsup_n X_n=1.\]
+Thus $X_n\to0$ in every finite $L^p$ and in probability, but the paths do not converge. || 所以 $X_n\to0$ 在每个有限阶的 $L^p$ 中都成立，也依概率收敛到零，然而路径没有极限。
 %%
 For whole-sequence a.s. convergence it suffices that $\sum_n E|X_n-X|^p<\infty$. Apply Markov at each threshold $1/k$, then Borel–Cantelli I and a countable intersection. In HW 9.2 a single squared error has expectation exactly zero, so that error vanishes a.s. immediately. || 若 $\sum_n E|X_n-X|^p<\infty$，对每个阈值 $1/k$ 用 Markov 和第一 Borel–Cantelli 引理，再取可数交，就能得到整列几乎处处收敛。HW 9.2 中单个平方误差的期望恰好等于零，直接由非负变量的零积分性质得到误差几乎处处为零。
 

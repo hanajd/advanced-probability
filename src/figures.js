@@ -10,7 +10,7 @@ if($('#pathLab')){
   let cells=header;
   for(let k=1;k<=4;k++){
    const count=2**k,j=Math.floor(count*u.value/100);
-   cells+='<span>'+k+'</span>';
+   cells+='<span>'+k+'<small>n = '+(count+j)+'</small></span>';
    for(const height of [count*v.value<=100?count:0,1]){
     const marks=Array.from({length:count},(_,i)=>i===j&&height?'<i class="hit"></i>':'<i></i>').join('');
     cells+='<div>'+marks+'<b>'+height+'</b></div>';
@@ -54,32 +54,4 @@ function quant(){
 if($('#uniform')){ $('#uniform').oninput=$('#qindex').oninput=quant;
 $('#boundary').onclick=()=>{$('#uniform').value=50;quant()};
 $('#regular').onclick=()=>{$('#uniform').value=42;$('#qindex').value=5;quant()};quant()}
-function termInfo(n,i){const m=Math.ceil((Math.sqrt(8*n+1)-1)/2),j=n-m*(m-1)/2;return {m,j,hit:Math.ceil(i*m/100)===j}}
-function drawMoving(){
- const n=+$('#term').value,i=+$('#point').value,u=i/100,{m,j,hit}=termInfo(n,i);
- $('#uout').textContent=u.toFixed(2);$('#iout').textContent=n;
- const X=v=>99+418*v;
- let s=txt(8,28,(zh?'区间 ':'Cell ')+j+'/'+m,'start')+line(X(0),24,X(1),24,faint,17)+line(X((j-1)/m),24,X(j/m),24,blue,17);
- for(let a=0;a<=m;a++)s+=line(X(a/m),13,X(a/m),35,'#fff',1.6);
- s+=line(X(u),6,X(u),42,red,2.4)+dot(X(u),7,red,4)+txt(99,54,'0')+txt(517,54,'1');
- let start=Math.max(1,Math.min(m-1,9));
- for(let r=start;r<start+4;r++){
- const y=73+(r-start)*25;
- s+=txt(8,y+4,(zh?'行 ':'Row ')+r,'start');
- for(let z=1;z<=r;z++){
- const x=X((z-.5)/r),a=Math.ceil(i*r/100)===z;
- if(r===m&&z===j)s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+red+'" stroke-width="2"/>';
- s+=dot(x,y,a?blue:'#d6dfee',5.6);
- }}
- $('#moving').innerHTML=s;
- const msg=zh?'第 '+m+' 行共 '+m+' 项，恰有一次命中。固定 u = '+u.toFixed(2)+'，这一项为 '+(hit?'1':'0')+'。蓝点标出命中，红圈是第 '+n+' 项。':'Row '+m+' has one hit in '+m+' terms. At u = '+u.toFixed(2)+', the selected term equals '+(hit?'1':'0')+'. Each blue dot is a hit. The ring marks term '+n+'.';
- $('#moving-caption').textContent=msg;$('#moving').setAttribute('aria-label',msg);
- let next=n+1;while(next<=78&&!termInfo(next,i).hit)next++;
- $('#hit').disabled=next>78;$('#step').disabled=n===78;
- $('#hit').onclick=()=>{if(next<=78){$('#term').value=next;drawMoving()}};
-}
-if($('#restart')){ $('#restart').onclick=()=>{$('#term').value=1;drawMoving()};
-$('#step').onclick=()=>{$('#term').stepUp();drawMoving()};
-$('#term').oninput=$('#point').oninput=drawMoving;drawMoving()}
-
 }

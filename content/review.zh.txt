@@ -437,13 +437,7 @@ L^q &\Longrightarrow& L^p & &\\
 <p>若极限是常数 $c$ 且 $X_n\xrightarrow{d}c$，则 $P(|X_n-c|>\varepsilon)$ 不超过 $F_n(c-\varepsilon)+1-F_n(c+\varepsilon)$。两个端点都是极限分布函数的连续点，故此上界趋于零。</p>
 <h3>根据要破坏的结论构造反例</h3>
 <p>在 $(0,1]$ 上取均匀概率，把区间等分成 $m$ 格。从左到右列出每格的示性函数，先取 $m=1$，再取 $m=2$，依此类推。固定一个观测值 $u$，每一行恰有一格包含它。</p>
-<figure class="experiment" id="moving-lab">
-<div class="labtitle">移动区间 · 跨行追踪一条路径</div>
-<div class="sliders"><label>固定点 u <output id="uout">0.37</output><input type="range" id="point" min="1" max="100" value="37" aria-label="Fixed point in hundredths"></label><label>项号 n <output id="iout">13</output><input type="range" id="term" min="1" max="78" value="13" aria-label="Term n in moving interval sequence"></label></div>
-<svg id="moving" viewBox="0 0 540 162" role="img" aria-label="Active interval and values at a fixed point in four consecutive rows"></svg>
-<div class="tiny-action"><button id="hit">下次覆盖 u</button><button id="step">下一项</button><button id="restart">重新开始</button></div>
-<figcaption id="moving-caption" aria-live="polite"></figcaption>
-</figure>
+<figure class="experiment studyFig" id="moving-lab"></figure>
 <p>写成 $n=m(m-1)/2+j$，其中 $1\le j\le m$，令 $X_n=\ind_{\{(j-1)/m<U\le j/m\}}$。则 $\E|X_n|^p=1/m\to0$ 对每个有限的 $p>0$ 都成立。每条路径上，一和零都会各出现无穷多次。因此以下两个推论都不成立，即 $L^p\Rightarrow\mathrm{a.s.}$ 和依概率收敛 $\Rightarrow\mathrm{a.s.}$。</p>
 <div class="cases"><h4>收窄的尖峰 · 几乎处处收敛和依概率收敛都未必推出 $L^p$ 收敛</h4>
 <p>设 $U$ 在 $(0,1)$ 上均匀分布，令 $X_n=n^{1/p}\ind_{\{U\le1/n\}}$。每个固定的 $U>0$ 最终都会离开尖峰的支撑集。然而 $\E|X_n|^p=1$ 对所有 $n$ 都成立。这些 $p$ 次幂不一致可积，因为当 $n>K$ 时，超过 $K$ 的尾部期望等于一。</p>

@@ -290,6 +290,7 @@ function render(reset=false){
  head();rail();
  $('#reading').innerHTML=pageBody(p);$('#context').innerHTML=related(p);
  mountConvergenceMap();
+ mountStudyFigures(p.id);
  neighbors();if(p.tab==='guide'||p.tab==='examples')figures();drawSpike();fit($('#reader'));
  const a=$('#reading .answer');if(a)a.addEventListener('toggle',()=>{view[p.id]=a.open});
  if(reset)window.scrollTo(0,0);
