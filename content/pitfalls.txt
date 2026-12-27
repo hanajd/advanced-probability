@@ -1,0 +1,224 @@
+@@sup|bounds|Core|Can the supremum be attained?|sup 与 max，能取到吗？|indicator sigma hw7-1 q-A6.13 sk-04
+A finite nonempty list of real numbers always has a maximum. For an infinite family use $\sup$ until you exhibit an index attaining the bound. || 有限个实数一定有最大值。面对无限多项，先写 $\sup$。要改成最大值，还要找到达到这个界的下标。
+\[a_k=1-1/k,\quad \max_{1\le k\le n}a_k=1-1/n,\quad\sup_{k\ge1}a_k=1.\]
+%%
+\textbf{Translate the threshold into events.} For finitely many terms, the largest one occurs at some index. For a countable sequence, a strict crossing still requires at least one term above the threshold. || \textbf{先把超过阈值写成事件。} 有限项的最大值总能在某一项取到。对可数列，若上确界严格大于阈值，也必有一项严格超过它。
+\[\begin{gathered}\{\max_{k\le n}X_k\ge a\}=\bigcup_{k=1}^n\{X_k\ge a\},\\ \{\sup_{k\ge1}X_k>a\}=\bigcup_{k\ge1}\{X_k>a\}.\end{gathered}\]
+\textbf{What if equality is allowed?} For the sequence above, the supremum equals 1 although every term is smaller. Approach the threshold from below to include this case. || \textbf{要保留等号怎么办？} 上例每一项都小于 1，上确界恰好为 1。把门槛从下方向目标逼近，才能包含这个情形。
+\[\{\sup_{k\ge1}X_k\ge a\}=\bigcap_{m=1}^{\infty}\bigcup_{k=1}^{\infty}\{X_k>a-1/m\}.\]
+Taking probabilities of a union gives an upper bound by the sum. No independence is needed. For infima, replace every variable by its negative. || 对并集取概率后，可以用概率之和作上界。这一步不用独立性。遇到下确界，可以先把变量乘以负一。
+%%
+Does an infinite sequence ever have a maximum? Try $a_k=1/k$. || 无限序列有没有可能存在最大值？试试 $a_k=1/k$。
+%%
+Yes. The maximum is 1 at the first term. The infimum is 0 and is never attained. || 有。第一项取到最大值 1。下确界为 0，却没有哪一项能取到 0。
+
+@@limsup|bounds|Core|When can you write a limit?|limsup 什么时候能换成 lim？|modes as lln ex-moving ex-subsequence hw6-2 ex-conditional-spike q-D3
+A prefix keeps the past. A tail discards finitely many initial terms. The upper and lower limits describe what remains arbitrarily far out. || 前缀保留从第一项开始的所有值。尾部则丢掉开头有限项。上下极限描述的是走到任意靠后的位置时，尾部还能接近哪些界。
+\[\begin{gathered}b_n=\sup_{k\ge n}a_k\downarrow\limsup_n a_n,\\c_n=\inf_{k\ge n}a_k\uparrow\liminf_n a_n.\end{gathered}\]
+%%
+\textbf{Why are the limits of these bounds legitimate?} The next tail is a subset of the previous tail. Its supremum can only decrease and its infimum can only increase. Both limits exist in the extended reals even when the original values oscillate. || \textbf{为什么这两个界能写普通极限？} 下一段尾部包含在上一段内。上确界只能下降，下确界只能上升。即使原序列振荡，这两个单调序列也有扩展实数意义下的极限。
+\[\begin{gathered}\limsup_n a_n=\inf_n\sup_{k\ge n}a_k,\\\liminf_n a_n=\sup_n\inf_{k\ge n}a_k.\end{gathered}\]
+\textbf{Two ways to finish.} For a finite limit, show both bounds tend to the same number. For a nonnegative error, it suffices to show its upper limit is at most zero. || \textbf{两种收尾方法。} 要得到有限极限，证明上下极限同为一个有限值。若误差非负，只需证明它的上极限不超过零。
+\[0\le\liminf_n a_n\le\limsup_n a_n\le0\ \Longrightarrow\ a_n\to0.\]
+For almost sure convergence apply this to $a_k=|X_k-X|$ at each point outside one null set. || 证明几乎处处收敛时，在同一个零集以外逐点令 $a_k=|X_k-X|$，即可得到
+\[X_n\asto X\ \Longleftrightarrow\ \sup_{k\ge n}|X_k-X|\to0\quad\mathrm{a.s.}\]
+\textbf{Do not interchange the two operations.} Put $b_{n,k}=I_{\{n=k\}}$. At fixed $k$ the sole nonzero entry disappears as $n$ increases. Taking the supremum first allows us to choose $k=n$ every time. || \textbf{改变顺序，结果会变。} 令 $b_{n,k}=I_{\{n=k\}}$。固定 $k$ 后，随 $n$ 增大，唯一非零的那项会过去。若先取上确界，每次都可以选 $k=n$。
+\[\sup_k\lim_n b_{n,k}=0,\qquad \lim_n\sup_k b_{n,k}=1.\]
+\textbf{An application of the lower limit.} D3 assumes integrability. For a separate exercise let $X_k$ be nonnegative i.i.d. with $E X_1=\infty$ and write $S_n=\sum_{k=1}^n X_k$. The averages of the original variables have no known limit yet. Fix an integer $m\ge1$ and apply the strong law to the bounded truncations. || \textbf{什么时候只要下极限？} D3 假设可积。另做一个变式，设 $X_k$ 非负、独立同分布且 $E X_1=\infty$，记 $S_n=\sum_{k=1}^n X_k$。原样本均值的极限还不知道。先固定整数 $m\ge1$，对有界截断用强大数定律。
+\[\begin{aligned}\liminf_n\frac{S_n}{n}&\ge\lim_n\frac1n\sum_{k=1}^n\min\{X_k,m\}\\&=E[\min\{X_1,m\}]\quad\mathrm{a.s.}\end{aligned}\]
+The bounds hold simultaneously for all integer cutoffs. Let $m$ increase. MCT sends the right side to infinity, so $S_n/n\to+\infty$ almost surely. || 截断高度只有可数个，上式几乎处处对所有这些高度同时成立。再让 $m$ 增大，MCT 给出右端趋于正无穷。于是 $S_n/n\to+\infty$ 几乎处处成立。
+%%
+In E01 every path visits both 0 and 1 infinitely often. What follows? || E01 的每条路径都无穷多次取到 0 和 1。该写什么结论？
+%%
+Every tail contains both values. Thus $\liminf_n X_n=0$ and $\limsup_n X_n=1$. The ordinary limit does not exist. || 每段尾部都有这两个值，因此 $\liminf_n X_n=0$，$\limsup_n X_n=1$。普通极限不存在。
+
+@@events|bounds|Core|An event limit or a limit of probabilities?|事件的上极限与概率的上极限|bc modes marginals ex-independent hw6-2 ex-coupling
+The left side counts the probability of a hit at a single late index. The right side tracks repeated hits on the same path. || 左边考察每个下标的命中概率，最后取上极限。右边先固定一条路径，看它是否无穷多次命中，再求这种路径的概率。
+\[\limsup_n P(A_n)\le P(\limsup_n A_n).\]
+%%
+\textbf{Read the quantifiers.} An event occurs infinitely often if every tail contains a hit. The first equality below defines the event limit. || \textbf{把量词写全。} 无穷多次发生，等价于无论从哪一项开始，后面总还有一次命中。先写出事件的上极限。
+\[\limsup_n A_n=\bigcap_{m=1}^\infty\bigcup_{k\ge m}A_k=\{A_n\ \mathrm{i.o.}\}.\]
+For $B_m=\bigcup_{k\ge m}A_k$ we have $P(B_m)\ge\sup_{k\ge m}P(A_k)$. Use continuity of probability along decreasing events to obtain the inequality above. || 令 $B_m=\bigcup_{k\ge m}A_k$，则 $P(B_m)\ge\sup_{k\ge m}P(A_k)$。事件列递减，令下标趋于无穷，用概率的上连续性就得到开头的不等式。
+\textbf{Keep the same hit probabilities.} With one uniform input, $A_n=\{U\le1/n\}$ decreases to a null event. With independent uniforms choose $A_n=\{U_n\le1/n\}$. Now the events are independent and the harmonic series diverges, so Borel–Cantelli II gives probability one of infinitely many hits. || \textbf{保持每项概率相同。} 共用一个均匀变量时，$A_n=\{U\le1/n\}$ 递减到概率为零的事件。另一个构造中主动选取独立均匀变量，令 $A_n=\{U_n\le1/n\}$。这时事件独立，调和级数发散，第二 Borel–Cantelli 引理给出无穷多次发生的概率为一。
+HW 6.2 specifies only the marginals. We choose the dependence separately in each construction. || HW 6.2 只给边缘分布。两个构造中变量之间的依赖关系由我们分别选定。
+%%
+What event criterion proves $X_n\asto X$ using only countably many tests? || 怎样用可数多个事件验证 $X_n\asto X$？
+%%
+For each positive integer $m$ require $P(|X_n-X|>1/m\ \mathrm{i.o.})=0$. Outside the union of these null events the error is eventually at most every positive threshold. || 对每个正整数 $m$ 验证 $P(|X_n-X|>1/m\ \mathrm{i.o.})=0$。排除这些零集的并之后，对任意正阈值，误差最终都不超过它。
+
+@@limits|conditioning|Core|Conditional MCT, Fatou and DCT|条件期望里，哪一步才有极限？|mct fatou dom p2 a3 ex-fatou q-T7
+For an increasing nonnegative sequence, conditional MCT identifies the supremum. In conditional DCT we must still prove that the conditional means converge. || 非负递增时可以直接把上确界作为条件 MCT 的候选极限。条件 DCT 中，原变量的极限已知，条件均值的极限仍需证明。
+\[0\le X_n\uparrow X\quad\Longrightarrow\quad \sup_n E[X_n\mid\C]=E[X\mid\C]\quad\mathrm{a.s.}\]
+In A03, $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$ are independent. Compare $W_n=nU I_{\{T>\log n\}}$ with its conditional mean given $U$. || 图中用 A03 的独立变量 $U\sim U(0,1)$ 和 $T\sim\operatorname{Exp}(1)$。对比 $W_n=nU I_{\{T>\log n\}}$ 在一条路径上的取值和给定 $U$ 时的条件均值。
+%%
+\textbf{MCT.} By monotonicity all consecutive conditional means are ordered outside a countable union of null sets. Their supremum is measurable. For each $A\in\C$, use ordinary MCT, the definition, then ordinary MCT again. || \textbf{MCT。} 由保序性，在可数个零集的并之外，所有相邻条件均值同时满足递增关系。它们的上确界可测。任取 $A\in\C$，依次使用普通 MCT、条件期望定义、普通 MCT。
+\[\begin{aligned}\int_A\sup_n E[X_n\mid\C]\,dP&=\lim_n\int_A E[X_n\mid\C]\,dP\\&=\lim_n\int_A X_n\,dP=\int_A X\,dP.\end{aligned}\]
+This measurable supremum has the required integral on every $A\in\C$. Uniqueness identifies it with $E[X\mid\C]$ almost surely. || 可测的上确界在每个 $A\in\C$ 上都满足定义积分。由条件期望的几乎处处唯一性，它就是 $E[X\mid\C]$。
+\textbf{Fatou.} For $X_n\ge0$ put $V_m=\inf_{k\ge m}X_k$. It increases to the lower limit. Since $V_m\le X_k$ for every remaining index, conditional MCT gives || \textbf{Fatou。} 对 $X_n\ge0$ 令 $V_m=\inf_{k\ge m}X_k$，它递增到下极限。由于 $V_m\le X_k$ 对尾部每个下标都成立，用条件 MCT 得
+\[\begin{aligned}E[\liminf_n X_n\mid\C]&=\lim_m E[V_m\mid\C]\\&\le\lim_m\inf_{k\ge m}E[X_k\mid\C]\\&=\liminf_n E[X_n\mid\C].\end{aligned}\]
+The same direction holds with a common integrable lower bound by subtracting it. With a common integrable upper bound apply the lower bound result to $-X_n$ and reverse the sign. || 有共同可积下界时，先减去下界也能得到同一方向。有共同可积上界时，对 $-X_n$ 用下界版本，再乘负号，方向反过来。
+\[\limsup_n E[X_n\mid\C]\le E[\limsup_n X_n\mid\C].\]
+\textbf{DCT.} Suppose $X_n\asto X$ and $|X_n|\le Y\in L^1$. The two bounds now meet. All conditional comparisons here hold almost surely. || \textbf{DCT。} 设 $X_n\asto X$ 且 $|X_n|\le Y\in L^1$。此时上下界相遇，最后才能写普通极限。这里的条件不等式都在几乎处处意义下成立。
+\[\begin{aligned}E[X\mid\C]&\le\liminf_n E[X_n\mid\C]\\&\le\limsup_n E[X_n\mid\C]\le E[X\mid\C].\end{aligned}\]
+%%
+In A03 take independent $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$. For $W_n=nU I_{\{T>\log n\}}$, does a separate bound at each index suffice? || A03 中取相互独立的 $U\sim U(0,1)$ 和 $T\sim\operatorname{Exp}(1)$。对 $W_n=nU I_{\{T>\log n\}}$，每项各有一个上界够吗？
+%%
+No. Although $W_n\asto0$, independence gives $E[W_n\mid U]=nUe^{-\log n}=U$. The lower Fatou inequality is strict. The bounds grow with the index. || 不够。虽然 $W_n\asto0$，但由独立性得 $E[W_n\mid U]=nUe^{-\log n}=U$。条件 Fatou 严格不等。逐项的界随下标增大。
+
+@@jensen|conditioning|Core|Can a supremum move through a conditional mean?|sup 能移过条件期望吗？|jensen ce conditional-moment q-T4 a6 ex-definition
+For countably many nonnegative variables, monotonicity gives an inequality. Two variables already suffice for a strict inequality. || 对可数个非负随机变量，保序性给出下面的不等式。即使只有两项，也可能严格不等。
+\[\begin{gathered}\sup_k E[X_k\mid\C]\le E[\sup_k X_k\mid\C],\\ E[\inf_k X_k\mid\C]\le\inf_k E[X_k\mid\C].\end{gathered}\]
+Take $X_1=I_A$ and $X_2=I_{A^c}$. With $\C=\{\varnothing,\Omega\}$ the conditional means are ordinary means. || 图中取 $X_1=I_A$ 和 $X_2=I_{A^c}$。当 $\C=\{\varnothing,\Omega\}$ 时，条件期望就是普通期望。
+%%
+\textbf{Which side is larger?} Each $X_k\le\sup_j X_j$. Take conditional expectations first, then take the supremum over the countably many left sides. For the infimum start from the opposite bound. || \textbf{怎么判断方向？} 从每一项都满足 $X_k\le\sup_j X_j$ 出发，先取条件期望，再对左边可数多个下标取上确界。下确界从相反的界出发。
+\textbf{Why can the inequality be strict?} With the trivial field, take $X_1=I_A$ and $X_2=I_{A^c}$. Choosing the better of the two after seeing the outcome gives 1 on every path. Choosing a single variable by its mean gives only the larger probability. || \textbf{为什么会严格不等？} 取平凡域，令 $X_1=I_A$，$X_2=I_{A^c}$。看到结果再取较大项，每条路径都得到 1。先算各自均值再选，只能得到两个概率中较大的一个。
+\textbf{Use in conditional Jensen.} For the square function, $x^2-(2qx-q^2)=(x-q)^2$. Rational numbers approximate every real number. Hence for $X\in L^2$, || \textbf{条件 Jensen 中的用法。} 对平方函数有 $x^2-(2qx-q^2)=(x-q)^2$。有理数能任意逼近每个实数。因此对 $X\in L^2$，
+\[\begin{aligned}(E[X\mid\C])^2&=\sup_{q\in\mathbb Q}\{2qE[X\mid\C]-q^2\}\\&=\sup_{q\in\mathbb Q} E[2qX-q^2\mid\C]\\&\le E[X^2\mid\C].\end{aligned}\]
+Here each affine term is integrable and bounded above by the square. Countability keeps the exceptional union null and the supremum measurable. || 这里每条仿射函数可积，且逐项被平方函数控制。用可数个有理数，才能直接保证例外集的并仍为零集，上确界仍可测。
+%%
+Can an uncountable family of variables, each zero almost surely, have pointwise supremum one? || 不可数多个各自几乎处处为零的变量，逐点上确界能恒为一吗？
+%%
+Yes. On the unit interval with Lebesgue probability let $X_t(\omega)=I_{\{\omega=t\}}$. Each singleton has probability zero. For any fixed point, choose $t=\omega$ and the supremum is 1. || 可以。在单位区间的均匀概率下令 $X_t(\omega)=I_{\{\omega=t\}}$。每个单点的概率为零。但固定样本点后，选 $t=\omega$ 就能取到 1。
+
+@@projection|conditioning|Standard|When is an infimum a minimum?|最小均方误差，写 inf 还是 min？|projection ce tower p3 hw9-2 p6
+Start with an infimum. To write a minimum, exhibit an admissible predictor that attains the bound. || 先写下确界。要称为最小值，必须给出能达到这个界的可行预测量。
+\[X\in L^2,\qquad \inf_{Z\in L^2(\C)}E[(X-Z)^2].\]
+In P03, $X,Y$ are independent standard normals, $S=X+Y$ and $\C=\sigma(S)$. The diagram varies $Z=cS$ along one direction. || P03 中，$X,Y$ 是独立标准正态变量，$S=X+Y$，$\C=\sigma(S)$。图中只沿着 $Z=cS$ 这个方向移动。
+%%
+\textbf{Find the condition for optimality.} If $Z$ minimizes the error, every $Z+tH$ with $H\in L^2(\C)$ is a competitor. A quadratic in $t$ has a minimum at zero only if its linear term vanishes. || \textbf{从最小化反推条件。} 若 $Z$ 最优，对任意 $H\in L^2(\C)$，$Z+tH$ 都是可行预测量。关于 $t$ 的二次式在零处最小，一次项必须消失。
+\[\begin{aligned}E[(X-Z-tH)^2]&=E[(X-Z)^2]\\&\quad-2tE[(X-Z)H]+t^2E[H^2].\end{aligned}\]
+Thus $E[(X-Z)H]=0$. Taking $H=I_A$ for every $A\in\C$ gives the defining integrals of the conditional mean. || 因此 $E[(X-Z)H]=0$。对每个 $A\in\C$ 取 $H=I_A$，就得到条件期望的定义积分。
+\textbf{Show the bound is attained.} Put $M=E[X\mid\C]$. Conditional Jensen gives $M\in L^2(\C)$. For every admissible $Z$, the product of the residual and $M-Z$ is integrable by Cauchy–Schwarz. Its expectation is zero by conditioning. || \textbf{证明界能达到。} 取 $M=E[X\mid\C]$。条件 Jensen 保证 $M\in L^2(\C)$。对任意可行的 $Z$，残差与 $M-Z$ 的乘积由 Cauchy–Schwarz 保证可积，再取条件期望得交叉项均值为零。
+\[\begin{gathered}E[(X-Z)^2]=E[(X-M)^2]+E[(M-Z)^2],\\\min_{Z\in L^2(\C)}E[(X-Z)^2]=E[(X-M)^2].\end{gathered}\]
+%%
+For independent standard normals $X,Y$, take $S=X+Y$ and $\C=\sigma(S)$. Which predictor attains the bound? || 对独立标准正态变量 $X,Y$，令 $S=X+Y$，$\C=\sigma(S)$。哪个预测量能达到下界？
+%%
+By exchangeability $M=S/2$. The residual is $(X-Y)/2$ with second moment $1/2$. Every other predictor incurs the additional squared distance shown above. || 由交换对称性得 $M=S/2$。残差为 $(X-Y)/2$，二阶矩为 $1/2$。任何其他预测量都要多付出上式中的平方距离。
+
+@@ui|uniform|Core|Which comes first, the supremum or the limit?|一致可积，先取 sup 还是先取极限？|ui event uniform-events vitali conditional-ui hw6-2 ex-signed q-A6.10 a4 q-D15
+Uniform integrability (UI) makes the expected size of the large values small with one cutoff for the whole family. First fix $a$, consider every index, then send the cutoff to infinity. || 一致可积（UI）保证用同一个门槛就能让整族变量的大值部分对期望的贡献都很小。先固定 $a$，检查所有下标，再让门槛趋于无穷。
+\[\boxed{\sup_{i\in I}\E\!\left[|X_i|\,I_{\{|X_i|>a\}}\right]\xrightarrow{a\to\infty}0.}\]
+In the diagram $U\sim U(0,1)$. Both spikes have width $1/n$. Compare the tail of one term with the largest tail over all indices. || 图中 $U\sim U(0,1)$。两种尖峰的宽度都是 $1/n$。对比固定一项的尾期望与全体下标的尾期望上确界。
+%%
+\textbf{Why check the tails?} A rare event can carry a large part of the mean. For any event $A$ and cutoff $a>0$, split the integral into small and large values. || \textbf{为什么要控制尾部？} 很少发生的事件也能贡献很大的均值。任取事件 $A$ 和门槛 $a>0$，把积分分成小值和大值两段。
+\[\sup_i E[|X_i|I_A]\le aP(A)+\sup_i E[|X_i|I_{\{|X_i|>a\}}].\]
+UI makes the second term small first. With that cutoff fixed, take $P(A)$ small to control the first. This is how a small probability becomes a small integral in Vitali’s theorem. || 先用 UI 让第二项小，再固定这个门槛，让 $P(A)$ 足够小来控制第一项。Vitali 定理正是这样把小概率变成小积分。
+\textbf{Why does the order matter?} For every fixed integrable variable its own tail vanishes by DCT. Taking that limit first tests only individual integrability. For $X_n=nI_{\{U\le1/n\}}$, || \textbf{为什么不能交换顺序？} 固定任意一个可积变量，它自己的尾期望由 DCT 趋于零。先取这个极限只能逐项检查。对 $X_n=nI_{\{U\le1/n\}}$，
+\[\begin{gathered}E[X_n I_{\{X_n>a\}}]=I_{\{n>a\}},\\\sup_n\lim_{a\to\infty}I_{\{n>a\}}=0,\qquad\lim_{a\to\infty}\sup_n I_{\{n>a\}}=1.\end{gathered}\]
+\textbf{A quick sufficient condition.} For $\delta>0$, on the tail divide the higher power by $a^\delta$. A uniform higher moment bound gives UI. A uniform first moment bound alone fails in the preceding example. || \textbf{考场常用充分条件。} 取 $\delta>0$，在尾事件上把高阶幂除以 $a^\delta$。高一点的绝对矩一致有界就足够。上面的尖峰说明只有一阶矩一致有界仍可能失败。
+\[\sup_i E[|X_i|I_{\{|X_i|>a\}}]\le\frac{\sup_i E|X_i|^{1+\delta}}{a^\delta}.\]
+\textbf{Application to conditional means in D15.} Fix $X\in L^1$. Vary the information $\C$ and put $M_{\C}=E[X\mid\C]$, $A_{\C}=\{|M_{\C}|>a\}$. By conditional Jensen and Markov, the event is uniformly rare. Because $A_{\C}\in\C$, we can integrate the conditional bound over this event. || \textbf{用在 D15 的条件期望上。} 固定 $X\in L^1$，改变信息集 $\C$。记 $M_{\C}=E[X\mid\C]$，$A_{\C}=\{|M_{\C}|>a\}$。由条件 Jensen 和 Markov，所有这些事件的概率都有同一个上界。由于 $A_{\C}\in\C$，可以在这个事件上用条件期望的定义积分。
+\[\begin{gathered}P(A_{\C})\le E|M_{\C}|/a\le E|X|/a,\\ E[|M_{\C}|I_{A_{\C}}]\le E[E[|X|\mid\C]I_{A_{\C}}]\\=E[|X|I_{A_{\C}}].\end{gathered}\]
+For this one integrable $X$, small event probabilities make the final integral small, uniformly in $\C$. Thus the whole family of conditional means is UI. || 对同一个可积的 $X$，只要事件的概率足够小，最后的积分就小。上界与 $\C$ 无关，所以整族条件期望一致可积。
+\textbf{Now vary both inputs as D15 asks.} Let $X$ range over a UI family $\Lambda$. By splitting at a fixed large cutoff, $K=\sup_{X\in\Lambda}E|X|<\infty$. The event above always has probability at most $K/a$. Apply the small event estimate at the start of this page. || \textbf{回到 D15，两个下标都要管。} 再让 $X$ 遍历一致可积族 $\Lambda$。取足够大的固定门槛分割积分，得 $K=\sup_{X\in\Lambda}E|X|<\infty$。上面事件的概率一律不超过 $K/a$。用本页开头的小事件估计得到
+\[\begin{gathered}\sup_{X\in\Lambda,\,\C}E[|M_{\C}|I_{A_{\C}}]\\\le\sup_{P(B)\le K/a}\sup_{X\in\Lambda}E[|X|I_B]\xrightarrow{a\to\infty}0.\end{gathered}\]
+%%
+For $Y_n=\sqrt n I_{\{U\le1/n\}}$ and $a\ge1$, which index gives the largest tail? || 对 $Y_n=\sqrt n I_{\{U\le1/n\}}$ 和 $a\ge1$，哪一项的尾期望最大？
+%%
+The tail is nonzero only for $n>a^2$. It then equals $1/\sqrt n$, so choose the first such integer. The bound goes to zero. || 只有 $n>a^2$ 才有非零尾期望，此时它等于 $1/\sqrt n$，所以选第一个严格越过门槛的整数。这个界趋于零。
+\[\sup_n E[Y_n I_{\{Y_n>a\}}]=\frac1{\sqrt{\lfloor a^2\rfloor+1}}\le\frac1a.\]
+
+@@vitali|uniform|Core|Vitali’s theorem and convergence in mean|Vitali 定理，怎样把概率收敛升级为均值收敛？|vitali ui conditional-ui jensen a6 ex-orders sk-06 q-T13 ex-fractional ex-conditional-spike
+On a common probability space let $X_n\in L^1$ and let $X$ be finite almost surely. Convergence in probability controls how often errors are large. UI controls how much they contribute. Together they give integrability of the limit and convergence in mean. || 在同一概率空间上，设 $X_n\in L^1$，$X$ 几乎处处有限。依概率收敛控制大误差出现的概率，UI 控制小概率事件对期望的贡献。合起来就能得到极限可积和平均绝对误差趋零。
+\[\boxed{\begin{gathered}X_n\xrightarrow{L^1}X\\\iff X_n\pto X\ \text{and }\{X_n\}\text{ is UI}.\end{gathered}}\] || \[\boxed{\begin{gathered}X_n\xrightarrow{L^1}X\\\iff X_n\pto X\ \text{且 }\{X_n\}\text{ 一致可积}.\end{gathered}}\]
+For $0<p<\infty$ and $X_n\in L^p$, test the powers. The diagram uses $X_n=n^r I_{\{U\le1/n\}}$ with one uniform input. || 对 $0<p<\infty$ 及 $X_n\in L^p$，应检查幂次后的变量族。图中取 $X_n=n^r I_{\{U\le1/n\}}$，所有项共用同一个均匀变量。
+\[\begin{gathered}E|X_n-X|^p\to0\\\iff X_n\pto X\ \text{and }\{|X_n|^p\}\text{ is UI}.\end{gathered}\] || \[\begin{gathered}E|X_n-X|^p\to0\\\iff X_n\pto X\ \text{且 }\{|X_n|^p\}\text{ 一致可积}.\end{gathered}\]
+%%
+\textbf{How to prove the useful direction.} UI gives $\sup_n E|X_n|<\infty$ by splitting at a sufficiently large fixed cutoff. Choose an almost surely convergent subsequence from convergence in probability. Fatou gives || \textbf{怎么从右边推出左边？} 选一个足够大的固定门槛把期望分成两段，UI 给出 $\sup_n E|X_n|<\infty$。由依概率收敛抽出几乎处处收敛子列，用 Fatou 得
+\[E|X|\le\liminf_k E|X_{n_k}|<\infty.\]
+Return to the full sequence. Fix $\varepsilon>0$ and put $A_n=\{|X_n-X|>\varepsilon\}$. Then $P(A_n)\to0$. On the complement the error is at most the threshold. || 回到整列。固定 $\varepsilon>0$，令 $A_n=\{|X_n-X|>\varepsilon\}$。依概率收敛给出 $P(A_n)\to0$。在补集上误差不超过门槛。
+\[E|X_n-X|\le\varepsilon+E[|X_n|I_{A_n}]+E[|X|I_{A_n}].\]
+The second term vanishes by UI and the third by integrability. Thus $\limsup_n E|X_n-X|\le\varepsilon$. Now let $\varepsilon\downarrow0$. || 第二项由 UI 的小事件控制趋零，第三项由极限变量可积趋零。于是 $\limsup_n E|X_n-X|\le\varepsilon$。最后令 $\varepsilon\downarrow0$。
+\textbf{Why the converse holds.} Convergence in mean gives convergence in probability by Markov. It also gives a uniform first moment bound. For large indices use || \textbf{为什么逆向也成立？} 平均绝对误差趋零，由 Markov 得依概率收敛，一阶绝对矩也一致有界。对足够大的下标使用
+\[E[|X_n|I_A]\le E|X_n-X|+E[|X|I_A].\]
+The first term is uniformly small for late terms. Make the second and the finitely many initial integrals small by choosing $P(A)$ small. Finally apply this to $A=\{|X_n|>a\}$, whose probabilities tend uniformly to zero by Markov. || 第一项对所有靠后的项都小。让 $P(A)$ 足够小，就能同时控制第二项和开头有限项的积分。最后取 $A=\{|X_n|>a\}$，由 Markov 和一阶绝对矩一致有界，这些事件的概率一致趋零，于是得到 UI。
+\textbf{What you can calculate next.} Passing to ordinary and conditional means now follows from the triangle inequality and conditional Jensen. || \textbf{接下来能算什么？} 用积分三角不等式与条件 Jensen，就能把结论传给期望和条件期望。
+\[\begin{gathered}|E X_n-E X|\le E|X_n-X|\to0,\\E|E[X_n\mid\C]-E[X\mid\C]|\le E|X_n-X|\to0.\end{gathered}\]
+The conditional contraction extends to powers $p\ge1$. For $0<p<1$ Vitali still applies to powers, but this contraction can fail. || 条件期望的收缩性可用于 $p\ge1$。当 $0<p<1$ 时，Vitali 的幂次判据仍成立，条件期望的收缩性却可能失效。
+The conclusion for the conditional means is in $L^1$. E37 shows why even almost sure convergence of the original variables plus UI need not give almost sure convergence of the conditional means. For conditional DCT look for a common integrable bound. || 上式得到条件均值的 $L^1$ 收敛。E37 说明，即使原序列几乎处处收敛且一致可积，条件均值也未必几乎处处收敛。要用条件 DCT，还要找共同的可积控制。
+%%
+In A06, if $X_n\pto X$ and $\sup_n E|X_n|^4\le16$, do $M_n=E[X_n\mid\C]$ converge to $M=E[X\mid\C]$ in $L^2$? In $L^4$? || A06 给出 $X_n\pto X$ 和 $\sup_n E|X_n|^4\le16$。能推出 $M_n=E[X_n\mid\C]$ 在 $L^2$ 中收敛到 $M=E[X\mid\C]$ 吗？在 $L^4$ 中呢？
+%%
+The squares are UI by the displayed bound below. Hence $X_n\xrightarrow{L^2}X$. The fourth powers need their own UI. The spike with $r=1/4$ has fourth moment one for every index even though it tends to zero almost surely. || 下面的估计给出平方族 UI，故 $X_n\xrightarrow{L^2}X$。四阶收敛要另查四次方族的 UI。图中取 $r=1/4$，尖峰几乎处处趋零，但四阶矩始终为一。
+\[\sup_n E[|X_n|^2I_{\{|X_n|^2>a\}}]\le\frac{\sup_n E|X_n|^4}{a}\le\frac{16}{a}.\]
+Apply conditional Jensen to the difference, then take expectations. For the fourth power counterexample let $\C=\sigma(U)$, so the observation reveals the whole spike and $M_n=X_n$. || 对差使用条件 Jensen，再取期望。构造四阶反例时，选 $\C=\sigma(U)$，于是整根尖峰都可观测，$M_n=X_n$。
+\[\begin{gathered}E|M_n-M|^2\le E|X_n-X|^2\to0,\\ r=1/4,\quad M=0,\quad E|M_n-M|^4=1.\end{gathered}\]
+
+@@uniform|uniform|Core|Uniform over events or over indices?|HW 5.2 对谁取上确界？|uniform-events ui event hw5-2 q-D1 ex-signed
+In HW 5.2 fix $n$, let $Z_n=X_n-X$ and vary the event. The absolute value goes around the signed integral. In UI, vary the index at a fixed cutoff and put the absolute value inside the integral. || HW 5.2 先固定 $n$，令 $Z_n=X_n-X$，再改变事件。绝对值放在整个积分外。UI 则固定门槛，对下标取上确界，绝对值放在积分内。
+\[\begin{gathered}d_n=\sup_{A\in\A}|E[Z_n I_A]|,\qquad d_n\to0,\\\lim_{a\to\infty}\sup_i E[|X_i|I_{\{|X_i|>a\}}]=0.\end{gathered}\]
+%%
+\textbf{Which event attains the bound?} For integrable $Z_n$, taking all positive outcomes gives the largest signed integral. Taking all negative outcomes gives the smallest. No other event can go beyond these extremes. || \textbf{哪个事件达到上确界？} 对可积的 $Z_n$，取全部正值点能使带符号积分最大，取全部负值点能使它最小。其他事件都落在这两个界之间。
+\[\begin{gathered}-E[Z_n^-]\le E[Z_n I_A]\le E[Z_n^+],\\d_n=\max\{E[Z_n^+],E[Z_n^-]\}.\end{gathered}\]
+\textbf{The two-sided estimate.} The two events may depend on $n$ since the bound holds for all events simultaneously. Add the two contributions. || \textbf{双向估计。} 这个界同时控制所有事件，所以所选事件可以随 $n$ 改变。把正负两部分加起来即得
+\[d_n\le E|Z_n|=E[Z_n^+]+E[Z_n^-]\le2d_n.\]
+Thus $d_n\to0$ is equivalent to convergence in mean. Just checking the whole space allows cancellation. || 因而 $d_n\to0$ 等价于平均绝对误差趋零。只检查整个样本空间会漏掉正负抵消。
+%%
+If a family is UI, must HW 5.2 hold with target zero? || 如果一族变量一致可积，就能以零为目标得到 HW 5.2 的一致收敛吗？
+%%
+No. Take $X_n=(-1)^n$. Every tail is empty once the cutoff reaches 1, yet choosing the entire space gives $d_n=1$. Vitali also needs convergence in probability. || 不能。取 $X_n=(-1)^n$，门槛达到 1 时所有严格尾事件都为空，但取整个空间就有 $d_n=1$。Vitali 还需要依概率收敛。
+
+@@essential|uniform|Standard|Uniform moment bound or one dominating variable?|矩一致有界，能直接用 DCT 吗？|dom lp ui a3 ex-conditional-spike q-A6.30 ex-spike
+A common integrable bound controls the samplewise supremum of a countable family. A numerical bound on each mean can be much weaker. || 对可数族，共同可积控制要管住每条路径上的上确界。每个期望都受同一个常数控制，仍可能离这个条件很远。
+\[\sup_n E|X_n|\le E[\sup_n|X_n|].\]
+%%
+\textbf{Keep adding spikes.} On $(0,1)$ take $X_n=nI_{\{U\le1/n\}}$ with the same uniform variable. The mean of each term is one. The running maximum at $U=u$ is the smaller of $N$ and $\lfloor1/u\rfloor$. || \textbf{把尖峰一项项叠起来。} 在 $(0,1)$ 上取 $X_n=nI_{\{U\le1/n\}}$，共用同一个均匀变量。每项均值都是一。固定 $U=u$，前若干项的最大值是 $N$ 与 $\lfloor1/u\rfloor$ 中较小的一个。
+\[\begin{gathered}M_N=\max_{1\le n\le N}X_n,\quad P(M_N\ge k)=1/k\quad (1\le k\le N),\\ E M_N=\sum_{k=1}^N\frac1k\uparrow\infty.\end{gathered}\]
+The integer tail formula gives the sum. Since $M_N\uparrow\sup_n X_n$, MCT rules out any common integrable dominator. || 这里用到非负整数变量的尾和公式。因为 $M_N\uparrow\sup_n X_n$，用 MCT 就知道上确界不可积，因此没有共同的可积控制变量。
+\textbf{What may be ignored?} A common integrable bound implies UI by bounding all absolute tails by its own tail. For $L^\infty$, a bound is allowed to fail on a null set. || \textbf{什么可以忽略？} 共同可积控制变量能用自己的尾积分控制所有项，因此能推出 UI。至于 $L^\infty$，范数允许忽略零概率的例外点。
+\[\|X\|_\infty=\operatorname{ess\,sup}|X|=\inf\{M\ge0:P(|X|\le M)=1\}.\]
+On the unit interval with Lebesgue probability, $X(u)=100 I_{\{u=1/2\}}$ has ordinary supremum 100 and essential supremum 0. || 在带均匀概率的单位区间上，$X(u)=100 I_{\{u=1/2\}}$ 的逐点上确界为 100，本质上确界为 0。
+%%
+While proving conditional DCT why can one use $R_n=\sup_{k\ge n}|X_k-X|$? || 证明条件 DCT 时，为什么可以用 $R_n=\sup_{k\ge n}|X_k-X|$？
+%%
+Almost sure convergence gives $R_n\downarrow0$ a.s. If $|X_k|\le Y\in L^1$, then $R_n\le2Y$. Conditional MCT applies to $2Y-R_n\uparrow2Y$. || 几乎处处收敛给出 $R_n\downarrow0$ a.s.。若 $|X_k|\le Y\in L^1$，则 $R_n\le2Y$。对 $2Y-R_n\uparrow2Y$ 用条件 MCT 即可。
+
+@@lindeberg|applications|Core|From a maximum to a limit bound|HW 7.1 为什么先取 limsup？|lindeberg markov holder hw7-1 a6 sk-07
+Fix the tolerance before sending the index to infinity. A nonnegative sequence needs only an upper limit bound tending to zero. || 先固定容许误差，再令下标趋于无穷。对非负序列，只要把上极限压到零，就能推出普通极限为零。
+\[0\le b_n\le\varepsilon^2+r_n(\varepsilon),\qquad r_n(\varepsilon)\to0.\]
+The diagram uses independent fair signs as an example. Their variances are one. This choice lets us calculate the Lindeberg sum exactly. || 图中用独立等概率正负号举例，每项方差为一，所以能精确算出 Lindeberg 尾和。
+%%
+\textbf{Part (i).} Write $Z_k=X_k-a_k$ and $B_n^2=\sum_{k\le n}\sigma_k^2>0$. The normalized tail sum $L_n(\varepsilon)$ in the assumption tends to zero for each fixed positive tolerance. || \textbf{第一问。} 记 $Z_k=X_k-a_k$，$B_n^2=\sum_{k\le n}\sigma_k^2>0$。题设的标准化尾和 $L_n(\varepsilon)$ 对每个固定正门槛都趋零。
+\[L_n(\varepsilon)=\frac1{B_n^2}\sum_{k\le n}E[Z_k^2 I_{\{|Z_k|\ge\varepsilon B_n\}}].\]
+In the diagram $|Z_k|=1$, $B_n=\sqrt n$ and $\varepsilon=1/m$. Thus $1\ge\sqrt n/m$ is equivalent to $n\le m^2$, so every term switches off just after this boundary. || 图中的例子满足 $|Z_k|=1$，$B_n=\sqrt n$，取 $\varepsilon=1/m$。此时 $1\ge\sqrt n/m$ 等价于 $n\le m^2$，一过这个边界所有尾项就都变成零。
+There are only finitely many terms. Convert the maximum to a union, apply the union bound, and on the event use the squared threshold. || 每行只有有限项。先把最大值事件变成并集，再用并界，最后在尾事件上用门槛的平方来估计。
+\[\begin{aligned}P\left(\max_{k\le n}|Z_k|\ge\varepsilon B_n\right)&=P\left(\bigcup_{k\le n}\{|Z_k|\ge\varepsilon B_n\}\right)\\&\le\sum_{k\le n}P(|Z_k|\ge\varepsilon B_n)\\&\le L_n(\varepsilon)/\varepsilon^2\to0.\end{aligned}\]
+\textbf{Part (ii).} For each $k\le n$ split its second moment at the threshold. The small part divided by the total variance is at most $\varepsilon^2$. Each remaining term is bounded by the whole tail sum. || \textbf{第二问。} 对每个 $k\le n$ 在门槛处分割二阶矩。小值部分除以总方差至多是 $\varepsilon^2$，大值部分的单项被整个尾和控制。
+\[\begin{gathered}0\le b_n=\max_{k\le n}\frac{\sigma_k^2}{B_n^2}\le\varepsilon^2+L_n(\varepsilon),\\0\le\liminf_n b_n\le\limsup_n b_n\le\varepsilon^2.\end{gathered}\]
+Now let $\varepsilon\downarrow0$. The two limits coincide at zero. The hypothesis at a fixed tolerance does not give a bound tending to zero for arbitrary moving tolerances. || 现在才令 $\varepsilon\downarrow0$。上下极限相遇在零点。题设只保证每个固定门槛下的收敛，不能随意让门槛在取极限之前就随下标改变。
+%%
+In A06, for $D_n=X_n-X$, how do you finish after the following estimate? || A06 里令 $D_n=X_n-X$，得到下面这个估计后怎样收尾？
+\[E|D_n|^2\le\delta^2+16P(|D_n|>\delta)^{1/2}.\]
+%%
+For fixed $\delta>0$, convergence in probability makes the last term vanish. Thus $\limsup_n E|D_n|^2\le\delta^2$. Let the tolerance go down to zero. || 固定 $\delta>0$，依概率收敛使最后一项趋零，故 $\limsup_n E|D_n|^2\le\delta^2$。再令门槛向零下降。
+
+@@quantile|applications|Core|Which endpoint does a quantile choose?|分位数的 inf 能取到吗？|quantile weak cdf sk-01 sk-02 ex-quantile q-T11
+For a distribution function $F$ and $0<u<1$, the generalized inverse chooses the first point at which the CDF reaches or exceeds the target. Equality can fail at a jump. || 给定分布函数 $F$ 和 $0<u<1$，广义逆选取分布函数第一次达到或超过目标高度的位置。遇到跳跃时可能直接越过目标。
+\[Q(u)=\inf\{x:F(x)\ge u\},\qquad F(Q(u))\ge u.\]
+In SK01 the only possible values are 0 and 1. Let $p_n=1/2-1/(n+2)$ be the probability of 0. In the limit this probability is $1/2$. || SK01 只取 0 和 1，取 0 的概率为 $p_n=1/2-1/(n+2)$，极限分布取 0 的概率为 $1/2$。
+\[Q_n(u)=I_{\{u>p_n\}},\qquad Q_0(u)=I_{\{u>1/2\}}.\]
+%%
+\textbf{Why is the infimum attained here?} The limits of the CDF at both ends make the defining set nonempty and bounded below. Write $q=Q(u)$. There is a qualifying point below $q+1/m$ for each positive integer $m$, so monotonicity gives $F(q+1/m)\ge u$. Right continuity gives $F(q)\ge u$. || \textbf{为什么这里能取到下确界？} 分布函数在两端的极限保证集合非空而且有下界。记 $q=Q(u)$。对每个正整数 $m$，集合中一定有点小于 $q+1/m$，由单调性得 $F(q+1/m)\ge u$。再由右连续性得 $F(q)\ge u$。
+\textbf{What happens in SK01?} Use one uniform input and put $p_n=1/2-1/(n+2)$. The two quantiles differ exactly when $p_n<u\le1/2$. || \textbf{代入 SK01。} 共用一个均匀变量，取 $p_n=1/2-1/(n+2)$。两个分位数仅在 $p_n<u\le1/2$ 时不同。
+\[\begin{gathered}P(Q_n(U)\ne Q_0(U))=\tfrac12-p_n=\frac1{n+2},\\\sup_{0<u<1}|Q_n(u)-Q_0(u)|=1.\end{gathered}\]
+The disagreement intervals decrease to the singleton $\{1/2\}$. Outside that null set the two values eventually agree. Shrinking probabilities alone would only prove convergence in probability. || 不一致区间递减到单点 $\{1/2\}$。排除这个零集后，两者最终相同。只知道不一致的概率趋零，通常只能得到依概率收敛。
+%%
+For the fair Bernoulli law at $u=0.3$, is $F(Q(u))=u$? || 对公平伯努利分布取 $u=0.3$，是否有 $F(Q(u))=u$？
+%%
+No. The first qualifying point is 0. Its CDF value is $F(0)=1/2>0.3$. || 没有。第一个满足条件的点是 0，该点分布函数为 $F(0)=1/2>0.3$。
+
+@@weak|applications|Core|Weak convergence near a jump|弱收敛时，跳点和 sup 怎么处理？|cdf mapping weak uc sk-07 sk-05 ex-boundary q-D5
+Suppose $X_n\dto X$. For a closed set $F$ take an upper limit. For an open set $G$ take a lower limit. If $P(X\in\partial A)=0$, the bounds for the closure and interior agree. || 设 $X_n\dto X$。闭集 $F$ 用上极限，开集 $G$ 用下极限。若 $P(X\in\partial A)=0$，闭包和内部的两个界相等。
+\[\begin{gathered}\limsup_n P(X_n\in F)\le P(X\in F),\\\liminf_n P(X_n\in G)\ge P(X\in G).\end{gathered}\]
+The diagram compares point masses at $1/n$ and 0. || 图中比较集中在 $1/n$ 和 0 的两个点质量。
+%%
+\textbf{A discontinuity can matter.} Here $F_n(0)=0$ and $F(0)=1$. The CDFs agree outside $[0,1/n)$, but their largest gap is always one. For a Borel function $g$, continuous mapping applies when the limiting law gives its discontinuity set probability zero. || \textbf{为什么要查跳点？} 这里 $F_n(0)=0$，$F(0)=1$。两条分布函数在 $[0,1/n)$ 外完全相同，最大差却始终为一。对 Borel 函数 $g$，连续映射定理要求极限变量落入间断点集的概率为零。
+\textbf{SK07 with a continuous limiting CDF.} Write $F$ now for this CDF. On the Skorokhod space take copies that converge almost surely. Fix $\delta>0$ and put $r_n=P(|X_n^*-X^*|>\delta)\to0$. On the good event the two copies are at most that far apart. || \textbf{SK07 的极限分布函数连续。} 现在用 $F$ 表示这个分布函数。在 Skorokhod 空间上取几乎处处收敛的副本。固定 $\delta>0$，令 $r_n=P(|X_n^*-X^*|>\delta)\to0$。在补集上，两个副本的距离不超过门槛。
+\[F(x-\delta)-r_n\le F_n(x)\le F(x+\delta)+r_n.\]
+Define $\omega_F(\delta)=\sup_{|s-t|\le\delta}|F(s)-F(t)|$. The bound is independent of the location, so the supremum over locations is legitimate. || 令 $\omega_F(\delta)=\sup_{|s-t|\le\delta}|F(s)-F(t)|$。有了不依赖位置的上界，才能直接统一控制所有位置。
+\[\begin{gathered}\sup_x|F_n(x)-F(x)|\le\omega_F(\delta)+r_n,\\ \limsup_n\sup_x|F_n(x)-F(x)|\le\omega_F(\delta).\end{gathered}\]
+A continuous CDF is uniformly continuous by its finite limits at both ends and uniform continuity on compact intervals. Now take $\delta\downarrow0$. || 连续分布函数在两端有有限极限，在紧区间上一致连续，所以在实线上一致连续。最后令 $\delta\downarrow0$ 即可。
+%%
+If $X_n\dto X$ and the family is UI, does this give $E|X_n-X|\to0$ on the original space? || 若 $X_n\dto X$ 且这族变量 UI，能推出原空间上的 $E|X_n-X|\to0$ 吗？
+%%
+No. Skorokhod and Vitali give convergence in mean on the copy space, so $E X_n\to E X$ transfers back. The original pair may have a different joint law. Take $X_n=(-1)^n X$ with a fair sign $X$. || 不能。用 Skorokhod 和 Vitali 在副本空间得到平均绝对误差趋零，可以传回 $E X_n\to E X$。原变量之间的联合分布可能不同。例如令 $X$ 为等概率正负号，取 $X_n=(-1)^n X$。

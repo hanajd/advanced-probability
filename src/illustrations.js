@@ -558,6 +558,11 @@ const mountStudyFigures=(()=>{
  // Also check the same index arithmetic and figure assignments in npm test.
  if(typeof module!=='undefined'&&module.exports)module.exports={indices,placements};
  return function mount(id){
+  if(id==='pitfalls'||id.startsWith('pit-')){
+   const fig=$('#pit-lab');
+   if(fig)drawPitfall(id,fig,{setup,range,htmlTable,result,svg,box,dot,line,textAt,blue,green,red,pale,ink,mark,coupling,tailSpike,orthogonal,jump});
+   return;
+  }
   if(id==='g-modes')return partitions($('#moving-lab'));
   if(id==='ex-conditional-spike')return dyadicSlice();
   if(!placements[id])return;

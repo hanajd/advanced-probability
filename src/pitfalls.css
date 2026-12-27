@@ -1,0 +1,68 @@
+/* A compact topic list and the experimental controls use the reader palette. */
+.pitFocus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:4px 0 24px;border:1px solid var(--line);background:var(--line);border-radius:10px;overflow:hidden}
+.pitJump,.pitHint,.pitPractice,.pitPractice a,.pitChoices,.pitLabel{display:flex;align-items:center;gap:7px}
+.pitJump,.pitHint{font:590 .9em/1.52 var(--sans);padding:13px 16px}
+.pitJump{justify-content:space-between;background:var(--rail)}
+.pitJump:focus-visible{outline-offset:-3px}
+.pitJump:hover,.pitHint:hover,.pitPractice a:hover{background:var(--lite)}
+.pitGroup{margin:23px 0}
+.pitGroup h2{margin:0;padding-bottom:8px;border-bottom:1px solid #cbd6ed;color:var(--mint);font:650 .94em/1.5 var(--sans)}
+.pitRow{display:grid;grid-template-columns:2.5em minmax(0,1fr) auto;gap:.6em;align-items:center;border-bottom:1px solid var(--line);color:var(--text);font-size:.97em;line-height:1.5;padding:12px 2px}
+.pitRow:hover{background:var(--rail)}
+.pitRow>span:first-child{font:600 .9em var(--sans);color:var(--blue);font-variant-numeric:tabular-nums}
+.pitRow .ic{color:var(--soft);width:16px}
+.pitPractice{flex-wrap:wrap;font-size:.85em;line-height:1.35;margin:0 0 19px;color:var(--soft)}
+.pitPractice a{padding:7px 9px;gap:3px;color:var(--blue);border:1px solid #d6dff3;border-radius:6px;font-weight:600}
+.pitPractice a .ic{width:13px;height:13px}
+.pitRule{border-left:3px solid var(--blue);padding:2px 0 2px 17px;margin-bottom:17px}
+.pitRule .formula:last-child{margin-bottom:1px}
+.pitHint{color:var(--blue);font-size:.83em;background:var(--rail);border-radius:6px;max-width:100%;width:fit-content;padding:7px 10px;margin:0 0 17px}
+.pitHint .ic:last-child{margin-left:auto;width:15px}
+.pitCheck{border-top:1px solid #cbd6ed;padding-top:22px;margin:30px 0 12px}
+.pitCheck .cap{color:var(--mint);font-size:.94em}
+.pitCheck details{margin-top:14px}
+figure[id^="fig-pit-"]{margin:18px 0 16px;border:1px solid #d7e0f2;border-radius:10px}
+.pitChoices{margin-top:13px;flex-wrap:wrap}
+.pitChoices button,.pitOutcomes button{padding:6px 11px;min-height:36px;border:1px solid #cfdaee;border-radius:6px;font-weight:560;font-size:14px;line-height:1.4;color:var(--blue);background:#fff}
+.pitChoices button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.pitLabel{justify-content:space-between;flex-wrap:wrap;margin:14px 0 5px;font-size:.95em}
+.pitLabel b{font-weight:580}
+.pitSeq{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;font:500 1em/2.55 var(--sans);text-align:center;font-variant-numeric:tabular-nums}
+.pitSeq span{color:var(--soft);background:#f6f8fc;border-radius:4px}
+.pitSeq .on{color:#274799;background:#e1e9ff}
+.pitSeq.back .on{color:#075b51;background:#d8f2ea}
+.pitSeq .peak{box-shadow:inset 0 -3px currentColor;font-weight:650}
+.pitOutcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.pitOutcomes button{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pitOutcomes button strong{font-size:1.3em}
+.pitOutcomes button[aria-pressed=true]{background:#e1e9ff;border-color:var(--blue)}
+.pitOutcomes button[aria-pressed=false] .ic{visibility:hidden}
+#pitU{accent-color:#ad3056}
+@container(max-width:344px){
+ .pitSeq{font-size:13px}
+ .pitLabel{font-size:13px}
+ .pitChoices{gap:5px}
+ .pitChoices button{font-size:13px;padding-inline:9px}
+ .pitOutcomes{gap:5px}
+}
+@media(max-width:610px){
+ .pitJump{font-size:.89em;padding:10px}
+ .pitRule{padding-left:10px}
+ .pitRow{padding:11px 0}
+ .pitPractice a{padding-inline:7px}
+}
+@media(max-width:395px){.pitJump{font-size:.84em;padding:9px 7px;gap:2px}.pitJump .ic{width:14px}}
+@media(min-width:611px) and (max-width:825px),(min-width:981px) and (max-width:1290px){
+ #sections a span,#sections a[href="#counterexamples"] span{display:none}
+ #sections a b,#sections a[href="#counterexamples"] b{display:block;font-weight:580}
+}
+@media(max-width:405px){
+ #sections{padding-inline:8px}
+ #sections a{min-width:28px}
+ html[lang=en] #sections{font-size:12px;padding-inline:7px}
+ html[lang=en] #sections a{min-width:23px}
+}
+@media print{
+ .pitPractice a,.pitCheck,.pitSeq,figure[id^="fig-pit-"]{break-inside:avoid}
+ .pitChoices button[aria-pressed=false],.pitHint{display:none}
+}

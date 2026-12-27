@@ -8,6 +8,7 @@
 - **常用记号** 对照第 5–8 讲与 Resnick 的 *A Probability Path*。用 $P$、$E$、$I_A$ 和 $E[X\mid\mathcal C]$。分布积分写 $dF(w)$，一般条件概率核用 $K(x,dy)$。`#stieltjes` 比较离散分布和密度两种情况。`#uniform-events` 对照 HW 5.2 与一致可积的不同量词。
 - **半天刷题** 有 7 道应用题和 7 道综合题。A01–A07 为新编练习，P03、P06 可对照小测回忆题面。先用条件期望的性质计算，再做收敛、矩估计和弱收敛的应用。2、3、4 小时方案都含休息和考前速查。未排入当前计划的题收在选练区。
 - **考前速查** 有 10 个检查点。5 分钟诊断依次核对条件二阶矩、两种均值收敛和条件概率界，每题可单独看答案。时间与选题是复习建议。
+- **[易错点](https://hanajd.github.io/advanced-probability/#pitfalls)** 有 13 个条目，每条配示意图、原题链接和自测。M01–M03 区分上确界、最大值和上下极限，M04–M06 讨论条件期望与投影。用 [M07](https://hanajd.github.io/advanced-probability/#pit-ui) 比较两个尖峰的尾期望，再用 [M08](https://hanajd.github.io/advanced-probability/#pit-vitali) 判断哪一阶矩满足 Vitali 定理的条件。M09–M13 练习事件上的一致收敛、可积控制、Lindeberg 条件、分位数及弱收敛。
 - **收敛脑图** 从「反例」进入。点一种收敛，沿箭头看另外三种。绿色实线表示成立，点方法名看证明。红色虚线表示一般推不出，点编号看反例。图下可逐条查看推导、可补的条件及定义。点「查看全图」或在图内按 Esc 取消聚焦，也可以切回从行读向列的表格。
 - **反例** 按收敛与一致可积、条件期望、独立与预测、弱收敛、矩与积分收录 37 例，每例都有示意图或对照表。可筛选核心例子或搜索题号。
 - **移动区间** 在 [E01](https://hanajd.github.io/advanced-probability/#ex-moving) 点格子选总编号 n，查看行号 m、行内位置 j、区间端点和取值。固定 u = 0.60，点「下一项」看第 10 项怎样换行到第 11 项，点「下一次取 1」逐行找命中的格子。把 u 调到 0.50，与 [E11](https://hanajd.github.io/advanced-probability/#ex-conditional-l1) 比较左右端点的约定。在 [E37](https://hanajd.github.io/advanced-probability/#ex-conditional-spike) 沿竖线对 V 取平均，再对照原序列和条件均值的路径。
@@ -28,6 +29,7 @@
 | 应用题与复习顺序 | `content/applications*.txt`、`content/plan.json`、`content/strategy.html` |
 | 刷题、速查、作业 | `content/sprint*.txt`、`quick*.txt`、`homework*.txt` |
 | 复习专题与判断题 | `content/review*.txt`、`recall*.txt` |
+| 易错点、配图与自测 | `content/pitfalls.txt`、`src/pitfalls.js`、`src/pitfalls.css` |
 | 收敛脑图、对照表与快检 | `content/convergence-map.txt`、`content/boundary-checks.txt`、`src/convergence.js` |
 | 反例与 Skorokhod 例题 | `content/counterexamples.txt`、`content/skorokhod.txt`、`content/sk-intro.txt`、`src/examples.js` |
 | 解析配图、分组表、交互演示 | `src/illustrations.js` 中的 `placements` 指定题号与插入位置，样式在 `src/illustrations.css`，原有路径、分位数和条件分布实验在 `src/figures.js` |

@@ -121,11 +121,11 @@ const exampleGroups={
 const data={pages,plan,names,groups,exampleGroups,quizzes,compare,notation,modeRows,formulas,macros,strategy:content('strategy.html'),diagnostic:[0,1].map(i=>prepare({id:'diagnose'},theory(content('diagnostic.html')),i))};
 // The index is a route, not a study item. Keep the original exercises and cross-references intact.
 add('counterexamples','examples',{index:true,name:['Counterexamples','反例速查'],see:['arrows','ui','ce','weak','r6','p5','a3','q-A5.19','q-A6.27','q-A8.12','q-A9.17','q-A9.34']});
-// Each part pairs text on a line. Both versions use a single copy of every display.
+// Pair translations by line. A display can be shared unless it contains translated prose.
 function workedParts(id,body){
  return body.split(/^%%$/m).map(section=>{
   const rows=section.trim().split('\n').map(row=>{
-   if(row.startsWith('\\[')&&row.endsWith('\\]'))return [row,row];
+   if(row.startsWith('\\[')&&row.endsWith('\\]')&&!row.includes(' || '))return [row,row];
    const fields=row.split(' || ');
    assert(fields.length===2&&fields.every(s=>s.trim()),id+' translation: '+row);
    return fields;
@@ -161,6 +161,24 @@ for(const [[n,group,level,en,cn,refs],body] of blocks('skorokhod')){
  p.worked=parts[1].map((s,i)=>prepare(p,s,i,true));
  p.reminder=parts[2].map((s,i)=>prepare(p,s,i,true));
 }
+data.pitfallGroups={
+ bounds:['Bounds and paths','上下界与收敛路径'],
+ conditioning:['Conditional expectation','条件期望与投影'],
+ uniform:['Uniformity and moments','一致性与矩收敛'],
+ applications:['Limit arguments','极限估计与弱收敛']
+};
+add('pitfalls','pitfalls',{index:true,name:['Common pitfalls','易错点'],see:['mct','fatou','ui','vitali','r2','hw7-1','a6','sk-07']});
+for(const [[slug,group,level,en,cn,refs],body] of blocks('pitfalls')){
+ const id='pit-'+slug,parts=workedParts(id,body),see=refs.split(' ');
+ assert(data.pitfallGroups[group]&&['Core','Standard'].includes(level),id);
+ assert.equal(parts.length,4,id);
+ assert(see.every(key=>pages[key]),id+' references '+see.filter(key=>!pages[key]));
+ add(id,'pitfalls',{name:[en,cn],group,level,parts,see});
+ const p=pages[id];
+ p.intro=parts[0].map((s,i)=>prepare(p,s,i,true));
+ p.selfTest=parts[2].map((s,i)=>prepare(p,s,i,true));
+ p.worked=parts[1].map((s,i)=>prepare(p,s,i,true));
+}
 for(const p of Object.values(pages))for(const id of p.see)assert(pages[id],p.id+' → '+id);
 // The mind map, its explanations and the comparison table share one directed relation.
 data.convergence=modeRows.map(()=>modeRows.map(()=>null));
@@ -181,9 +199,9 @@ for(const [[id,en,cn,refs],body] of blocks('boundary-checks')){
 }
 const katex='node_modules/katex/',dist=katex+'dist/';
 const fonts=read(dist+'katex.min.css').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,file)=>'src:url(data:font/woff2;base64,'+fs.readFileSync(dist+'fonts/'+file).toString('base64')+') format("woff2")');
-const app=['app','examples','convergence','figures','illustrations','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
+const app=['app','examples','convergence','figures','illustrations','pitfalls','paper','events'].map(n=>read('src/'+n+'.js')).join('\n');
 new Function('DB',app);
-const html=read('src/frame.html').replace('/*STYLE*/',()=>[fonts,read('src/style.css'),read('src/illustrations.css')].join('\n')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
+const html=read('src/frame.html').replace('/*STYLE*/',()=>[fonts,read('src/style.css'),read('src/illustrations.css'),read('src/pitfalls.css')].join('\n')).replace('<!--LICENSE-->',()=>'<!--\n'+read(katex+'LICENSE')+'\n-->').replace('/*KATEX*/',()=>read(dist+'katex.min.js').replace(/\/\/# sourceMappingURL=.*/g,'')).replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')).replace('/*SCRIPT*/',()=>app);
 assert(!/\/Users\/|file:\/\/|localhost|\/private\/|\/var\/folders\/|url\(fonts\/|@\d+@|\.pdf["#]|<script src=/i.test(html),'Private path, unexpanded markup or external file');
 fs.writeFileSync(draft?'preview.html':'index.html',html);
 console.log(Object.keys(pages).length+' items, '+order.length+' cards, '+quizzes.length+' self-tests, '+formulas.length+' distinct expressions, '+(Buffer.byteLength(html)/1e6).toFixed(2)+' MB');

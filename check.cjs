@@ -132,7 +132,7 @@ for(const lang of [0,1]){
   assert.doesNotMatch(fragment,/⟪\d+⟫/,id+' leaked a formula marker');
  }
 }
-assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod']);
+assert.deepEqual(list.filter(p=>p.index).map(p=>p.id),['counterexamples','skorokhod','pitfalls']);
 assert.equal(examples.length,37);
 assert.equal(examples.at(-1).id,'ex-conditional-spike');
 // A single hit per row. Integer comparisons also cover points lying on seams.
@@ -167,6 +167,38 @@ assert.deepEqual([...new Set(examples.map(p=>p.group))],Object.keys(db.exampleGr
 assert.deepEqual([...new Set(sk.map(p=>p.group))],Object.keys(db.skGroups));
 assert.deepEqual(sk.map(p=>p.id),Array.from({length:10},(_,i)=>'sk-'+String(i+1).padStart(2,'0')));
 const tokens=s=>s.match(/⟪\d+⟫/g)||[];
+// R06 and M08 both spell out the conjunction in the chosen language.
+const vitaliMath=t=>t.replace('且 ','and ').replace(' 一致可积',' is UI');
+const pitMath=s=>tokens(s).map(t=>vitaliMath(expand(t))).sort();
+const pitfalls=list.filter(p=>p.tab==='pitfalls'&&!p.index);
+// The reader also prepares narrow-screen versions of multiline displays.
+// Render these too, since the unsplit source alone can pass KaTeX validation.
+const reader=require('node:vm').runInNewContext(read('src/app.js')+'\n'+read('src/pitfalls.js')+'\n({math,pitfallRefs})',{
+ DB:db,katex:require('katex'),location:{hash:'#pitfalls'}
+});
+assert.doesNotMatch(reader.math(pitfalls.flatMap(p=>p.parts.flat()).join('\n')),/⟪\d+⟫/);
+for(const p of list){
+ const back=reader.pitfallRefs(p);
+ assert(back.every(id=>db.pages[id]?.tab==='pitfalls'),p.id+' broken pitfall link');
+ if(p.tab!=='cards')for(const note of pitfalls.filter(q=>q.see.includes(p.id))){
+  assert(back.includes(note.id),p.id+' missing link back to '+note.id);
+ }
+}
+assert.deepEqual([...new Set(pitfalls.map(p=>p.group))],Object.keys(db.pitfallGroups));
+for(const p of pitfalls){
+ assert.equal(p.parts.length,4,p.id);
+ assert(p.see.filter(id=>db.pages[id].tab!=='cards').length>=2,p.id+' practice');
+ assert(p.see.some(id=>db.pages[id].tab==='cards'),p.id+' knowledge cards');
+ assert(read('src/pitfalls.js').includes("'"+p.id+"'"),p.id+' missing figure');
+ linked(p.intro,p.parts[0],p.id);
+ linked(p.selfTest,p.parts[2],p.id);
+ linked(p.worked,p.parts[1],p.id);
+ for(const [i,[en,zh]] of p.parts.entries()){
+  assert.deepEqual(pitMath(en),pitMath(zh),p.id+' notation '+i);
+  assert(!/[\u4e00-\u9fff]/.test(en)&&/[\u4e00-\u9fff]/.test(zh),p.id+' translations '+i);
+ }
+}
+assert(db.pages['pit-ui'].parts[0].every(s=>expand(s).includes(uiTail)));
 // Row is the hypothesis. Keep the diagram and the table on the same 12 implications.
 assert.deepEqual(db.convergence.map(row=>row.map(cell=>cell&&(cell.example||true))),[
  [null,true,'ex-spike',true],['ex-independent',null,'ex-spike',true],
@@ -193,13 +225,12 @@ assert.deepEqual(tokens(db.skIntro[0]),tokens(db.skIntro[1]));
 for(const id of ['spike','independent','moving','sign','copy'])assert(db.pages['ex-'+id]);
 assert(db.pages['ex-signed'].parts[2].every(s=>expand(s).includes(uiTail)));
 assert(db.diagnostic.every(s=>['a1','a4','a5'].every(id=>s.includes('href="#'+id+'"'))));
-for(const p of list.filter(p=>p.series||['homework','sprint','quick','examples'].includes(p.tab)&&!p.index)){
- // R6 translates the prose between its two mathematical conditions.
+for(const p of list.filter(p=>p.series||['homework','sprint','quick','examples','pitfalls'].includes(p.tab)&&!p.index)){
  const displays=s=>[...s.matchAll(/⟪(\d+)⟫/g)].filter(m=>db.formulas[m[1]][1]).map(m=>{
   const tex=db.formulas[m[1]][0];
-  return p.id==='r6'?tex.replace('且 ','and ').replace(' 一致可积',' is UI'):tex;
+  return p.id==='r6'||p.id==='pit-vitali'?vitaliMath(tex):tex;
  });
  for(const [i,[en,zh]] of p.parts.entries())assert.deepEqual(displays(en),displays(zh),p.id+' displays '+i);
 }
-assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:38});
+assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:38,pitfalls:14});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);

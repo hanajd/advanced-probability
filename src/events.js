@@ -54,7 +54,8 @@ function match(p,q){
    const known={modes:'as Lp L1 L2 几乎处处 依概率 依分布 依律 弱收敛 in probability in distribution',arrows:'L1 L2 Lp 反例 implication',as:'零积分性质 非负随机变量 几乎处处相等 zero expectation equality',tower:'提出因子 塔式性质 conditional mean',uc:'uniform continuity',ui:'UI uniform integrability 一致可积',ce:'conditional expectation 条件期望',generator:'pi lambda π λ 派兰姆达',weak:'Skorohod Skorokhod 弱收敛',event:'UAC 绝对连续',vitali:'L1 L2 Lp'};
    const extra=o.tab==='examples'?[...codes.examples,...(DB.exampleGroups[o.group]||[]),...(o.parts||[]).flat().slice(2),...o.see.map(k=>code(P[k]))].join(' '):'';
    const sk=o.series?['Skorokhod Skorohod 构造 副本 耦合',...DB.skGroups[o.group],...o.parts[1],...o.see.map(id=>code(P[id]))].join(' '):'';
-   searchIndex[o.id]=norm(plain([text,extra,sk,known[o.id]||''].join(' ')));
+   const pit=o.tab==='pitfalls'?[...codes.pitfalls,...(o.parts||[]).flat(),...o.see.map(k=>code(P[k]))].join(' '):'';
+   searchIndex[o.id]=norm(plain([text,extra,sk,pit,known[o.id]||''].join(' ')));
   }
  }
  return q.trim().split(/\s+/).every(x=>searchIndex[p.id].includes(norm(x)));

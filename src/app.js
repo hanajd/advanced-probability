@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)];
 const {pages:P,formulas,macros}=DB;
 const items=Object.values(P),ids=items.map(x=>x.id);
-const codes={cards:['Concepts','知识卡片'],sprint:['Practice','半天刷题'],quick:['Recall','考前速查'],examples:['Counterexamples','反例'],homework:['HW 5–9','作业 5–9'],guide:['Theory','专题复习'],bank:['Exercises','公开题库']};
+const codes={cards:['Concepts','知识卡片'],sprint:['Practice','半天刷题'],quick:['Recall','考前速查'],pitfalls:['Pitfalls','易错点'],examples:['Counterexamples','反例'],homework:['HW 5–9','作业 5–9'],guide:['Theory','专题复习'],bank:['Exercises','公开题库']};
 const types=Object.keys(codes), tabs=Object.fromEntries(types.map(k=>[k,items.filter(x=>x.tab===k&&!x.index)]));
 // Timing and order are independent of stable public IDs and saved progress.
 tabs.sprint=Object.keys(DB.plan).map(id=>P[id]);
@@ -37,7 +37,9 @@ function math(s){
     let html=katex.renderToString(tex,opt);
     if(d){
      const m=tex.match(/^\\begin\{(aligned|gathered)\}([\s\S]*)\\end\{\1\}$/);
-     if(m&&!m[2].includes('\\begin{')){
+     // Nested rows (including a substack in a limit) cannot be split into
+     // independent display expressions without losing their enclosing braces.
+     if(m&&!/\\(?:begin|substack)\s*\{/.test(m[2])){
       const ls=m[2].split(/\\\\(?:\[[^\]]+\])?/).map(x=>x.replaceAll('&',' ').trim()).filter(Boolean);
       html+='<template>'+ls.map(x=>'<div class="row-math">'+katex.renderToString(x,{...opt,macros:{...macros}})+'</div>').join('')+'</template>';
      }
@@ -51,6 +53,7 @@ function math(s){
 const rawTitle=p=>loc(p.name), title=p=>math(rawTitle(p));
 function plain(s){return s.replace(/⟪(\d+)⟫/g,(_,i)=>formulas[i][0].replace(/\\(?:mathbb|mathcal|mathrm|text)\s*/g,'').replace(/[\\{}]/g,'')).replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>')}
 function code(p){
+ if(p.tab==='pitfalls')return p.index?'M':'M'+nn(tabs.pitfalls.indexOf(p)+1);
  if(p.index)return p.tab==='examples'?'E':'SK';
  if(p.series)return p.series+p.no;
  if(p.tab==='bank')return p.no;
@@ -83,8 +86,9 @@ function head(){
  document.title=plain(rawTitle(record()))+' · '+Z('高等概率论','Advanced Probability');
  $('#brandText').innerHTML=Z('高等概率论<small>期末复习手册</small>','Probability<small>Final review</small>');
  $('#menu').innerHTML=icon('menu');$('#menu').ariaLabel=Z('打开目录','Open contents');
- const short=Z(['知识卡','刷题','速查','反例','作业','专题','题库'],['Cards','Drill','Recall','Counterex.','HW','Guide','Bank']);
- $('#sections').innerHTML=types.map((k,i)=>'<a href="#'+(k==='examples'?'counterexamples':state.recent[k]||tabs[k][0].id)+'"'+(tab()===k?' aria-current="page"':'')+' aria-label="'+loc(codes[k])+'"><span>'+loc(codes[k])+'</span><b>'+short[i]+'</b></a>').join('');
+ const short=Z(['知识卡','刷题','速查','易错点','反例','作业','专题','题库'],['Cards','Drill','Recall','Pitfalls','Cases','HW','Guide','Bank']);
+ const starts={examples:'counterexamples',pitfalls:'pitfalls'};
+ $('#sections').innerHTML=types.map((k,i)=>'<a href="#'+(starts[k]||state.recent[k]||tabs[k][0].id)+'"'+(tab()===k?' aria-current="page"':'')+' aria-label="'+loc(codes[k])+'"><span>'+loc(codes[k])+'</span><b>'+short[i]+'</b></a>').join('');
  $('#tools').innerHTML=ico('search','search',Z('搜索全部内容','Search all topics'))+ico('saved','saved',Z('收藏夹和错题','Bookmarks and retries'))+
  btn('paper',icon('paper')+'<span>'+Z('组卷','Paper')+'</span>','tool','aria-label="'+Z('我的试卷','Build a practice paper')+'"')+btn('type','Aa','sizeBtn','aria-label="'+Z('字号与学习记录','Text size and progress')+'"')+
  '<div class="seg">'+btn('zh','中<span>文</span>','',pressed(zh))+btn('en','EN','',pressed(!zh))+'</div>';
@@ -108,6 +112,7 @@ function group(p){
   return Z('回顾关键步骤','Review selected steps');
  }
  if(p.tab==='cards')return loc(DB.groups[p.group]);
+ if(p.tab==='pitfalls')return loc(DB.pitfallGroups[p.group]);
  if(p.tab==='examples'&&!p.index)return loc(DB.exampleGroups[p.group]);
  if(p.tab==='homework')return 'HW '+p.no.split('.')[0]+' · '+loc([['Tails','尾概率'],['Convergence','收敛'],['CLT','中心极限定理'],['Moments','矩估计'],['Conditioning','条件期望']][p.no[0]-5]);
  if(p.tab==='guide')return Z('第 '+p.lecture+' 讲','Lecture '+p.lecture);
@@ -124,6 +129,7 @@ function rail(){
  let options='';
  if(k==='cards')options=btn('compare',icon('compare')+Z('易混条件辨析','Compare conditions')+icon('right'),'shortcut');
  if(k==='examples')options=link('counterexamples',icon('chart')+Z('收敛脑图与反例索引','Convergence map and index')+icon('right'),'shortcut');
+ if(k==='pitfalls')options=link('pitfalls',icon('list')+Z('易错点目录','All pitfalls')+icon('right'),'shortcut');
  if(k==='sprint')options='<div class="seg wide">'+[2,3,4].map(h=>btn('time',h+Z(' 小时','h'),'','data-v="'+h+'" '+pressed(state.hours===h))).join('')+'</div>'+btn('strategy',icon('clock')+Z('时间分配与选题依据','Plan and rationale')+icon('right'),'shortcut');
  if(k==='quick')options=btn('diagnose',icon('clock')+Z('5 分钟应用诊断','5-minute diagnostic')+icon('right'),'shortcut');
  if(k==='quick'){
@@ -132,7 +138,7 @@ function rail(){
  }
  if(k==='guide')options=link('skorokhod',icon('list')+Z('Skorokhod 构造与证明','Skorokhod practice')+icon('right'),'shortcut')+btn('quiz',icon('check')+Z('11 道判断自测','11 true/false tests')+icon('right'),'shortcut');
  if(k==='bank')options='<div class="seg wide">'+['all','1','2','core'].map((x,i)=>btn('filter',loc([['All','全部'],['First','首轮'],['Next','次轮'],['Core','核心']][i]),'','data-v="'+x+'" '+pressed(filter===x))).join('')+'</div>';
- $('#railHead').innerHTML=btn('search',icon('search')+Z('搜索题号、概念或公式','Search topics or IDs')+'<kbd>/</kbd>','find')+'<div class="railTitle"><b>'+loc(codes[k])+'</b><span>'+ls.length+' '+Z(k==='cards'?'张':k==='guide'?'节':k==='examples'?'例':'题','')+'</span>'+ico('menu','close',Z('关闭','Close'),'hideLeft')+'</div>'+options;
+ $('#railHead').innerHTML=btn('search',icon('search')+Z('搜索题号、概念或公式','Search topics or IDs')+'<kbd>/</kbd>','find')+'<div class="railTitle"><b>'+loc(codes[k])+'</b><span>'+ls.length+' '+Z(k==='cards'?'张':k==='guide'?'节':k==='examples'?'例':k==='pitfalls'?'条':'题','')+'</span>'+ico('menu','close',Z('关闭','Close'),'hideLeft')+'</div>'+options;
  const list=$('#list');let a='',last=null;
  for(const p of ls){
   const g=group(p);if(g!==last){if(last)a+='</details>';last=g;if(g)a+='<details class="navgroup" '+((k==='bank'&&filter==='all'||k==='sprint'&&!minutes(p))&&g!==group(record())?'':'open')+'><summary>'+icon('down')+'<span>'+g+'</span><small>'+ls.filter(x=>group(x)===g).length+'</small></summary>'}
@@ -148,7 +154,7 @@ function neighbors(){
  const list=readingOrder(),pos=list.findIndex(p=>p.id===here),k=tab(),p=record();
  $('#pager').hidden=!!p.index;
  if(p.index){$('#pager').replaceChildren();return}
- const index=k==='examples'?P.counterexamples:p.series?P.skorokhod:null;
+ const index=k==='examples'?P.counterexamples:k==='pitfalls'?P.pitfalls:p.series?P.skorokhod:null;
  const prev=list[pos-1]||index,next=list[pos+1]||(k==='sprint'?P.r1:index);
  const l=prev?.index?Z('目录','Index'):Z(k==='cards'?'上一张':k==='guide'&&!p.series?'上一节':k==='examples'?'上一例':'上一题','Previous'),r=next?.index?Z('目录','Index'):Z(k==='cards'?'下一张':k==='guide'&&!p.series?'下一节':k==='examples'?'下一例':next?.tab==='quick'&&k==='sprint'?'速查':'下一题','Next');
  $('#pager').innerHTML=(prev?link(prev.id,icon('back')+'<span>'+l+'</span>','move'):'<span class="ghost"></span>')+'<div>'+
@@ -217,6 +223,7 @@ function exercise(p){
 }
 const levelNames={P1:['Core','核心'],P2:['Standard','常规'],P3:['Optional','拓展'],Short:['Quick','快练'],Extra:['Reserve','备选'],Core:['Core','核心'],Standard:['Standard','常规'],Marked:['Marked','重点'],Bridge:['Bridge','衔接']};
 function pageBody(p){
+ if(p.tab==='pitfalls')return p.index?pitfallIndex():pitfallBody(p);
  if(p.id==='skorokhod')return skIndex();
  if(p.index)return exampleIndex();
  const quick=p.tab==='quick',sprint=p.tab==='sprint',guide=p.tab==='guide',cls=p.tab;
@@ -225,7 +232,7 @@ function pageBody(p){
  const content=p.series?skBody(p):guide?'<p class="lead">'+math(loc(p.lead))+'</p>'+tryApplication(p)+'<div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):p.tab==='examples'?exampleBody(p):exercise(p);
  const shortcut=['g-skorokhod','weak','quantile','p5','r5','a7','hw6-3'].includes(p.id)?skLink():
   ['arrows','modes','g-modes','r6','vitali','a4','hw6-2'].includes(p.id)?mapLink():'';
- return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+content;
+ return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+pitfallShortcut(p)+content;
 }
 function mapPanel(){
  const nodes=[[11,13,112,Z('几乎处处','Almost surely')],[163,13,112,'Lᵖ '+Z('收敛','limit')],[87,92,112,Z('依概率','In probability')],[87,169,112,Z('依分布','In law')]];
@@ -260,10 +267,11 @@ function related(p){
  if(p.series)top+=link('skorokhod',icon('list')+Z('全部 Skorokhod 例题','All Skorokhod examples')+icon('right'),'shortcut');
  if(p.id==='skorokhod')top+=link('counterexamples',icon('list')+Z('查找反例','Counterexamples')+icon('right'),'shortcut');
  top+=btn('notation',icon('book')+Z('常用记号','Notation')+icon('right'),'shortcut');
+ top+=side(pitfallRefs(p).slice(1),link('pitfalls',label('其他易错点','More pitfalls','bulb')+icon('right'),'exampleMore'));
  if(p.tab==='cards'&&p.group==='A')top+=btn('compare',icon('compare')+Z('辨析相近概念','Compare concepts')+icon('right'),'shortcut');
  let priority=p.tab==='quick'?items.filter(x=>state.retry.includes(x.id)&&x.see.includes(p.id)).map(x=>x.id):[];
  const examples=p.tab==='examples'?[]:tabs.examples.filter(e=>e.see.includes(p.id)).map(e=>e.id);
- if(!p.index&&!p.series&&p.tab!=='examples'){
+ if(!p.index&&!p.series&&p.tab!=='examples'&&p.tab!=='pitfalls'){
   const practice=skPages.filter(e=>e.see.includes(p.id)).map(e=>e.id);
   if(practice.length)r.unshift(...practice.slice(0,2));
  }
