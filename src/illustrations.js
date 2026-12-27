@@ -139,6 +139,42 @@ const mountStudyFigures=(()=>{
  const textAt=(x,y,s,c=ink,anchor='middle')=>'<text x="'+x+'" y="'+y+'" style="fill:'+c+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
  const result=(...formulae)=>'<div class="cellCalc">'+formulae.map(s=>'<div>'+eq(s)+'</div>').join('')+'</div>';
  const unit=val=>(val/100).toFixed(2);
+ // Compare a random extremum with a fixed censoring threshold at the same t.
+ // Use the truncated mean itself when the observed input is the constant.
+ function extrema(fig){
+  const title=Z('给定极值 t，谁取到了它？','Which variable supplied the observed extreme t?');
+  let [law,kind]=memory.get('order-controls')||['exp','min'];
+  const group=(label,options,value)=>'<div class="pitChoices" role="group" aria-label="'+label+'">'+
+   options.map(([key,s])=>'<button type="button" data-branch="'+key+'" '+pressed(key===value)+'>'+s+'</button>').join('')+'</div>';
+  const toggles=group(Z('分布','Law'),[['exp','Exp(1)'],['uni','U(0, 1)']],law)+
+   group(Z('观测','Observation'),[['min','min(X, Y)'],['max','max(X, Y)']],kind);
+  const draw=setup(fig,title,range('extremeT',Z('观测值 t','Observed t'),1,99,60),(show,i)=>{
+   const t=i/100,lower=kind==='min',label=lower?'m':'M';
+   const other=law==='uni'?(t+Number(lower))/2:lower?t+1:1-t/Math.expm1(t);
+   const avg=(t+other)/2,decimal=x=>String(+x.toFixed(4));
+   show(unit(i));
+   const branch=(y,name,cond,v,c)=>line(68,55,129,y,c,1.7)+dot(129,y,c,3)+
+    textAt(101,y+(y<55?-1:10),'½',c)+textAt(140,y+4,name+' = t',c,'start')+
+    textAt(140,y+23,cond,ink,'start')+textAt(305,y+8,decimal(v),c,'end');
+   const chart=textAt(309,14,Z('X 的分支均值','Mean of X'),ink,'end')+
+    textAt(2,60,label+' = '+unit(i),ink,'start')+dot(68,55,blue,2.5)+
+    branch(28,'X',lower?'Y > t':'Y < t',t,blue)+branch(83,'Y',lower?'X > t':'X < t',other,green);
+   const calc='E[X\\mid '+label+'=t]=\\tfrac{'+decimal(t)+'+'+decimal(other)+'}{2}'+(law==='exp'&&!lower?'\\approx':'=')+decimal(avg);
+   const fixed=kind+'(X, a)';
+   return [svg(115,title,chart)+result(calc),
+    Z('两项独立同分布，连续性排除了并列，所以两支各占一半。若把 Y 换成固定常数 a = '+unit(i)+'，并且观测到 '+fixed+' = a，就只剩绿色一支的均值 '+decimal(other)+'。',
+      'The two i.i.d. variables have no ties, so the branches have equal weights. Replace Y by a constant a = '+unit(i)+' and observe '+fixed+' = a. Only the green branch mean '+decimal(other)+' remains.')];
+  });
+  fig.querySelector('.studyControls').insertAdjacentHTML('beforebegin','<div class="extremeChoice">'+toggles+'</div>');
+  fig.addEventListener('click',e=>{
+   const b=e.target.closest('[data-branch]');if(!b)return;
+   const key=b.dataset.branch;
+   if(key==='uni'||key==='exp')law=key;else kind=key;
+   memory.set('order-controls',[law,kind]);
+   for(const next of all('[data-branch]',fig))next.setAttribute('aria-pressed',String([law,kind].includes(next.dataset.branch)));
+   draw();
+  });
+ }
  function spike(fig,orders=false){
   const title=orders?Z('同一个尖峰，比较一次方与平方','Compare the first and second moments'):
    Z('看 p 次幂的面积','Look at the area under the pth power');
@@ -552,7 +588,7 @@ const mountStudyFigures=(()=>{
   'hw6-2':[5,coupling],a4:[3,coupling],p5:[6,coupling],r6:[3,coupling],
   'sk-02':[1,gridCopy],'ex-quantile':[1,threshold],'ex-boundary':[1,jump],
   a1:[1,slice],a2:[4,branches],'ex-latent':[2,branches],a3:[4,tailSpike],
-  'ex-fatou':[2,tailSpike],p3:[2,orthogonal],p6:[3,censor],
+  'ex-fatou':[2,tailSpike],p3:[2,orthogonal],p6:[3,censor],r11:[3,extrema],
   'ex-unbounded':[2,mixture],a7:[2,mixture]
  };
  // Also check the same index arithmetic and figure assignments in npm test.

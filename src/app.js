@@ -232,7 +232,9 @@ function pageBody(p){
  const content=p.series?skBody(p):guide?'<p class="lead">'+math(loc(p.lead))+'</p>'+tryApplication(p)+'<div class="theory">'+math(loc(p.body))+'</div>':p.tab==='cards'?card(p):p.tab==='examples'?exampleBody(p):exercise(p);
  const shortcut=['g-skorokhod','weak','quantile','p5','r5','a7','hw6-3'].includes(p.id)?skLink():
   ['arrows','modes','g-modes','r6','vitali','a4','hw6-2'].includes(p.id)?mapLink():'';
- return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+pitfallShortcut(p)+content;
+ const recall=['extrema','q-T10','g-definition','hw9-1','r7','p6'].includes(p.id)?
+  link('r11',icon('book')+Z('R11 · 最大值、最小值与常见条件期望公式','R11 · Conditional means for maxima, minima and more')+icon('right'),'pitHint'):'';
+ return '<div class="topline">'+meta+saveBtn(p)+'</div><h1><span class="serial">'+code(p)+'</span>'+(p.heading?math(loc(p.heading)):title(p))+'</h1>'+shortcut+recall+pitfallShortcut(p)+content;
 }
 function mapPanel(){
  const nodes=[[11,13,112,Z('几乎处处','Almost surely')],[163,13,112,'Lᵖ '+Z('收敛','limit')],[87,92,112,Z('依概率','In probability')],[87,169,112,Z('依分布','In law')]];

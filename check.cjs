@@ -83,8 +83,33 @@ for(const i of [0,1]){
   const mct=proof.split('\\liminf')[0];
   assert(mct.includes('M:=\\sup_{n\\ge1}\\E['),id+' conditional MCT candidate');
   assert.match(mct,/\\int_[AB] M\\,dP[\s\S]*?\\mathrm\{MCT\}[\s\S]*?\\mathrm\{def\}[\s\S]*?\\mathrm\{MCT\}[\s\S]*?\\int_[AB] [XY]\\,dP/,id+' event test');
-  assert(proof.includes('\\sup_m\\inf_{k\\ge m}')&&proof.includes('\\liminf_n'),id+' Fatou bound');
+  assert(/V_n=\\inf_\{k\\ge n\}[UY]_k/.test(proof)&&/V_n\\le [UY]_n/.test(proof),id+' monotone tail and comparison');
+  assert(proof.includes('\\lim_n\\E[V_n')&&proof.includes('\\liminf_n\\E[V_n'),id+' MCT before liminf');
  }
+ for(const id of ['fatou','p2','q-T6','r2','g-limits','pit-limits']){
+  const p=db.pages[id];
+  const proof=expand(p.body?.[i]||p.parts.map(pair=>pair[i]).join(' ')).replaceAll('\\nobreak ','');
+  assert(proof.includes('X_n-Y\\ge0')&&proof.includes('Z-X_n\\ge0'),id+' nonnegative differences');
+  for(const [limit,sign] of [['\\liminf_n','\\le'],['\\limsup_n','\\ge']]){
+   assert(proof.includes('\\E['+limit+' X_n\\mid\\C]'+sign+limit+'\\E[X_n\\mid\\C]'),id+' '+limit);
+  }
+  assert(proof.includes('\\liminf_n(Z-X_n)=Z-\\limsup_n X_n'),id+' upper shift');
+ }
+ // Compare like observations. A random minimum has two possible labels,
+ // while censoring at a fixed constant leaves one tail event.
+ for(const id of ['r11','q-T10'])assert(db.pages[id].prompt[i].includes('data-card="extrema"'),id+' order statistic card');
+ const canonical=s=>s.replaceAll('\\nobreak','').replace(/\s+/g,'');
+ for(const id of ['r11','extrema']){
+  const text=canonical(part(id,1));
+  for(const answer of ['\\E[X\\mid M]=\\frac{M+\\mu_-(M)}2','\\E[X\\mid m]=\\frac{m+\\mu_+(m)}2']){
+   assert(text.includes(canonical(answer)),id+' missing '+answer);
+  }
+ }
+ const recall=canonical(part('r11',1));
+ for(const answer of ['\\frac{3M}{4}','\\frac{1+3m}{4}','\\E[X\\mid m]=m+\\frac12','\\E[X\\mid W]=W+\\ind_{\\{W=a\\}}','\\E[X\\mid M=1]=2/3']){
+  assert(recall.includes(canonical(answer)),'R11 missing '+answer);
+ }
+ assert(expand(db.pages['g-definition'].body[i]).includes('h(t)=\\frac t2+\\frac{K(t)}{2(1-F(t))}'),'minimum tail test');
  for(const note of [part('mct',2),part('r2',1),expand(db.quizzes.find(q=>q.topic==='limits').why[i])]){
   assert(note.includes('M=\\sup_{n\\ge1}\\E['),'conditional MCT recall');
  }
@@ -232,5 +257,5 @@ for(const p of list.filter(p=>p.series||['homework','sprint','quick','examples',
  });
  for(const [i,[en,zh]] of p.parts.entries())assert.deepEqual(displays(en),displays(zh),p.id+' displays '+i);
 }
-assert.deepEqual(counts,{cards:48,sprint:14,quick:10,homework:12,guide:23,bank:156,examples:38,pitfalls:14});
+assert.deepEqual(counts,{cards:49,sprint:14,quick:11,homework:12,guide:23,bank:156,examples:38,pitfalls:14});
 console.log('Validated both languages, formulas, subparts, cross-links and offline assets.',counts);

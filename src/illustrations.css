@@ -18,6 +18,9 @@ figure.studyFig{
 #quant-lab .tiny-action button{font-size:13px;min-height:34px;padding:6px 9px}
 .studyFig figcaption{margin-top:10px;font-size:.95em;line-height:1.65}
 .studyFig .katex{font-size:1.06em}
+#fig-r11{border:1px solid var(--line);border-radius:10px;margin:20px 0}
+.extremeChoice{display:flex;flex-wrap:wrap;column-gap:18px;justify-content:space-between}
+#fig-r11 .cellCalc{font-size:clamp(13px,4.2cqw,16px)}
 .studyPlot .proofChart{width:100%;max-width:430px;margin:9px auto 2px;overflow:visible}
 .studyFig .studyPlot .proofChart text{font:14px var(--sans)}
 #pathLab{--paper:#f2f5fc}

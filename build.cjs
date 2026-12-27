@@ -13,6 +13,7 @@ const pages={}, refs=json('links'),topics=json('topics'), quizzes=[];
 const add=(id,tab,meta)=>{assert(!pages[id],id);pages[id]={id,tab,...meta}};
 const byId=(a,b)=>{assert.deepEqual(a.map(x=>x[0][0]),b.map(x=>x[0][0]));return a.map(([h,s],i)=>[h,b[i][0],s,b[i][1]])};
 const groups={A:['Continuity and measures','连续性与测度'],B:['Small events and tails','小事件与尾积分'],C:['Conditioning','条件期望与独立性'],D:['Convergence and limits','收敛与极限定理'],E:['Conditional expectation tools','条件期望的证明工具'],F:['Inequalities and limits','不等式、积分与极限']};
+groups.G=['Conditional mean formulas','条件期望计算'];
 const extra={products:['Tails and applications','尾积分与应用'],lln:['Laws of large numbers','大数定律'],clt:['CLT and delta method','中心极限定理与 Delta 方法']};
 const names={...extra};
 const prefix={applications:'a',sprint:'p',quick:'r',homework:'hw'};
@@ -20,7 +21,7 @@ const plan=json('plan');
 const toHW=s=>'hw'+s.replace('.','-');
 const order=['modes','arrows','weak','lindeberg','uc','ac','measure','density','cdf','event','ui','uniform-events','vitali','conditional-ui','ce','generator','independence','dom'];
 const allCards=blocks('concept-cards');
-order.push(...allCards.filter(([[id,a,b,g]])=>['E','F'].includes(g)).map(([[id]])=>id));
+order.push(...allCards.filter(([[id,a,b,g]])=>['E','F','G'].includes(g)).map(([[id]])=>id));
 assert.deepEqual(allCards.map(x=>x[0][0]).sort(),[...order].sort());
 for(const id of order){
  const [[,en,cn,g,answer,near,exercise],s]=allCards.find(x=>x[0][0]===id), a=s.split('\n');
@@ -75,6 +76,8 @@ for(const [topic,ids] of Object.entries(topics)){
  }
 }
 // Hand-picked routes from a concept or a review prompt to a calculation.
+pages.r11.see.push('p3','a2','a1','r7');
+pages['q-T10'].see.unshift('extrema','r11');
 for(const [target,drill] of Object.entries({
  'g-definition':'a1','g-laws':'a2','g-projection':'a5','g-moments':'a6','g-integration':'a3',
  r3:'a5',r7:'a1',r8:'a5','hw9-2':'a4','hw5-1':'a5','hw6-1':'a4',

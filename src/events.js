@@ -55,7 +55,8 @@ function match(p,q){
    const extra=o.tab==='examples'?[...codes.examples,...(DB.exampleGroups[o.group]||[]),...(o.parts||[]).flat().slice(2),...o.see.map(k=>code(P[k]))].join(' '):'';
    const sk=o.series?['Skorokhod Skorohod 构造 副本 耦合',...DB.skGroups[o.group],...o.parts[1],...o.see.map(id=>code(P[id]))].join(' '):'';
    const pit=o.tab==='pitfalls'?[...codes.pitfalls,...(o.parts||[]).flat(),...o.see.map(k=>code(P[k]))].join(' '):'';
-   searchIndex[o.id]=norm(plain([text,extra,sk,pit,known[o.id]||''].join(' ')));
+   const observation=['r11','extrema'].includes(o.id)?'max min maximum minimum 给定最大值 给定最小值 条件期望公式 极值 '+o.parts[1].join(' '):'';
+   searchIndex[o.id]=norm(plain([text,extra,sk,pit,observation,known[o.id]||''].join(' ')));
   }
  }
  return q.trim().split(/\s+/).every(x=>searchIndex[p.id].includes(norm(x)));

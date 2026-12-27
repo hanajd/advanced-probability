@@ -245,17 +245,17 @@ If $X\ge0$, can you use $X\ind_{\{X>n\}}$ as an increasing approximation to $X$?
 对非负的 $X$，能用 $X\ind_{\{X>n\}}$ 从下方递增逼近 $X$ 吗？
 No. At any finite positive value the tail eventually vanishes. Use $X\wedge n$ instead.
 不能。对每个有限的正取值，尾部示性函数最终都变成零。可改用 $X\wedge n$。
-@@fatou|Conditional Fatou lemma|条件 Fatou 引理|E|no|mct,dom|Practice#q-T6
-Compare a lower limit with the terms in each tail
-从每一段尾部的下确界看不等号方向
-For nonnegative $X_n$ and a fixed $\C$, the conditional Fatou inequality holds almost surely.\[\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].\]
-固定子 $\sigma$-域 $\C$。若每个 $X_n$ 都非负，即使序列没有极限，下式也几乎处处成立。@1@
-Set $V_m=\inf_{k\ge m}X_k$. Then $V_m\uparrow\liminf_n X_n$ and $V_m\le X_k$ for every $k\ge m$. Condition first, take the infimum over $k$ in that tail, then the supremum over $m$. With a common lower bound $Z\in L^1$, start from $X_n-Z$.
-令 $V_m=\inf_{k\ge m}X_k$，则 $V_m\uparrow\liminf_n X_n$，且对每个 $k\ge m$ 有 $V_m\le X_k$。先取条件期望，再对尾部的 $k$ 取下确界，最后对 $m$ 取上确界。若有共同下界 $Z\in L^1$，先对 $X_n-Z$ 用非负情形。
-The inequality can be strict even when all the expectations are finite and equal.
-即便每一项的期望都有限且相同，取极限时仍可能出现严格不等号。
-With trivial $\C$ and $U$ uniform on $(0,1)$, is there equality for $X_n=n\ind_{\{U<1/n\}}$?
-若 $\C$ 为平凡域，$U$ 在 $(0,1)$ 上均匀分布，取 $X_n=n\ind_{\{U<1/n\}}$，上式取等吗？
+@@fatou|Conditional Fatou–Lebesgue theorem|条件 Fatou–Lebesgue 定理|E|no|mct,dom,g-limits|Practice#q-T6
+First form a nonnegative difference
+先用共同的界构造非负差
+Fix $\C$ and let $Y,Z\in L^1$. Each bound below is a separate hypothesis, valid for every $n$. Both conclusions hold a.s. \textbf{Lower bound.} If $X_n\ge Y$, then \[\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].\]\textbf{Upper bound.} If $X_n\le Z$, then \[\E[\limsup_n X_n\mid\C]\ge\limsup_n\E[X_n\mid\C].\]
+固定子 $\sigma$-域 $\C$，设 $Y,Z\in L^1$。以下两种假设分别使用，界对所有 $n$ 都成立，结论均为几乎处处成立。\textbf{下界。} 若 $X_n\ge Y$，则@1@\textbf{上界。} 若 $X_n\le Z$，则@2@
+Choose $U_n=X_n-Y\ge0$ for the lower bound or $U_n=Z-X_n\ge0$ for the upper bound. For $X_n\ge0$ take $Y=0$. Now set \[V_n=\inf_{k\ge n}U_k,\qquad V_n\le U_n.\]As the tails shrink, $0\le V_n\uparrow\liminf_n U_n$. Conditional MCT and monotonicity give \[\begin{aligned}\E[\liminf_n U_n\mid\C]&=\lim_n\E[V_n\mid\C]\\&=\liminf_n\E[V_n\mid\C]\\&\le\liminf_n\E[U_n\mid\C].\end{aligned}\]
+有下界时取 $U_n=X_n-Y\ge0$，有上界时取 $U_n=Z-X_n\ge0$。若 $X_n$ 已非负，直接取 $Y=0$。再令@1@尾部缩小，下确界递增，故 $0\le V_n\uparrow\liminf_n U_n$。对这列用条件 MCT，再用保序性，@2@
+To recover the upper bound use \[\liminf_n(Z-X_n)=Z-\limsup_n X_n.\]Cancel the finite term $\E[Z\mid\C]$ and multiply by $-1$, reversing the inequality. Neither bound needs to be $\C$-measurable.
+上界情形用@1@消去几乎处处有限的 $\E[Z\mid\C]$，乘以 $-1$ 后不等号反向。上下界都不要求对 $\C$ 可测。
+With trivial $\C$ and $U$ uniform on $(0,1)$, does the lower bound give equality for $X_n=n\ind_{\{U<1/n\}}$?
+若 $\C$ 为平凡域，$U$ 在 $(0,1)$ 上均匀分布，取 $X_n=n\ind_{\{U<1/n\}}$。下界形式能取等号吗？
 No. Almost every path eventually vanishes, but each expectation is one.
 不取等。几乎每条样本路径最终都为零，左边为零，而每一项的期望都是一，右边为一。
 @@projection|Orthogonal projection in L²|L² 正交投影|E|no|ce,conditional-moment,jensen|Practice#q-T8
@@ -622,3 +622,16 @@ If $P(X=0)=P(X=2)=1/2$, does $\int w\,dF(w)$ equal 1?
 若 $P(X=0)=P(X=2)=1/2$，则 $\int w\,dF(w)$ 等于 1 吗？
 The two jumps have size $1/2$ each, so the integral is $0/2+2/2=1$, although $F'=0$ almost everywhere.
 两次跳跃均为 $1/2$，所以积分为 $0/2+2/2=1$，尽管 $F'=0$ 几乎处处成立。
+@@extrema|Given a maximum or a minimum|给定最大值或最小值|G|no|ce,exchange,r11|Practice#q-T10
+Which variable supplied the observed value?
+先看观测值由谁取得
+Let $X,Y$ be i.i.d. and integrable with a continuous CDF. Put $M=\max(X,Y)$ and $m=\min(X,Y)$. Define $\mu_-(t)=\E[X\mid X\le t]$ and $\mu_+(t)=\E[X\mid X\ge t]$ when the events have positive probability. Then a.s.\[\begin{gathered}\E[X\mid M]=\frac{M+\mu_-(M)}2,\\\E[X\mid m]=\frac{m+\mu_+(m)}2.\end{gathered}\]
+设 $X,Y$ 独立同分布、可积，分布函数连续。记 $M=\max(X,Y)$，$m=\min(X,Y)$。在事件概率为正时定义 $\mu_-(t)=\E[X\mid X\le t]$ 和 $\mu_+(t)=\E[X\mid X\ge t]$。则几乎处处有@1@
+Given $M=t$, one label supplies the value $t$ and the other lies below it. The labels are equally likely by symmetry, and independence gives the truncated law of the other variable. For $m=t$ the other variable lies above it. For $U(0,1)$ use $\mu_-(t)=t/2$ and $\mu_+(t)=(1+t)/2$.\[\E[X\mid M]=\frac{3M}{4},\qquad \E[X\mid m]=\frac{1+3m}{4}.\]
+给定 $M=t$，一个变量等于 $t$，另一个在 $t$ 以下。由对称性，两者取得最大值的机会各半。独立性给出另一项的截断分布。给定 $m=t$ 时，另一项在 $t$ 以上。若两者均服从 $U(0,1)$，则 $\mu_-(t)=t/2$、$\mu_+(t)=(1+t)/2$，所以@1@
+For a fixed cap $a$, observing $\min(X,a)=a$ means $X\ge a$. There is no random choice between two labels. For $X\sim\operatorname{Exp}(1)$ and $a>0$, this branch has mean $a+1$. With two independent unit exponentials, $\E[X\mid m]=m+1/2$.
+若 $a$ 是常数，观测到 $\min(X,a)=a$ 只表示 $X\ge a$，没有两个随机变量轮流取得最小值。若 $X\sim\operatorname{Exp}(1)$ 且 $a>0$，该分支的均值为 $a+1$。若取两个独立单位指数变量的最小值，则 $\E[X\mid m]=m+1/2$。
+For independent fair Bernoulli variables, given $M=1$ is the chance that $X=1$ exactly $1/2$?
+若 $X,Y$ 是独立的公平伯努利变量，已知 $M=1$ 时，$X=1$ 的概率还是 $1/2$ 吗？
+The three outcomes $(1,0),(0,1),(1,1)$ are equally likely. The tie counts, giving $\E[X\mid M=1]=2/3$.
+此时 $(1,0),(0,1),(1,1)$ 三个结果等可能。要把并列的情形算进去，故 $\E[X\mid M=1]=2/3$。

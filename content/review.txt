@@ -128,7 +128,7 @@ $$\begin{aligned}
 <p>Consequently $X_n\to X$ in $L^p$ implies $\E[X_n\mid\C]\to \E[X\mid\C]$ in $L^p$. Here $p=1$ is included. A uniform bound also gives the $L^\infty$ contraction directly.</p>
 <details class="test"><summary>Self-test · Why does the conclusion fail for 0 &lt; p &lt; 1?</summary>
 <p>Let $U$ be uniform on $(0,1)$, set $X_n=n\ind_{\{U\le1/n\}}$ and take $\C$ trivial. Each $X_n$ is integrable. For $p<1$, $\E|X_n|^p=n^{p-1}\to0$, yet $\E[X_n\mid\C]=1$. Even the residual bound cannot hold with a common finite constant, since $\E|X_n-1|^p\ge 1-1/n$. Also, $L^p$ alone in this range need not give integrability.</p></details>
-@@limits|8|15|Core|Conditional MCT & DCT|When can a limit pass through conditioning?
+@@limits|8|15|Core|Conditional MCT, Fatou and DCT|When can a limit pass through conditioning?
 <p class="lead">Keep the information $\C$ fixed. Monotone convergence identifies the limit by testing events. Fatou then gives a one-sided bound, and domination supplies the other side.</p>
 <h3>Conditional monotone convergence</h3>
 <div class="key">If $0\le X_n\uparrow X$ a.s., then
@@ -147,43 +147,61 @@ $$\begin{aligned}
 &\overset{\mathrm{MCT}}{=}\int_A X\,dP.
 \end{aligned}$$
 <p>Thus $M$ is $\C$-measurable and satisfies the defining identity for every $A\in\C$. By uniqueness, $M_n\uparrow M=\E[X\mid\C]$ a.s. Testing only $A=\Omega$ would verify just the mean.</p></details>
-<h3>Conditional Fatou and reverse Fatou</h3>
-<p>With an integrable lower bound $L\le X_n$ or an integrable upper bound $X_n\le U$, respectively,</p>
-$$\begin{gathered}
-\E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
-\E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
-\end{gathered}$$
-<details class="proof"><summary>Proof · Take the infimum in each tail, then the supremum over tails</summary>
-<p>Subtract the common lower bound to get $W_n=X_n-L\ge0$. Set $V_m=\inf_{k\ge m}W_k$. Each successive tail has fewer terms, so $V_m\uparrow\liminf_n W_n$. For all $k\ge m$, we have $V_m\le W_k$. Monotonicity gives all the countably many conditional comparisons simultaneously a.s.</p>
-$$\E[V_m\mid\C]\le\inf_{k\ge m}\E[W_k\mid\C].$$
-<p>Take the supremum over $m$. On the left apply conditional MCT to the increasing sequence $V_m$.</p>
+<h3>Conditional Fatou–Lebesgue theorem</h3>
+<div class="key"><p>Let $Y,Z\in L^1$. The two hypotheses are separate. Each bound holds for all $n$ almost surely. Both conclusions are almost sure.</p>
+<p><strong>Common lower bound.</strong> If $X_n\ge Y$, use $U_n=X_n-Y\ge0$. Then</p>
+$$\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].$$
+<p><strong>Common upper bound.</strong> If $X_n\le Z$, use $U_n=Z-X_n\ge0$. Then</p>
+$$\E[\limsup_n X_n\mid\C]\ge\limsup_n\E[X_n\mid\C].$$</div>
+<details class="proof"><summary>Proof · Form a nonnegative difference and apply conditional MCT to its tail infima</summary>
+<p><strong>The nonnegative case.</strong> Both differences satisfy $U_n\ge0$ but may oscillate. For nonnegative inputs simply take $Y=0$. Set</p>
+$$V_n=\inf_{k\ge n}U_k,\qquad V_n\le U_n.$$
+<p>Removing the first term of a tail can only raise its infimum, so $0\le V_n\uparrow\liminf_n U_n$. The tail starts with term $n$, giving $V_n\le U_n$.</p>
 $$\begin{aligned}
-\E[\liminf_n W_n\mid\C]
-&=\sup_m\E[V_m\mid\C]\\
-&\le\sup_m\inf_{k\ge m}\E[W_k\mid\C]\\
-&=\liminf_n\E[W_n\mid\C].
+\E[\liminf_n U_n\mid\C]
+&=\lim_n\E[V_n\mid\C]\\
+&=\liminf_n\E[V_n\mid\C]\\
+&\le\liminf_n\E[U_n\mid\C].
 \end{aligned}$$
-<p>Since $L\in L^1$, we can add back the a.s. finite $\E[L\mid\C]$ on both sides. For the reverse bound use $-X_n\ge-U$ and $\liminf_n(-X_n)=-\limsup_n X_n$, then reverse the inequality when multiplying by $-1$.</p></details>
+<p>The first equality uses conditional MCT. The second holds because the increasing conditional means $\E[V_n\mid\C]$ have a limit equal to their lower limit. Monotonicity gives the last comparison for every $n$ off a countable union of null sets.</p>
+<p><strong>Substitute the lower bound.</strong> Take $U_n=X_n-Y$. Since $Y$ does not depend on $n$, $\liminf_n(X_n-Y)=\liminf_n X_n-Y$. Linearity gives</p>
+$$\begin{aligned}
+&\E[\liminf_n X_n\mid\C]-\E[Y\mid\C]\\
+&\quad\le\liminf_n\E[X_n\mid\C]-\E[Y\mid\C].
+\end{aligned}$$
+<p>Add $\E[Y\mid\C]$ to both sides to obtain the first claim.</p>
+<p><strong>Substitute the upper bound.</strong> Take $U_n=Z-X_n$. Subtraction reverses order. The following identity holds even if the supremum is never attained.</p>
+$$\begin{gathered}
+\inf_{k\ge n}(Z-X_k)=Z-\sup_{k\ge n}X_k,\\
+\liminf_n(Z-X_n)=Z-\limsup_n X_n.
+\end{gathered}$$
+<p>Use the same identity for the conditional means on the right to get</p>
+$$\begin{aligned}
+&\E[Z\mid\C]-\E[\limsup_n X_n\mid\C]\\
+&\quad\le\E[Z\mid\C]-\limsup_n\E[X_n\mid\C].
+\end{aligned}$$
+<p>Cancel $\E[Z\mid\C]$ and multiply by $-1$. The sign becomes $\ge$, giving the second claim.</p>
+<p>Both cancellations are valid because $Y,Z\in L^1$ have finite conditional means a.s. The bounds themselves need not be $\C$-measurable.</p></details>
 <h3>Conditional dominated convergence</h3>
-<div class="key">Suppose $X_n\to X$ a.s. and $|X_n|\le Y$ a.s. for every $n$ with $Y\in L^1$. Then
+<div class="key">Suppose $X_n\to X$ a.s. and $|X_n|\le H$ a.s. for every $n$ with $H\in L^1$. Then
 $$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
 <details class="proof" open><summary>Proof · Squeeze the two limits, then check the L¹ claim separately</summary>
-<p>Apply conditional Fatou with lower bound $-Y$ and reverse Fatou with upper bound $Y$. Both the liminf and the limsup of $X_n$ equal $X$ a.s. Therefore</p>
+<p>Set $Y=-H$ and $Z=H$ in the two bounds above. The nonnegative differences are $X_n+H$ and $H-X_n$. Both the liminf and the limsup of $X_n$ equal $X$ a.s. Therefore</p>
 $$\begin{aligned}
 \E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
 &\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
 \end{aligned}$$
-<p>For $L^1$, contraction gives $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$ by ordinary DCT, since $|X_n-X|\le2Y$.</p></details>
+<p>For $L^1$, contraction gives $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$ by ordinary DCT, since $|X_n-X|\le2H$.</p></details>
 <details class="proof"><summary>Alternative proof · Turn a decreasing error bound into an increasing sequence</summary>
-<p>Set $R_n=\sup_{k\ge n}|X_k-X|$. The tails shrink and the errors tend to zero, so $0\le R_n\downarrow0$ a.s. Since $|X|\le Y$, we have $R_n\le2Y$. Apply conditional MCT to $0\le2Y-R_n\uparrow2Y$.</p>
-$$2\E[Y\mid\C]-\E[R_n\mid\C]\uparrow2\E[Y\mid\C].$$
-<p>As $Y\in L^1$, the common term $2\E[Y\mid\C]$ is finite a.s. Cancelling gives $\E[R_n\mid\C]\downarrow0$ a.s. Conditional Jensen and monotonicity now bound the error.</p>
+<p>Set $R_n=\sup_{k\ge n}|X_k-X|$. The tails shrink and the errors tend to zero, so $0\le R_n\downarrow0$ a.s. Since $|X|\le H$, we have $R_n\le2H$. Apply conditional MCT to $0\le2H-R_n\uparrow2H$.</p>
+$$2\E[H\mid\C]-\E[R_n\mid\C]\uparrow2\E[H\mid\C].$$
+<p>As $H\in L^1$, the common term $2\E[H\mid\C]$ is finite a.s. Cancelling gives $\E[R_n\mid\C]\downarrow0$ a.s. Conditional Jensen and monotonicity now bound the error.</p>
 $$\begin{aligned}
 |\E[X_n\mid\C]-\E[X\mid\C]|
 &\le\E[|X_n-X|\mid\C]\\
 &\le\E[R_n\mid\C]\to0.
 \end{aligned}$$
-<p>The same error is dominated by $2\E[Y\mid\C]\in L^1$, so ordinary DCT also gives convergence in mean.</p></details>
+<p>The same error is dominated by $2\E[H\mid\C]\in L^1$, so ordinary DCT also gives convergence in mean.</p></details>
 <h3>Two ways a hypothesis can fail</h3>
 <ul><li>With trivial $\C$, the spike $X_n=n\ind_{\{0<U\le1/n\}}$ for uniform $U$ tends to zero a.s., but $\E[X_n\mid\C]=1$. Uniformly bounded first moments do not provide a common integrable dominator.</li>
 <li>With full $\C$, $\E[X_n\mid\C]=X_n$. The bounded <a href="#modes">moving interval example</a> converges in probability and still fails to converge a.s. Under domination, convergence in probability gives $L^1$ convergence here, which alone cannot give the a.s. conclusion.</li></ul>
@@ -287,6 +305,27 @@ $$\begin{aligned}
 <p>Differentiate a.e. Since $H'(z)=zf(z)$, divide where $f_V(z)>0$ to obtain</p>
 $$g(z)=\frac z2+\frac{H(z)}{2F(z)}.$$
 <p>Values off this support may be assigned arbitrarily. One half corresponds to $X$ attaining the maximum, the other to a draw below that maximum. For uniforms on $(0,1)$ the answer is $3V/4$. Its mean is $(3/4)(2/3)=1/2$, as required.</p></details>
+<h3>Which events work for a minimum?</h3>
+<details class="proof"><summary>Derive the conditional mean using upper tails</summary>
+<p>Keep the i.i.d. and density assumptions above. Set $W=\min(X,Y)$ and write $\E[X\mid W]=h(W)$. For a maximum, use a lower tail to constrain both variables. For a minimum, use an upper tail.</p>
+$$\begin{gathered}
+\{W\ge t\}=\{X\ge t\}\cap\{Y\ge t\},\\
+P(W\ge t)=(1-F(t))^2.
+\end{gathered}$$
+<p>Taking the negative derivative of the tail gives $f_W(t)=2(1-F(t))f(t)$. Write $K(t)=\int_t^\infty x f(x)\,dx$. Test the definition of conditional expectation on $\{W\ge t\}$ and apply independence.</p>
+$$\begin{aligned}
+\int_t^\infty h(w)f_W(w)\,dw
+&=\E[X\ind_{\{X\ge t\}}\ind_{\{Y\ge t\}}]\\
+&=K(t)(1-F(t)).
+\end{aligned}$$
+<p>Differentiate almost everywhere. The moving lower endpoint contributes a minus sign. On the right use the product rule and $K'(t)=-t f(t)$.</p>
+$$-h(t)f_W(t)=-t f(t)(1-F(t))-K(t)f(t).$$
+<p>Where $f_W(t)>0$, divide by $-f_W(t)$ and then substitute the observation $W$.</p>
+$$\begin{gathered}
+h(t)=\frac t2+\frac{K(t)}{2(1-F(t))},\\[3pt]
+\E[X\mid W]=\frac12\left(W+\frac{K(W)}{1-F(W)}\right).
+\end{gathered}$$
+<p>For two $U(0,1)$ variables, $K(t)/(1-F(t))=(1+t)/2$, so $\E[X\mid W]=(1+3W)/4$. Replacing $Y$ by a fixed constant can create an atom at the threshold. Test that event separately.</p></details>
 <details class="test"><summary>Self-test · An exponential observation capped at a &gt; 0</summary>
 <p>Let $X\sim\operatorname{Exp}(1)$ and $V=\min(X,a)$. Below $a$ the observation gives $X=V$. The atom $V=a$ tells us only that $X\ge a$. Its probability is $e^{-a}$, so</p>
 $$\begin{gathered}

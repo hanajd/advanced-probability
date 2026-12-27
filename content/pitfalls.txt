@@ -46,7 +46,7 @@ What event criterion proves $X_n\asto X$ using only countably many tests? || 怎
 %%
 For each positive integer $m$ require $P(|X_n-X|>1/m\ \mathrm{i.o.})=0$. Outside the union of these null events the error is eventually at most every positive threshold. || 对每个正整数 $m$ 验证 $P(|X_n-X|>1/m\ \mathrm{i.o.})=0$。排除这些零集的并之后，对任意正阈值，误差最终都不超过它。
 
-@@limits|conditioning|Core|Conditional MCT, Fatou and DCT|条件期望里，哪一步才有极限？|mct fatou dom p2 a3 ex-fatou q-T7
+@@limits|conditioning|Core|Conditional MCT, Fatou and DCT|条件期望里，哪一步才有极限？|mct fatou dom p2 a3 ex-fatou q-T6 q-T7
 For an increasing nonnegative sequence, conditional MCT identifies the supremum. In conditional DCT we must still prove that the conditional means converge. || 非负递增时可以直接把上确界作为条件 MCT 的候选极限。条件 DCT 中，原变量的极限已知，条件均值的极限仍需证明。
 \[0\le X_n\uparrow X\quad\Longrightarrow\quad \sup_n E[X_n\mid\C]=E[X\mid\C]\quad\mathrm{a.s.}\]
 In A03, $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$ are independent. Compare $W_n=nU I_{\{T>\log n\}}$ with its conditional mean given $U$. || 图中用 A03 的独立变量 $U\sim U(0,1)$ 和 $T\sim\operatorname{Exp}(1)$。对比 $W_n=nU I_{\{T>\log n\}}$ 在一条路径上的取值和给定 $U$ 时的条件均值。
@@ -54,11 +54,16 @@ In A03, $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$ are independent. Compare
 \textbf{MCT.} By monotonicity all consecutive conditional means are ordered outside a countable union of null sets. Their supremum is measurable. For each $A\in\C$, use ordinary MCT, the definition, then ordinary MCT again. || \textbf{MCT。} 由保序性，在可数个零集的并之外，所有相邻条件均值同时满足递增关系。它们的上确界可测。任取 $A\in\C$，依次使用普通 MCT、条件期望定义、普通 MCT。
 \[\begin{aligned}\int_A\sup_n E[X_n\mid\C]\,dP&=\lim_n\int_A E[X_n\mid\C]\,dP\\&=\lim_n\int_A X_n\,dP=\int_A X\,dP.\end{aligned}\]
 This measurable supremum has the required integral on every $A\in\C$. Uniqueness identifies it with $E[X\mid\C]$ almost surely. || 可测的上确界在每个 $A\in\C$ 上都满足定义积分。由条件期望的几乎处处唯一性，它就是 $E[X\mid\C]$。
-\textbf{Fatou.} For $X_n\ge0$ put $V_m=\inf_{k\ge m}X_k$. It increases to the lower limit. Since $V_m\le X_k$ for every remaining index, conditional MCT gives || \textbf{Fatou。} 对 $X_n\ge0$ 令 $V_m=\inf_{k\ge m}X_k$，它递增到下极限。由于 $V_m\le X_k$ 对尾部每个下标都成立，用条件 MCT 得
-\[\begin{aligned}E[\liminf_n X_n\mid\C]&=\lim_m E[V_m\mid\C]\\&\le\lim_m\inf_{k\ge m}E[X_k\mid\C]\\&=\liminf_n E[X_n\mid\C].\end{aligned}\]
-The same direction holds with a common integrable lower bound by subtracting it. With a common integrable upper bound apply the lower bound result to $-X_n$ and reverse the sign. || 有共同可积下界时，先减去下界也能得到同一方向。有共同可积上界时，对 $-X_n$ 用下界版本，再乘负号，方向反过来。
-\[\limsup_n E[X_n\mid\C]\le E[\limsup_n X_n\mid\C].\]
-\textbf{DCT.} Suppose $X_n\asto X$ and $|X_n|\le Y\in L^1$. The two bounds now meet. All conditional comparisons here hold almost surely. || \textbf{DCT。} 设 $X_n\asto X$ 且 $|X_n|\le Y\in L^1$。此时上下界相遇，最后才能写普通极限。这里的条件不等式都在几乎处处意义下成立。
+\textbf{Fatou–Lebesgue. Choose the right difference.} For $Y,Z\in L^1$ use the bound that holds a.s. for all $n$. Either hypothesis suffices for its own conclusion. || \textbf{Fatou–Lebesgue。先看给的是哪个界。} 设 $Y,Z\in L^1$。哪一个界对所有 $n$ 几乎处处成立，就使用相应的结论，两条假设可以单独使用。
+\[\begin{gathered}X_n\ge Y\ \Longrightarrow\ X_n-Y\ge0,\\\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].\end{gathered}\]
+\[\begin{gathered}X_n\le Z\ \Longrightarrow\ Z-X_n\ge0,\\\E[\limsup_n X_n\mid\C]\ge\limsup_n\E[X_n\mid\C].\end{gathered}\]
+\textbf{Why form the difference first?} Write $U_n$ for the nonnegative difference. It need not be monotone. If the original sequence is already nonnegative, take $Y=0$. Only after taking tail infima do we have a sequence for conditional MCT. || \textbf{为什么要分两步？} 记非负差为 $U_n$。它仍然可能上下波动。原序列已非负时取 $Y=0$ 即可。接下来取尾部下确界，才得到可以直接用条件 MCT 的递增列。
+\[V_n=\inf_{k\ge n}U_k,\qquad V_n\le U_n,\quad 0\le V_n\uparrow\liminf_n U_n.\]
+The conditional means of $V_n$ increase. Their limit equals their lower limit. The last comparison follows from $V_n\le U_n$. || 由保序性，$V_n$ 的条件均值也递增，所以普通极限等于下极限。最后一行只需用 $V_n\le U_n$。
+\[\begin{aligned}\E[\liminf_n U_n\mid\C]&=\lim_n\E[V_n\mid\C]\\&=\liminf_n\E[V_n\mid\C]\\&\le\liminf_n\E[U_n\mid\C].\end{aligned}\]
+For the lower bound, add back $\E[Y\mid\C]$. For the upper bound use the identity below on both sides. Cancel the finite term $\E[Z\mid\C]$ and multiply by $-1$. This reverses the inequality. || 下界情形加回 $\E[Y\mid\C]$。上界情形两边都用下面的恒等式。消去几乎处处有限的 $\E[Z\mid\C]$，再乘以 $-1$，不等号反向。
+\[\liminf_n(Z-X_n)=Z-\limsup_n X_n.\]
+\textbf{DCT.} Suppose $X_n\asto X$ and $|X_n|\le H\in L^1$. Now both hypotheses hold with $Y=-H$ and $Z=H$. Both limits of $X_n$ equal $X$ a.s., so the bounds meet. || \textbf{DCT。} 设 $X_n\asto X$ 且 $|X_n|\le H\in L^1$。此时取 $Y=-H$、$Z=H$，两条假设同时成立。原序列 $X_n$ 的上下极限几乎处处同为 $X$，于是
 \[\begin{aligned}E[X\mid\C]&\le\liminf_n E[X_n\mid\C]\\&\le\limsup_n E[X_n\mid\C]\le E[X\mid\C].\end{aligned}\]
 %%
 In A03 take independent $U\sim U(0,1)$ and $T\sim\operatorname{Exp}(1)$. For $W_n=nU I_{\{T>\log n\}}$, does a separate bound at each index suffice? || A03 中取相互独立的 $U\sim U(0,1)$ 和 $T\sim\operatorname{Exp}(1)$。对 $W_n=nU I_{\{T>\log n\}}$，每项各有一个上界够吗？

@@ -28,13 +28,21 @@ Name the monotone sequence. Where do both DCT bounds come from?
 \]
 Use $\E[V^k]=1/(k+1)$ and $\sum_{j\ge1}x^j/j=-\log(1-x)$ at $x=1/2$.
 
-\textbf{With only nonnegativity use a one-sided bound.} Apply conditional Fatou to $Y_n\ge0$.
-\[
-\E[\liminf_nY_n\mid\C]\le\liminf_n\E[Y_n\mid\C].
-\]
-The increasing sequence behind this step is $V_m=\inf_{k\ge m}Y_k$. For $Y_n=nU\ind_{\{V\le1/n\}}$ and $\C=\sigma(U)$ the two sides are $0$ and $U$.
+\textbf{Conditional Fatou–Lebesgue. Form a nonnegative difference.} Let $Y,Z\in L^1$. Each bound need only hold for the corresponding result, but it must hold for every $n$. Both conclusions hold a.s.
 
-\textbf{For a two-sided conclusion find a common bound.} If $X_n\to X$ a.s. and $|X_n|\le H\in L^1$, Fatou on $H+X_n$ bounds the liminf from below and Fatou on $H-X_n$ bounds the limsup from above. Conditional DCT gives
+\textbf{Lower bound.} For $X_n\ge Y$ take $U_n=X_n-Y\ge0$.
+\[
+\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].
+\]
+\textbf{Upper bound.} For $X_n\le Z$ take $U_n=Z-X_n\ge0$.
+\[
+\E[\limsup_n X_n\mid\C]\ge\limsup_n\E[X_n\mid\C].
+\]
+In either case $V_n=\inf_{k\ge n}U_k$ increases to $\liminf_n U_n$. Use conditional MCT on $V_n$ and compare $V_n\le U_n$. In the upper case use $\liminf_n(Z-X_n)=Z-\limsup_n X_n$ and reverse the inequality when multiplying by $-1$.
+
+If $X_n\ge0$ simply take $Y=0$. For $X_n=nU\ind_{\{V\le1/n\}}$ and $\C=\sigma(U)$ the lower inequality reads $0\le U$ and is strict a.s.
+
+\textbf{DCT uses both bounds.} If $X_n\to X$ a.s. and $|X_n|\le H\in L^1$, choose $Y=-H$ and $Z=H$. Both $\liminf_n X_n$ and $\limsup_n X_n$ are $X$ a.s. The two inequalities give
 \[
 \E[X_n\mid\C]\asto \E[X\mid\C].
 \]
@@ -194,3 +202,90 @@ For $Z\in L^1(\A)$, splitting into $\{Z>0\}$ and $\{Z<0\}$ gives the HW5 test
 \le\E|Z|\le2\sup_{A\in\A}\left|\int_A Z\,dP\right|.
 \]
 For $Z=X_n-X$ the supremum may choose a different event each time. Restricting to $\C$ only identifies $\E[Z\mid\C]$ unless $Z$ is itself $\C$-measurable.
+@@11|Given a maximum, a minimum or a sum|definition|T10 A10.7|Core|6|9.1
+Suppose $X,Y$ are independent $U(0,1)$ variables. What is $\E[X\mid \max(X,Y)]$? What changes for the minimum, or when the second input is a constant? The formulas below use integrable variables and give versions up to null sets.
+%%
+\textbf{1. Two independent uniforms.} Write $M=\max(X,Y)$ and $m=\min(X,Y)$. At an observed maximum $t$, either $X=t$ or $X$ is uniform on $(0,t)$. Each case has weight $1/2$. For a minimum the remaining interval is $(t,1)$.
+\[
+\begin{aligned}
+\E[X\mid M]&=\frac12 M+\frac12\frac M2=\frac{3M}{4},\\[5pt]
+\E[X\mid m]&=\frac12 m+\frac12\frac{1+m}{2}=\frac{1+3m}{4}.
+\end{aligned}
+\]
+\textbf{2. General i.i.d. pair with continuous CDF.} Take the common CDF $F$. First compute the average on the unobserved side. Use the formulas only at thresholds with a positive denominator.
+\[
+\begin{aligned}
+\mu_-(t)&=\E[X\mid X\le t]=\frac{\int_{-\infty}^t x\,dF(x)}{F(t)},\\[5pt]
+\mu_+(t)&=\E[X\mid X\ge t]=\frac{\int_t^\infty x\,dF(x)}{1-F(t)}.
+\end{aligned}
+\]
+By symmetry each variable supplies the extremum half the time. Ties have probability zero. By independence the remaining value has the original law restricted to the appropriate side. Hence
+\[
+\begin{gathered}
+\E[X\mid M]=\frac{M+\mu_-(M)}2,\\[5pt]
+\E[X\mid m]=\frac{m+\mu_+(m)}2.
+\end{gathered}
+\]
+If asked for the other order statistic, use $\E[m\mid M]=\mu_-(M)$ or $\E[M\mid m]=\mu_+(m)$. See T10 for the integral check. With atoms, count ties separately. For independent fair Bernoulli variables, $M=1$ leaves $(1,0),(0,1),(1,1)$ equally likely, so $\E[X\mid M=1]=2/3$.
+
+\textbf{3. Two independent unit exponentials.} Memorylessness gives $\mu_+(t)=t+1$. For $t>0$ integration by parts gives
+\[
+\mu_-(t)=\frac{\int_0^t xe^{-x}\,dx}{1-e^{-t}}=1-\frac{t}{e^t-1}.
+\]
+Substitute in the two formulas.
+\[
+\begin{gathered}
+\E[X\mid m]=m+\frac12,\\
+\E[X\mid M]=\frac12\left(M+1-\frac{M}{e^M-1}\right).
+\end{gathered}
+\]
+\textbf{4. A fixed cap or floor.} For any integrable $X$, let $W=\min(X,a)$ and $V=\max(X,a)$ for a constant $a$. Away from the threshold the observation reveals $X$. At the threshold it reveals a whole event. Omit a branch if its probability is zero.
+\[
+\begin{gathered}
+\E[X\mid W]=W\ind_{\{W<a\}}+\E[X\mid X\ge a]\ind_{\{W=a\}},\\
+\E[X\mid V]=V\ind_{\{V>a\}}+\E[X\mid X\le a]\ind_{\{V=a\}}.
+\end{gathered}
+\]
+For $X\sim\operatorname{Exp}(1)$ and $a>0$, P06 gives $\E[X\mid W]=W+\ind_{\{W=a\}}$. The event $W=a$ has conditional mean $a+1$. The value $m+1/2$ in part 3 comes from the two possible labels of a random minimum.
+
+\textbf{5. A sum, or both extrema.} For an exchangeable pair, swapping labels does not change the observation $S=X+Y$ or the pair $(m,M)$. The two conditional means are equal and their sum is known. Therefore
+\[
+\E[X\mid S]=\frac S2,\qquad \E[X\mid m,M]=\frac{m+M}{2}.
+\]
+If just one extreme is observed, condition the second identity again. The tower property gives
+\[
+\begin{gathered}
+\E[X\mid M]=\frac{M+\E[m\mid M]}2,\\[5pt]
+\E[X\mid m]=\frac{m+\E[M\mid m]}2.
+\end{gathered}
+\]
+These identities require only exchangeability and integrability, even with ties. For $n$ exchangeable integrable variables the sum argument gives $\E[X_i\mid S_n]=S_n/n$ with $S_n=\sum_{j=1}^n X_j$.
+
+\textbf{6. Absolute value or square.} If $X$ and $-X$ have the same law, changing the sign preserves the observation while reversing the target. The conditional mean equals its own negative.
+\[
+\E[X\mid |X|]=\E[X\mid X^2]=0.
+\]
+\textbf{7. One event or a binary observation.} Let $A$ have probability strictly between zero and one. The observation tells only which branch occurred.
+\[
+\begin{aligned}
+\E[X\mid \ind_A]
+&=\frac{\E[X\ind_A]}{P(A)}\ind_A\\
+&\quad+\frac{\E[X\ind_{A^c}]}{P(A^c)}\ind_{A^c}.
+\end{aligned}
+\]
+For binary $Y$, use $A=\{Y=1\}$ and $\ind_A=Y$. With a binary target, $\E[X\mid Y]=P(X=1\mid Y)$.
+
+\textbf{8. A random threshold.} If $X$ and $Y$ are independent, keep the observed value fixed and integrate over the other variable. For integrable $h(X,Y)$,
+\[
+\begin{gathered}
+\E[h(X,Y)\mid Y]=\int h(x,Y)\,dF_X(x),\\
+\E[\ind_{\{X\le Y\}}\mid Y]=F_X(Y).
+\end{gathered}
+\]
+\textbf{9. Independent standard normals.} In P03 set $S=X+Y$ and $D=X-Y$. The pair $(S,D)$ is jointly normal with zero covariance. Thus $D$ is independent of $S$, with $\E D=0$ and $\E[D^2]=2$. Use $X=(S+D)/2$ and $XY=(S^2-D^2)/4$.
+\[
+\begin{gathered}
+\E[X\mid S]=S/2,\qquad \E[X^2\mid S]=(S^2+2)/4,\\
+\E[XY\mid S]=(S^2-2)/4.
+\end{gathered}
+\]

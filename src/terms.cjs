@@ -31,7 +31,7 @@ const rules=[
  ['tower',/塔式性质|塔式法则|提出(?:已知|无界|可测)因子|可测因子|平滑公式|\b(?:tower property|taking out|pull[- ]out|smoothing)\b/i],
  ['exchange',/相互独立|彼此独立|两两独立|独立同分布|独立且同分布|可交换性?|同分布|独立性?|不相关|\b(?:i\.?i\.?d\.?|independent(?: and identically distributed)?|independence|exchangeab(?:le|ility)|identically distributed|uncorrelated)(?![a-z])/i],
  ['mct',/条件\s*MCT|(?:条件)?单调收敛(?:定理)?|\b(?:conditional )?(?:MCT|monotone convergence(?: theorem)?)\b/i],
- ['fatou',/条件\s*Fatou|法图(?:引理|不等式)?|\b(?:conditional )?Fatou\b/i],
+ ['fatou',/(?:条件\s*|\bconditional )?Fatou(?:[–-]Lebesgue)?|法图(?:引理|不等式)?/i],
  ['dom',/条件\s*DCT|(?:条件)?(?:支配|控制)收敛(?:定理)?|可积(?:的)?(?:上界|控制(?:变量)?)|共同控制|\b(?:conditional )?(?:DCT|dominated convergence(?: theorem)?)\b|integrable (?:dominator|envelope|bound|majorant)/i],
  ['jensen',/条件\s*Jensen|詹森(?:不等式)?|琴生(?:不等式)?|收缩性|凸函数|\b(?:conditional )?(?:Jensen|convex function|contraction)\b/i],
  ['holder',/条件\s*(?:Cauchy[–— -]Schwarz|Hölder)|柯西[–—-]?施瓦茨|共轭指数|施瓦茨不等式|\b(?:H[oö]lder|Cauchy[–— -]Schwarz|Schwar[t]?z inequality)\b/i],
@@ -52,6 +52,8 @@ const rules=[
  ['modes',/几乎处处(?:收敛)?|几乎必然(?:收敛)?|依概率(?:收敛)?|均方收敛|四种收敛|收敛方式|收敛模式|三种收敛|\b(?:almost surely|almost sure(?: convergence)?|(?:convergence |converge[s]? )?in probability|probability convergence|mean square convergence)\b|\ba\.s\./i]
 ];
 const special={
+ r11:['extrema',/最大值|最小值|\bmaximum\b|\bminimum\b/i],
+ 'q-T10':['extrema',/最大值|\bmaximum\b/i],
  r1:['generator',/矩形事件|rectangles/i],r5:['weak',/原空间|新空间|new space/i],
  r6:['arrows',/逆推的箭头|reverse implication/i],
  'q-D8':['integral',/计数测度|counting measure/i],
@@ -61,6 +63,7 @@ const special={
 };
 const rule=new RegExp(rules.map(r=>'('+r[1].source+')').join('|'),'gi');
 function fromTex(tex,id){
+ if((id==='q-T10'||id==='r11')&&/\\(?:max|min)\s*[(\\{]/.test(tex))return 'extrema';
  if(/d[FG](?:_(?:[a-zA-Z]|\{[^}]+\}))?\([a-z]\)/.test(tex))return 'stieltjes';
  if(/F(?:_[a-z0-9])?\^\{\\leftarrow\}/.test(tex))return 'quantile';
  if(id==='test-moments'&&tex.includes('1/r'))return 'moment';

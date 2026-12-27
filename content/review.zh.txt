@@ -128,7 +128,7 @@ $$\begin{aligned}
 <p>因此，$X_n\to X$ 在 $L^p$ 中成立，便可推出 $\E[X_n\mid\C]\to \E[X\mid\C]$ 在 $L^p$ 中成立。这里包含 $p=1$ 的情形。利用一致上界也可直接得到 $L^\infty$ 中的收缩性。</p>
 <details class="test"><summary>自测 · 当 0 &lt; p &lt; 1 时，结论为什么会失效？</summary>
 <p>令 $U$ 在 $(0,1)$ 上均匀分布，取 $X_n=n\ind_{\{U\le1/n\}}$，并令 $\C$ 为平凡 σ 代数。每个 $X_n$ 都可积。当 $p<1$ 时，$\E|X_n|^p=n^{p-1}\to0$，然而 $\E[X_n\mid\C]=1$。由于 $\E|X_n-1|^p\ge 1-1/n$，即使是残差估计也找不到统一的有限常数。此外，在这个指数范围内，属于 $L^p$ 也未必可积。</p></details>
-@@limits|8|15|Core|条件单调收敛与控制收敛|何时能交换极限与条件期望？
+@@limits|8|15|Core|条件 MCT、Fatou 与 DCT|何时能交换极限与条件期望？
 <p class="lead">固定信息 $\C$。证明单调收敛时，利用事件检验确定极限。接着用 Fatou 引理得到单侧界，再借助控制条件得到另一侧的界。</p>
 <h3>条件单调收敛定理</h3>
 <div class="key">若 $0\le X_n\uparrow X$ 几乎处处成立，则
@@ -147,43 +147,61 @@ $$\begin{aligned}
 &\overset{\mathrm{MCT}}{=}\int_A X\,dP.
 \end{aligned}$$
 <p>这样，$M$ 对 $\C$ 可测，且对每个 $A\in\C$ 都满足定义中的积分等式。由唯一性，$M_n\uparrow M=\E[X\mid\C]$ 几乎处处成立。只取 $A=\Omega$ 只能检验总体均值。</p></details>
-<h3>条件 Fatou 引理及其反向形式</h3>
-<p>分别假设存在可积下界 $L\le X_n$ 或可积上界 $X_n\le U$，则有</p>
-$$\begin{gathered}
-\E[\liminf_n X_n\mid\C]\le\liminf_n \E[X_n\mid\C],\\
-\E[\limsup_n X_n\mid\C]\ge\limsup_n \E[X_n\mid\C] .
-\end{gathered}$$
-<details class="proof"><summary>证明 · 先对每段尾部取下确界，再对所有尾部取上确界</summary>
-<p>减去共同下界，得 $W_n=X_n-L\ge0$。令 $V_m=\inf_{k\ge m}W_k$。尾部逐次缩小，下确界递增，故 $V_m\uparrow\liminf_n W_n$。对所有 $k\ge m$ 都有 $V_m\le W_k$。由保序性，取条件期望后可数多个不等式几乎处处同时成立。</p>
-$$\E[V_m\mid\C]\le\inf_{k\ge m}\E[W_k\mid\C].$$
-<p>两边对 $m$ 取上确界。左边对递增列 $V_m$ 用条件 MCT。</p>
+<h3>条件 Fatou–Lebesgue 定理</h3>
+<div class="key"><p>设 $Y,Z\in L^1$。以下两种情形分别成立。每个界都要对所有 $n$ 几乎处处成立，两条结论也都按几乎处处理解。</p>
+<p><strong>共同下界。</strong> 若 $X_n\ge Y$，取 $U_n=X_n-Y\ge0$，则</p>
+$$\E[\liminf_n X_n\mid\C]\le\liminf_n\E[X_n\mid\C].$$
+<p><strong>共同上界。</strong> 若 $X_n\le Z$，取 $U_n=Z-X_n\ge0$，则</p>
+$$\E[\limsup_n X_n\mid\C]\ge\limsup_n\E[X_n\mid\C].$$</div>
+<details class="proof"><summary>证明 · 先作非负差，再对尾部下确界用条件 MCT</summary>
+<p><strong>先证非负情形。</strong> 两种差都满足 $U_n\ge0$，但未必单调。若原序列本来就非负，取 $Y=0$ 即可。构造</p>
+$$V_n=\inf_{k\ge n}U_k,\qquad V_n\le U_n.$$
+<p>每次去掉尾部第一项，下确界只会升高或不变，故 $0\le V_n\uparrow\liminf_n U_n$。而第 $n$ 项就在这段尾部中，所以 $V_n\le U_n$。</p>
 $$\begin{aligned}
-\E[\liminf_n W_n\mid\C]
-&=\sup_m\E[V_m\mid\C]\\
-&\le\sup_m\inf_{k\ge m}\E[W_k\mid\C]\\
-&=\liminf_n\E[W_n\mid\C].
+\E[\liminf_n U_n\mid\C]
+&=\lim_n\E[V_n\mid\C]\\
+&=\liminf_n\E[V_n\mid\C]\\
+&\le\liminf_n\E[U_n\mid\C].
 \end{aligned}$$
-<p>因 $L\in L^1$，两边可加回几乎处处有限的 $\E[L\mid\C]$。要证反向形式，只需用 $-X_n\ge-U$ 和 $\liminf_n(-X_n)=-\limsup_n X_n$，最后乘 $-1$，不等号反向。</p></details>
+<p>第一步用条件 MCT。第二步因为 $\E[V_n\mid\C]$ 递增，极限等于下极限。最后一步由保序性对每个 $n$ 成立，去掉可数个例外零集的并后，就能两边同取下极限。</p>
+<p><strong>代回下界。</strong> 取 $U_n=X_n-Y$。由于 $Y$ 与 $n$ 无关，$\liminf_n(X_n-Y)=\liminf_n X_n-Y$。由条件期望的线性性，</p>
+$$\begin{aligned}
+&\E[\liminf_n X_n\mid\C]-\E[Y\mid\C]\\
+&\quad\le\liminf_n\E[X_n\mid\C]-\E[Y\mid\C].
+\end{aligned}$$
+<p>两边加回 $\E[Y\mid\C]$，即得第一条。</p>
+<p><strong>代回上界。</strong> 取 $U_n=Z-X_n$。减号反转大小关系。即使没有一项取到上确界，下式仍成立。</p>
+$$\begin{gathered}
+\inf_{k\ge n}(Z-X_k)=Z-\sup_{k\ge n}X_k,\\
+\liminf_n(Z-X_n)=Z-\limsup_n X_n.
+\end{gathered}$$
+<p>对右边的条件均值也用同一恒等式，得到</p>
+$$\begin{aligned}
+&\E[Z\mid\C]-\E[\limsup_n X_n\mid\C]\\
+&\quad\le\E[Z\mid\C]-\limsup_n\E[X_n\mid\C].
+\end{aligned}$$
+<p>消去 $\E[Z\mid\C]$，两边乘以 $-1$，不等号改为 $\ge$，得到第二条。</p>
+<p>两次消去都合法，因为 $Y,Z\in L^1$ 保证它们的条件期望几乎处处有限。它们不必对 $\C$ 可测，所以消去的是条件期望。</p></details>
 <h3>条件控制收敛定理</h3>
-<div class="key">假设 $X_n\to X$ 几乎处处成立，且 $|X_n|\le Y$ 对每个 $n$ 都几乎处处成立，其中 $Y\in L^1$。则
+<div class="key">假设 $X_n\to X$ 几乎处处成立，且 $|X_n|\le H$ 对每个 $n$ 都几乎处处成立，其中 $H\in L^1$。则
 $$\E[X_n\mid\C]\longrightarrow \E[X\mid\C]\quad\text{a.s. and in }L^1.$$</div>
 <details class="proof" open><summary>证明 · 先夹住上下极限，再单独验证 L¹ 收敛</summary>
-<p>下界 $-Y$ 允许使用条件 Fatou 引理，上界 $Y$ 允许使用反向 Fatou 引理。由于 $X_n$ 的下极限和上极限几乎处处都等于 $X$，因此</p>
+<p>在上面的定理中取 $Y=-H$ 和 $Z=H$。两种非负差分别是 $X_n+H$ 和 $H-X_n$。由于 $X_n$ 的下极限和上极限几乎处处都等于 $X$，因此</p>
 $$\begin{aligned}
 \E[X\mid\C]&\le\liminf_n\E[X_n\mid\C]\\
 &\le\limsup_n\E[X_n\mid\C]\le\E[X\mid\C].
 \end{aligned}$$
-<p>要证 $L^1$ 收敛，用收缩性得 $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$，其中极限来自普通控制收敛定理，因为 $|X_n-X|\le2Y$。</p></details>
+<p>要证 $L^1$ 收敛，用收缩性得 $\E|\E[X_n\mid\C]-\E[X\mid\C]|\le\E|X_n-X|\to0$，其中极限来自普通控制收敛定理，因为 $|X_n-X|\le2H$。</p></details>
 <details class="proof"><summary>另一种证明 · 把递减的误差上界变成递增列</summary>
-<p>令 $R_n=\sup_{k\ge n}|X_k-X|$。尾部逐次缩小，且误差趋于零，故 $0\le R_n\downarrow0$ 几乎处处成立。由 $|X|\le Y$ 得 $R_n\le2Y$。对非负递增列 $0\le2Y-R_n\uparrow2Y$ 使用条件 MCT。</p>
-$$2\E[Y\mid\C]-\E[R_n\mid\C]\uparrow2\E[Y\mid\C].$$
-<p>因 $Y\in L^1$，公共项 $2\E[Y\mid\C]$ 几乎处处有限，可以消去，得到 $\E[R_n\mid\C]\downarrow0$ 几乎处处成立。再用条件 Jensen 和保序性夹住误差。</p>
+<p>令 $R_n=\sup_{k\ge n}|X_k-X|$。尾部逐次缩小，且误差趋于零，故 $0\le R_n\downarrow0$ 几乎处处成立。由 $|X|\le H$ 得 $R_n\le2H$。对非负递增列 $0\le2H-R_n\uparrow2H$ 使用条件 MCT。</p>
+$$2\E[H\mid\C]-\E[R_n\mid\C]\uparrow2\E[H\mid\C].$$
+<p>因 $H\in L^1$，公共项 $2\E[H\mid\C]$ 几乎处处有限，可以消去，得到 $\E[R_n\mid\C]\downarrow0$ 几乎处处成立。再用条件 Jensen 和保序性夹住误差。</p>
 $$\begin{aligned}
 |\E[X_n\mid\C]-\E[X\mid\C]|
 &\le\E[|X_n-X|\mid\C]\\
 &\le\E[R_n\mid\C]\to0.
 \end{aligned}$$
-<p>误差还受 $2\E[Y\mid\C]\in L^1$ 控制，故由普通 DCT 也得到平均收敛。</p></details>
+<p>误差还受 $2\E[H\mid\C]\in L^1$ 控制，故由普通 DCT 也得到平均收敛。</p></details>
 <h3>两种假设失效的情形</h3>
 <ul><li>取平凡 σ 代数 $\C$。尖峰序列 $X_n=n\ind_{\{0<U\le1/n\}}$ 中的 $U$ 服从均匀分布。该序列几乎处处趋于零，但 $\E[X_n\mid\C]=1$。一阶绝对矩一致有界，仍未必有共同的可积控制变量。</li>
 <li>若 $\C$ 包含全部信息，则 $\E[X_n\mid\C]=X_n$。有界的<a href="#modes">移动区间例子</a>依概率收敛，却不几乎处处收敛。在有可积控制变量时，依概率收敛可推出 $L^1$ 收敛，仅凭这一点仍推不出几乎处处收敛。</li></ul>
@@ -287,6 +305,27 @@ $$\begin{aligned}
 <p>两边在几乎处处求导。由于 $H'(z)=zf(z)$，在 $f_V(z)>0$ 的地方可以除以该密度，得到</p>
 $$g(z)=\frac z2+\frac{H(z)}{2F(z)}.$$
 <p>在此范围以外可任意赋值。两个权重各为一半，一项对应 $X$ 取得最大值，另一项对应它小于该最大值。若两者都在 $(0,1)$ 上均匀分布，答案为 $3V/4$。检验其均值得 $(3/4)(2/3)=1/2$，符合预期。</p></details>
+<h3>换成最小值，该检验哪个事件？</h3>
+<details class="proof"><summary>从右尾事件求出条件均值</summary>
+<p>沿用上例的独立同分布和密度假设。令 $W=\min(X,Y)$，写 $\E[X\mid W]=h(W)$。最大值小于等于门槛，说明两项都不超过门槛。最小值则要反过来选事件。</p>
+$$\begin{gathered}
+\{W\ge t\}=\{X\ge t\}\cap\{Y\ge t\},\\
+P(W\ge t)=(1-F(t))^2.
+\end{gathered}$$
+<p>对尾概率求导再变号，得 $f_W(t)=2(1-F(t))f(t)$。令 $K(t)=\int_t^\infty x f(x)\,dx$。在 $\{W\ge t\}$ 上用条件期望的定义，再用独立性，得到</p>
+$$\begin{aligned}
+\int_t^\infty h(w)f_W(w)\,dw
+&=\E[X\ind_{\{X\ge t\}}\ind_{\{Y\ge t\}}]\\
+&=K(t)(1-F(t)).
+\end{aligned}$$
+<p>两边几乎处处求导。左边对积分下限求导带负号，右边用乘积法则和 $K'(t)=-t f(t)$。</p>
+$$-h(t)f_W(t)=-t f(t)(1-F(t))-K(t)f(t).$$
+<p>在 $f_W(t)>0$ 处除以 $-f_W(t)$，再代入 $W$，便得到所求条件期望。</p>
+$$\begin{gathered}
+h(t)=\frac t2+\frac{K(t)}{2(1-F(t))},\\[3pt]
+\E[X\mid W]=\frac12\left(W+\frac{K(W)}{1-F(W)}\right).
+\end{gathered}$$
+<p>若两者均服从 $U(0,1)$，则 $K(t)/(1-F(t))=(1+t)/2$，从而 $\E[X\mid W]=(1+3W)/4$。若把 $Y$ 换成固定常数，观测量可能在门槛处有原子，需要单独检验。</p></details>
 <details class="test"><summary>自测 · 观测指数随机变量，观测上限为 a &gt; 0</summary>
 <p>设 $X\sim\operatorname{Exp}(1)$，令 $V=\min(X,a)$。观测值低于 $a$ 时，就知道 $X=V$。原子事件 $V=a$ 只告诉我们 $X\ge a$。该事件的概率为 $e^{-a}$，因此</p>
 $$\begin{gathered}
